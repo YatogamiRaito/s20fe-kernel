@@ -11698,7 +11698,7 @@ static void nohz_balancer_kick(struct rq *rq)
 		goto out;
 	}
 
-	if (rq->nr_running >= 2) {
+	if (rq->nr_running >= 2 || rq->misfit_task_load) {
 		flags = NOHZ_KICK_MASK;
 		goto out;
 	}
