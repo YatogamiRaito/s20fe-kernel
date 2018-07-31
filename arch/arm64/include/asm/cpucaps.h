@@ -62,6 +62,7 @@
 #define ARM64_WORKAROUND_SPECULATIVE_SSBS	41
 #define ARM64_WORKAROUND_1508412		42
 #define ARM64_HAS_CRC32				43
+#define ARM64_HAS_CNP				44
 
 /* kabi: reserve 40 - 62 for future cpu capabilities */
 #define ARM64_NCAPS				62
