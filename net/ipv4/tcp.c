@@ -2655,6 +2655,8 @@ int tcp_disconnect(struct sock *sk, int flags)
 	tp->bytes_retrans = 0;
 	tp->data_segs_in = 0;
 	tp->data_segs_out = 0;
+	tp->duplicate_sack[0].start_seq = 0;
+	tp->duplicate_sack[0].end_seq = 0;
 	tp->dsack_dups = 0;
 	tp->reord_seen = 0;
 	tp->rack.mstamp = 0;
