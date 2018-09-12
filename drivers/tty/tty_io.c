@@ -2691,6 +2691,66 @@ long tty_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 }
 
 #ifdef CONFIG_COMPAT
+struct serial_struct32 {
+        compat_int_t    type;
+        compat_int_t    line;
+        compat_uint_t   port;
+        compat_int_t    irq;
+        compat_int_t    flags;
+        compat_int_t    xmit_fifo_size;
+        compat_int_t    custom_divisor;
+        compat_int_t    baud_base;
+        unsigned short  close_delay;
+        char    io_type;
+        char    reserved_char[1];
+        compat_int_t    hub6;
+        unsigned short  closing_wait; /* time to wait before closing */
+        unsigned short  closing_wait2; /* no longer used... */
+        compat_uint_t   iomem_base;
+        unsigned short  iomem_reg_shift;
+        unsigned int    port_high;
+     /* compat_ulong_t  iomap_base FIXME */
+        compat_int_t    reserved[1];
+};
+
+static int compat_tty_serial(struct file *file, unsigned int cmd,
+			     struct serial_struct32 __user *ss32)
+{
+	struct serial_struct __user *ss = compat_alloc_user_space(sizeof(*ss));
+	struct serial_struct32 v32;
+	struct serial_struct v;
+	int err;
+
+	if (cmd == TIOCSSERIAL) {
+		if (copy_from_user(&v32, ss32, sizeof(v32)))
+			return -EFAULT;
+
+		memset(&v, 0, sizeof(v));
+		memcpy(&v, &v32, offsetof(struct serial_struct32, iomem_base));
+		v.iomem_base = compat_ptr(v32.iomem_base);
+		v.iomem_reg_shift = v32.iomem_reg_shift;
+		v.port_high = v32.port_high;
+		if (copy_to_user(ss, &v, sizeof(v)))
+			return -EFAULT;
+	}
+
+	err = tty_ioctl(file, cmd, (unsigned long)ss);
+	if (cmd == TIOCGSERIAL && err >= 0) {
+		if (copy_from_user(&v, ss, sizeof(v)))
+			return -EFAULT;
+
+		memset(&v32, 0, sizeof(v32));
+		memcpy(&v32, &v, offsetof(struct serial_struct32, iomem_base));
+		v32.iomem_base = (unsigned long)v.iomem_base >> 32 ?
+			0xffffffff : ptr_to_compat(v.iomem_base);
+		v32.iomem_reg_shift = v.iomem_reg_shift;
+		v32.port_high = v.port_high;
+		if (copy_to_user(ss32, &v32, sizeof(v32)))
+			return -EFAULT;
+	}
+	return err;
+}
+
 static long tty_compat_ioctl(struct file *file, unsigned int cmd,
 				unsigned long arg)
 {
@@ -2755,6 +2815,9 @@ static long tty_compat_ioctl(struct file *file, unsigned int cmd,
 	case TIOCGSOFTCAR:
 	case TIOCSSOFTCAR:
 		return tty_ioctl(file, cmd, (unsigned long)compat_ptr(arg));
+	case TIOCSSERIAL:
+	case TIOCGSERIAL:
+		return compat_tty_serial(file, cmd, compat_ptr(arg));
 	case TIOCCONS:
 	case TIOCEXCL:
 	case TIOCNXCL:
