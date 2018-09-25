@@ -575,10 +575,10 @@ static struct usb_request *mtpg_req_get(struct mtpg_dev *dev,
 static int mtp_send_signal(int value)
 {
 	int ret;
-	struct siginfo info;
+	struct kernel_siginfo info;
 	struct task_struct *t;
 
-	memset(&info, 0, sizeof(struct siginfo));
+	memset(&info, 0, sizeof(info));
 	info.si_signo = SIG_SETUP;
 	info.si_code = SI_QUEUE;
 	info.si_int = value;

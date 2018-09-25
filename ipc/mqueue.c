@@ -712,7 +712,7 @@ static void __do_notify(struct mqueue_inode_info *info)
 		case SIGEV_NONE:
 			break;
 		case SIGEV_SIGNAL: {
-			struct siginfo sig_i;
+			struct kernel_siginfo sig_i;
 			struct task_struct *task;
 
 			/* do_mq_notify() accepts sigev_signo == 0, why?? */
