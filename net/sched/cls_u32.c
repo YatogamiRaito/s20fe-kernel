@@ -415,8 +415,7 @@ static void __u32_destroy_key(struct tc_u_knode *n)
 	kfree(n);
 }
 
-static void u32_destroy_key(struct tcf_proto *tp, struct tc_u_knode *n,
-			    bool free_pf)
+static void u32_destroy_key(struct tc_u_knode *n, bool free_pf)
 {
 	tcf_exts_put_net(&n->exts);
 #ifdef CONFIG_CLS_U32_PERF
@@ -444,7 +443,7 @@ static void u32_delete_key_work(struct work_struct *work)
 					      struct tc_u_knode,
 					      rwork);
 	rtnl_lock();
-	u32_destroy_key(key->tp, key, false);
+	u32_destroy_key(key, false);
 	rtnl_unlock();
 }
 
@@ -461,7 +460,7 @@ static void u32_delete_key_freepf_work(struct work_struct *work)
 					      struct tc_u_knode,
 					      rwork);
 	rtnl_lock();
-	u32_destroy_key(key->tp, key, true);
+	u32_destroy_key(key, true);
 	rtnl_unlock();
 }
 
@@ -604,7 +603,7 @@ static void u32_clear_hnode(struct tcf_proto *tp, struct tc_u_hnode *ht,
 			if (tcf_exts_get_net(&n->exts))
 				tcf_queue_work(&n->rwork, u32_delete_key_freepf_work);
 			else
-				u32_destroy_key(n->tp, n, true);
+				u32_destroy_key(n, true);
 		}
 	}
 }
