@@ -2453,7 +2453,7 @@ static int neigh_dump_info(struct sk_buff *skb, struct netlink_callback *cb)
 		proxy = 1;
 
 	err = nlmsg_parse_deprecated(nlh, sizeof(struct ndmsg), tb, NDA_MAX,
-				     NULL, NULL);
+				     NULL, cb->extack);
 	if (!err) {
 		if (tb[NDA_IFINDEX]) {
 			if (nla_len(tb[NDA_IFINDEX]) != sizeof(u32))
