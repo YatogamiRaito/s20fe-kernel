@@ -707,13 +707,11 @@ int __meminit sparse_add_one_section(int nid, unsigned long start_pfn,
 		goto out;
 	}
 
-#ifdef CONFIG_DEBUG_VM
 	/*
 	 * Poison uninitialized struct pages in order to catch invalid flags
 	 * combinations.
 	 */
-	memset(memmap, PAGE_POISON_PATTERN, sizeof(struct page) * PAGES_PER_SECTION);
-#endif
+	page_init_poison(memmap, sizeof(struct page) * PAGES_PER_SECTION);
 
 	set_section_nid(section_nr, nid);
 	__section_mark_present(ms, section_nr);
