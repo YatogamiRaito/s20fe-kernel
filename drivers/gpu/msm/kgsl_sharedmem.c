@@ -678,20 +678,12 @@ static int kgsl_contiguous_vmfault(struct kgsl_memdesc *memdesc,
 				struct vm_fault *vmf)
 {
 	unsigned long offset, pfn;
-	int ret;
 
 	offset = ((unsigned long) vmf->address - vma->vm_start) >>
 		PAGE_SHIFT;
 
 	pfn = (memdesc->physaddr >> PAGE_SHIFT) + offset;
-	ret = vm_insert_pfn(vma, (unsigned long) vmf->address, pfn);
-
-	if (ret == -ENOMEM || ret == -EAGAIN)
-		return VM_FAULT_OOM;
-	else if (ret == -EFAULT)
-		return VM_FAULT_SIGBUS;
-
-	return VM_FAULT_NOPAGE;
+	return vmf_insert_pfn(vma, (unsigned long) vmf->address, pfn);
 }
 
 static void kgsl_cma_coherent_free(struct kgsl_memdesc *memdesc)
