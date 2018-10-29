@@ -255,7 +255,8 @@ static void bsg_request_fn(struct request_queue *q)
 			continue;
 		}
 
-		ret = q->bsg_job_fn(blk_mq_rq_to_pdu(req));
+		/* CONFIG_BLK_DEV_BSGLIB=n: bsg_job_fn moved to bsg_set */
+		ret = -EOPNOTSUPP;
 		spin_lock_irq(q->queue_lock);
 		if (ret)
 			break;
@@ -313,7 +314,7 @@ EXPORT_SYMBOL_GPL(bsg_remove_queue);
  * @dd_job_size: size of LLD data needed for each job
  */
 struct request_queue *bsg_setup_queue(struct device *dev, const char *name,
-		bsg_job_fn *job_fn, rq_timed_out_fn *timeout, int dd_job_size)
+		bsg_job_fn *job_fn, bsg_timeout_fn *timeout, int dd_job_size)
 {
 	struct request_queue *q;
 	int ret;
@@ -332,8 +333,6 @@ struct request_queue *bsg_setup_queue(struct device *dev, const char *name,
 		goto out_cleanup_queue;
 
 	q->queuedata = dev;
-	q->bsg_job_fn = job_fn;
-	q->bsg_job_timeout_fn = timeout;
 	blk_queue_flag_set(QUEUE_FLAG_BIDI, q);
 	blk_queue_softirq_done(q, bsg_softirq_done);
 	blk_queue_rq_timeout(q, BLK_DEFAULT_SG_TIMEOUT);
