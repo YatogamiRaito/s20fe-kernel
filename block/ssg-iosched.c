@@ -811,7 +811,6 @@ static struct elevator_type ssg_iosched = {
 		.exit_sched = ssg_exit_queue,
 	},
 
-	.uses_mq = true,
 	.elevator_attrs = ssg_attrs,
 	.elevator_name = "ssg",
 	.elevator_owner = THIS_MODULE,
