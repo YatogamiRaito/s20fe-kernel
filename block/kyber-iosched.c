@@ -586,7 +586,7 @@ static bool kyber_bio_merge(struct blk_mq_hw_ctx *hctx, struct bio *bio)
 	 * The caller dropped its ctx reference before calling us, so we may
 	 * run on another CPU now: map the hctx from our own ctx.
 	 */
-	hctx = blk_mq_map_queue(q, ctx->cpu);
+	hctx = blk_mq_map_queue(q, bio->bi_opf, ctx->cpu);
 	khd = hctx->sched_data;
 	kcq = &khd->kcqs[ctx->index_hw];
 	rq_list = &kcq->rq_list[sched_domain];
