@@ -561,4 +561,5 @@ const struct inode_operations fat_file_inode_operations = {
 #ifdef CONFIG_FAT_VIRTUAL_XATTR
 	.listxattr      = fat_listxattr,
 #endif
+	.update_time	= fat_update_time,
 };

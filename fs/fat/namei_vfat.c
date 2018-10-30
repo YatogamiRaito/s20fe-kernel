@@ -1041,6 +1041,7 @@ static const struct inode_operations vfat_dir_inode_operations = {
 #ifdef CONFIG_FAT_VIRTUAL_XATTR
 	.listxattr      = fat_listxattr,
 #endif
+	.update_time	= fat_update_time,
 };
 
 static void setup(struct super_block *sb)
