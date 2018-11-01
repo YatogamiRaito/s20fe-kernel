@@ -13113,11 +13113,6 @@ int ufshcd_alloc_host(struct device *dev, struct ufs_hba **hba_handle)
 		goto out_error;
 	}
 
-	/*
-	 * blk-mq runtime PM is backported (block/blk-pm.c), so UFS follows
-	 * scsi_use_blk_mq (CONFIG_SCSI_MQ_DEFAULT=y) like upstream does.
-	 */
-
 	hba = shost_priv(host);
 	hba->host = host;
 	hba->dev = dev;

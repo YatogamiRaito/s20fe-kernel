@@ -171,7 +171,6 @@ void ufshpb_mq_undo_read16(struct ufshcd_lrb *lrbp)
 	unsigned int len;
 
 	if (!cmd || !cmd->request || !cmd->device ||
-	    !shost_use_blk_mq(cmd->device->host) ||
 	    blk_rq_is_passthrough(cmd->request))
 		return;
 
@@ -330,7 +329,7 @@ static void ufshpb_failed(struct ufshpb_lu *hpb, const char *f)
  */
 static inline bool ufshpb_mq(struct ufshpb_lu *hpb)
 {
-	return shost_use_blk_mq(hpb->ufsf->hba->host);
+	return true;
 }
 
 static struct request *ufshpb_mq_get_req(struct ufshpb_lu *hpb,
@@ -825,8 +824,7 @@ int ufshpb_prepare_pre_req(struct ufsf_feature *ufsf, struct scsi_cmnd *cmd,
 	 * internals (queue_lock, blk_queue_start_tag, prep_rq_fn); never use
 	 * it. prep_fn only converts lengths that never need a pre_req.
 	 */
-	if (shost_use_blk_mq(hba->host))
-		return -ENODEV;
+	return -ENODEV;
 
 	hpb = ufsf->ufshpb_lup[lun];
 	ret = ufshpb_lu_get(hpb);

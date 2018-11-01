@@ -145,8 +145,7 @@ int ufsf_hpb_dt_check(struct ufs_hba *hba)
         if ((ufsf->hpb_dev_info.hpb_ver < UFSHPB_HPBEN_VER) ||
                         (ufsf->hpb_dev_info.hpb_ver > UFSHPB_MAX_VER))
                 /* HPB 2.1/2.2 has no HPB_EN flag; blk-mq only with UFSHPB_MQ */
-                return shost_use_blk_mq(hba->host) ?
-                        IS_ENABLED(CONFIG_UFSHPB_MQ) : dt_hpb_enable;
+                return IS_ENABLED(CONFIG_UFSHPB_MQ);
 
         err = of_property_read_u32(node, "hpb-enable", &dt_hpb_enable);
         if (err) {
@@ -159,8 +158,7 @@ int ufsf_hpb_dt_check(struct ufs_hba *hba)
          * then regardless of the DT "hpb-enable" property (r8q DT has it
          * off; dtbo is not rebuilt). Without it HPB stays off on blk-mq.
          */
-        if (shost_use_blk_mq(hba->host))
-                dt_hpb_enable = IS_ENABLED(CONFIG_UFSHPB_MQ);
+        dt_hpb_enable = IS_ENABLED(CONFIG_UFSHPB_MQ);
 
         pm_runtime_get_sync(hba->dev);
         err = ufshcd_query_flag_retry(hba, UPIU_QUERY_OPCODE_READ_FLAG,
