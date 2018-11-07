@@ -1595,7 +1595,7 @@ static void sugov_stop(struct cpufreq_policy *policy)
 	for_each_cpu(cpu, policy->cpus)
 		cpufreq_remove_update_util_hook(cpu);
 
-	synchronize_sched();
+	synchronize_rcu();
 
 #ifdef CONFIG_SCHED_FFSI_GLUE
 	for_each_cpu(cpu, policy->cpus) {
