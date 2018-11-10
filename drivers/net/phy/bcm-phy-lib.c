@@ -217,9 +217,11 @@ int bcm_phy_set_eee(struct phy_device *phydev, bool enable)
 	if (val < 0)
 		return val;
 
-	if (phydev->supported & SUPPORTED_1000baseT_Full)
+	if (linkmode_test_bit(ETHTOOL_LINK_MODE_1000baseT_Full_BIT,
+			      phydev->supported))
 		mask |= MDIO_EEE_1000T;
-	if (phydev->supported & SUPPORTED_100baseT_Full)
+	if (linkmode_test_bit(ETHTOOL_LINK_MODE_100baseT_Full_BIT,
+			      phydev->supported))
 		mask |= MDIO_EEE_100TX;
 
 	if (enable)
