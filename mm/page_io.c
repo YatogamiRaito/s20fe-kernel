@@ -95,7 +95,7 @@ out:
 	WRITE_ONCE(bio->bi_private, NULL);
 	bio_put(bio);
 	if (waiter) {
-		wake_up_process(waiter);
+		blk_wake_io_task(waiter);
 		put_task_struct(waiter);
 	}
 }
