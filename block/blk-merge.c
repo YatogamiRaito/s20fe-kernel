@@ -782,6 +782,9 @@ static struct request *attempt_merge(struct request_queue *q,
 	if (req->write_hint != next->write_hint)
 		return NULL;
 
+	if (req->ioprio != next->ioprio)
+		return NULL;
+
 	/*
 	 * If we are allowed to merge, then append bio list
 	 * from next to rq and release next. merge_requests_fn
@@ -837,8 +840,6 @@ static struct request *attempt_merge(struct request_queue *q,
 	 */
 	blk_account_io_merge(next);
 	blk_queue_io_vol_merge(q, next->cmd_flags, -1, 0);
-
-	req->ioprio = ioprio_best(req->ioprio, next->ioprio);
 
 	/*
 	 * ownership of bio passed from next to req, return 'next' for
@@ -920,6 +921,9 @@ bool blk_rq_merge_ok(struct request *rq, struct bio *bio)
 
 	/* Only merge if the crypt contexts are compatible */
 	if (!bio_crypt_ctx_compatible(bio, rq->bio))
+		return false;
+
+	if (rq->ioprio != bio_prio(bio))
 		return false;
 
 	return true;
