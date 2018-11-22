@@ -105,7 +105,7 @@ int ftrace_make_call(struct dyn_ftrace *rec, unsigned long addr)
 		 * deals with a theoretical issue only.
 		 */
 		dst = mod->arch.ftrace_trampoline;
-		trampoline = get_plt_entry(addr);
+		trampoline = get_plt_entry(addr, dst);
 		if (!plt_entries_equal(dst, &trampoline)) {
 			if (!plt_entries_equal(dst, &(struct plt_entry){})) {
 				pr_err("ftrace: far branches to multiple entry points unsupported inside a single module\n");
