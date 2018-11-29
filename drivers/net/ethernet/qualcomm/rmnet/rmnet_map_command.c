@@ -23,7 +23,6 @@ static u8 rmnet_map_do_flow_control(struct sk_buff *skb,
 				    int enable)
 {
 	struct rmnet_map_header *qmap;
-	struct rmnet_map_control_command *cmd;
 	struct rmnet_endpoint *ep;
 	struct net_device *vnd;
 	u8 mux_id;
@@ -31,7 +30,6 @@ static u8 rmnet_map_do_flow_control(struct sk_buff *skb,
 
 	qmap = (struct rmnet_map_header *)rmnet_map_data_ptr(skb);
 	mux_id = qmap->mux_id;
-	cmd = rmnet_map_get_cmd_start(skb);
 
 	if (mux_id >= RMNET_MAX_LOGICAL_EP) {
 		kfree_skb(skb);
