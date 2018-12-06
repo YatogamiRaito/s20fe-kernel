@@ -101,44 +101,32 @@ static bool blk_mq_check_inflight(struct blk_mq_hw_ctx *hctx,
 	struct mq_inflight *mi = priv;
 
 	/*
-	 * index[0] counts the specific partition that was asked for. index[1]
-	 * counts the ones that are active on the whole device, so increment
-	 * that if mi->part is indeed a partition, and not a whole device.
+	 * index[0] counts the specific partition that was asked for.
 	 */
 	if (rq->part == mi->part)
 		mi->inflight[0]++;
-
-	/* XXX We can safely remove this 'if condition-check' due to the
-	 * change in blk_mq_in_flight function. It will be called
-	 * only when * mi->part->partno is not 0.
-	 */
-	if (mi->part->partno)
-		mi->inflight[1]++;
 
 	return true;
 }
 
 static bool blk_mq_check_disk_inflight(struct blk_mq_hw_ctx *hctx,
-                                       struct request *rq, void *priv,
+				       struct request *rq, void *priv,
 				       bool reserved)
 {
 	struct mq_inflight *mi = priv;
 
 	/* This function is called only when mi->part is a whole disk. Then
 	 * we can add in_flight count only to index[0] without checking whether
-	 * the rq is for this mi->part or not. We don't care index[1], and
-	 * this behavior is totally consistent with the original behavior
-	 * of part_in_flight function.
+	 * the rq is for this mi->part or not.
 	 */
 	mi->inflight[0]++;
 
 	return true;
 }
 
-
-void blk_mq_in_flight(struct request_queue *q, struct hd_struct *part,
-		      unsigned int inflight[2])
+unsigned int blk_mq_in_flight(struct request_queue *q, struct hd_struct *part)
 {
+	unsigned inflight[2];
 	struct mq_inflight mi = { .part = part, .inflight = inflight, };
 
 	inflight[0] = inflight[1] = 0;
@@ -146,6 +134,8 @@ void blk_mq_in_flight(struct request_queue *q, struct hd_struct *part,
 		blk_mq_queue_tag_busy_iter(q, blk_mq_check_inflight, &mi);
 	else
 		blk_mq_queue_tag_busy_iter(q, blk_mq_check_disk_inflight, &mi);
+
+	return inflight[0];
 }
 
 static bool blk_mq_check_inflight_rw(struct blk_mq_hw_ctx *hctx,
