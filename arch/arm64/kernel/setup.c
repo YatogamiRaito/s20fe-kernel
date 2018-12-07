@@ -77,6 +77,11 @@ EXPORT_SYMBOL_GPL(boot_reason);
 unsigned int cold_boot;
 EXPORT_SYMBOL_GPL(cold_boot);
 
+EXPORT_SYMBOL_GPL(__bss_stop);
+EXPORT_SYMBOL_GPL(__per_cpu_start);
+EXPORT_SYMBOL_GPL(__per_cpu_end);
+EXPORT_SYMBOL_GPL(_sdata);
+
 /*
  * Standard memory resources
  */

@@ -195,6 +195,7 @@ SYM_FUNC_START_PI(__flush_dcache_area)
 	dcache_by_line_op civac, sy, x0, x1, x2, x3
 	ret
 SYM_FUNC_END_PI(__flush_dcache_area)
+EXPORT_SYMBOL_GPL(__flush_dcache_area)
 
 /*
  *	__clean_dcache_area_pou(kaddr, size)
@@ -253,6 +254,7 @@ SYM_FUNC_START_PI(__inval_dcache_area)
 	ret
 SYM_FUNC_END_PI(__inval_dcache_area)
 SYM_FUNC_END(__dma_inv_area)
+EXPORT_SYMBOL_GPL(__dma_inv_area)
 
 /*
  *	__clean_dcache_area_poc(kaddr, size)
@@ -276,6 +278,7 @@ SYM_FUNC_START_PI(__clean_dcache_area_poc)
 	ret
 SYM_FUNC_END_PI(__clean_dcache_area_poc)
 SYM_FUNC_END(__dma_clean_area)
+EXPORT_SYMBOL_GPL(__dma_clean_area)
 
 /*
  *	__clean_dcache_area_pop(kaddr, size)
@@ -306,6 +309,7 @@ SYM_FUNC_START_PI(__dma_flush_area)
 	dcache_by_line_op civac, sy, x0, x1, x2, x3
 	ret
 SYM_FUNC_END_PI(__dma_flush_area)
+EXPORT_SYMBOL_GPL(__dma_flush_area)
 
 /*
  *	__dma_map_area(start, size, dir)
