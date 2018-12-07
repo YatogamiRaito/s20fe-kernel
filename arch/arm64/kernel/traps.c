@@ -193,7 +193,7 @@ void dump_backtrace(struct pt_regs *regs, struct task_struct *tsk)
 		cur_fp = frame.fp;
 	}
 #ifdef CONFIG_FUNCTION_GRAPH_TRACER
-	frame.graph = tsk->curr_ret_stack;
+	frame.graph = 0;
 #endif
 
 	printk("Call trace:\n");
