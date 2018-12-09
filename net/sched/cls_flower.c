@@ -550,9 +550,8 @@ static int __fl_delete(struct tcf_proto *tp, struct cls_fl_filter *f,
 	}
 
 	f->deleted = true;
-	if (!tc_skip_sw(f->flags))
-		rhashtable_remove_fast(&f->mask->ht, &f->ht_node,
-				       f->mask->filter_ht_params);
+	rhashtable_remove_fast(&f->mask->ht, &f->ht_node,
+			       f->mask->filter_ht_params);
 	idr_remove(&head->handle_idr, f->handle);
 	list_del_rcu(&f->list);
 	spin_unlock(&tp->lock);
@@ -1572,18 +1571,14 @@ static int fl_change(struct net *net, struct sk_buff *in_skb,
 
 		fnew->handle = handle;
 
-		if (!tc_skip_sw(fnew->flags)) {
-			err = rhashtable_insert_fast(&fnew->mask->ht,
-						     &fnew->ht_node,
-						     fnew->mask->filter_ht_params);
-			if (err)
-				goto errout_hw;
-		}
+		err = rhashtable_insert_fast(&fnew->mask->ht, &fnew->ht_node,
+					     fnew->mask->filter_ht_params);
+		if (err)
+			goto errout_hw;
 
-		if (!tc_skip_sw(fold->flags))
-			rhashtable_remove_fast(&fold->mask->ht,
-					       &fold->ht_node,
-					       fold->mask->filter_ht_params);
+		rhashtable_remove_fast(&fold->mask->ht,
+				       &fold->ht_node,
+				       fold->mask->filter_ht_params);
 		idr_replace(&head->handle_idr, fnew, fnew->handle);
 		list_replace_rcu(&fold->list, &fnew->list);
 		fold->deleted = true;
@@ -1601,8 +1596,7 @@ static int fl_change(struct net *net, struct sk_buff *in_skb,
 		refcount_dec(&fold->refcnt);
 		__fl_put(fold);
 	} else {
-		if (!tc_skip_sw(fnew->flags) &&
-		    __fl_lookup(fnew->mask, &fnew->mkey)) {
+		if (__fl_lookup(fnew->mask, &fnew->mkey)) {
 			err = -EEXIST;
 			goto errout_hw;
 		}
@@ -1630,13 +1624,10 @@ static int fl_change(struct net *net, struct sk_buff *in_skb,
 
 		fnew->handle = handle;
 
-		if (!tc_skip_sw(fnew->flags)) {
-			err = rhashtable_insert_fast(&fnew->mask->ht,
-						     &fnew->ht_node,
-						     fnew->mask->filter_ht_params);
-			if (err)
-				goto errout_idr;
-		}
+		err = rhashtable_insert_fast(&fnew->mask->ht, &fnew->ht_node,
+					     fnew->mask->filter_ht_params);
+		if (err)
+			goto errout_idr;
 
 		list_add_tail_rcu(&fnew->list, &fnew->mask->filters);
 		spin_unlock(&tp->lock);
