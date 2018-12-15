@@ -397,7 +397,7 @@ static int ksz_setup(struct dsa_switch *ds)
 static enum dsa_tag_protocol ksz_get_tag_protocol(struct dsa_switch *ds,
 						  int port)
 {
-	return DSA_TAG_PROTO_KSZ;
+	return DSA_TAG_PROTO_KSZ9477;
 }
 
 static int ksz_phy_read16(struct dsa_switch *ds, int addr, int reg)
