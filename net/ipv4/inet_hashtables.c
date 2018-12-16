@@ -894,6 +894,7 @@ void __init inet_hashinfo2_init(struct inet_hashinfo *h, const char *name,
 	if (!table_perturb)
 		panic("TCP: failed to alloc table_perturb");
 }
+EXPORT_SYMBOL_GPL(inet_hashinfo2_init);
 
 int inet_ehash_locks_alloc(struct inet_hashinfo *hashinfo)
 {
