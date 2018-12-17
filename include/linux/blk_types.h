@@ -230,6 +230,7 @@ struct bio {
 /*
  * bio flags
  */
+#define BIO_TRACKED	0	/* set if bio goes through the rq_qos path */
 #define BIO_SEG_VALID	1	/* bi_phys_segments valid */
 #define BIO_CLONED	2	/* doesn't own data */
 #define BIO_BOUNCED	3	/* bio is a bounce bio */
