@@ -2684,7 +2684,7 @@ extern void free_initmem(void);
  * Return pages freed into the buddy system.
  */
 extern unsigned long free_reserved_area(void *start, void *end,
-					int poison, char *s);
+					int poison, const char *s);
 
 extern void adjust_managed_page_count(struct page *page, long count);
 extern void mem_init_print_info(void);
