@@ -1827,7 +1827,9 @@ fetch_events:
 			res = -EINTR;
 			break;
 		}
-		if (ep_events_available(ep) || timed_out)
+
+		eavail = ep_events_available(ep);
+		if (eavail)
 			break;
 		if (signal_pending(current)) {
 			res = -EINTR;
@@ -1835,8 +1837,10 @@ fetch_events:
 		}
 
 		if (!freezable_schedule_hrtimeout_range(to, slack,
-							HRTIMER_MODE_ABS))
+							HRTIMER_MODE_ABS)) {
 			timed_out = 1;
+			break;
+		}
 	}
 
 	__set_current_state(TASK_RUNNING);
