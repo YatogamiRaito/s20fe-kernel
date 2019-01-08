@@ -1092,7 +1092,12 @@ kpti_install_ng_mappings(const struct arm64_cpu_capabilities *__unused)
 		__this_cpu_write(this_cpu_vector, v);
 	}
 
-	if (kpti_applied)
+	/*
+	 * We don't need to rewrite the page-tables if either we've done
+	 * it already or we have KASLR enabled and therefore have not
+	 * created any global mappings at all.
+	 */
+	if (kpti_applied || kaslr_offset() > 0)
 		return;
 
 	remap_fn = (void *)__pa_function(idmap_kpti_install_ng_mappings);
