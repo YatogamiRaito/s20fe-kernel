@@ -720,6 +720,7 @@ static int ion_system_heap_create_pools(struct ion_system_heap *sys_heap,
 		pool->dev = sys_heap->heap.priv;
 		pools[i] = pool;
 	}
+
 	return 0;
 err_create_pool:
 	ion_system_heap_destroy_pools(pools);
