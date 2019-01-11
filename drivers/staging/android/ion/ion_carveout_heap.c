@@ -4,7 +4,7 @@
  *
  * Copyright (C) 2011 Google, Inc.
  */
-#include <linux/spinlock.h>
+
 #include <linux/dma-mapping.h>
 #include <linux/err.h>
 #include <linux/genalloc.h>
@@ -12,11 +12,11 @@
 #include <linux/mm.h>
 #include <linux/scatterlist.h>
 #include <linux/slab.h>
-#include <linux/vmalloc.h>
 #include <soc/qcom/secure_buffer.h>
 #include <linux/of.h>
 #include <linux/of_address.h>
 #include <linux/msm_ion.h>
+
 #include "ion.h"
 #include "ion_secure_util.h"
 
