@@ -1324,13 +1324,12 @@ static int clone_bio(struct dm_target_io *tio, struct bio *bio,
 			return r;
 	}
 
-	if (bio_op(bio) != REQ_OP_ZONE_REPORT) {
-		bio_trim(clone, sector - clone->bi_iter.bi_sector, len);
-	} else {
-		clone->bi_iter.bi_size = to_bytes(len);
-		if (unlikely(bio_integrity(bio) != NULL))
-			bio_integrity_trim(clone);
-	}
+	if (bio_op(bio) != REQ_OP_ZONE_REPORT)
+		bio_advance(clone, to_bytes(sector - clone->bi_iter.bi_sector));
+	clone->bi_iter.bi_size = to_bytes(len);
+
+	if (bio_integrity(bio))
+		bio_integrity_trim(clone);
 
 	return 0;
 }
