@@ -1022,8 +1022,7 @@ static int br_ip6_multicast_mld2_report(struct net_bridge *br,
 			return -EINVAL;
 
 		nsrcs = ntohs(*_nsrcs);
-		grec_len = sizeof(*grec) +
-			   sizeof(struct in6_addr) * nsrcs;
+		grec_len = struct_size(grec, grec_src, nsrcs);
 
 		if (!ipv6_mc_may_pull(skb, len + grec_len))
 			return -EINVAL;
