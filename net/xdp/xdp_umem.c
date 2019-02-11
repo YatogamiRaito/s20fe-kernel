@@ -257,10 +257,10 @@ static int xdp_umem_pin_pages(struct xdp_umem *umem)
 	if (!umem->pgs)
 		return -ENOMEM;
 
-	mmap_write_lock(current->mm);
+	mmap_read_lock(current->mm);
 	npgs = get_user_pages(umem->address, umem->npgs,
 			      gup_flags, &umem->pgs[0], NULL);
-	mmap_write_unlock(current->mm);
+	mmap_read_unlock(current->mm);
 
 	if (npgs != umem->npgs) {
 		if (npgs >= 0) {
