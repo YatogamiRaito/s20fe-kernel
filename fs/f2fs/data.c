@@ -124,13 +124,14 @@ struct bio_post_read_ctx {
 static void f2fs_finish_read_bio(struct bio *bio, bool in_task)
 {
 	struct bio_vec *bv;
-	int iter_all;
+	int i;
+	struct bvec_iter_all iter_all;
 
 	/*
 	 * Update and unlock the bio's pagecache pages, and put the
 	 * decompression context for any compressed pages.
 	 */
-	bio_for_each_segment_all(bv, bio, iter_all) {
+	bio_for_each_segment_all(bv, bio, i, iter_all) {
 		struct page *page = bv->bv_page;
 
 		if (f2fs_is_compressed_page(page)) {
@@ -181,9 +182,10 @@ static void f2fs_verify_bio(struct work_struct *work)
 	 */
 	if (may_have_compressed_pages) {
 		struct bio_vec *bv;
-		int iter_all;
+		int i;
+		struct bvec_iter_all iter_all;
 
-		bio_for_each_segment_all(bv, bio, iter_all) {
+		bio_for_each_segment_all(bv, bio, i, iter_all) {
 			struct page *page = bv->bv_page;
 
 			if (!f2fs_is_compressed_page(page) &&
@@ -231,11 +233,12 @@ static void f2fs_handle_step_decompress(struct bio_post_read_ctx *ctx,
 		bool in_task)
 {
 	struct bio_vec *bv;
-	int iter_all;
+	int i;
+	struct bvec_iter_all iter_all;
 	bool all_compressed = true;
 	block_t blkaddr = ctx->fs_blkaddr;
 
-	bio_for_each_segment_all(bv, ctx->bio, iter_all) {
+	bio_for_each_segment_all(bv, ctx->bio, i, iter_all) {
 		struct page *page = bv->bv_page;
 
 		/* PG_error was set if decryption failed. */
@@ -315,7 +318,8 @@ static void f2fs_write_end_io(struct bio *bio)
 {
 	struct f2fs_sb_info *sbi;
 	struct bio_vec *bvec;
-	int iter_all;
+	int i;
+	struct bvec_iter_all iter_all;
 
 	iostat_update_and_unbind_ctx(bio, 1);
 	sbi = bio->bi_private;
@@ -325,7 +329,7 @@ static void f2fs_write_end_io(struct bio *bio)
 		bio->bi_status = BLK_STS_IOERR;
 	}
 
-	bio_for_each_segment_all(bvec, bio, iter_all) {
+	bio_for_each_segment_all(bvec, bio, i, iter_all) {
 		struct page *page = bvec->bv_page;
 		enum count_type type = WB_DATA_TYPE(page);
 
@@ -618,7 +622,8 @@ static bool __has_merged_page(struct bio *bio, struct inode *inode,
 						struct page *page, nid_t ino)
 {
 	struct bio_vec *bvec;
-	int iter_all;
+	int i;
+	struct bvec_iter_all iter_all;
 
 	if (!bio)
 		return false;
@@ -626,7 +631,7 @@ static bool __has_merged_page(struct bio *bio, struct inode *inode,
 	if (!inode && !page && !ino)
 		return true;
 
-	bio_for_each_segment_all(bvec, bio, iter_all) {
+	bio_for_each_segment_all(bvec, bio, i, iter_all) {
 		struct page *target = bvec->bv_page;
 
 		if (fscrypt_is_bounce_page(target)) {

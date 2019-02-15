@@ -308,7 +308,7 @@ static void __mpage_write_end_io(struct bio *bio, int err)
 	/* Use bio_for_each_segemnt_all() to support multi-page bvec */
 	bio_for_each_segment_all(bv, bio, iter_all)
 		__page_write_endio(bv->bv_page, err);
-#elif LINUX_VERSION_CODE >= KERNEL_VERSION(5, 1, 0)
+#elif LINUX_VERSION_CODE >= KERNEL_VERSION(4, 19, 0)
 	struct bvec_iter_all iter_all;
 	int i;
 

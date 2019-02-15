@@ -306,6 +306,7 @@ vs_block_server_complete_req_read(struct block_server_request *req)
 	struct block_server *server = req->server;
 	struct vs_server_block_state *state = &server->server;
 	int err = -EIO;
+	struct bvec_iter_all iter_all;
 
 	if (req->op_err) {
 		err = req->op_err;
@@ -342,7 +343,7 @@ vs_block_server_complete_req_read(struct block_server_request *req)
 				return 0;
 			}
 
-			bio_for_each_segment_all(bv, &req->bio, i) {
+			bio_for_each_segment_all(bv, &req->bio, i, iter_all) {
 				memcpy(data, page_address(bv->bv_page) +
 						bv->bv_offset, bv->bv_len);
 				data += bv->bv_len;
@@ -689,6 +690,7 @@ static int vs_block_submit_bounced_write(struct block_server *server,
 	void *data = req->pbuf.data;
 	struct bio_vec *bv;
 	int i;
+	struct bvec_iter_all iter_all;
 
 	if (bch_bio_alloc_pages(bio, gfp | __GFP_NOWARN) < 0)
 		return -ENOMEM;
@@ -696,7 +698,7 @@ static int vs_block_submit_bounced_write(struct block_server *server,
 	req->bounced = true;
 
 	/* Copy all the data into the bounce buffer */
-	bio_for_each_segment_all(bv, bio, i) {
+	bio_for_each_segment_all(bv, bio, i, iter_all) {
 		memcpy(page_address(bv->bv_page) + bv->bv_offset, data,
 				bv->bv_len);
 		data += bv->bv_len;
@@ -752,11 +754,12 @@ static void vs_block_server_write_done(struct bio *bio)
 	struct block_server_request *req = container_of(bio,
 			struct block_server_request, bio);
 	struct block_server *server = req->server;
+	struct bvec_iter_all iter_all;
 
 	if (req->bounced) {
 		int i;
 		struct bio_vec *bv;
-		bio_for_each_segment_all(bv, bio, i)
+		bio_for_each_segment_all(bv, bio, i, iter_all)
 			__free_page(bv->bv_page);
 	} else if (req->mbuf) {
 		vs_server_block_io_free_req_write(&server->server, &req->pbuf,
