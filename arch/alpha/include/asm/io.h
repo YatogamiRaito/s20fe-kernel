@@ -557,8 +557,6 @@ extern inline u64 readq_relaxed(const volatile void __iomem *addr)
 #define writel_relaxed	writel
 #define writeq_relaxed	writeq
 
-#define mmiowb()
-
 /*
  * String version of IO memory access ops:
  */
