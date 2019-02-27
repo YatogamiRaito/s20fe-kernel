@@ -232,6 +232,7 @@ struct bio {
  * bio flags
  */
 enum {
+	BIO_NO_PAGE_REF,	/* don't put release vec pages */
 	BIO_QOS_THROTTLED,	/* bio went through rq_qos throttle path */
 	BIO_QOS_MERGED,		/* but went through rq_qos merge path */
 	BIO_SEG_VALID,		/* bi_phys_segments valid */
