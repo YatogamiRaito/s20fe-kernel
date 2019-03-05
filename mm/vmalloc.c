@@ -1930,7 +1930,7 @@ static void *vmap_block_vaddr(unsigned long va_start, unsigned long pages_off)
  * @order:    how many 2^order pages should be occupied in newly allocated block
  * @gfp_mask: flags for the page level allocator
  *
- * Returns: virtual address in a newly allocated block or ERR_PTR(-errno)
+ * Return: virtual address in a newly allocated block or ERR_PTR(-errno)
  */
 static void *new_vmap_block(unsigned int order, gfp_t gfp_mask)
 {
@@ -2539,6 +2539,8 @@ struct vm_struct *__get_vm_area_caller(unsigned long size, unsigned long flags,
 				       const void *caller)
 {
 	return __get_vm_area_node(size, 1, PAGE_SHIFT, flags, start, end,
+ *
+ * Return: the area descriptor on success or %NULL on failure.
 				  NUMA_NO_NODE, GFP_KERNEL, caller);
 }
 
@@ -2550,6 +2552,8 @@ struct vm_struct *__get_vm_area_caller(unsigned long size, unsigned long flags,
  *	Search an area of @size in the kernel virtual mapping area,
  *	and reserved it for out purposes.  Returns the area descriptor
  *	on success or %NULL on failure.
+ *
+ * Return: pointer to the found area or %NULL on faulure
  */
 struct vm_struct *get_vm_area(unsigned long size, unsigned long flags)
 {
@@ -2603,6 +2607,8 @@ struct vm_struct *find_vm_area(const void *addr)
  *	Search for the kernel VM area starting at @addr, and remove it.
  *	This function returns the found VM area, but using it is NOT safe
  *	on SMP machines, except for its size or flags.
+ *
+ * Return: pointer to the found area or %NULL on faulure
  */
 struct vm_struct *remove_vm_area(const void *addr)
 {
@@ -2834,6 +2840,8 @@ EXPORT_SYMBOL(vunmap);
  *
  * Maps @count pages from @pages into contiguous kernel virtual space.
  * If @flags contains %VM_MAP_PUT_PAGES the ownership of the pages array itself
+ *
+ * Return: the address of the area or %NULL on failure
  * (which must be kmalloc or vmalloc memory) and one reference per pages in it
  * are transferred from the caller to vmap(), and will be freed / dropped when
  * vfree() is called on the return value.
@@ -3076,6 +3084,8 @@ fail:
  *	Allocate enough pages to cover @size from the page level
  *	allocator with @gfp_mask flags.  Map them into contiguous
  *	kernel virtual space, using a pagetable protection of @prot.
+ *
+ * Return: the address of the area or %NULL on failure
  */
 void *__vmalloc_node_range(unsigned long size, unsigned long align,
 			unsigned long start, unsigned long end, gfp_t gfp_mask,
@@ -3186,6 +3196,8 @@ EXPORT_SYMBOL_GPL(__vmalloc_node_range);
  *	Any use of gfp flags outside of GFP_KERNEL should be consulted
  *	with mm people.
  *
+ *
+ * Return: pointer to the allocated memory or %NULL on error
  */
 void *__vmalloc_node(unsigned long size, unsigned long align,
 			    gfp_t gfp_mask, int node, const void *caller)
@@ -3214,6 +3226,8 @@ EXPORT_SYMBOL(__vmalloc);
  *
  *	For tight control over page level allocator and protection flags
  *	use __vmalloc() instead.
+ *
+ * Return: pointer to the allocated memory or %NULL on error
  */
 void *vmalloc(unsigned long size)
 {
@@ -3231,6 +3245,8 @@ EXPORT_SYMBOL(vmalloc);
  *
  * Return: pointer to the allocated memory or %NULL on error
  */
+ *
+ * Return: pointer to the allocated memory or %NULL on error
 void *vmalloc_no_huge(unsigned long size)
 {
 	return __vmalloc_node_range(size, 1, VMALLOC_START, VMALLOC_END,
@@ -3262,6 +3278,8 @@ EXPORT_SYMBOL(vzalloc);
  *
  * The resulting memory area is zeroed so it can be mapped to userspace
  * without leaking data.
+ *
+ * Return: pointer to the allocated memory or %NULL on error
  */
 void *vmalloc_user(unsigned long size)
 {
@@ -3282,6 +3300,8 @@ EXPORT_SYMBOL(vmalloc_user);
  *
  *	For tight control over page level allocator and protection flags
  *	use __vmalloc() instead.
+ *
+ * Return: pointer to the allocated memory or %NULL on error
  */
 void *vmalloc_node(unsigned long size, int node)
 {
@@ -3298,6 +3318,8 @@ EXPORT_SYMBOL(vmalloc_node);
  * Allocate enough pages to cover @size from the page level
  * allocator and map them into contiguous kernel virtual space.
  * The memory allocated is set to zero.
+ *
+ * Return: pointer to the allocated memory or %NULL on error
  *
  * Return: pointer to the allocated memory or %NULL on error
  */
@@ -3322,6 +3344,8 @@ EXPORT_SYMBOL(vzalloc_node);
  *
  * If the caller wants the new memory to be on specific node *only*,
  * __GFP_THISNODE flag should be set, otherwise the function will try to avoid
+ *
+ * Return: pointer to the allocated memory or %NULL on error
  * reallocation and possibly disregard the specified @nid.
  *
  * If __GFP_ZERO logic is requested, callers must ensure that, starting with the
@@ -3441,6 +3465,8 @@ void *vrealloc(const void *p, size_t size, gfp_t flags)
  *
  *	Allocate enough 32bit PA addressable pages to cover @size from the
  *	page level allocator and map them into contiguous kernel virtual space.
+ *
+ * Return: pointer to the allocated memory or %NULL on error
  */
 void *vmalloc_32(unsigned long size)
 {
@@ -3455,6 +3481,8 @@ EXPORT_SYMBOL(vmalloc_32);
  *
  * The resulting memory area is 32bit addressable and zeroed so it can be
  * mapped to userspace without leaking data.
+ *
+ * Return: pointer to the allocated memory or %NULL on error
  */
 void *vmalloc_32_user(unsigned long size)
 {
@@ -3530,6 +3558,10 @@ static int aligned_vread(char *buf, char *addr, unsigned long count)
  *	This is for routines which have to access vmalloc area without
  *	any information, as /proc/kcore.
  *
+ *
+ * Return: number of bytes for which addr and buf should be increased
+ * (same number as @count) or %0 if [addr...addr+count) doesn't
+ * include any intersection with valid vmalloc area
  */
 
 long vread(char *buf, char *addr, unsigned long count)
@@ -3611,6 +3643,10 @@ finished:
  *	met.
  *
  *	Similar to remap_pfn_range() (see mm/memory.c)
+ *
+ * Return: number of bytes for which addr and buf should be
+ * increased (same number as @count) or %0 if [addr...addr+count)
+ * doesn't include any intersection with valid vmalloc area
  */
 int remap_vmalloc_range_partial(struct vm_area_struct *vma, unsigned long uaddr,
 				void *kaddr, unsigned long pgoff,
