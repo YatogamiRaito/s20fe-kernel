@@ -420,6 +420,16 @@ static void __create_pgd_mapping(pgd_t *pgdir, phys_addr_t phys,
 	} while (pgdp++, addr = next, addr != end);
 }
 
+static phys_addr_t pgd_kernel_pgtable_alloc(int shift)
+{
+	void *ptr = (void *)__get_free_page(PGALLOC_GFP);
+	BUG_ON(!ptr);
+
+	/* Ensure the zeroed page is visible to the page table walker */
+	dsb(ishst);
+	return __pa(ptr);
+}
+
 static phys_addr_t pgd_pgtable_alloc(int shift)
 {
 	void *ptr = (void *)__get_free_page(PGALLOC_GFP);
@@ -670,8 +680,8 @@ static int __init map_entry_trampoline(void)
 	/* Map only the text into the trampoline page table */
 	memset(tramp_pg_dir, 0, PGD_SIZE);
 	__create_pgd_mapping(tramp_pg_dir, pa_start, TRAMP_VALIAS,
-			     entry_tramp_text_size(), prot, pgd_pgtable_alloc,
-			     0);
+			     entry_tramp_text_size(), prot,
+			     pgd_kernel_pgtable_alloc, 0);
 
 	/* Map both the text and data into the kernel page table */
 	for (i = 0; i < DIV_ROUND_UP(entry_tramp_text_size(), PAGE_SIZE); i++)
@@ -782,7 +792,7 @@ void hotplug_paging(phys_addr_t start, phys_addr_t size)
 
 	flags = debug_pagealloc_enabled() ? NO_BLOCK_MAPPINGS : 0;
 	__create_pgd_mapping(swapper_pg_dir, start, __phys_to_virt(start), size,
-		PAGE_KERNEL, pgd_pgtable_alloc, flags);
+		PAGE_KERNEL, pgd_kernel_pgtable_alloc, flags);
 }
 
 #ifdef CONFIG_MEMORY_HOTREMOVE
@@ -806,14 +816,6 @@ static void  free_pagetable(struct page *page, int order, bool direct)
 				free_reserved_page(page++);
 		}
 	} else {
-		/*
-		 * Only direct pagetable allocation (those allocated via
-		 * hotplug) call the pgtable_pte_page_ctor; vmemmap pgtable
-		 * allocations don't.
-		 */
-		if (direct)
-			pgtable_pte_page_dtor(page);
-
 		free_pages((unsigned long)page_address(page), order);
 	}
 }
