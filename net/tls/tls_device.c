@@ -615,9 +615,6 @@ void tls_device_write_space(struct sock *sk, struct tls_context *ctx)
 					     MSG_SENDPAGE_DECRYPTED);
 		sk->sk_allocation = sk_allocation;
 	}
-
-	if (!rc)
-		ctx->sk_write_space(sk);
 }
 
 static void tls_device_resync_rx(struct tls_context *tls_ctx,
