@@ -928,6 +928,9 @@ config LOCK_MM_AND_FIND_VMA
 config ARCH_HAS_HUGEPD
 	bool
 
+config MAPPING_DIRTY_HELPERS
+        bool
+
 endmenu
 
 config PROCESS_RECLAIM
