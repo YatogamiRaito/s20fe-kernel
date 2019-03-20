@@ -3840,8 +3840,7 @@ static int stmmac_setup_tc(struct net_device *ndev, enum tc_setup_type type,
 }
 
 static u16 stmmac_select_queue(struct net_device *dev, struct sk_buff *skb,
-			       struct net_device *sb_dev,
-			       select_queue_fallback_t fallback)
+			       struct net_device *sb_dev)
 {
 	if (skb_shinfo(skb)->gso_type & (SKB_GSO_TCPV4 | SKB_GSO_TCPV6)) {
 		/*
@@ -3853,7 +3852,7 @@ static u16 stmmac_select_queue(struct net_device *dev, struct sk_buff *skb,
 		return 0;
 	}
 
-	return fallback(dev, skb, NULL) % dev->real_num_tx_queues;
+	return netdev_pick_tx(dev, skb, NULL) % dev->real_num_tx_queues;
 }
 
 static int stmmac_set_mac_address(struct net_device *ndev, void *addr)

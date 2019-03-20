@@ -165,8 +165,7 @@ static void rmnet_get_stats64(struct net_device *dev,
 
 static u16 rmnet_vnd_select_queue(struct net_device *dev,
 				  struct sk_buff *skb,
-				  struct net_device *sb_dev,
-				  select_queue_fallback_t fallback)
+				  struct net_device *sb_dev)
 {
 	u64 boost_period = 0;
 	int boost_trigger = 0;

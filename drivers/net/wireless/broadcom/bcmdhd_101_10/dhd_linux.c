@@ -3499,7 +3499,11 @@ exit:
 }
 
 #ifdef DHD_MQ
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 14, 0))
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 19, 0))
+static uint16
+BCMFASTPATH(dhd_select_queue)(struct net_device *net, struct sk_buff *skb,
+       struct net_device *sb_dev)
+#elif (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 14, 0))
 static uint16
 BCMFASTPATH(dhd_select_queue)(struct net_device *net, struct sk_buff *skb,
        void *accel_priv, select_queue_fallback_t fallback)
@@ -3522,7 +3526,11 @@ BCMFASTPATH(dhd_select_queue)(struct net_device *net, struct sk_buff *skb)
 		* supplied fallback function to select the queue, which is usually
 		* '__netdev_pick_tx()' in net/core/dev.c
 		*/
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 19, 0))
+		return netdev_pick_tx(net, skb, NULL);
+#else
 		return fallback(net, skb);
+#endif
 	}
 #endif /* LINUX_VERSION */
 
