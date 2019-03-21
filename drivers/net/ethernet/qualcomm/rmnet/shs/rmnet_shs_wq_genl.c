@@ -36,7 +36,6 @@ static struct nla_policy rmnet_shs_genl_attr_policy[RMNET_SHS_GENL_ATTR_MAX + 1]
 #define RMNET_SHS_GENL_OP(_cmd, _func)			\
 	{						\
 		.cmd	= _cmd,				\
-		.policy	= rmnet_shs_genl_attr_policy,	\
 		.doit	= _func,			\
 		.dumpit	= NULL,				\
 		.flags	= 0,				\
@@ -58,6 +57,7 @@ struct genl_family rmnet_shs_genl_family = {
 	.name    = RMNET_SHS_GENL_FAMILY_NAME,
 	.version = RMNET_SHS_GENL_VERSION,
 	.maxattr = RMNET_SHS_GENL_ATTR_MAX,
+	.policy  = rmnet_shs_genl_attr_policy,
 	.ops     = rmnet_shs_genl_ops,
 	.n_ops   = ARRAY_SIZE(rmnet_shs_genl_ops),
 };

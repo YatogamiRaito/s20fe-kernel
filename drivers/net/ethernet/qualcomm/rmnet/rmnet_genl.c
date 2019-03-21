@@ -23,7 +23,6 @@ static struct nla_policy rmnet_genl_attr_policy[RMNET_CORE_GENL_ATTR_MAX +
 #define RMNET_CORE_GENL_OP(_cmd, _func)			\
 	{						\
 		.cmd	= _cmd,				\
-		.policy	= rmnet_genl_attr_policy,	\
 		.doit	= _func,			\
 		.dumpit	= NULL,				\
 		.flags	= 0,				\
@@ -41,6 +40,7 @@ struct genl_family rmnet_core_genl_family = {
 	.name    = RMNET_CORE_GENL_FAMILY_NAME,
 	.version = RMNET_CORE_GENL_VERSION,
 	.maxattr = RMNET_CORE_GENL_ATTR_MAX,
+	.policy  = rmnet_genl_attr_policy,
 	.ops     = rmnet_core_genl_ops,
 	.n_ops   = ARRAY_SIZE(rmnet_core_genl_ops),
 };

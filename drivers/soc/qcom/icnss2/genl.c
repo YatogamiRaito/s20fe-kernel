@@ -60,7 +60,6 @@ static int icnss_genl_process_msg(struct sk_buff *skb, struct genl_info *info)
 static struct genl_ops icnss_genl_ops[] = {
 	{
 		.cmd = ICNSS_GENL_CMD_MSG,
-		.policy = icnss_genl_msg_policy,
 		.doit = icnss_genl_process_msg,
 	},
 };
@@ -77,6 +76,7 @@ static struct genl_family icnss_genl_family = {
 	.name = ICNSS_GENL_FAMILY_NAME,
 	.version = ICNSS_GENL_VERSION,
 	.maxattr = ICNSS_GENL_ATTR_MAX,
+	.policy = icnss_genl_msg_policy,
 	.module = THIS_MODULE,
 	.ops = icnss_genl_ops,
 	.n_ops = ARRAY_SIZE(icnss_genl_ops),
