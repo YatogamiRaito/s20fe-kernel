@@ -63,7 +63,6 @@ struct nfp_app;
 #define NFP_FL_MASK_REUSE_TIME_NS	40000
 #define NFP_FL_MASK_ID_LOCATION		1
 
-#define NFP_FL_VXLAN_PORT		4789
 #define NFP_FL_GENEVE_PORT		6081
 
 /* Extra features bitmap. */
