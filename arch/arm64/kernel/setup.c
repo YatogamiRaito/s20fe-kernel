@@ -236,9 +236,9 @@ static void __init request_standard_resources(void)
 	kernel_data.end     = __pa_symbol(_end - 1);
 
 	num_standard_resources = memblock.memory.cnt;
-	standard_resources = memblock_virt_alloc_low(num_standard_resources *
-						     sizeof(*standard_resources),
-						     0);
+	standard_resources = memblock_virt_alloc(num_standard_resources *
+						 sizeof(*standard_resources),
+						 0);
 
 	for_each_memblock(memory, region) {
 		res = &standard_resources[i++];
