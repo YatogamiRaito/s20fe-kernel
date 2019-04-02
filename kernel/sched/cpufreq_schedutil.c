@@ -1204,7 +1204,7 @@ static struct governor_attr pl = __ATTR_RW(pl);
 static struct governor_attr fb_legacy = __ATTR_RW(fb_legacy);
 #endif
 
-static struct attribute *sugov_attributes[] = {
+static struct attribute *sugov_attrs[] = {
 	&up_rate_limit_us.attr,
 	&down_rate_limit_us.attr,
 	&hispeed_load.attr,
@@ -1216,6 +1216,7 @@ static struct attribute *sugov_attributes[] = {
 #endif
 	NULL
 };
+ATTRIBUTE_GROUPS(sugov);
 
 static void sugov_tunables_free(struct kobject *kobj)
 {
@@ -1225,7 +1226,7 @@ static void sugov_tunables_free(struct kobject *kobj)
 }
 
 static struct kobj_type sugov_tunables_ktype = {
-	.default_attrs = sugov_attributes,
+	.default_groups = sugov_groups,
 	.sysfs_ops = &governor_sysfs_ops,
 	.release = &sugov_tunables_free,
 };
