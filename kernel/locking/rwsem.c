@@ -30,6 +30,7 @@
 
 #include <trace/events/lock.h>
 
+#include "lock_events.h"
 #include "rwsem-compat.h"
 
 /*
