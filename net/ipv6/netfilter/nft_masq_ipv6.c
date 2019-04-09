@@ -70,7 +70,7 @@ static int __init nft_masq_ipv6_module_init(void)
 	if (ret < 0)
 		return ret;
 
-	ret = nf_nat_masquerade_ipv6_register_notifier();
+	ret = nf_nat_masquerade_inet_register_notifiers();
 	if (ret)
 		nft_unregister_expr(&nft_masq_ipv6_type);
 
@@ -80,7 +80,7 @@ static int __init nft_masq_ipv6_module_init(void)
 static void __exit nft_masq_ipv6_module_exit(void)
 {
 	nft_unregister_expr(&nft_masq_ipv6_type);
-	nf_nat_masquerade_ipv6_unregister_notifier();
+	nf_nat_masquerade_inet_unregister_notifiers();
 }
 
 module_init(nft_masq_ipv6_module_init);
