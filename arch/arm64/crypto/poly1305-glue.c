@@ -207,7 +207,7 @@ static struct shash_alg neon_poly1305_alg = {
 
 static int __init neon_poly1305_mod_init(void)
 {
-	if (!(elf_hwcap & HWCAP_ASIMD))
+	if (!cpu_have_named_feature(ASIMD))
 		return 0;
 
 	static_branch_enable(&have_neon);
@@ -218,7 +218,7 @@ static int __init neon_poly1305_mod_init(void)
 
 static void __exit neon_poly1305_mod_exit(void)
 {
-	if (IS_REACHABLE(CONFIG_CRYPTO_HASH) && (elf_hwcap & HWCAP_ASIMD))
+	if (IS_REACHABLE(CONFIG_CRYPTO_HASH) && cpu_have_named_feature(ASIMD))
 		crypto_unregister_shash(&neon_poly1305_alg);
 }
 
