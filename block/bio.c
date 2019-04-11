@@ -859,26 +859,28 @@ static int __bio_iov_bvec_add_pages(struct bio *bio, struct iov_iter *iter)
 	len = min_t(size_t, bv->bv_len - iter->iov_offset, iter->count);
 	size = bio_add_page(bio, bv->bv_page, len,
 				bv->bv_offset + iter->iov_offset);
-	if (size == len) {
+	if (unlikely(size != len))
+		return -EINVAL;
+
+	/*
+	 * For the normal O_DIRECT case, we could skip grabbing this
+	 * reference and then not have to put them again when IO
+	 * completes. But this breaks some in-kernel users, like
+	 * splicing to/from a loop device, where we release the pipe
+	 * pages unconditionally. If we can fix that case, we can
+	 * get rid of the get here and the need to call
+	 * bio_release_pages() at IO completion time.
+	 */
+	{
 		struct page *page;
 		int i;
 
-		/*
-		 * For the normal O_DIRECT case, we could skip grabbing this
-		 * reference and then not have to put them again when IO
-		 * completes. But this breaks some in-kernel users, like
-		 * splicing to/from a loop device, where we release the pipe
-		 * pages unconditionally. If we can fix that case, we can
-		 * get rid of the get here and the need to call
-		 * bio_release_pages() at IO completion time.
-		 */
 		mp_bvec_for_each_page(page, bv, i)
 			get_page(page);
-		iov_iter_advance(iter, size);
-		return 0;
 	}
 
-	return -EINVAL;
+	iov_iter_advance(iter, size);
+	return 0;
 }
 
 #define PAGE_PTRS_PER_BVEC     (sizeof(struct bio_vec) / sizeof(struct page *))
