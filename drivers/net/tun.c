@@ -2106,7 +2106,8 @@ drop:
 
 		/* Exercise flow dissector code path. */
 		skb_push(skb, ETH_HLEN);
-		headlen = eth_get_headlen(skb->data, skb_headlen(skb));
+		headlen = eth_get_headlen(tun->dev, skb->data,
+					  skb_headlen(skb));
 
 		if (unlikely(headlen > skb_headlen(skb))) {
 			WARN_ON_ONCE(1);
