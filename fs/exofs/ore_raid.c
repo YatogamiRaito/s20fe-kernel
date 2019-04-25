@@ -463,7 +463,7 @@ static int _add_to_r4w_last_page(struct ore_io_state *ios, u64 *offset)
 static void _mark_read4write_pages_uptodate(struct ore_io_state *ios, int ret)
 {
 	struct bio_vec *bv;
-	unsigned i, d;
+	unsigned d;
 
 	/* loop on all devices all pages */
 	for (d = 0; d < ios->numdevs; d++) {
@@ -473,7 +473,7 @@ static void _mark_read4write_pages_uptodate(struct ore_io_state *ios, int ret)
 		if (!bio)
 			continue;
 
-		bio_for_each_segment_all(bv, bio, i, iter_all) {
+		bio_for_each_segment_all(bv, bio, iter_all) {
 			struct page *page = bv->bv_page;
 
 			SetPageUptodate(page);

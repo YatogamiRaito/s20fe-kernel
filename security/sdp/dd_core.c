@@ -486,11 +486,10 @@ static void queue_pending_req_locked(struct dd_proc *proc, struct dd_req *req)
 static void dd_free_pages(struct dd_info *info, struct bio *clone) {
 	struct dd_context *ctx = (struct dd_context *) info->context;
 
-	unsigned int i;
 	struct bio_vec *bv;
 	struct bvec_iter_all iter_all;
 
-	bio_for_each_segment_all(bv, clone, i, iter_all) {
+	bio_for_each_segment_all(bv, clone, iter_all) {
 		BUG_ON(!bv->bv_page);
 		if (bv->bv_page->mapping != NULL) {
 			bv->bv_page->mapping = NULL;
@@ -509,10 +508,10 @@ extern int dd_oem_page_crypto_inplace(struct dd_info *info, struct page *page, i
  */
 int dd_oem_crypto_bio_pages(struct dd_req *req, int dir, struct bio *bio) {
 	struct bio_vec *bv;
-	int i, err = 0;
+	int err = 0;
 	struct bvec_iter_all iter_all;
 
-	bio_for_each_segment_all(bv, bio, i, iter_all) {
+	bio_for_each_segment_all(bv, bio, iter_all) {
 		struct page *page = bv->bv_page;
 		int ret;
 
@@ -2290,7 +2289,6 @@ void dd_dump(const char *msg, char *buf, int len) {
 
 void dd_dump_bio_pages(const char *msg, struct bio *bio) {
 	struct bio_vec *bv;
-	int i;
 	struct bvec_iter_all iter_all;
 
 	if (!(dd_debug_mask & DD_DEBUG_MEMDUMP))
@@ -2299,7 +2297,7 @@ void dd_dump_bio_pages(const char *msg, struct bio *bio) {
 	dd_verbose("%s: bio bi_flags:%x bi_opf:%x bi_status:%d\n",
 			msg, bio->bi_flags, bio->bi_opf, bio->bi_status);
 
-	bio_for_each_segment_all(bv, bio, i, iter_all) {
+	bio_for_each_segment_all(bv, bio, iter_all) {
 		struct page *page = bv->bv_page;
 
 		BUG_ON(!page); // empty bio
