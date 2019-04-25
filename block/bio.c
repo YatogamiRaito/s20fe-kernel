@@ -668,7 +668,7 @@ EXPORT_SYMBOL(bio_clone_fast);
  *
  *	This should only be used by passthrough bios.
  */
-int __bio_add_pc_page(struct request_queue *q, struct bio *bio,
+static int __bio_add_pc_page(struct request_queue *q, struct bio *bio,
 		struct page *page, unsigned int len, unsigned int offset,
 		bool put_same_page)
 {
@@ -754,7 +754,6 @@ int __bio_add_pc_page(struct request_queue *q, struct bio *bio,
 	blk_recount_segments(q, bio);
 	return 0;
 }
-EXPORT_SYMBOL(__bio_add_pc_page);
 
 int bio_add_pc_page(struct request_queue *q, struct bio *bio,
 		struct page *page, unsigned int len, unsigned int offset)
