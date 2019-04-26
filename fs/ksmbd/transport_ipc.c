@@ -902,9 +902,14 @@ void ksmbd_ipc_soft_reset(void)
 int ksmbd_ipc_init(void)
 {
 	int ret = 0;
+	int i;
 
 	ksmbd_nl_init_fixup();
 	INIT_DELAYED_WORK(&ipc_timer_work, ipc_timer_heartbeat);
+
+	for (i = 0; i < ARRAY_SIZE(ksmbd_genl_ops); i++)
+		ksmbd_genl_ops[i].validate = GENL_DONT_VALIDATE_STRICT |
+						GENL_DONT_VALIDATE_DUMP;
 
 	ret = genl_register_family(&ksmbd_genl_family);
 	if (ret) {

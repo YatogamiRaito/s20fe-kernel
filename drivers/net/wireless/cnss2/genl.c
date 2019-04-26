@@ -60,6 +60,7 @@ static int cnss_genl_process_msg(struct sk_buff *skb, struct genl_info *info)
 static struct genl_ops cnss_genl_ops[] = {
 	{
 		.cmd = CNSS_GENL_CMD_MSG,
+		.validate = GENL_DONT_VALIDATE_STRICT | GENL_DONT_VALIDATE_DUMP,
 		.doit = cnss_genl_process_msg,
 	},
 };

@@ -822,6 +822,7 @@ static struct genl_family wl_genl_family = {
 struct genl_ops wl_genl_ops[] = {
 	{
 	.cmd = BCM_GENL_CMD_MSG,
+	.validate = GENL_DONT_VALIDATE_STRICT | GENL_DONT_VALIDATE_DUMP,
 	.flags = 0,
 	.doit = wl_genl_handle_msg,
 	.dumpit = NULL,
@@ -830,6 +831,7 @@ struct genl_ops wl_genl_ops[] = {
 #else
 struct genl_ops wl_genl_ops = {
 	.cmd = BCM_GENL_CMD_MSG,
+	.validate = GENL_DONT_VALIDATE_STRICT | GENL_DONT_VALIDATE_DUMP,
 	.flags = 0,
 	.doit = wl_genl_handle_msg,
 	.dumpit = NULL,
