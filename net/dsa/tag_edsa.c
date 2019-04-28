@@ -202,3 +202,5 @@ const struct dsa_device_ops edsa_netdev_ops = {
 	.rcv	= edsa_rcv,
 	.overhead = EDSA_HLEN,
 };
+
+MODULE_ALIAS_DSA_TAG_DRIVER(DSA_TAG_PROTO_EDSA);

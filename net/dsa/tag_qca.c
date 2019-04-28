@@ -101,3 +101,5 @@ const struct dsa_device_ops qca_netdev_ops = {
 	.rcv	= qca_tag_rcv,
 	.overhead = QCA_HDR_LEN,
 };
+
+MODULE_ALIAS_DSA_TAG_DRIVER(DSA_TAG_PROTO_QCA);
