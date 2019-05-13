@@ -6259,6 +6259,9 @@ static void tcp_rcv_synrecv_state_fastopen(struct sock *sk)
 	struct request_sock *req;
 
 	tcp_try_undo_loss(sk, false);
+
+	/* Reset rtx states to prevent spurious retransmits_timed_out() */
+	tcp_sk(sk)->retrans_stamp = 0;
 	inet_csk(sk)->icsk_retransmits = 0;
 
 	/* Once we leave TCP_SYN_RECV or TCP_FIN_WAIT_1,
