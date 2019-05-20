@@ -1124,7 +1124,7 @@ static int cryptd_create(struct crypto_template *tmpl, struct rtattr **tb)
 			return cryptd_create_blkcipher(tmpl, tb, &queue);
 
 		return cryptd_create_skcipher(tmpl, tb, &queue);
-	case CRYPTO_ALG_TYPE_DIGEST:
+	case CRYPTO_ALG_TYPE_HASH:
 		return cryptd_create_hash(tmpl, tb, &queue);
 	case CRYPTO_ALG_TYPE_AEAD:
 		return cryptd_create_aead(tmpl, tb, &queue);
