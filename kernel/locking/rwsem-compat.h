@@ -8,11 +8,6 @@
 
 #define lockdep_assert_preemption_disabled()	do { } while (0)
 
-static inline bool wake_q_empty(struct wake_q_head *head)
-{
-	return head->first == WAKE_Q_TAIL;
-}
-
 static inline bool owner_on_cpu(struct task_struct *owner)
 {
 	/*
