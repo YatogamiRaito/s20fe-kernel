@@ -807,12 +807,12 @@ int get_cmdline(struct task_struct *task, char *buffer, int buflen)
 	if (!mm->arg_end)
 		goto out_mm;	/* Shh! No looking before we're done */
 
-	mmap_read_lock(mm);
+	spin_lock(&mm->arg_lock);
 	arg_start = mm->arg_start;
 	arg_end = mm->arg_end;
 	env_start = mm->env_start;
 	env_end = mm->env_end;
-	mmap_read_unlock(mm);
+	spin_unlock(&mm->arg_lock);
 
 	len = arg_end - arg_start;
 
