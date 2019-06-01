@@ -1269,7 +1269,7 @@ find_vmap_lowest_match(unsigned long size,
 			}
 
 			/*
-			 * OK. We roll back and find the fist right sub-tree,
+			 * OK. We roll back and find the first right sub-tree,
 			 * that will satisfy the search criteria. It can happen
 			 * due to "vstart" restriction or an alignment overhead
 			 * that is bigger then PAGE_SIZE.
