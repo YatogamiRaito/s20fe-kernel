@@ -3523,6 +3523,8 @@ static inline int propagate_entity_load_avg(struct sched_entity *se)
 	trace_sched_load_cfs_rq(cfs_rq);
 	trace_sched_load_se(se);
 
+	trace_pelt_cfs_tp(cfs_rq);
+
 	return 1;
 }
 
@@ -3677,6 +3679,8 @@ static void attach_entity_load_avg(struct cfs_rq *cfs_rq, struct sched_entity *s
 	cfs_rq_util_change(cfs_rq, flags);
 
 	trace_sched_load_cfs_rq(cfs_rq);
+
+	trace_pelt_cfs_tp(cfs_rq);
 }
 
 /**
@@ -3698,6 +3702,8 @@ static void detach_entity_load_avg(struct cfs_rq *cfs_rq, struct sched_entity *s
 	cfs_rq_util_change(cfs_rq, 0);
 
 	trace_sched_load_cfs_rq(cfs_rq);
+
+	trace_pelt_cfs_tp(cfs_rq);
 }
 
 /*
