@@ -3524,6 +3524,7 @@ static inline int propagate_entity_load_avg(struct sched_entity *se)
 	trace_sched_load_se(se);
 
 	trace_pelt_cfs_tp(cfs_rq);
+	trace_pelt_se_tp(se);
 
 	return 1;
 }
