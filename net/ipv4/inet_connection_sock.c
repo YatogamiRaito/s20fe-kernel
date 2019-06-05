@@ -708,8 +708,7 @@ int inet_rtx_syn_ack(const struct sock *parent, struct request_sock *req)
 EXPORT_SYMBOL(inet_rtx_syn_ack);
 
 /* return true if req was found in the ehash table */
-static bool reqsk_queue_unlink(struct request_sock_queue *queue,
-			       struct request_sock *req)
+static bool reqsk_queue_unlink(struct request_sock *req)
 {
 	struct inet_hashinfo *hashinfo = req_to_sk(req)->sk_prot->h.hashinfo;
 	bool found = false;
@@ -729,7 +728,7 @@ static bool __inet_csk_reqsk_queue_drop(struct sock *sk,
 					struct request_sock *req,
 					bool from_timer)
 {
-	bool unlinked = reqsk_queue_unlink(&inet_csk(sk)->icsk_accept_queue, req);
+	bool unlinked = reqsk_queue_unlink(req);
 
 	if (!from_timer && del_timer_sync(&req->rsk_timer))
 		reqsk_put(req);
