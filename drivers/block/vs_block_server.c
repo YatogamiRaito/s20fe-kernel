@@ -601,10 +601,8 @@ static int vs_block_submit_read(struct block_server *server,
 		}
 
 		err = bch_bio_alloc_pages(bio, gfp);
-		if (!err) {
-			blk_recount_segments(q, bio);
+		if (!err)
 			req->bounced = true;
-		}
 	}
 
 	if (err) {
@@ -692,7 +690,6 @@ static int vs_block_submit_bounced_write(struct block_server *server,
 
 	if (bch_bio_alloc_pages(bio, gfp | __GFP_NOWARN) < 0)
 		return -ENOMEM;
-	blk_recount_segments(bdev_get_queue(server->bdev), bio);
 	req->bounced = true;
 
 	/* Copy all the data into the bounce buffer */

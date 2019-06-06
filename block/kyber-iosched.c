@@ -572,7 +572,8 @@ static void kyber_limit_depth(unsigned int op, struct blk_mq_alloc_data *data)
 	}
 }
 
-static bool kyber_bio_merge(struct blk_mq_hw_ctx *hctx, struct bio *bio)
+static bool kyber_bio_merge(struct blk_mq_hw_ctx *hctx, struct bio *bio,
+		unsigned int nr_segs)
 {
 	struct request_queue *q = hctx->queue;
 	struct blk_mq_ctx *ctx = blk_mq_get_ctx(q);
@@ -592,7 +593,7 @@ static bool kyber_bio_merge(struct blk_mq_hw_ctx *hctx, struct bio *bio)
 	rq_list = &kcq->rq_list[sched_domain];
 
 	spin_lock(&kcq->lock);
-	merged = blk_bio_list_merge(q, rq_list, bio);
+	merged = blk_bio_list_merge(q, rq_list, bio, nr_segs);
 	spin_unlock(&kcq->lock);
 
 	return merged;

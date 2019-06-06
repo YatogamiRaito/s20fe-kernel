@@ -1971,14 +1971,15 @@ void blk_mq_flush_plug_list(struct blk_plug *plug, bool from_schedule)
 	} while(!list_empty(&list));
 }
 
-static void blk_mq_bio_to_request(struct request *rq, struct bio *bio)
+static void blk_mq_bio_to_request(struct request *rq, struct bio *bio,
+		unsigned int nr_segs)
 {
 	if (bio->bi_opf & REQ_RAHEAD)
 		rq->cmd_flags |= REQ_FAILFAST_MASK;
 
 	rq->__sector = bio->bi_iter.bi_sector;
 	rq->write_hint = bio->bi_write_hint;
-	blk_rq_bio_prep(rq->q, rq, bio);
+	blk_rq_bio_prep(rq, bio, nr_segs);
 	if (!ioprio_valid(rq->ioprio))
 		rq->ioprio = get_current_ioprio();
 
@@ -2234,21 +2235,22 @@ blk_qc_t blk_mq_submit_bio(struct bio *bio)
 	struct request *rq;
 	struct blk_plug *plug;
 	struct request *same_queue_rq = NULL;
+	unsigned int nr_segs;
 	blk_qc_t cookie;
 	bool hipri;
 
 	blk_queue_bounce(q, &bio);
 
-	blk_queue_split(&bio);
+	__blk_queue_split(&bio, &nr_segs);
 
 	if (!bio_integrity_prep(bio))
 		goto queue_exit;
 
 	if (!is_flush_fua && !blk_queue_nomerges(q) &&
-	    blk_attempt_plug_merge(q, bio, &same_queue_rq))
+	    blk_attempt_plug_merge(q, bio, nr_segs, &same_queue_rq))
 		goto queue_exit;
 
-	if (blk_mq_sched_bio_merge(q, bio))
+	if (blk_mq_sched_bio_merge(q, bio, nr_segs))
 		goto queue_exit;
 
 	rq_qos_throttle(q, bio);
@@ -2270,7 +2272,7 @@ blk_qc_t blk_mq_submit_bio(struct bio *bio)
 
 	cookie = request_to_qc_t(data.hctx, rq);
 
-	blk_mq_bio_to_request(rq, bio);
+	blk_mq_bio_to_request(rq, bio, nr_segs);
 
 	plug = blk_mq_plug(q, bio);
 	if (unlikely(is_flush_fua)) {

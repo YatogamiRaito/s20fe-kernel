@@ -448,7 +448,7 @@ static int ufshpb_fill_passthrough_rq(struct scsi_cmnd *cmd)
         */
        if (unlikely(!bio) ||
            unlikely(bio->bi_vcnt != 1) ||
-           unlikely(bio->bi_phys_segments != 1)) {
+           unlikely(rq->nr_phys_segments != 1)) {
            ERR_MSG("UNMAP bio info is incorrect");
            return -EINVAL;
        }
