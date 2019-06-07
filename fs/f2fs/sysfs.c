@@ -1624,6 +1624,7 @@ static struct attribute *f2fs_feat_attrs[] = {
 #endif
 	NULL,
 };
+ATTRIBUTE_GROUPS(f2fs_feat);
 
 F2FS_GENERAL_RO_ATTR(sb_status);
 F2FS_GENERAL_RO_ATTR(cp_status);
