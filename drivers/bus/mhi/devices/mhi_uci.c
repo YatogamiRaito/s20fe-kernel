@@ -531,6 +531,7 @@ static const struct file_operations mhidev_fops = {
 	.write = mhi_uci_write,
 	.poll = mhi_uci_poll,
 	.unlocked_ioctl = mhi_uci_ioctl,
+	.compat_ioctl = compat_ptr_ioctl,
 };
 
 static void mhi_uci_remove(struct mhi_device *mhi_dev)
