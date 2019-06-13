@@ -54,4 +54,8 @@ static inline bool reuseport_has_conns(struct sock *sk, bool set)
 	return ret;
 }
 
+extern int reuseport_detach_prog(struct sock *sk);
+
+int reuseport_get_id(struct sock_reuseport *reuse);
+
 #endif  /* _SOCK_REUSEPORT_H */
