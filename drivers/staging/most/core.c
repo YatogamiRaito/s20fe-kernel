@@ -650,9 +650,9 @@ static int split_string(char *buf, char **a, char **b, char **c, char **d)
 	return 0;
 }
 
-static int match_bus_dev(struct device *dev, void *data)
+static int match_bus_dev(struct device *dev, const void *data)
 {
-	char *mdev_name = data;
+	const char *mdev_name = data;
 
 	return !strcmp(dev_name(dev), mdev_name);
 }

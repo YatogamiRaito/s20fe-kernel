@@ -845,7 +845,7 @@ static int subsystem_powerup(struct subsys_device *dev, void *data)
 	return 0;
 }
 
-static int __find_subsys_device(struct device *dev, void *data)
+static int __find_subsys_device(struct device *dev, const void *data)
 {
 	struct subsys_device *subsys = to_subsys(dev);
 
