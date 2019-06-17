@@ -846,6 +846,26 @@ void arch_irq_work_raise(void)
 }
 #endif
 
+static void local_cpu_stop(void)
+{
+	set_cpu_active(smp_processor_id(), false);
+
+	flush_cache_all();
+	local_daif_mask();
+	sdei_mask_local_cpu();
+	cpu_park_loop();
+}
+
+/*
+ * We need to implement panic_smp_self_stop() for parallel panic() calls, so
+ * that cpu_active_mask gets correctly updated and smp_send_stop() can skip
+ * CPUs that have already stopped themselves.
+ */
+void panic_smp_self_stop(void)
+{
+	local_cpu_stop();
+}
+
 static DEFINE_RAW_SPINLOCK(stop_lock);
 
 DEFINE_PER_CPU(struct pt_regs, regs_before_stop);
@@ -867,12 +887,7 @@ static void ipi_cpu_stop(unsigned int cpu, struct pt_regs *regs)
 		raw_spin_unlock(&stop_lock);
 	}
 
-	set_cpu_active(cpu, false);
-
-	flush_cache_all();
-	local_daif_mask();
-	sdei_mask_local_cpu();
-	cpu_park_loop();
+	local_cpu_stop();
 }
 
 #ifdef CONFIG_KEXEC_CORE
