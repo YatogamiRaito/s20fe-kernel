@@ -872,8 +872,7 @@ static inline pmd_t pmdp_establish(struct vm_area_struct *vma,
 extern int kern_addr_valid(unsigned long addr);
 
 
-void pgd_cache_init(void);
-#define pgtable_cache_init	pgd_cache_init
+static inline void pgtable_cache_init(void) { }
 
 /*
  * On AArch64, the cache coherency is handled via the set_pte_at() function.
