@@ -2233,7 +2233,7 @@ static int do_epoll_pwait(int epfd, struct epoll_event __user *events,
 
 	error = do_epoll_wait(epfd, events, maxevents, to);
 
-	restore_user_sigmask(sigmask, &sigsaved);
+	restore_user_sigmask(sigmask, &sigsaved, error == -EINTR);
 
 	return error;
 }
@@ -2286,7 +2286,7 @@ static int do_compat_epoll_pwait(int epfd, struct epoll_event __user *events,
 
 	err = do_epoll_wait(epfd, events, maxevents, timeout);
 
-	restore_user_sigmask(sigmask, &sigsaved);
+	restore_user_sigmask(sigmask, &sigsaved, err == -EINTR);
 
 	return err;
 }
