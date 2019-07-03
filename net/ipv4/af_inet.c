@@ -847,12 +847,14 @@ int inet_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
 	prot = READ_ONCE(sk->sk_prot);
 
 #ifdef CONFIG_NET_ANALYTICS
-	err = prot->sendmsg(sk, msg, size);
+	err = INDIRECT_CALL_2(prot->sendmsg, tcp_sendmsg, udp_sendmsg,
+			      sk, msg, size);
 	net_usr_tx(sk, err);
 
 	return err;
 #else
-	return prot->sendmsg(sk, msg, size);
+	return INDIRECT_CALL_2(prot->sendmsg, tcp_sendmsg, udp_sendmsg,
+			       sk, msg, size);
 #endif
 }
 EXPORT_SYMBOL(inet_sendmsg);
@@ -874,6 +876,8 @@ ssize_t inet_sendpage(struct socket *sock, struct page *page, int offset,
 }
 EXPORT_SYMBOL(inet_sendpage);
 
+INDIRECT_CALLABLE_DECLARE(int udp_recvmsg(struct sock *, struct msghdr *,
+					  size_t, int, int, int *));
 int inet_recvmsg(struct socket *sock, struct msghdr *msg, size_t size,
 		 int flags)
 {
@@ -887,8 +891,9 @@ int inet_recvmsg(struct socket *sock, struct msghdr *msg, size_t size,
 
 	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
 	prot = READ_ONCE(sk->sk_prot);
-	err = prot->recvmsg(sk, msg, size, flags & MSG_DONTWAIT,
-			    flags & ~MSG_DONTWAIT, &addr_len);
+	err = INDIRECT_CALL_2(prot->recvmsg, tcp_recvmsg, udp_recvmsg,
+			      sk, msg, size, flags & MSG_DONTWAIT,
+			      flags & ~MSG_DONTWAIT, &addr_len);
 	if (err >= 0)
 		msg->msg_namelen = addr_len;
 
