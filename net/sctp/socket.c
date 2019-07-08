@@ -7051,7 +7051,7 @@ static int sctp_getsockopt_pr_supported(struct sock *sk, int len,
 
 	asoc = sctp_id2assoc(sk, params.assoc_id);
 	if (asoc) {
-		params.assoc_value = asoc->prsctp_enable;
+		params.assoc_value = asoc->peer.prsctp_capable;
 	} else if (!params.assoc_id) {
 		struct sctp_sock *sp = sctp_sk(sk);
 
