@@ -7421,7 +7421,7 @@ static int sctp_getsockopt_interleaving_supported(struct sock *sk, int len,
 
 	asoc = sctp_id2assoc(sk, params.assoc_id);
 	if (asoc) {
-		params.assoc_value = asoc->intl_enable;
+		params.assoc_value = asoc->peer.intl_capable;
 	} else if (!params.assoc_id) {
 		struct sctp_sock *sp = sctp_sk(sk);
 
