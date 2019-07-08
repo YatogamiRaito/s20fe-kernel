@@ -4063,15 +4063,10 @@ static int sctp_setsockopt_reconfig_supported(struct sock *sk,
 	}
 
 	asoc = sctp_id2assoc(sk, params.assoc_id);
-	if (asoc) {
-		asoc->reconf_enable = !!params.assoc_value;
-	} else if (!params.assoc_id) {
-		struct sctp_sock *sp = sctp_sk(sk);
-
-		sp->ep->reconf_enable = !!params.assoc_value;
-	} else {
+	if (!asoc && params.assoc_id)
 		goto out;
-	}
+
+	sctp_sk(sk)->ep->reconf_enable = !!params.assoc_value;
 
 	retval = 0;
 
@@ -7263,7 +7258,7 @@ static int sctp_getsockopt_reconfig_supported(struct sock *sk, int len,
 
 	asoc = sctp_id2assoc(sk, params.assoc_id);
 	if (asoc) {
-		params.assoc_value = asoc->reconf_enable;
+		params.assoc_value = asoc->peer.reconf_capable;
 	} else if (!params.assoc_id) {
 		struct sctp_sock *sp = sctp_sk(sk);
 
