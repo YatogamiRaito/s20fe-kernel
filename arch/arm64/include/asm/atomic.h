@@ -15,8 +15,6 @@
 #include <asm/barrier.h>
 #include <asm/lse.h>
 
-#ifdef __KERNEL__
-
 #include <asm/cmpxchg.h>
 
 #define ATOMIC_OP(op)							\
@@ -228,5 +226,4 @@ static inline long arch_atomic64_dec_if_positive(atomic64_t *v)
 
 #define ARCH_ATOMIC
 
-#endif
-#endif
+#endif /* __ASM_ATOMIC_H */
