@@ -1029,6 +1029,10 @@ static inline int is_vmalloc_addr(const void *x)
 }
 #endif
 
+#ifndef is_ioremap_addr
+#define is_ioremap_addr(x) is_vmalloc_addr(x)
+#endif
+
 #ifdef CONFIG_MMU
 extern int is_vmalloc_or_module_addr(const void *x);
 #else
