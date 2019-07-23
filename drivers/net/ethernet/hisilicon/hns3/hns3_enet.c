@@ -1002,7 +1002,7 @@ static int hns3_nic_maybe_stop_tso(struct sk_buff **out_skb, int *bnum,
 				   struct hns3_enet_ring *ring)
 {
 	struct sk_buff *skb = *out_skb;
-	struct skb_frag_struct *frag;
+	skb_frag_t *frag;
 	int bdnum_for_frag;
 	int frag_num;
 	int buf_num;
@@ -1083,7 +1083,7 @@ netdev_tx_t hns3_nic_net_xmit(struct sk_buff *skb, struct net_device *netdev)
 	struct hns3_enet_ring *ring = ring_data->ring;
 	struct device *dev = priv->dev;
 	struct netdev_queue *dev_queue;
-	struct skb_frag_struct *frag;
+	skb_frag_t *frag;
 	int next_to_use_head;
 	int next_to_use_frag;
 	dma_addr_t dma;
