@@ -87,10 +87,10 @@ __i915_vma_retire(struct i915_vma *vma, struct i915_request *rq)
 		return;
 
 	/* Prune the shared fence arrays iff completely idle (inc. external) */
-	if (reservation_object_trylock(obj->resv)) {
-		if (reservation_object_test_signaled_rcu(obj->resv, true))
-			reservation_object_add_excl_fence(obj->resv, NULL);
-		reservation_object_unlock(obj->resv);
+	if (dma_resv_trylock(obj->resv)) {
+		if (dma_resv_test_signaled_rcu(obj->resv, true))
+			dma_resv_add_excl_fence(obj->resv, NULL);
+		dma_resv_unlock(obj->resv);
 	}
 
 	/* Bump our place on the bound list to keep it roughly in LRU order
@@ -883,19 +883,19 @@ static void export_fence(struct i915_vma *vma,
 			 struct i915_request *rq,
 			 unsigned int flags)
 {
-	struct reservation_object *resv = vma->resv;
+	struct dma_resv *resv = vma->resv;
 
 	/*
 	 * Ignore errors from failing to allocate the new fence, we can't
 	 * handle an error right now. Worst case should be missed
 	 * synchronisation leading to rendering corruption.
 	 */
-	reservation_object_lock(resv, NULL);
+	dma_resv_lock(resv, NULL);
 	if (flags & EXEC_OBJECT_WRITE)
-		reservation_object_add_excl_fence(resv, &rq->fence);
-	else if (reservation_object_reserve_shared(resv, 1) == 0)
-		reservation_object_add_shared_fence(resv, &rq->fence);
-	reservation_object_unlock(resv);
+		dma_resv_add_excl_fence(resv, &rq->fence);
+	else if (dma_resv_reserve_shared(resv, 1) == 0)
+		dma_resv_add_shared_fence(resv, &rq->fence);
+	dma_resv_unlock(resv);
 }
 
 static struct i915_gem_active *active_instance(struct i915_vma *vma, u64 idx)

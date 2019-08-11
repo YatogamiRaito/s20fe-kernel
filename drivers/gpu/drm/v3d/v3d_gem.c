@@ -217,7 +217,7 @@ v3d_attach_object_fences(struct v3d_exec_info *exec)
 		bo = to_v3d_bo(&exec->bo[i]->base);
 
 		/* XXX: Use shared fences for read-only objects. */
-		reservation_object_add_excl_fence(bo->resv, out_fence);
+		dma_resv_add_excl_fence(bo->resv, out_fence);
 	}
 }
 
@@ -305,7 +305,7 @@ retry:
 	for (i = 0; i < exec->bo_count; i++) {
 		bo = to_v3d_bo(&exec->bo[i]->base);
 
-		ret = reservation_object_reserve_shared(bo->resv, 1);
+		ret = dma_resv_reserve_shared(bo->resv, 1);
 		if (ret) {
 			v3d_unlock_bo_reservations(dev, exec, acquire_ctx);
 			return ret;
@@ -452,7 +452,7 @@ v3d_wait_bo_ioctl(struct drm_device *dev, void *data,
 	}
 	bo = to_v3d_bo(gem_obj);
 
-	ret = reservation_object_wait_timeout_rcu(bo->resv,
+	ret = dma_resv_wait_timeout_rcu(bo->resv,
 						  true, true,
 						  timeout_jiffies);
 

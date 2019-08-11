@@ -25,7 +25,7 @@
 #ifndef __I915_GEM_OBJECT_H__
 #define __I915_GEM_OBJECT_H__
 
-#include <linux/reservation.h>
+#include <linux/dma-resv.h>
 
 #include <drm/drm_vma_manager.h>
 #include <drm/drm_gem.h>
@@ -257,7 +257,7 @@ struct drm_i915_gem_object {
 	 * read request. This allows for the CPU to read from an active
 	 * buffer by only waiting for the write to complete.
 	 */
-	struct reservation_object *resv;
+	struct dma_resv *resv;
 
 	/** References from framebuffers, locks out tiling changes. */
 	unsigned int framebuffer_references;
@@ -282,7 +282,7 @@ struct drm_i915_gem_object {
 	/** for phys allocated objects */
 	struct drm_dma_handle *phys_handle;
 
-	struct reservation_object __builtin_resv;
+	struct dma_resv __builtin_resv;
 };
 
 static inline struct drm_i915_gem_object *
@@ -349,12 +349,12 @@ i915_gem_object_put(struct drm_i915_gem_object *obj)
 
 static inline void i915_gem_object_lock(struct drm_i915_gem_object *obj)
 {
-	reservation_object_lock(obj->resv, NULL);
+	dma_resv_lock(obj->resv, NULL);
 }
 
 static inline void i915_gem_object_unlock(struct drm_i915_gem_object *obj)
 {
-	reservation_object_unlock(obj->resv);
+	dma_resv_unlock(obj->resv);
 }
 
 static inline void
@@ -469,7 +469,7 @@ i915_gem_object_last_write_engine(struct drm_i915_gem_object *obj)
 	struct dma_fence *fence;
 
 	rcu_read_lock();
-	fence = reservation_object_get_excl_rcu(obj->resv);
+	fence = dma_resv_get_excl_rcu(obj->resv);
 	rcu_read_unlock();
 
 	if (fence && dma_fence_is_i915(fence) && !dma_fence_is_signaled(fence))

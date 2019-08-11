@@ -4121,7 +4121,7 @@ static void amdgpu_dm_do_flip(struct drm_crtc *crtc,
 	}
 
 	/* Wait for all fences on this FB */
-	WARN_ON(reservation_object_wait_timeout_rcu(abo->tbo.resv, true, false,
+	WARN_ON(dma_resv_wait_timeout_rcu(abo->tbo.resv, true, false,
 								    MAX_SCHEDULE_TIMEOUT) < 0);
 
 	amdgpu_bo_unreserve(abo);

@@ -6,7 +6,7 @@
  */
 
 #include <linux/dma-buf.h>
-#include <linux/reservation.h>
+#include <linux/dma-resv.h>
 #include <linux/kobject.h>
 #include <linux/printk.h>
 #include <linux/slab.h>
