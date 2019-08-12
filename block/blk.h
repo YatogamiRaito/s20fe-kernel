@@ -389,7 +389,7 @@ static inline void hd_free_part(struct hd_struct *part)
 
 int __bio_add_pc_page(struct request_queue *q, struct bio *bio,
 		struct page *page, unsigned int len, unsigned int offset,
-		bool put_same_page);
+		bool *same_page);
 
 static inline void bio_clear_hipri(struct bio *bio)
 {
