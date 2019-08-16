@@ -4534,7 +4534,7 @@ void __noreturn do_task_dead(void)
 
 static inline void sched_submit_work(struct task_struct *tsk)
 {
-	if (task_is_running(tsk) || tsk_is_pi_blocked(tsk))
+	if (task_is_running(tsk))
 		return;
 
 	/*
@@ -4549,6 +4549,9 @@ static inline void sched_submit_work(struct task_struct *tsk)
 		wq_worker_sleeping(tsk);
 		preempt_enable_no_resched();
 	}
+
+	if (tsk_is_pi_blocked(tsk))
+		return;
 
 	/*
 	 * If we are going to sleep and we have plugged IO queued,
