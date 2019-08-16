@@ -485,10 +485,6 @@ void blk_account_tw_io(struct request_queue *q, int opf, int bytes);
 #endif
 
 struct request_queue {
-	/*
-	 * Together with queue_head for cacheline sharing
-	 */
-	struct list_head	queue_head;
 	struct request		*last_merge;
 	struct elevator_queue	*elevator;
 
