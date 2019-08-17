@@ -568,9 +568,7 @@ static int vsc85xx_config_init(struct phy_device *phydev)
 	if (rc)
 		return rc;
 
-	rc = genphy_config_init(phydev);
-
-	return rc;
+	return 0;
 }
 
 static int vsc85xx_ack_interrupt(struct phy_device *phydev)
