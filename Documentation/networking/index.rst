@@ -15,6 +15,7 @@ Contents:
    e100
    e1000
    devlink-info-versions
+   devlink-trap
    kapi
    z8530book
    msg_zerocopy
