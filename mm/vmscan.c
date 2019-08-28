@@ -3981,17 +3981,16 @@ done:
 	return -EAGAIN;
 }
 
+static const struct mm_walk_ops mm_walk_ops = {
+	.test_walk = should_skip_vma,
+	.p4d_entry = walk_pud_range,
+};
+
 static void walk_mm(struct lruvec *lruvec, struct mm_struct *mm, struct lru_gen_mm_walk *walk)
 {
 	int err;
 	struct mem_cgroup *memcg = lruvec_memcg(lruvec);
 	struct pglist_data *pgdat = lruvec_pgdat(lruvec);
-	struct mm_walk args = {
-		.mm = mm,
-		.private = walk,
-		.test_walk = should_skip_vma,
-		.p4d_entry = walk_pud_range,
-	};
 
 	walk->next_addr = FIRST_USER_ADDRESS;
 
@@ -4013,7 +4012,7 @@ static void walk_mm(struct lruvec *lruvec, struct mm_struct *mm, struct lru_gen_
 			unsigned long start = walk->next_addr;
 			unsigned long end = ULONG_MAX;
 
-			err = walk_page_range(start, end, &args);
+			err = walk_page_range(mm, start, end, &mm_walk_ops, walk);
 
 			mmap_read_unlock(mm);
 		}
