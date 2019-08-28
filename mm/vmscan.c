@@ -59,6 +59,7 @@
 #include <asm/div64.h>
 
 #include <linux/swapops.h>
+#include <linux/pagewalk.h>
 #include <linux/balloon_compaction.h>
 
 #include "internal.h"
