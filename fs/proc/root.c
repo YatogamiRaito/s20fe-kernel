@@ -158,8 +158,7 @@ static int proc_get_tree(struct fs_context *fc)
 	struct proc_fs_context *ctx = fc->fs_private;
 	int ret;
 
-	fc->s_fs_info = ctx->pid_ns;
-	ret = vfs_get_super(fc, vfs_get_keyed_super, proc_fill_super);
+	ret = get_tree_keyed(fc, proc_fill_super, ctx->pid_ns);
 	if (ret)
 		return ret;
 
