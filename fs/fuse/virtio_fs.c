@@ -92,13 +92,9 @@ enum {
 	OPT_DAX,
 };
 
-static const struct fs_parameter_spec virtio_param_specs[] = {
+static const struct fs_parameter_spec virtio_fs_parameters[] = {
 	fsparam_flag("dax", OPT_DAX),
 	{}
-};
-
-static const struct fs_parameter_description virtio_fs_parameters = {
-       .specs          = virtio_param_specs,
 };
 
 static int virtio_fs_parse_param(struct fs_context *fsc,
@@ -108,7 +104,7 @@ static int virtio_fs_parse_param(struct fs_context *fsc,
 	struct fuse_fs_context *ctx = fsc->fs_private;
 	int opt;
 
-	opt = fs_parse(fsc, &virtio_fs_parameters, param, &result);
+	opt = fs_parse(fsc, virtio_fs_parameters, param, &result);
 	if (opt < 0)
 		return opt;
 
