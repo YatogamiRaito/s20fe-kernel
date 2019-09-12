@@ -147,8 +147,14 @@ out:
 	return err;
 }
 
-static int nsim_devlink_reload(struct devlink *devlink,
-			       struct netlink_ext_ack *extack)
+static int nsim_devlink_reload_down(struct devlink *devlink,
+				    struct netlink_ext_ack *extack)
+{
+	return 0;
+}
+
+static int nsim_devlink_reload_up(struct devlink *devlink,
+				  struct netlink_ext_ack *extack)
 {
 	enum nsim_resource_id res_ids[] = {
 		NSIM_RESOURCE_IPV4_FIB, NSIM_RESOURCE_IPV4_FIB_RULES,
@@ -189,7 +195,8 @@ static void nsim_devlink_net_reset(struct net *net)
 }
 
 static const struct devlink_ops nsim_devlink_ops = {
-	.reload = nsim_devlink_reload,
+	.reload_down = nsim_devlink_reload_down,
+	.reload_up = nsim_devlink_reload_up,
 };
 
 /* once devlink / namespace issues are sorted out
