@@ -39,13 +39,15 @@ static void memfd_tag_pins(struct xa_state *xas)
 	xas_lock_irq(xas);
 	xas_for_each(xas, page, ULONG_MAX) {
 		cache_count = 1;
-		if (!xa_is_value(page) && !PageTail(page)) {
-			if (PageTransHuge(page) && !PageHuge(page))
-				cache_count = HPAGE_PMD_NR;
-			if (cache_count !=
-			    page_count(page) - total_mapcount(page))
-				xas_set_mark(xas, MEMFD_TAG_PINNED);
-		}
+		if (!xa_is_value(page) &&
+		    PageTransHuge(page) && !PageHuge(page))
+			cache_count = HPAGE_PMD_NR;
+
+		if (!xa_is_value(page) &&
+		    page_count(page) - total_mapcount(page) != cache_count)
+			xas_set_mark(xas, MEMFD_TAG_PINNED);
+		if (cache_count != 1)
+			xas_set(xas, page->index + cache_count);
 
 		latency += cache_count;
 		if (latency < XA_CHECK_SCHED)
