@@ -3601,6 +3601,13 @@ static inline void record_memsize_reserved(const char *name, phys_addr_t base,
 #endif
 extern bool ion_account_print_usage(void);
 
+extern int memcmp_pages(struct page *page1, struct page *page2);
+
+static inline int pages_identical(struct page *page1, struct page *page2)
+{
+	return !memcmp_pages(page1, page2);
+}
+
 #endif /* __KERNEL__ */
 static inline bool is_write_sealed(int seals)
 {
