@@ -94,7 +94,7 @@ static inline struct page *pte_alloc_one(struct mm_struct *mm,
 
 	pte = alloc_page(GFP_KERNEL | __GFP_RETRY_MAYFAIL | __GFP_ZERO);
 	if (likely(pte != NULL))
-		pgtable_page_ctor(pte);
+		pgtable_pte_page_ctor(pte);
 	return pte;
 }
 
@@ -105,13 +105,13 @@ static inline void pte_free_kernel(struct mm_struct *mm, pte_t *pte)
 
 static inline void pte_free(struct mm_struct *mm, pgtable_t pte)
 {
-	pgtable_page_dtor(pte);
+	pgtable_pte_page_dtor(pte);
 	__free_page(pte);
 }
 
 #define __pte_free_tlb(tlb, pte, buf)   \
 do {                                    \
-	pgtable_page_dtor(pte);         \
+	pgtable_pte_page_dtor(pte);         \
 	tlb_remove_page((tlb), pte);    \
 } while (0)
 

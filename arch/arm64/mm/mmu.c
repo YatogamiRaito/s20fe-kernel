@@ -424,7 +424,7 @@ static void __create_pgd_mapping(pgd_t *pgdir, phys_addr_t phys,
 static phys_addr_t pgd_pgtable_alloc(void)
 {
 	void *ptr = (void *)__get_free_page(PGALLOC_GFP);
-	if (!ptr || !pgtable_page_ctor(virt_to_page(ptr)))
+	if (!ptr || !pgtable_pte_page_ctor(virt_to_page(ptr)))
 		BUG();
 
 	/* Ensure the zeroed page is visible to the page table walker */
@@ -799,11 +799,11 @@ static void  free_pagetable(struct page *page, int order, bool direct)
 	} else {
 		/*
 		 * Only direct pagetable allocation (those allocated via
-		 * hotplug) call the pgtable_page_ctor; vmemmap pgtable
+		 * hotplug) call the pgtable_pte_page_ctor; vmemmap pgtable
 		 * allocations don't.
 		 */
 		if (direct)
-			pgtable_page_dtor(page);
+			pgtable_pte_page_dtor(page);
 
 		free_pages((unsigned long)page_address(page), order);
 	}

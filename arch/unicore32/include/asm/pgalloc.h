@@ -57,7 +57,7 @@ pte_alloc_one(struct mm_struct *mm, unsigned long addr)
 		void *page = page_address(pte);
 		clean_dcache_area(page, PTRS_PER_PTE * sizeof(pte_t));
 	}
-	if (!pgtable_page_ctor(pte)) {
+	if (!pgtable_pte_page_ctor(pte)) {
 		__free_page(pte);
 	}
 
@@ -75,7 +75,7 @@ static inline void pte_free_kernel(struct mm_struct *mm, pte_t *pte)
 
 static inline void pte_free(struct mm_struct *mm, pgtable_t pte)
 {
-	pgtable_page_dtor(pte);
+	pgtable_pte_page_dtor(pte);
 	__free_page(pte);
 }
 
