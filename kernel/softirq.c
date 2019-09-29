@@ -527,6 +527,7 @@ static void tasklet_action_common(struct softirq_action *a,
 
 	while (list) {
 		struct tasklet_struct *t = list;
+		void *fn;
 
 		list = list->next;
 
@@ -535,11 +536,17 @@ static void tasklet_action_common(struct softirq_action *a,
 				if (!test_and_clear_bit(TASKLET_STATE_SCHED,
 							&t->state))
 					BUG();
-				sec_debug_irq_sched_log(-1, t->func, "tasklet_action", SOFTIRQ_ENTRY);
-				trace_tasklet_entry(t->func);
-				t->func(t->data);
-				trace_tasklet_exit(t->func);
-				sec_debug_irq_sched_log(-1, t->func, "tasklet_action", SOFTIRQ_EXIT);
+				fn = t->use_callback ? (void *)t->callback :
+							(void *)t->func;
+
+				sec_debug_irq_sched_log(-1, fn, "tasklet_action", SOFTIRQ_ENTRY);
+				trace_tasklet_entry(fn);
+				if (t->use_callback)
+					t->callback(t);
+				else
+					t->func(t->data);
+				trace_tasklet_exit(fn);
+				sec_debug_irq_sched_log(-1, fn, "tasklet_action", SOFTIRQ_EXIT);
 
 				tasklet_unlock(t);
 				continue;
@@ -566,6 +573,18 @@ static __latent_entropy void tasklet_hi_action(struct softirq_action *a)
 	tasklet_action_common(a, this_cpu_ptr(&tasklet_hi_vec), HI_SOFTIRQ);
 }
 
+void tasklet_setup(struct tasklet_struct *t,
+		   void (*callback)(struct tasklet_struct *))
+{
+	t->next = NULL;
+	t->state = 0;
+	atomic_set(&t->count, 0);
+	t->callback = callback;
+	t->use_callback = true;
+	t->data = 0;
+}
+EXPORT_SYMBOL(tasklet_setup);
+
 void tasklet_init(struct tasklet_struct *t,
 		  void (*func)(unsigned long), unsigned long data)
 {
@@ -573,6 +592,7 @@ void tasklet_init(struct tasklet_struct *t,
 	t->state = 0;
 	atomic_set(&t->count, 0);
 	t->func = func;
+	t->use_callback = false;
 	t->data = data;
 }
 EXPORT_SYMBOL(tasklet_init);
