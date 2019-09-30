@@ -102,11 +102,8 @@ static bool blk_mq_check_inflight(struct blk_mq_hw_ctx *hctx,
 {
 	struct mq_inflight *mi = priv;
 
-	/*
-	 * index[0] counts the specific partition that was asked for.
-	 */
 	if (rq->part == mi->part)
-		mi->inflight[0]++;
+		mi->inflight[rq_data_dir(rq)]++;
 
 	return true;
 }
@@ -117,13 +114,23 @@ static bool blk_mq_check_disk_inflight(struct blk_mq_hw_ctx *hctx,
 {
 	struct mq_inflight *mi = priv;
 
-	/* This function is called only when mi->part is a whole disk. Then
-	 * we can add in_flight count only to index[0] without checking whether
+	/*
+	 * This function is called only when mi->part is a whole disk. Then
+	 * every request of the queue is counted without checking whether
 	 * the rq is for this mi->part or not.
 	 */
-	mi->inflight[0]++;
+	mi->inflight[rq_data_dir(rq)]++;
 
 	return true;
+}
+
+static void blk_mq_count_in_flight(struct request_queue *q,
+				   struct mq_inflight *mi)
+{
+	if (mi->part->partno)
+		blk_mq_queue_tag_busy_iter(q, blk_mq_check_inflight, mi);
+	else
+		blk_mq_queue_tag_busy_iter(q, blk_mq_check_disk_inflight, mi);
 }
 
 unsigned int blk_mq_in_flight(struct request_queue *q, struct hd_struct *part)
@@ -132,36 +139,9 @@ unsigned int blk_mq_in_flight(struct request_queue *q, struct hd_struct *part)
 	struct mq_inflight mi = { .part = part, .inflight = inflight, };
 
 	inflight[0] = inflight[1] = 0;
-	if (mi.part->partno)
-		blk_mq_queue_tag_busy_iter(q, blk_mq_check_inflight, &mi);
-	else
-		blk_mq_queue_tag_busy_iter(q, blk_mq_check_disk_inflight, &mi);
+	blk_mq_count_in_flight(q, &mi);
 
-	return inflight[0];
-}
-
-static bool blk_mq_check_inflight_rw(struct blk_mq_hw_ctx *hctx,
-				     struct request *rq, void *priv,
-				     bool reserved)
-{
-	struct mq_inflight *mi = priv;
-
-	if (rq->part == mi->part)
-		mi->inflight[rq_data_dir(rq)]++;
-
-	return true;
-}
-
-static bool blk_mq_check_disk_inflight_rw(struct blk_mq_hw_ctx *hctx,
-				          struct request *rq, void *priv,
-					  bool reserved)
-{
-	struct mq_inflight *mi = priv;
-
-	/* This function should be called only when mi->part is a whole disk */
-	mi->inflight[rq_data_dir(rq)]++;
-
-	return true;
+	return inflight[0] + inflight[1];
 }
 
 void blk_mq_in_flight_rw(struct request_queue *q, struct hd_struct *part,
@@ -170,10 +150,7 @@ void blk_mq_in_flight_rw(struct request_queue *q, struct hd_struct *part,
 	struct mq_inflight mi = { .part = part, .inflight = inflight, };
 
 	inflight[0] = inflight[1] = 0;
-	if (mi.part->partno)
-		blk_mq_queue_tag_busy_iter(q, blk_mq_check_inflight_rw, &mi);
-	else
-		blk_mq_queue_tag_busy_iter(q, blk_mq_check_disk_inflight_rw, &mi);
+	blk_mq_count_in_flight(q, &mi);
 }
 
 void blk_freeze_queue_start(struct request_queue *q)
