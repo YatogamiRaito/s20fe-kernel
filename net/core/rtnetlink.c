@@ -3142,11 +3142,10 @@ replay:
 	} else if (ifm->ifi_index < 0) {
 		NL_SET_ERR_MSG(extack, "ifindex can't be negative");
 		return -EINVAL;
+	} else if (tb[IFLA_IFNAME]) {
+		dev = __dev_get_by_name(net, ifname);
 	} else {
-		if (ifname[0])
-			dev = __dev_get_by_name(net, ifname);
-		else
-			dev = NULL;
+		dev = NULL;
 	}
 
 	master_dev = NULL;
