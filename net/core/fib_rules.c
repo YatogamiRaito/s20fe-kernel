@@ -354,6 +354,7 @@ int fib_rules_dump(struct net *net, struct notifier_block *nb, int family)
 {
 	struct fib_rules_ops *ops;
 	struct fib_rule *rule;
+	int err = 0;
 
 	ops = lookup_rules_ops(net, family);
 	if (!ops)
@@ -362,12 +363,15 @@ int fib_rules_dump(struct net *net, struct notifier_block *nb, int family)
 		if (!fib_rule_get_safe(rule))
 			continue;
 
-		call_fib_rule_notifier(nb, FIB_EVENT_RULE_ADD, rule, family);
+		err = call_fib_rule_notifier(nb, FIB_EVENT_RULE_ADD,
+					     rule, family);
 		fib_rule_put(rule);
+		if (err)
+			break;
 	}
 	rules_ops_put(ops);
 
-	return 0;
+	return err;
 }
 EXPORT_SYMBOL_GPL(fib_rules_dump);
 
