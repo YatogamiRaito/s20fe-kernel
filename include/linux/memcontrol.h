@@ -1538,6 +1538,9 @@ static inline void mem_cgroup_track_foreign_dirty(struct page *page,
 {
 	struct mem_cgroup *memcg;
 
+	if (mem_cgroup_disabled())
+		return;
+
 	memcg = page_memcg(page);
 	if (unlikely(memcg && &memcg->css != wb->memcg_css))
 		mem_cgroup_track_foreign_dirty_slowpath(page, wb);
