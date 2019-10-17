@@ -2748,8 +2748,10 @@ static void mnt_warn_timestamp_expiry(struct path *mountpoint, struct vfsmount *
 
 		time64_to_tm(sb->s_time_max, 0, &tm);
 
-		pr_warn("Mounted %s file system at %s supports timestamps until %04ld (0x%llx)\n",
-			sb->s_type->name, mntpath,
+		pr_warn("%s filesystem being %s at %s supports timestamps until %04ld (0x%llx)\n",
+			sb->s_type->name,
+			is_mounted(mnt) ? "remounted" : "mounted",
+			mntpath,
 			tm.tm_year+1900, (unsigned long long)sb->s_time_max);
 
 		free_page((unsigned long)buf);
@@ -2991,6 +2993,8 @@ static int do_new_mount_fc(struct fs_context *fc, struct path *mountpoint,
 	if (IS_ERR(mnt))
 		return PTR_ERR(mnt);
 
+	mnt_warn_timestamp_expiry(mountpoint, mnt);
+
 	mp = lock_mount(mountpoint);
 	if (IS_ERR(mp)) {
 		mntput(mnt);
@@ -2998,13 +3002,8 @@ static int do_new_mount_fc(struct fs_context *fc, struct path *mountpoint,
 	}
 	error = do_add_mount(real_mount(mnt), mp, mountpoint, mnt_flags);
 	unlock_mount(mp);
-	if (error < 0) {
+	if (error < 0)
 		mntput(mnt);
-		return error;
-	}
-
-	mnt_warn_timestamp_expiry(mountpoint, mnt);
-
 	return error;
 }
 
