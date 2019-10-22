@@ -17,6 +17,7 @@
 #include <linux/seqlock.h>
 #include <linux/bitops.h>
 
+#include "timekeeping.h"
 #include <linux/sec_debug.h>
 
 /**
