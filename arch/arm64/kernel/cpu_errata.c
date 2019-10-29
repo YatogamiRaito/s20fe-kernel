@@ -749,7 +749,6 @@ static const struct midr_range arm64_workaround_858921_cpus[] = {
 	MIDR_ALL_VERSIONS(MIDR_KRYO2XX_GOLD),
 	{},
 };
-
 #endif
 
 #ifdef CONFIG_ARM64_ERRATUM_845719
