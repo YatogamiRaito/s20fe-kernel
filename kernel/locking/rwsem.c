@@ -1478,6 +1478,16 @@ void rwsem_raw_up_read(struct rw_semaphore *sem)
 	__up_read(sem);
 }
 
+void rwsem_raw_down_write(struct rw_semaphore *sem)
+{
+	__down_write(sem);
+}
+
+void rwsem_raw_up_write(struct rw_semaphore *sem)
+{
+	__up_write(sem);
+}
+
 /*
  * lock for reading
  */
