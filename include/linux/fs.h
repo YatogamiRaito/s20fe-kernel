@@ -1616,7 +1616,7 @@ int __sb_start_write(struct super_block *sb, int level, bool wait);
  */
 static inline int __sb_write_started(const struct super_block *sb, int level)
 {
-	return lockdep_is_held_type(&sb->s_writers.rw_sem[level - 1].rw_sem, 1);
+	return lockdep_is_held_type(sb->s_writers.rw_sem + level - 1, 1);
 }
 
 static inline bool sb_write_started(const struct super_block *sb)

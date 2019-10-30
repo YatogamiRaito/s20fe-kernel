@@ -1465,30 +1465,6 @@ static inline void __downgrade_write(struct rw_semaphore *sem)
 
 
 /*
- * Raw entry points for the percpu-rwsem slow path, which keeps its own
- * lockdep annotations.
- */
-void rwsem_raw_down_read(struct rw_semaphore *sem)
-{
-	__down_read(sem);
-}
-
-void rwsem_raw_up_read(struct rw_semaphore *sem)
-{
-	__up_read(sem);
-}
-
-void rwsem_raw_down_write(struct rw_semaphore *sem)
-{
-	__down_write(sem);
-}
-
-void rwsem_raw_up_write(struct rw_semaphore *sem)
-{
-	__up_write(sem);
-}
-
-/*
  * lock for reading
  */
 void __sched down_read(struct rw_semaphore *sem)
