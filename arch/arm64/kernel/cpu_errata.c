@@ -758,6 +758,8 @@ static const struct midr_range arm64_workaround_845719_cpus[] = {
 	MIDR_RANGE(MIDR_CORTEX_A53, 0, 0, 0, 4),
 	/* Kryo2xx Silver rAp4 */
 	MIDR_RANGE(MIDR_KRYO2XX_SILVER, 0xA, 0x4, 0xA, 0x4),
+	/* Brahma-B53 r0p[0] */
+	MIDR_REV(MIDR_BRAHMA_B53, 0, 0),
 	{},
 };
 
