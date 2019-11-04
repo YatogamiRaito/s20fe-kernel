@@ -4035,6 +4035,7 @@ static int macb_probe(struct platform_device *pdev)
 	struct macb_platform_data *pdata;
 	bool native_io;
 	struct phy_device *phydev;
+	phy_interface_t interface;
 	struct net_device *dev;
 	struct resource *regs;
 	void __iomem *mem;
@@ -4162,15 +4163,15 @@ static int macb_probe(struct platform_device *pdev)
 		}
 	}
 
-	err = of_get_phy_mode(np);
-	if (err < 0) {
+	err = of_get_phy_mode(np, &interface);
+	if (err) {
 		pdata = dev_get_platdata(&pdev->dev);
 		if (pdata && pdata->is_rmii)
 			bp->phy_interface = PHY_INTERFACE_MODE_RMII;
 		else
 			bp->phy_interface = PHY_INTERFACE_MODE_MII;
 	} else {
-		bp->phy_interface = err;
+		bp->phy_interface = interface;
 	}
 
 	/* IP specific init */

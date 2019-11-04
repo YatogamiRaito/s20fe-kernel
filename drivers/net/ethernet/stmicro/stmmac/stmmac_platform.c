@@ -402,7 +402,9 @@ stmmac_probe_config_dt(struct platform_device *pdev, const char **mac)
 		*mac = NULL;
 	}
 
-	plat->interface = of_get_phy_mode(np);
+	rc = of_get_phy_mode(np, &plat->interface);
+	if (rc && rc != -ENODEV)
+		return ERR_PTR(rc);
 
 	/* Get max speed of operation from device tree */
 	of_property_read_u32(np, "max-speed", &plat->max_speed);

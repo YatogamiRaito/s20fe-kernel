@@ -271,11 +271,12 @@ static int mtk_phy_connect_node(struct mtk_eth *eth, struct mtk_mac *mac,
 				struct device_node *phy_node)
 {
 	struct phy_device *phydev;
-	int phy_mode;
+	phy_interface_t phy_mode;
+	int err;
 
-	phy_mode = of_get_phy_mode(phy_node);
-	if (phy_mode < 0) {
-		dev_err(eth->dev, "incorrect phy-mode %d\n", phy_mode);
+	err = of_get_phy_mode(phy_node, &phy_mode);
+	if (err) {
+		dev_err(eth->dev, "incorrect phy-mode %d\n", err);
 		return -EINVAL;
 	}
 
@@ -297,6 +298,7 @@ static int mtk_phy_connect_node(struct mtk_eth *eth, struct mtk_mac *mac,
 static int mtk_phy_connect(struct net_device *dev)
 {
 	struct mtk_mac *mac = netdev_priv(dev);
+	phy_interface_t phy_mode;
 	struct mtk_eth *eth;
 	struct device_node *np;
 	u32 val;
@@ -310,7 +312,10 @@ static int mtk_phy_connect(struct net_device *dev)
 		return -ENODEV;
 
 	mac->ge_mode = 0;
-	switch (of_get_phy_mode(np)) {
+	if (of_get_phy_mode(np, &phy_mode))
+		goto err_phy;
+
+	switch (phy_mode) {
 	case PHY_INTERFACE_MODE_TRGMII:
 		mac->trgmii = true;
 	case PHY_INTERFACE_MODE_RGMII_TXID:

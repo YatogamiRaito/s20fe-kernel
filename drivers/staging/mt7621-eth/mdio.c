@@ -65,7 +65,8 @@ int mtk_connect_phy_node(struct mtk_eth *eth, struct mtk_mac *mac,
 {
 	const __be32 *_port = NULL;
 	struct phy_device *phydev;
-	int phy_mode, port;
+	phy_interface_t phy_mode;
+	int port, err;
 
 	_port = of_get_property(phy_node, "reg", NULL);
 
@@ -74,9 +75,9 @@ int mtk_connect_phy_node(struct mtk_eth *eth, struct mtk_mac *mac,
 		return -EINVAL;
 	}
 	port = be32_to_cpu(*_port);
-	phy_mode = of_get_phy_mode(phy_node);
-	if (phy_mode < 0) {
-		dev_err(eth->dev, "incorrect phy-mode %d\n", phy_mode);
+	err = of_get_phy_mode(phy_node, &phy_mode);
+	if (err) {
+		dev_err(eth->dev, "incorrect phy-mode %d\n", err);
 		eth->phy->phy_node[port] = NULL;
 		return -EINVAL;
 	}
