@@ -56,6 +56,7 @@ static void __dump_page(struct page *page)
 	 */
 	bool page_cma = is_migrate_cma_page(page);
 	int mapcount;
+	char *type = "";
 
 	if (page < head || (page >= head + MAX_ORDER_NR_PAGES)) {
 		/* Corrupt page, cannot call compound helpers */
@@ -87,21 +88,21 @@ static void __dump_page(struct page *page)
 		pr_warn("memcg:%lx\n", head->memcg_data);
 #endif
 	if (PageAnon(page))
-		pr_warn("anon ");
+		type = "anon ";
 	else if (PageKsm(page))
-		pr_warn("ksm ");
+		type = "ksm ";
 	else if (mapping) {
-		pr_warn("%ps ", mapping->a_ops);
 		if (mapping->host && mapping->host->i_dentry.first) {
 			struct dentry *dentry;
 			dentry = container_of(mapping->host->i_dentry.first, struct dentry, d_u.d_alias);
-			pr_warn("name:\"%pd\" ", dentry);
-		}
+			pr_warn("%ps name:\"%pd\"\n", mapping->a_ops, dentry);
+		} else
+			pr_warn("%ps\n", mapping->a_ops);
 	}
 	BUILD_BUG_ON(ARRAY_SIZE(pageflag_names) != __NR_PAGEFLAGS + 1);
 
-	pr_warn("flags: %#lx(%pGp)%s\n", page->flags, &page->flags,
-		 page_cma ? " CMA" : "");
+	pr_warn("%sflags: %#lx(%pGp)%s\n", type, page->flags, &page->flags,
+		page_cma ? " CMA" : "");
 	print_hex_dump(KERN_WARNING, "raw: ", DUMP_PREFIX_NONE, 32,
 			sizeof(unsigned long), page,
 			sizeof(struct page), false);
