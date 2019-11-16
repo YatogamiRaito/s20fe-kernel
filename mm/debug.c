@@ -102,10 +102,10 @@ static void __dump_page(struct page *page)
 	if (head->memcg_data)
 		pr_warn("memcg:%lx\n", head->memcg_data);
 #endif
-	if (PageAnon(page))
-		type = "anon ";
-	else if (PageKsm(page))
+	if (PageKsm(page))
 		type = "ksm ";
+	else if (PageAnon(page))
+		type = "anon ";
 	else if (mapping) {
 		struct inode *host;
 		const struct address_space_operations *a_ops;
