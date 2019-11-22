@@ -311,7 +311,12 @@ struct vm_area_struct {
 	 * Unstable RCU readers are allowed to read this.
 	 */
 	struct mm_struct *vm_mm;
-	pgprot_t vm_page_prot;		/* Access permissions of this VMA. */
+
+	/*
+	 * Access permissions of this VMA.
+	 * See vmf_insert_mixed_prot() for discussion.
+	 */
+	pgprot_t vm_page_prot;
 
 	/*
 	 * Flags, see mm.h.
