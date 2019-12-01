@@ -426,8 +426,8 @@ struct page __init *__populate_section_memmap(unsigned long pfn,
 	if (map)
 		return map;
 
-	map = memblock_virt_alloc_try_nid_raw(size,
-					      PAGE_SIZE, __pa(MAX_DMA_ADDRESS),
+	map = memblock_virt_alloc_try_nid_raw(size, size,
+					      __pa(MAX_DMA_ADDRESS),
 					      BOOTMEM_ALLOC_ACCESSIBLE, nid);
 	return map;
 }
@@ -445,8 +445,13 @@ static inline void __meminit sparse_buffer_free(unsigned long size)
 static void __init sparse_buffer_init(unsigned long size, int nid)
 {
 	WARN_ON(sparsemap_buf);	/* forgot to call sparse_buffer_fini()? */
+	/*
+	 * Pre-allocated buffer is mainly used by __populate_section_memmap
+	 * and we want it to be properly aligned to the section size - this is
+	 * especially the case for VMEMMAP which maps memmap to PMDs
+	 */
 	sparsemap_buf =
-		memblock_virt_alloc_try_nid_raw(size, PAGE_SIZE,
+		memblock_virt_alloc_try_nid_raw(size, section_map_size(),
 						__pa(MAX_DMA_ADDRESS),
 						BOOTMEM_ALLOC_ACCESSIBLE, nid);
 	sparsemap_buf_end = sparsemap_buf + size;
