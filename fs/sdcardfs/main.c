@@ -58,7 +58,6 @@ static const struct fs_parameter_spec sdcardfs_param_specs[] = {
 };
 
 static const struct fs_parameter_description sdcardfs_parameters = {
-	.name	= "sdcardfs",
 	.specs	= sdcardfs_param_specs,
 };
 

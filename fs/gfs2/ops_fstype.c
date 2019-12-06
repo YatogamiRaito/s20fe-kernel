@@ -1351,8 +1351,7 @@ static const struct fs_parameter_spec gfs2_param_specs[] = {
 	{}
 };
 
-const struct fs_parameter_description gfs2_fs_parameters = {
-	.name = "gfs2",
+static const struct fs_parameter_description gfs2_fs_parameters = {
 	.specs = gfs2_param_specs,
 };
 
