@@ -74,7 +74,7 @@ union pipe_index {
  **/
 struct pipe_inode_info {
 	struct mutex mutex;
-	wait_queue_head_t wait;
+	wait_queue_head_t rd_wait, wr_wait;
 
 	/* This has to match the 'union pipe_index' above */
 	union {
