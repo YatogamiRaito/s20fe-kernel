@@ -1661,7 +1661,7 @@ static ssize_t i40e_dbg_netdev_ops_write(struct file *filp,
 			dev_info(&pf->pdev->dev, "tx_timeout: VSI %d not UP\n",
 				 vsi_seid);
 		} else if (rtnl_trylock()) {
-			vsi->netdev->netdev_ops->ndo_tx_timeout(vsi->netdev);
+			vsi->netdev->netdev_ops->ndo_tx_timeout(vsi->netdev, UINT_MAX);
 			rtnl_unlock();
 			dev_info(&pf->pdev->dev, "tx_timeout called\n");
 		} else {

@@ -560,7 +560,7 @@ static struct net_device_stats *rmnet_get_stats(struct net_device *dev)
 	return &p->stats;
 }
 
-static void rmnet_tx_timeout(struct net_device *dev)
+static void rmnet_tx_timeout(struct net_device *dev, unsigned int txqueue)
 {
 	pr_warn("[%s] %s\n", dev->name, __func__);
 }

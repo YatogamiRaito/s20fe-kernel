@@ -1123,7 +1123,7 @@ ks8695_set_multicast(struct net_device *ndev)
  *	A network transaction timed out, reset the device.
  */
 static void
-ks8695_timeout(struct net_device *ndev)
+ks8695_timeout(struct net_device *ndev, unsigned int txqueue)
 {
 	struct ks8695_priv *ksp = netdev_priv(ndev);
 

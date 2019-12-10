@@ -1301,7 +1301,7 @@ static void ax_drop_queued_tx(struct ax_device *axdev)
 #if KERNEL_VERSION(5, 6, 0) <= LINUX_VERSION_CODE
 static void ax_tx_timeout(struct net_device *netdev, unsigned int txqueue)
 #else
-static void ax_tx_timeout(struct net_device *netdev)
+static void ax_tx_timeout(struct net_device *netdev, unsigned int txqueue)
 #endif
 {
 	struct ax_device *axdev = netdev_priv(netdev);
