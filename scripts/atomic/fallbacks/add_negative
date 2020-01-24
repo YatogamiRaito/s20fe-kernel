@@ -1,6 +1,6 @@
 cat <<EOF
 /**
- * ${atomic}_add_negative${order} - Add and test if negative
+ * ${arch}${atomic}_add_negative${order} - Add and test if negative
  * @i: integer value to add
  * @v: pointer of type ${atomic}_t
  *
@@ -8,8 +8,8 @@ cat <<EOF
  * or false when the result is greater than or equal to zero.
  */
 static __always_inline bool
-${atomic}_add_negative${order}(${int} i, ${atomic}_t *v)
+${arch}${atomic}_add_negative${order}(${int} i, ${atomic}_t *v)
 {
-	return ${atomic}_add_return${order}(i, v) < 0;
+	return ${arch}${atomic}_add_return${order}(i, v) < 0;
 }
 EOF
