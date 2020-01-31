@@ -28,6 +28,7 @@ Core utilities
    printk-formats
    circular-buffers
    mm-api
+   pin_user_pages
    gfp_mask-from-fs-io
    timekeeping
    boot-time-mm
