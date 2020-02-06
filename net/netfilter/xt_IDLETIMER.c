@@ -19,6 +19,7 @@
 
 #include <linux/module.h>
 #include <linux/timer.h>
+#include <linux/alarmtimer.h>
 #include <linux/list.h>
 #include <linux/mutex.h>
 #include <linux/netfilter.h>
@@ -40,6 +41,7 @@
 
 struct idletimer_tg {
 	struct list_head entry;
+	struct alarm alarm;
 	struct timer_list timer;
 	struct work_struct work;
 
@@ -58,6 +60,7 @@ struct idletimer_tg {
 	bool active;
 	uid_t uid;
 	bool suspend_time_valid;
+	u8 timer_type;
 };
 
 static LIST_HEAD(idletimer_tg_list);
@@ -170,14 +173,29 @@ static ssize_t idletimer_tg_show(struct device *dev,
 	struct idletimer_tg *timer;
 	unsigned long expires = 0;
 	unsigned long now = jiffies;
+	s64 alarm_left = 0;
 
 	mutex_lock(&list_mutex);
 
 	timer =	__idletimer_tg_find_by_label(attr->attr.name);
-	if (timer)
-		expires = timer->timer.expires;
+	if (timer) {
+		if (timer->timer_type & XT_IDLETIMER_ALARM)
+			alarm_left = div_s64(ktime_to_ns(
+				alarm_expires_remaining(&timer->alarm)),
+				NSEC_PER_SEC);
+		else
+			expires = timer->timer.expires;
+	}
 
 	mutex_unlock(&list_mutex);
+
+	if (timer && (timer->timer_type & XT_IDLETIMER_ALARM)) {
+		if (alarm_left > 0)
+			return sprintf(buf, "%lld\n", alarm_left);
+		if (timer->send_nl_msg)
+			return sprintf(buf, "0 %lld\n", -alarm_left);
+		return sprintf(buf, "0\n");
+	}
 
 	if (time_after(expires, now))
 		return sprintf(buf, "%u\n",
@@ -213,6 +231,23 @@ static void idletimer_tg_expired(struct timer_list *t)
 	spin_unlock_bh(&timestamp_lock);
 }
 
+static enum alarmtimer_restart idletimer_tg_alarmproc(struct alarm *alarm,
+						      ktime_t now)
+{
+	struct idletimer_tg *timer = alarm->data;
+
+	pr_debug("alarm %s expired\n", timer->attr.attr.name);
+
+	/*
+	 * This runs in hard interrupt context, so timestamp_lock, which is
+	 * only taken with bottom halves disabled, cannot be used here.
+	 */
+	WRITE_ONCE(timer->work_pending, true);
+	WRITE_ONCE(timer->active, false);
+	schedule_work(&timer->work);
+	return ALARMTIMER_NORESTART;
+}
+
 static int idletimer_resume(struct notifier_block *notifier,
 		unsigned long pm_event, void *unused)
 {
@@ -220,7 +255,8 @@ static int idletimer_resume(struct notifier_block *notifier,
 	unsigned long time_diff, now = jiffies;
 	struct idletimer_tg *timer = container_of(notifier,
 			struct idletimer_tg, pm_nb);
-	if (!timer)
+	/* alarms keep running while the system is suspended */
+	if (!timer || (timer->timer_type & XT_IDLETIMER_ALARM))
 		return NOTIFY_DONE;
 	switch (pm_event) {
 	case PM_SUSPEND_PREPARE:
@@ -278,7 +314,7 @@ static int idletimer_check_sysfs_name(const char *name, unsigned int size)
 	return 0;
 }
 
-static int idletimer_tg_create(struct idletimer_tg_info *info)
+static int idletimer_tg_create(struct idletimer_tg_info_v1 *info)
 {
 	int ret;
 
@@ -311,7 +347,7 @@ static int idletimer_tg_create(struct idletimer_tg_info *info)
 
 	list_add(&info->timer->entry, &idletimer_tg_list);
 
-	timer_setup(&info->timer->timer, idletimer_tg_expired, 0);
+	info->timer->timer_type = info->timer_type;
 	info->timer->refcnt = 1;
 	info->timer->send_nl_msg = (info->send_nl_msg == 0) ? false : true;
 	info->timer->active = true;
@@ -331,8 +367,17 @@ static int idletimer_tg_create(struct idletimer_tg_info *info)
 
 	INIT_WORK(&info->timer->work, idletimer_tg_work);
 
-	mod_timer(&info->timer->timer,
-		  msecs_to_jiffies(info->timeout * 1000) + jiffies);
+	if (info->timer->timer_type & XT_IDLETIMER_ALARM) {
+		alarm_init(&info->timer->alarm, ALARM_BOOTTIME,
+			   idletimer_tg_alarmproc);
+		info->timer->alarm.data = info->timer;
+		alarm_start_relative(&info->timer->alarm,
+				     ktime_set(info->timeout, 0));
+	} else {
+		timer_setup(&info->timer->timer, idletimer_tg_expired, 0);
+		mod_timer(&info->timer->timer,
+			  msecs_to_jiffies(info->timeout * 1000) + jiffies);
+	}
 
 	return 0;
 
@@ -344,18 +389,19 @@ out:
 	return ret;
 }
 
-static void reset_timer(const struct idletimer_tg_info *info,
+static void reset_timer(struct idletimer_tg *timer, __u32 timeout,
 			struct sk_buff *skb)
 {
+	bool alarm = timer->timer_type & XT_IDLETIMER_ALARM;
 	unsigned long now = jiffies;
-	struct idletimer_tg *timer = info->timer;
 	bool timer_prev;
 
 	spin_lock_bh(&timestamp_lock);
 	timer_prev = timer->active;
 	timer->active = true;
 	/* timer_prev is used to guard overflow problem in time_before*/
-	if (!timer_prev || time_before(timer->timer.expires, now)) {
+	if (!timer_prev ||
+	    (!alarm && time_before(timer->timer.expires, now))) {
 		pr_debug("Starting Checkentry timer (Expired, Jiffies): %lu, %lu\n",
 				timer->timer.expires, now);
 
@@ -375,9 +421,33 @@ static void reset_timer(const struct idletimer_tg_info *info,
 	}
 
 	ktime_get_boottime_ts64(&timer->last_modified_timer);
-	mod_timer(&timer->timer,
-			msecs_to_jiffies(info->timeout * 1000) + now);
+	if (alarm)
+		alarm_start_relative(&timer->alarm, ktime_set(timeout, 0));
+	else
+		mod_timer(&timer->timer,
+			  msecs_to_jiffies(timeout * 1000) + now);
 	spin_unlock_bh(&timestamp_lock);
+}
+
+static void idletimer_tg_restart(struct idletimer_tg *timer, const char *label,
+				 __u32 timeout, struct sk_buff *skb)
+{
+	unsigned long now = jiffies;
+
+	pr_debug("resetting timer %s, timeout period %u\n", label, timeout);
+
+	if (!(timer->timer_type & XT_IDLETIMER_ALARM)) {
+		timer->active = true;
+
+		if (time_before(timer->timer.expires, now)) {
+			schedule_work(&timer->work);
+			pr_debug("Starting timer %s (Expired, Jiffies): %lu, %lu\n",
+				 label, timer->timer.expires, now);
+		}
+	}
+
+	/* TODO: Avoid modifying timers on each packet */
+	reset_timer(timer, timeout, skb);
 }
 
 /*
@@ -387,27 +457,22 @@ static unsigned int idletimer_tg_target(struct sk_buff *skb,
 					 const struct xt_action_param *par)
 {
 	const struct idletimer_tg_info *info = par->targinfo;
-	unsigned long now = jiffies;
 
-	pr_debug("resetting timer %s, timeout period %u\n",
-		 info->label, info->timeout);
-
-	info->timer->active = true;
-
-	if (time_before(info->timer->timer.expires, now)) {
-		schedule_work(&info->timer->work);
-		pr_debug("Starting timer %s (Expired, Jiffies): %lu, %lu\n",
-			 info->label, info->timer->timer.expires, now);
-	}
-
-	/* TODO: Avoid modifying timers on each packet */
-	reset_timer(info, skb);
+	idletimer_tg_restart(info->timer, info->label, info->timeout, skb);
 	return XT_CONTINUE;
 }
 
-static int idletimer_tg_checkentry(const struct xt_tgchk_param *par)
+static unsigned int idletimer_tg_target_v1(struct sk_buff *skb,
+					   const struct xt_action_param *par)
 {
-	struct idletimer_tg_info *info = par->targinfo;
+	const struct idletimer_tg_info_v1 *info = par->targinfo;
+
+	idletimer_tg_restart(info->timer, info->label, info->timeout, skb);
+	return XT_CONTINUE;
+}
+
+static int idletimer_tg_check(struct idletimer_tg_info_v1 *info)
+{
 	int ret;
 
 	pr_debug("checkentry targinfo %s\n", info->label);
@@ -426,13 +491,31 @@ static int idletimer_tg_checkentry(const struct xt_tgchk_param *par)
 		pr_debug("label is empty or not nul-terminated\n");
 		return -EINVAL;
 	}
+	if (info->timer_type > XT_IDLETIMER_ALARM) {
+		pr_debug("invalid value for timer type\n");
+		return -EINVAL;
+	}
 
 	mutex_lock(&list_mutex);
 
 	info->timer = __idletimer_tg_find_by_label(info->label);
 	if (info->timer) {
+		if (info->timer->timer_type != info->timer_type) {
+			pr_debug("Adding/Replacing rule with same label and different timer type is not allowed\n");
+			mutex_unlock(&list_mutex);
+			return -EINVAL;
+		}
+
 		info->timer->refcnt++;
-		reset_timer(info, NULL);
+		if (info->timer_type & XT_IDLETIMER_ALARM) {
+			/* calculate remaining expiry time */
+			ktime_t tout = alarm_expires_remaining(&info->timer->alarm);
+
+			if (ktime_to_ns(tout) >= NSEC_PER_SEC)
+				alarm_start_relative(&info->timer->alarm, tout);
+		} else {
+			reset_timer(info->timer, info->timeout, NULL);
+		}
 		pr_debug("increased refcnt of timer %s to %u\n",
 			 info->label, info->timer->refcnt);
 	} else {
@@ -449,42 +532,88 @@ static int idletimer_tg_checkentry(const struct xt_tgchk_param *par)
 	return 0;
 }
 
-static void idletimer_tg_destroy(const struct xt_tgdtor_param *par)
+static int idletimer_tg_checkentry(const struct xt_tgchk_param *par)
 {
-	const struct idletimer_tg_info *info = par->targinfo;
+	struct idletimer_tg_info *info = par->targinfo;
+	struct idletimer_tg_info_v1 v1 = { .timeout = info->timeout };
+	int ret;
 
-	pr_debug("destroy targinfo %s\n", info->label);
+	memcpy(v1.label, info->label, sizeof(v1.label));
+	ret = idletimer_tg_check(&v1);
+	if (!ret)
+		info->timer = v1.timer;
+
+	return ret;
+}
+
+static int idletimer_tg_checkentry_v1(const struct xt_tgchk_param *par)
+{
+	return idletimer_tg_check(par->targinfo);
+}
+
+static void idletimer_tg_put(struct idletimer_tg *timer, const char *label)
+{
+	pr_debug("destroy targinfo %s\n", label);
 
 	mutex_lock(&list_mutex);
 
-	if (--info->timer->refcnt == 0) {
-		pr_debug("deleting timer %s\n", info->label);
+	if (--timer->refcnt == 0) {
+		pr_debug("deleting timer %s\n", label);
 
-		list_del(&info->timer->entry);
-		del_timer_sync(&info->timer->timer);
-		sysfs_remove_file(idletimer_tg_kobj, &info->timer->attr.attr);
-		unregister_pm_notifier(&info->timer->pm_nb);
-		cancel_work_sync(&info->timer->work);
-		kfree(info->timer->attr.attr.name);
-		kfree(info->timer);
+		list_del(&timer->entry);
+		if (timer->timer_type & XT_IDLETIMER_ALARM)
+			alarm_cancel(&timer->alarm);
+		else
+			del_timer_sync(&timer->timer);
+		sysfs_remove_file(idletimer_tg_kobj, &timer->attr.attr);
+		unregister_pm_notifier(&timer->pm_nb);
+		cancel_work_sync(&timer->work);
+		kfree(timer->attr.attr.name);
+		kfree(timer);
 	} else {
 		pr_debug("decreased refcnt of timer %s to %u\n",
-		info->label, info->timer->refcnt);
+			 label, timer->refcnt);
 	}
 
 	mutex_unlock(&list_mutex);
 }
 
-static struct xt_target idletimer_tg __read_mostly = {
-	.name		= "IDLETIMER",
-	.revision	= 1,
-	.family		= NFPROTO_UNSPEC,
-	.target		= idletimer_tg_target,
-	.targetsize     = sizeof(struct idletimer_tg_info),
-	.usersize	= offsetof(struct idletimer_tg_info, timer),
-	.checkentry	= idletimer_tg_checkentry,
-	.destroy        = idletimer_tg_destroy,
-	.me		= THIS_MODULE,
+static void idletimer_tg_destroy(const struct xt_tgdtor_param *par)
+{
+	const struct idletimer_tg_info *info = par->targinfo;
+
+	idletimer_tg_put(info->timer, info->label);
+}
+
+static void idletimer_tg_destroy_v1(const struct xt_tgdtor_param *par)
+{
+	const struct idletimer_tg_info_v1 *info = par->targinfo;
+
+	idletimer_tg_put(info->timer, info->label);
+}
+
+static struct xt_target idletimer_tg[] __read_mostly = {
+	{
+		.name		= "IDLETIMER",
+		.family		= NFPROTO_UNSPEC,
+		.target		= idletimer_tg_target,
+		.targetsize	= sizeof(struct idletimer_tg_info),
+		.usersize	= offsetof(struct idletimer_tg_info, timer),
+		.checkentry	= idletimer_tg_checkentry,
+		.destroy	= idletimer_tg_destroy,
+		.me		= THIS_MODULE,
+	},
+	{
+		.name		= "IDLETIMER",
+		.revision	= 1,
+		.family		= NFPROTO_UNSPEC,
+		.target		= idletimer_tg_target_v1,
+		.targetsize	= sizeof(struct idletimer_tg_info_v1),
+		.usersize	= offsetof(struct idletimer_tg_info_v1, timer),
+		.checkentry	= idletimer_tg_checkentry_v1,
+		.destroy	= idletimer_tg_destroy_v1,
+		.me		= THIS_MODULE,
+	},
 };
 
 static struct class *idletimer_tg_class;
@@ -512,7 +641,7 @@ static int __init idletimer_tg_init(void)
 
 	idletimer_tg_kobj = &idletimer_tg_device->kobj;
 
-	err = xt_register_target(&idletimer_tg);
+	err = xt_register_targets(idletimer_tg, ARRAY_SIZE(idletimer_tg));
 	if (err < 0) {
 		pr_debug("couldn't register xt target\n");
 		goto out_dev;
@@ -529,7 +658,7 @@ out:
 
 static void __exit idletimer_tg_exit(void)
 {
-	xt_unregister_target(&idletimer_tg);
+	xt_unregister_targets(idletimer_tg, ARRAY_SIZE(idletimer_tg));
 
 	device_destroy(idletimer_tg_class, MKDEV(0, 0));
 	class_destroy(idletimer_tg_class);
