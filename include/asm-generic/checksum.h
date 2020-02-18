@@ -28,15 +28,6 @@ __wsum csum_partial_copy_nocheck(const void *src, void *dst, int len,
 		__wsum sum);
 #endif
 
-/*
- * the same as csum_partial_copy_nocheck, but copies from user space.
- *
- * here even more important to align src and dst on a 32-bit (or even
- * better 64-bit) boundary
- */
-extern __wsum csum_partial_copy_from_user(const void __user *src, void *dst,
-					int len, __wsum sum, int *csum_err);
-
 #ifndef ip_fast_csum
 /*
  * This is a version of ip_compute_csum() optimized for IP headers,
