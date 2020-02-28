@@ -35,7 +35,7 @@
 struct seg6_lwt {
 	struct dst_cache cache_input;
 	struct dst_cache cache_output;
-	struct seg6_iptunnel_encap tuninfo[0];
+	struct seg6_iptunnel_encap tuninfo[];
 };
 
 static inline struct seg6_lwt *seg6_lwt_lwtunnel(struct lwtunnel_state *lwt)
