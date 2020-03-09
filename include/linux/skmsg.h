@@ -370,10 +370,7 @@ static inline void sk_psock_restore_proto(struct sock *sk,
 	sk->sk_write_space = psock->saved_write_space;
 
 	if (psock->sk_proto) {
-		struct inet_connection_sock *icsk = inet_csk(sk);
-		bool has_ulp = !!icsk->icsk_ulp_data;
-
-		if (has_ulp)
+		if (inet_csk_has_ulp(sk))
 			tcp_update_ulp(sk, psock->sk_proto);
 		else
 			sk->sk_prot = psock->sk_proto;
