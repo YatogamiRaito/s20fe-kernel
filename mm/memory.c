@@ -4378,15 +4378,19 @@ static inline vm_fault_t wp_huge_pmd(struct vm_fault *vmf, pmd_t orig_pmd)
 	if (vma_is_anonymous(vma))
 		return do_huge_pmd_wp_page(vmf, orig_pmd);
 	if (vma->vm_ops->huge_fault) {
+		vm_fault_t ret;
+
 		if (vmf->flags & FAULT_FLAG_VMA_LOCK) {
 			vma_end_read(vma);
 			return VM_FAULT_RETRY;
 		}
-		return vma->vm_ops->huge_fault(vmf, PE_SIZE_PMD);
+		ret = vma->vm_ops->huge_fault(vmf, PE_SIZE_PMD);
+
+		if (!(ret & VM_FAULT_FALLBACK))
+			return ret;
 	}
 
-	/* COW handled on pte level: split pmd */
-	VM_BUG_ON_VMA(vmf->vma->vm_flags & VM_SHARED, vmf->vma);
+	/* COW or write-notify handled on pte level: split pmd. */
 	__split_huge_pmd(vmf->vma, vmf->pmd, vmf->address, false, NULL);
 
 	return VM_FAULT_FALLBACK;
@@ -4413,19 +4417,27 @@ static vm_fault_t create_huge_pud(struct vm_fault *vmf)
 
 static vm_fault_t wp_huge_pud(struct vm_fault *vmf, pud_t orig_pud)
 {
-#ifdef CONFIG_TRANSPARENT_HUGEPAGE
+#if defined(CONFIG_TRANSPARENT_HUGEPAGE) &&			\
+	defined(CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD)
 	struct vm_area_struct *vma = vmf->vma;
 
 	/* No support for anonymous transparent PUD pages yet */
 	if (vma_is_anonymous(vma))
-		return VM_FAULT_FALLBACK;
+		goto split;
 	if (vma->vm_ops->huge_fault) {
+		vm_fault_t ret;
+
 		if (vmf->flags & FAULT_FLAG_VMA_LOCK) {
 			vma_end_read(vma);
 			return VM_FAULT_RETRY;
 		}
-		return vma->vm_ops->huge_fault(vmf, PE_SIZE_PUD);
+		ret = vma->vm_ops->huge_fault(vmf, PE_SIZE_PUD);
+		if (!(ret & VM_FAULT_FALLBACK))
+			return ret;
 	}
+split:
+	/* COW or write-notify not handled on PUD level: split pud.*/
+	__split_huge_pud(vma, vmf->pud, vmf->address);
 #endif /* CONFIG_TRANSPARENT_HUGEPAGE */
 	return VM_FAULT_FALLBACK;
 }
