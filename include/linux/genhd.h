@@ -49,7 +49,6 @@ struct disk_stats {
 	unsigned long ios[NR_STAT_GROUPS];
 	unsigned long merges[NR_STAT_GROUPS];
 	unsigned long io_ticks;
-	unsigned long time_in_queue;
 	unsigned long flush_ios;
 	unsigned long size_cnt[3][IO_SIZE_GROUP_MAX]; /* READs, WRITEs and DISCARDs */
 	local_t in_flight[2];

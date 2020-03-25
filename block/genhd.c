@@ -128,7 +128,6 @@ static void part_stat_read_all(struct hd_struct *part, struct disk_stats *stat)
 		}
 
 		stat->io_ticks += ptr->io_ticks;
-		stat->time_in_queue += ptr->time_in_queue;
 		stat->flush_ios += ptr->flush_ios;
 		for (group = 0; group < 3; group++) {
 			int i;
@@ -1584,7 +1583,11 @@ ssize_t part_stat_show(struct device *dev,
 		(unsigned int)div_u64(stat.nsecs[STAT_WRITE], NSEC_PER_MSEC),
 		inflight,
 		jiffies_to_msecs(stat.io_ticks),
-		jiffies_to_msecs(stat.time_in_queue),
+		(unsigned int)div_u64(stat.nsecs[STAT_READ] +
+				      stat.nsecs[STAT_WRITE] +
+				      stat.nsecs[STAT_DISCARD] +
+				      stat.nsecs[STAT_FLUSH],
+						NSEC_PER_MSEC),
 		stat.ios[STAT_DISCARD],
 		stat.merges[STAT_DISCARD],
 		(unsigned long long)stat.sectors[STAT_DISCARD],
@@ -1911,7 +1914,11 @@ static int diskstats_show(struct seq_file *seqf, void *v)
 							NSEC_PER_MSEC),
 			   inflight,
 			   jiffies_to_msecs(stat.io_ticks),
-			   jiffies_to_msecs(stat.time_in_queue),
+			   (unsigned int)div_u64(stat.nsecs[STAT_READ] +
+						 stat.nsecs[STAT_WRITE] +
+						 stat.nsecs[STAT_DISCARD] +
+						 stat.nsecs[STAT_FLUSH],
+							NSEC_PER_MSEC),
 			   stat.ios[STAT_DISCARD],
 			   stat.merges[STAT_DISCARD],
 			   stat.sectors[STAT_DISCARD],
@@ -1975,7 +1982,11 @@ static int iostats_show(struct seq_file *seqf, void *v)
 				(unsigned int)part_stat_read_msecs(hd, STAT_WRITE),
 				inflight[0] + inflight[1],
 				jiffies_to_msecs(part_stat_read(hd, io_ticks)),
-				jiffies_to_msecs(part_stat_read(hd, time_in_queue)),
+				(unsigned int)div_u64(part_stat_read(hd, nsecs[STAT_READ]) +
+					part_stat_read(hd, nsecs[STAT_WRITE]) +
+					part_stat_read(hd, nsecs[STAT_DISCARD]) +
+					part_stat_read(hd, nsecs[STAT_FLUSH]),
+					NSEC_PER_MSEC),
 				/* following are added */
 				part_stat_read(hd, ios[STAT_DISCARD]),
 				part_stat_read(hd, sectors[STAT_DISCARD]),
