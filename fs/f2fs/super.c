@@ -28,6 +28,7 @@
 #include <linux/lz4.h>
 #include <linux/iversion.h>
 #include <linux/cleancache.h>
+#include <linux/part_stat.h>
 
 #include "f2fs.h"
 #include "node.h"

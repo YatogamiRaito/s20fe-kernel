@@ -15,6 +15,7 @@
 #include <linux/blkdev.h>
 #include <linux/blk-mq.h>
 #include <linux/genhd.h>
+#include <linux/part_stat.h>
 
 #include "blk-sec.h"
 

@@ -44,6 +44,7 @@
 #include <linux/compat.h>
 #include <uapi/linux/falloc.h>
 #include <uapi/linux/sched/types.h>
+#include <linux/part_stat.h>
 
 #include "zram_drv.h"
 #include "../loop.h"

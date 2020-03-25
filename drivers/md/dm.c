@@ -28,6 +28,7 @@
 #include <linux/refcount.h>
 #include <linux/blk-crypto.h>
 #include <linux/keyslot-manager.h>
+#include <linux/part_stat.h>
 
 #define DM_MSG_PREFIX "core"
 
