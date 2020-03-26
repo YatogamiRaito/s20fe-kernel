@@ -82,7 +82,7 @@
  * Use ABSOLUTE() to avoid ld.lld treating this as a relative symbol:
  * https://github.com/ClangBuiltLinux/linux/issues/561
  */
-__efistub_stext_offset = ABSOLUTE(stext - _text);
+__efistub_primary_entry_offset = ABSOLUTE(primary_entry - _text);
 
 /*
  * The EFI stub has its own symbol namespace prefixed by __efistub_, to
