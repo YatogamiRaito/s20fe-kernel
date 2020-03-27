@@ -1815,6 +1815,7 @@ struct block_device_operations {
 	int (*report_zones)(struct gendisk *, sector_t sector,
 			    struct blk_zone *zones, unsigned int *nr_zones,
 			    gfp_t gfp_mask);
+	char *(*devnode)(struct gendisk *disk, umode_t *mode);
 	struct module *owner;
 	const struct pr_ops *pr_ops;
 };
