@@ -1718,7 +1718,6 @@ out:
 
 	return page;
 }
-EXPORT_SYMBOL(find_get_entry);
 
 /**
  * find_lock_entry - Locate and lock a page cache entry.
