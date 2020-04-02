@@ -66,8 +66,12 @@ void __dump_page(struct page *page, const char *reason)
 	pr_emerg("page:%px count:%d mapcount:%d mapping:%px index:%#lx",
 		  page, page_ref_count(page), mapcount,
 		  page->mapping, page_to_pgoff(page));
-	if (PageCompound(page))
+	if (PageCompound(page)) {
 		pr_cont(" compound_mapcount: %d", compound_mapcount(page));
+		if (hpage_pincount_available(page))
+			pr_cont(" compound_pincount: %d",
+				compound_pincount(page));
+	}
 	pr_cont("\n");
 	BUILD_BUG_ON(ARRAY_SIZE(pageflag_names) != __NR_PAGEFLAGS + 1);
 
