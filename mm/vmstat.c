@@ -1193,6 +1193,8 @@ const char * const vmstat_text[] = {
 	"zero_page_alloc_prezero",
 #endif
 	"nr_kernel_misc_reclaimable",
+	"nr_foll_pin_acquired",
+	"nr_foll_pin_released",
 	"nr_unreclaimable_pages",
 
 
