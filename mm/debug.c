@@ -43,7 +43,9 @@ const struct trace_print_flags vmaflag_names[] = {
 
 void __dump_page(struct page *page, const char *reason)
 {
+	struct page *head = page;
 	bool page_poisoned = PagePoisoned(page);
+	bool compound = false;
 	/*
 	 * Accessing the pageblock without the zone lock. It could change to
 	 * "isolate" again in the meantime, but since we are just dumping the
@@ -63,21 +65,28 @@ void __dump_page(struct page *page, const char *reason)
 		goto hex_only;
 	}
 
+	head = compound_head(page);
+	compound = PageCompound(page);
+	if (page < head || (page >= head + MAX_ORDER_NR_PAGES)) {
+		/* Corrupt page, cannot call compound helpers */
+		head = page;
+		compound = false;
+	}
+
 	/*
 	 * Avoid VM_BUG_ON() in page_mapcount().
 	 * page->_mapcount space in struct page is used by sl[aou]b pages to
 	 * encode own info.
 	 */
-	mapcount = PageSlab(page) ? 0 : page_mapcount(page);
+	mapcount = PageSlab(head) ? 0 : page_mapcount(page);
 
 	pr_emerg("page:%px count:%d mapcount:%d mapping:%px index:%#lx",
-		  page, page_ref_count(page), mapcount,
+		  page, page_ref_count(head), mapcount,
 		  page->mapping, page_to_pgoff(page));
-	if (PageCompound(page)) {
-		struct page *head = compound_head(page);
-
+	if (compound) {
+		pr_cont(" head:%px order:%u", head, compound_order(head));
 		pr_cont(" compound_mapcount: %d", head_mapcount(head));
-		if (hpage_pincount_available(page))
+		if (hpage_pincount_available(head))
 			pr_cont(" compound_pincount: %d",
 				head_pincount(head));
 	}
@@ -90,6 +99,10 @@ void __dump_page(struct page *page, const char *reason)
 hex_only:
 	print_hex_dump(KERN_ALERT, "raw: ", DUMP_PREFIX_NONE, 32,
 			sizeof(unsigned long), page,
+			sizeof(struct page), false);
+	if (head != page)
+		print_hex_dump(KERN_ALERT, "head: ", DUMP_PREFIX_NONE, 32,
+			sizeof(unsigned long), head,
 			sizeof(struct page), false);
 
 	if (reason)
