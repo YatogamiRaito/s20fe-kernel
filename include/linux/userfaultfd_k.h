@@ -118,6 +118,9 @@ extern ssize_t mfill_zeropage(struct userfaultfd_ctx *ctx,
 			      unsigned long len);
 extern ssize_t mcopy_continue(struct userfaultfd_ctx *ctx,
 			      unsigned long dst_start, unsigned long len);
+extern int mwriteprotect_range(struct userfaultfd_ctx *ctx,
+			       unsigned long start, unsigned long len,
+			       bool enable_wp);
 
 /* mm helpers */
 static inline bool is_mergeable_vm_userfaultfd_ctx(struct vm_area_struct *vma,
