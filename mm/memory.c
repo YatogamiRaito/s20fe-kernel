@@ -3163,6 +3163,11 @@ static vm_fault_t do_wp_page(struct vm_fault *vmf)
 {
 	struct vm_area_struct *vma = vmf->vma;
 
+	if (userfaultfd_wp(vma)) {
+		pte_unmap_unlock(vmf->pte, vmf->ptl);
+		return handle_userfault(vmf, VM_UFFD_WP);
+	}
+
 	/*
 	 * Userfaultfd write-protect can defer flushes. Ensure the TLB
 	 * is flushed in this case before copying.
@@ -4539,8 +4544,11 @@ static inline vm_fault_t wp_huge_pmd(struct vm_fault *vmf, pmd_t orig_pmd)
 {
 	struct vm_area_struct *vma = vmf->vma;
 
-	if (vma_is_anonymous(vma))
+	if (vma_is_anonymous(vma)) {
+		if (userfaultfd_wp(vma))
+			return handle_userfault(vmf, VM_UFFD_WP);
 		return do_huge_pmd_wp_page(vmf, orig_pmd);
+	}
 	if (vma->vm_ops->huge_fault) {
 		vm_fault_t ret;
 
