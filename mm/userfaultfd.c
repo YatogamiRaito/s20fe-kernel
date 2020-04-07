@@ -29,7 +29,7 @@
 int mfill_atomic_install_pte(struct mm_struct *dst_mm, pmd_t *dst_pmd,
 			     struct vm_area_struct *dst_vma,
 			     unsigned long dst_addr, struct page *page,
-			     bool newly_allocated)
+			     bool newly_allocated, bool wp_copy)
 {
 	int ret;
 	pte_t _dst_pte, *dst_pte;
@@ -45,7 +45,7 @@ int mfill_atomic_install_pte(struct mm_struct *dst_mm, pmd_t *dst_pmd,
 		writable = false;
 	if (writable || !page_in_cache)
 		_dst_pte = pte_mkdirty(_dst_pte);
-	if (writable)
+	if (writable && !wp_copy)
 		_dst_pte = pte_mkwrite(_dst_pte);
 
 	dst_pte = pte_offset_map_lock(dst_mm, dst_pmd, dst_addr, &ptl);
@@ -221,7 +221,8 @@ static int mcopy_atomic_pte(struct mm_struct *dst_mm,
 			    struct vm_area_struct *dst_vma,
 			    unsigned long dst_addr,
 			    unsigned long src_addr,
-			    struct page **pagep)
+			    struct page **pagep,
+			    bool wp_copy)
 {
 	void *page_kaddr;
 	int ret;
@@ -265,7 +266,7 @@ static int mcopy_atomic_pte(struct mm_struct *dst_mm,
 		goto out_release;
 
 	ret = mfill_atomic_install_pte(dst_mm, dst_pmd, dst_vma, dst_addr,
-				       page, true);
+				       page, true, wp_copy);
 	if (ret)
 		goto out_release;
 out:
@@ -330,7 +331,7 @@ static int mcontinue_atomic_pte(struct mm_struct *dst_mm,
 	}
 
 	ret = mfill_atomic_install_pte(dst_mm, dst_pmd, dst_vma, dst_addr,
-				       page, false);
+				       page, false, false);
 	if (ret)
 		goto out_release;
 
@@ -596,12 +597,15 @@ static __always_inline ssize_t mfill_atomic_pte(struct mm_struct *dst_mm,
 						unsigned long dst_addr,
 						unsigned long src_addr,
 						struct page **page,
-						enum mcopy_atomic_mode mode)
+						enum mcopy_atomic_mode mode,
+						bool wp_copy)
 {
 	ssize_t err;
 
-	if (mode == MCOPY_ATOMIC_CONTINUE)
+	if (mode == MCOPY_ATOMIC_CONTINUE) {
+		VM_WARN_ON_ONCE(wp_copy);
 		return mcontinue_atomic_pte(dst_mm, dst_pmd, dst_vma, dst_addr);
+	}
 
 	/*
 	 * The normal page fault path for a shmem will invoke the
@@ -616,11 +620,13 @@ static __always_inline ssize_t mfill_atomic_pte(struct mm_struct *dst_mm,
 	if (!(dst_vma->vm_flags & VM_SHARED)) {
 		if (mode == MCOPY_ATOMIC_NORMAL)
 			err = mcopy_atomic_pte(dst_mm, dst_pmd, dst_vma,
-					       dst_addr, src_addr, page);
+					       dst_addr, src_addr, page,
+					       wp_copy);
 		else
 			err = mfill_zeropage_pte(dst_mm, dst_pmd,
 						 dst_vma, dst_addr);
 	} else {
+		VM_WARN_ON_ONCE(wp_copy);
 		err = shmem_mfill_atomic_pte(dst_mm, dst_pmd, dst_vma,
 					     dst_addr, src_addr,
 					     mode != MCOPY_ATOMIC_NORMAL,
@@ -634,7 +640,8 @@ static __always_inline ssize_t __mcopy_atomic(struct userfaultfd_ctx *ctx,
 					      unsigned long dst_start,
 					      unsigned long src_start,
 					      unsigned long len,
-					      enum mcopy_atomic_mode mcopy_mode)
+					      enum mcopy_atomic_mode mcopy_mode,
+					      __u64 mode)
 {
 	struct mm_struct *dst_mm = ctx->mm;
 	struct vm_area_struct *dst_vma;
@@ -643,6 +650,7 @@ static __always_inline ssize_t __mcopy_atomic(struct userfaultfd_ctx *ctx,
 	unsigned long src_addr, dst_addr;
 	long copied;
 	struct page *page;
+	bool wp_copy;
 
 	/*
 	 * Sanitize the command parameters:
@@ -686,6 +694,14 @@ retry:
 	 */
 	if (WARN_ON_ONCE(vma_is_anonymous(dst_vma) &&
 	    dst_vma->vm_flags & VM_SHARED))
+		goto out_unlock;
+
+	/*
+	 * validate 'mode' now that we know the dst_vma: don't allow
+	 * a wrprotect copy if the userfaultfd didn't register as WP.
+	 */
+	wp_copy = mode & UFFDIO_COPY_MODE_WP;
+	if (wp_copy && !(dst_vma->vm_flags & VM_UFFD_WP))
 		goto out_unlock;
 
 	/*
@@ -734,7 +750,7 @@ retry:
 		}
 
 		err = mfill_atomic_pte(dst_mm, dst_pmd, dst_vma, dst_addr,
-				       src_addr, &page, mcopy_mode);
+				       src_addr, &page, mcopy_mode, wp_copy);
 		cond_resched();
 
 		if (unlikely(err == -ENOENT)) {
@@ -783,21 +799,21 @@ out:
 }
 
 ssize_t mcopy_atomic(struct userfaultfd_ctx *ctx, unsigned long dst_start,
-		     unsigned long src_start, unsigned long len)
+		     unsigned long src_start, unsigned long len, __u64 mode)
 {
 	return __mcopy_atomic(ctx, dst_start, src_start, len,
-			      MCOPY_ATOMIC_NORMAL);
+			      MCOPY_ATOMIC_NORMAL, mode);
 }
 
 ssize_t mfill_zeropage(struct userfaultfd_ctx *ctx, unsigned long start,
 		       unsigned long len)
 {
-	return __mcopy_atomic(ctx, start, 0, len, MCOPY_ATOMIC_ZEROPAGE);
+	return __mcopy_atomic(ctx, start, 0, len, MCOPY_ATOMIC_ZEROPAGE, 0);
 }
 
 ssize_t mcopy_continue(struct userfaultfd_ctx *ctx, unsigned long start,
 		       unsigned long len)
 {
-	return __mcopy_atomic(ctx, start, 0, len, MCOPY_ATOMIC_CONTINUE);
+	return __mcopy_atomic(ctx, start, 0, len, MCOPY_ATOMIC_CONTINUE, 0);
 }
 
