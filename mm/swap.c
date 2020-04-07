@@ -275,7 +275,7 @@ static void __activate_page(struct page *page, struct lruvec *lruvec,
 			    void *arg)
 {
 	if (PageLRU(page) && !PageActive(page) && !PageUnevictable(page)) {
-		int file = page_is_file_cache(page);
+		int file = page_is_file_lru(page);
 
 		del_page_from_lru_list(page, lruvec);
 		SetPageActive(page);
@@ -387,7 +387,7 @@ static bool lru_gen_clear_refs(struct page *page)
 {
 	struct lru_gen_struct *lrugen;
 	int gen = page_lru_gen(page);
-	int type = page_is_file_cache(page);
+	int type = page_is_file_lru(page);
 
 	if (gen < 0)
 		return true;
@@ -445,7 +445,7 @@ void mark_page_accessed(struct page *page)
 		else
 			__lru_cache_activate_page(page);
 		ClearPageReferenced(page);
-		if (page_is_file_cache(page))
+		if (page_is_file_lru(page))
 			workingset_activation(page);
 	} else if (!PageReferenced(page)) {
 		SetPageReferenced(page);
@@ -584,7 +584,7 @@ static void lru_deactivate_file_fn(struct page *page, struct lruvec *lruvec,
 		return;
 
 	active = PageActive(page) || lru_gen_enabled();
-	file = page_is_file_cache(page);
+	file = page_is_file_lru(page);
 
 	del_page_from_lru_list(page, lruvec);
 	ClearPageActive(page);
@@ -617,7 +617,7 @@ static void lru_deactivate_fn(struct page *page, struct lruvec *lruvec,
 {
 	if (PageLRU(page) && !PageUnevictable(page) &&
 	    (PageActive(page) || lru_gen_enabled())) {
-		int file = page_is_file_cache(page);
+		int file = page_is_file_lru(page);
 
 		del_page_from_lru_list(page, lruvec);
 		ClearPageActive(page);
@@ -641,9 +641,9 @@ static void lru_lazyfree_fn(struct page *page, struct lruvec *lruvec,
 		else
 			ClearPageReferenced(page);
 		/*
-		 * lazyfree pages are clean anonymous pages. They have
-		 * SwapBacked flag cleared to distinguish normal anonymous
-		 * pages
+		 * Lazyfree pages are clean anonymous pages.  They have
+		 * PG_swapbacked flag cleared, to distinguish them from normal
+		 * anonymous pages
 		 */
 		ClearPageSwapBacked(page);
 		add_page_to_lru_list(page, lruvec);
@@ -1074,7 +1074,7 @@ static void __pagevec_lru_add_fn(struct page *page, struct lruvec *lruvec,
 	smp_mb__after_atomic();
 
 	if (page_evictable(page)) {
-		update_page_reclaim_stat(lruvec, page_is_file_cache(page),
+		update_page_reclaim_stat(lruvec, page_is_file_lru(page),
 					 PageActive(page));
 		if (was_unevictable)
 			count_vm_event(UNEVICTABLE_PGRESCUED);

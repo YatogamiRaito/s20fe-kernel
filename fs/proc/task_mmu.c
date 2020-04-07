@@ -1833,7 +1833,7 @@ int reclaim_address_space(struct address_space *mapping,
 
 		list_add(&page->lru, &page_list);
 		inc_node_page_state(page, NR_ISOLATED_ANON +
-				page_is_file_cache(page));
+				page_is_file_lru(page));
 
 		if (need_resched()) {
 			slot = radix_tree_iter_resume(slot, &iter);
@@ -1919,7 +1919,7 @@ cont:
 
 		list_add(&page->lru, &page_list);
 		inc_node_page_state(page, NR_ISOLATED_ANON +
-				page_is_file_cache(page));
+				page_is_file_lru(page));
 		isolated++;
 		rp->nr_scanned++;
 		if ((isolated >= SWAP_CLUSTER_MAX) || !rp->nr_to_reclaim)

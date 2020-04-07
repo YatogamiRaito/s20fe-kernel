@@ -222,7 +222,7 @@ void *lru_gen_eviction(struct page *page)
 	unsigned long min_seq;
 	struct lruvec *lruvec;
 	struct lru_gen_struct *lrugen;
-	int type = page_is_file_cache(page);
+	int type = page_is_file_lru(page);
 	int delta = thp_nr_pages(page);
 	int refs = page_lru_refs(page);
 	bool workingset = PageWorkingset(page);
@@ -284,7 +284,7 @@ void lru_gen_refault(struct page *page, void *shadow)
 	unsigned long token;
 	struct lruvec *lruvec;
 	struct lru_gen_struct *lrugen;
-	int type = page_is_file_cache(page);
+	int type = page_is_file_lru(page);
 	int delta = thp_nr_pages(page);
 
 	rcu_read_lock();

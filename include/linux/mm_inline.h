@@ -6,19 +6,20 @@
 #include <linux/swap.h>
 
 /**
- * page_is_file_cache - should the page be on a file LRU or anon LRU?
+ * page_is_file_lru - should the page be on a file LRU or anon LRU?
  * @page: the page to test
  *
- * Returns 1 if @page is page cache page backed by a regular filesystem,
- * or 0 if @page is anonymous, tmpfs or otherwise ram or swap backed.
- * Used by functions that manipulate the LRU lists, to sort a page
- * onto the right LRU list.
+ * Returns 1 if @page is a regular filesystem backed page cache page or a lazily
+ * freed anonymous page (e.g. via MADV_FREE).  Returns 0 if @page is a normal
+ * anonymous page, a tmpfs page or otherwise ram or swap backed page.  Used by
+ * functions that manipulate the LRU lists, to sort a page onto the right LRU
+ * list.
  *
  * We would like to get this info without a page flag, but the state
  * needs to survive until the page is last deleted from the LRU, which
  * could be as far down as __page_cache_release.
  */
-static inline int page_is_file_cache(struct page *page)
+static inline int page_is_file_lru(struct page *page)
 {
 	return !PageSwapBacked(page);
 }
@@ -80,7 +81,7 @@ static __always_inline enum lru_list page_lru(struct page *page)
 	if (PageUnevictable(page))
 		return LRU_UNEVICTABLE;
 
-	lru = page_is_file_cache(page) ? LRU_INACTIVE_FILE : LRU_INACTIVE_ANON;
+	lru = page_is_file_lru(page) ? LRU_INACTIVE_FILE : LRU_INACTIVE_ANON;
 	if (PageActive(page))
 		lru += LRU_ACTIVE;
 
@@ -169,7 +170,7 @@ static inline bool lru_gen_is_active(struct lruvec *lruvec, int gen)
 static inline void lru_gen_update_size(struct lruvec *lruvec, struct page *page,
 				       int old_gen, int new_gen)
 {
-	int type = page_is_file_cache(page);
+	int type = page_is_file_lru(page);
 	int zone = page_zonenum(page);
 	int delta = thp_nr_pages(page);
 	enum lru_list lru = type * LRU_INACTIVE_FILE;
@@ -216,7 +217,7 @@ static inline unsigned long lru_gen_folio_seq(struct lruvec *lruvec, struct page
 					      bool reclaiming)
 {
 	int gen;
-	int type = page_is_file_cache(page);
+	int type = page_is_file_lru(page);
 	struct lru_gen_struct *lrugen = &lruvec->lrugen;
 
 	/*
@@ -235,7 +236,7 @@ static inline unsigned long lru_gen_folio_seq(struct lruvec *lruvec, struct page
 		gen = MIN_NR_GENS - PageWorkingset(page);
 	else if (reclaiming)
 		gen = MAX_NR_GENS;
-	else if ((!page_is_file_cache(page) && !PageSwapCache(page)) ||
+	else if ((!page_is_file_lru(page) && !PageSwapCache(page)) ||
 		 (PageReclaim(page) &&
 		  (PageDirty(page) || PageWriteback(page))))
 		gen = MIN_NR_GENS;
@@ -250,7 +251,7 @@ static inline bool lru_gen_add_page(struct lruvec *lruvec, struct page *page, bo
 	unsigned long seq;
 	unsigned long flags;
 	int gen = page_lru_gen(page);
-	int type = page_is_file_cache(page);
+	int type = page_is_file_lru(page);
 	int zone = page_zonenum(page);
 	struct lru_gen_struct *lrugen = &lruvec->lrugen;
 
