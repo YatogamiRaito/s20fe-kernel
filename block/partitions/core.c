@@ -629,6 +629,10 @@ static int drop_partitions(struct gendisk *disk, struct block_device *bdev)
 
 	return 0;
 }
+#ifdef CONFIG_S390
+/* for historic reasons in the DASD driver */
+EXPORT_SYMBOL_GPL(blk_drop_partitions);
+#endif
 
 static bool part_zone_aligned(struct gendisk *disk,
 			      struct block_device *bdev,
