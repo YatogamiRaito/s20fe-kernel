@@ -346,7 +346,7 @@ void delete_partition(struct gendisk *disk, struct hd_struct *part)
 		remove_inode_hash(bdev->bd_inode);
 		bdput(bdev);
 	}
-	hd_struct_kill(part);
+	percpu_ref_kill(&part->ref);
 }
 
 static ssize_t whole_disk_show(struct device *dev,
