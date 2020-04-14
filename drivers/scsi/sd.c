@@ -3402,7 +3402,7 @@ static void sd_scanpartition_async(void *data, async_cookie_t cookie)
 			"maybe no media, delete partition\n");
 		disk_part_iter_init(&piter, gd, DISK_PITER_INCL_EMPTY);
 		while ((part = disk_part_iter_next(&piter)))
-			delete_partition(gd, part->partno);
+			delete_partition(gd, part);
 		disk_part_iter_exit(&piter);
 
 		check_disk_size_change(gd, bdev, true);

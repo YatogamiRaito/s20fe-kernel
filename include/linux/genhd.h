@@ -376,7 +376,7 @@ extern dev_t blk_lookup_devt(const char *name, int partno);
 
 extern int rescan_partitions(struct gendisk *disk, struct block_device *bdev);
 extern int invalidate_partitions(struct gendisk *disk, struct block_device *bdev);
-extern void delete_partition(struct gendisk *, int);
+extern void delete_partition(struct gendisk *, struct hd_struct *);
 extern void printk_all_partitions(void);
 
 extern struct gendisk *__alloc_disk_node(int minors, int node_id);
