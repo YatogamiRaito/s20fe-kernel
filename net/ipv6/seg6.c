@@ -460,7 +460,7 @@ static struct genl_family seg6_genl_family __ro_after_init = {
 
 int __init seg6_init(void)
 {
-	int err = -ENOMEM;
+	int err;
 
 	err = register_pernet_subsys(&ip6_segments_ops);
 	if (err)
