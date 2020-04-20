@@ -1709,18 +1709,13 @@ static bool scsi_mq_get_budget(struct request_queue *q)
 	struct scsi_device *sdev = q->queuedata;
 
 	if (!get_device(&sdev->sdev_gendev))
-		goto out;
-	if (!scsi_dev_queue_ready(q, sdev))
-		goto out_put_device;
+		return false;
+	if (!scsi_dev_queue_ready(q, sdev)) {
+		put_device(&sdev->sdev_gendev);
+		return false;
+	}
 
 	return true;
-
-out_put_device:
-	put_device(&sdev->sdev_gendev);
-out:
-	if (atomic_read(&sdev->device_busy) == 0 && !scsi_device_blocked(sdev))
-		blk_mq_delay_run_hw_queue(hctx, SCSI_QUEUE_DELAY);
-	return false;
 }
 
 static blk_status_t scsi_queue_rq(struct blk_mq_hw_ctx *hctx,
