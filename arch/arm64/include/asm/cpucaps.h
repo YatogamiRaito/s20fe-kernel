@@ -63,8 +63,9 @@
 #define ARM64_WORKAROUND_1508412		42
 #define ARM64_HAS_CRC32				43
 #define ARM64_HAS_DCPODP			44
+#define ARM64_HAS_32BIT_EL1			45
 
-/* kabi: reserve 45 - 62 for future cpu capabilities */
+/* kabi: reserve 46 - 62 for future cpu capabilities */
 #define ARM64_NCAPS				62
 
 #endif /* __ASM_CPUCAPS_H */
