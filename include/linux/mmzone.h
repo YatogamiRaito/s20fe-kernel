@@ -1317,6 +1317,7 @@ int sysctl_min_slab_ratio_sysctl_handler(struct ctl_table *, int,
 
 int numa_zonelist_order_handler(struct ctl_table *, int,
 			void *, size_t *, loff_t *);
+extern int percpu_pagelist_fraction;
 extern char numa_zonelist_order[];
 #define NUMA_ZONELIST_ORDER_LEN	16
 
