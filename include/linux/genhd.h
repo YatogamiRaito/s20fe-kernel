@@ -244,6 +244,9 @@ struct gendisk {
 #ifdef  CONFIG_BLK_DEV_INTEGRITY
 	struct kobject integrity_kobj;
 #endif	/* CONFIG_BLK_DEV_INTEGRITY */
+#if IS_ENABLED(CONFIG_CDROM)
+	struct cdrom_device_info *cdi;
+#endif
 	int node_id;
 #ifdef CONFIG_USB_STORAGE_DETECT
 	int media_present;
@@ -258,6 +261,12 @@ struct gendisk {
 	ANDROID_KABI_RESERVE(4);
 
 };
+
+#if IS_REACHABLE(CONFIG_CDROM)
+#define disk_to_cdi(disk)	((disk)->cdi)
+#else
+#define disk_to_cdi(disk)	NULL
+#endif
 
 static inline struct gendisk *part_to_disk(struct hd_struct *part)
 {
