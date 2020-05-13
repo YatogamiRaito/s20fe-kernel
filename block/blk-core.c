@@ -1747,7 +1747,7 @@ static int discard_size_group(unsigned int bytes)
 	return sg;
 }
 
-void blk_account_io_completion(struct request *req, unsigned int bytes)
+static void blk_account_io_completion(struct request *req, unsigned int bytes)
 {
 	if (req->part && blk_do_io_stat(req)) {
 		const int sgrp = op_stat_group(req_op(req));
