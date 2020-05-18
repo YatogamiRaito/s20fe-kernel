@@ -1246,7 +1246,7 @@ static enum mitigation_state spectre_bhb_get_cpu_fw_mitigation_state(void)
 	int ret;
 	struct arm_smccc_res res;
 
-	if (psci_ops.smccc_version == SMCCC_VERSION_1_0)
+	if (psci_ops.smccc_version == ARM_SMCCC_VERSION_1_0)
 		return SPECTRE_VULNERABLE;
 
 	switch (psci_ops.conduit) {
@@ -1280,7 +1280,7 @@ static bool is_spectre_bhb_fw_affected(int scope)
 {
 	static bool system_affected;
 	enum mitigation_state fw_state;
-	bool has_smccc = (psci_ops.smccc_version >= SMCCC_VERSION_1_1);
+	bool has_smccc = (psci_ops.smccc_version >= ARM_SMCCC_VERSION_1_1);
 	static const struct midr_range spectre_bhb_firmware_mitigated_list[] = {
 		MIDR_ALL_VERSIONS(MIDR_CORTEX_A73),
 		MIDR_ALL_VERSIONS(MIDR_CORTEX_A75),
