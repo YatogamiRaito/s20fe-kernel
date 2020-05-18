@@ -1915,7 +1915,7 @@ static int pidfd_release(struct inode *inode, struct file *file)
  */
 static void pidfd_show_fdinfo(struct seq_file *m, struct file *f)
 {
-	struct pid_namespace *ns = proc_pid_ns(file_inode(m->file));
+	struct pid_namespace *ns = proc_pid_ns(file_inode(m->file)->i_sb);
 	struct pid *pid = f->private_data;
 	pid_t nr = pid_nr_ns(pid, ns);
 
