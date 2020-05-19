@@ -169,8 +169,6 @@ struct disk_part_tbl {
 struct disk_events;
 struct badblocks;
 
-#if defined(CONFIG_BLK_DEV_INTEGRITY)
-
 struct blk_integrity {
 	const struct blk_integrity_profile	*profile;
 	unsigned char				flags;
@@ -181,8 +179,6 @@ struct blk_integrity {
 	ANDROID_KABI_RESERVE(1);
 	ANDROID_KABI_RESERVE(2);
 };
-
-#endif	/* CONFIG_BLK_DEV_INTEGRITY */
 
 struct accumulated_io_stats {
 	struct timespec64 uptime;
