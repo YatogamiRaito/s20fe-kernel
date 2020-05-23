@@ -35,6 +35,7 @@
 #include <linux/iomap.h>
 #include <linux/slab.h>
 #include <linux/iversion.h>
+#include <linux/fiemap.h>
 
 /*
  * Directories have different lock order w.r.t. mmap_sem compared to regular
