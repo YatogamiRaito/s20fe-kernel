@@ -27,10 +27,12 @@ __rust_helper void rust_helper_freezer_count(void)
 
 /*
  * kvfree_call_rcu(head, ptr) is v6.3 (two-argument form of the v5.9
- * kvfree_rcu() rework). 4.19 frees kmalloc memory after a grace period with
- * kfree_call_rcu(head, offset): rcu_reclaim() kfree()s "head - offset" when
- * the callback value is below 4096 (__is_kfree_rcu_offset()), which is what
- * kfree_rcu() expands to.
+ * kvfree_rcu() rework). Up to v6.2 the C function is
+ * kvfree_call_rcu(head, offset) (renamed from kfree_call_rcu() in v5.9,
+ * c408b215f58f): the RCU core kvfree()s "head - offset" when the callback
+ * value is below 4096 (__is_kvfree_rcu_offset()), which is what kvfree_rcu()
+ * expands to. bindgen is told not to bind the C kvfree_call_rcu() (see
+ * rust/bindgen_parameters), so Rust code gets this v6.3-style helper.
  *
  * The Rust user (PollCondVar) is a KBox, i.e. kmalloc memory with the
  * rcu_head inside it. Anything else is unexpected; it is handled correctly
@@ -41,13 +43,13 @@ __rust_helper void rust_helper_kvfree_call_rcu(struct rcu_head *head, void *ptr)
 	unsigned long offset = (unsigned long)head - (unsigned long)ptr;
 
 	if (WARN_ON_ONCE(is_vmalloc_addr(ptr) || (void *)head < ptr ||
-			 !__is_kfree_rcu_offset(offset))) {
+			 !__is_kvfree_rcu_offset(offset))) {
 		synchronize_rcu();
 		kvfree(ptr);
 		return;
 	}
 
-	kfree_call_rcu(head, (rcu_callback_t)offset);
+	kvfree_call_rcu(head, (rcu_callback_t)offset);
 }
 
 /*

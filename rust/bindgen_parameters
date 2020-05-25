@@ -40,6 +40,11 @@
 # nor Rust currently understand, and which Clang currently declares to be unstable.
 --blocklist-function __list_.*_report
 
+# 4.19 backport: the C kvfree_call_rcu() still has the pre-v6.3
+# (head, rcu_callback_t offset) signature; Rust code expects the v6.3
+# (head, ptr) form, which rust/helpers/compat-4.19.c provides.
+--blocklist-function kvfree_call_rcu
+
 # These constants are sometimes not recognized by bindgen depending on config.
 # We use const helpers to aid bindgen, to avoid conflicts when constants are
 # recognized, block generation of the non-helper constants.
