@@ -630,10 +630,7 @@ static void start_io_acct(struct dm_io *io)
 	struct bio *bio = io->orig_bio;
 	int rw = bio_data_dir(bio);
 
-	io->start_time = jiffies;
-
-	generic_start_io_acct(md->queue, bio_op(bio), bio_sectors(bio),
-			      &dm_disk(md)->part0);
+	io->start_time = bio_start_io_acct(bio);
 
 	atomic_inc(&md->pending[rw]);
 
@@ -650,8 +647,7 @@ static void end_io_acct(struct mapped_device *md, struct bio *bio,
 	int pending;
 	int rw = bio_data_dir(bio);
 
-	generic_end_io_acct(md->queue, bio_op(bio), &dm_disk(md)->part0,
-			    start_time);
+	bio_end_io_acct(bio, start_time);
 
 	if (unlikely(dm_stats_used(&md->stats)))
 		dm_stats_account_io(&md->stats, bio_data_dir(bio),
