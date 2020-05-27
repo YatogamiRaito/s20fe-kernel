@@ -42,16 +42,6 @@ extern struct class block_class;
 
 #define FSYNC_TIME_GROUP_MAX 4
 #define IO_SIZE_GROUP_MAX 8
-struct disk_stats {
-	u64 nsecs[NR_STAT_GROUPS];
-	unsigned long sectors[NR_STAT_GROUPS];
-	unsigned long ios[NR_STAT_GROUPS];
-	unsigned long merges[NR_STAT_GROUPS];
-	unsigned long io_ticks;
-	unsigned long flush_ios;
-	unsigned long size_cnt[3][IO_SIZE_GROUP_MAX]; /* READs, WRITEs and DISCARDs */
-	local_t in_flight[2];
-};
 
 #define PARTITION_META_INFO_VOLNAMELTH	64
 /*
@@ -75,11 +65,7 @@ struct hd_struct {
 	sector_t nr_sects;
 	seqcount_t nr_sects_seq;
 	unsigned long stamp;
-#ifdef	CONFIG_SMP
 	struct disk_stats __percpu *dkstats;
-#else
-	struct disk_stats dkstats;
-#endif
 	struct percpu_ref ref;
 
 	sector_t alignment_offset;
