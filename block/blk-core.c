@@ -1747,6 +1747,24 @@ static int discard_size_group(unsigned int bytes)
 	return sg;
 }
 
+static void update_io_ticks(struct hd_struct *part, unsigned long now, bool end)
+{
+	unsigned long stamp;
+again:
+	stamp = READ_ONCE(part->stamp);
+	if (unlikely(time_after(now, stamp))) {
+		if (likely(cmpxchg(&part->stamp, stamp, now) == stamp)) {
+			part_stat_lock();
+			__part_stat_add(part, io_ticks, end ? now - stamp : 1);
+			part_stat_unlock();
+		}
+	}
+	if (part->partno) {
+		part = &part_to_disk(part)->part0;
+		goto again;
+	}
+}
+
 static void blk_account_io_completion(struct request *req, unsigned int bytes)
 {
 	if (req->part && blk_do_io_stat(req)) {
