@@ -23,6 +23,7 @@
 #include "../smpboot.h"
 
 #include "pelt.h"
+#include "smp.h"
 #include "walt.h"
 
 #define CREATE_TRACE_POINTS
