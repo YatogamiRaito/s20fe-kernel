@@ -2886,6 +2886,7 @@ void sock_set_priority(struct sock *sk, u32 priority);
 void sock_set_sndtimeo(struct sock *sk, s64 secs);
 void sock_enable_timestamps(struct sock *sk);
 void sock_set_rcvbuf(struct sock *sk, int val);
+void sock_set_reuseport(struct sock *sk);
 
 int sock_bindtoindex(struct sock *sk, int ifindex, bool lock_sk);
 
