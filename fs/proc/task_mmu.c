@@ -631,15 +631,27 @@ static void smaps_pmd_entry(pmd_t *pmd, unsigned long addr,
 	struct mem_size_stats *mss = walk->private;
 	struct vm_area_struct *vma = walk->vma;
 	bool locked = !!(vma->vm_flags & VM_LOCKED);
-	struct page *page;
+	struct page *page = NULL;
+	bool migration = false;
 
-	/*
-	 * vm_normal_page_pmd() returns the head page. 4.19's version does not
-	 * refuse the huge zero page (follow_trans_huge_pmd(FOLL_DUMP) did), so
-	 * skip it here.
-	 */
-	page = vm_normal_page_pmd(vma, addr, *pmd);
-	if (!page || is_huge_zero_page(page))
+	if (pmd_present(*pmd)) {
+		/*
+		 * vm_normal_page_pmd() returns the head page. 4.19's version does not
+		 * refuse the huge zero page (follow_trans_huge_pmd(FOLL_DUMP) did), so
+		 * skip it here.
+		 */
+		page = vm_normal_page_pmd(vma, addr, *pmd);
+		if (page && is_huge_zero_page(page))
+			page = NULL;
+	} else if (unlikely(thp_migration_supported() && is_swap_pmd(*pmd))) {
+		swp_entry_t entry = pmd_to_swp_entry(*pmd);
+
+		if (is_migration_entry(entry)) {
+			page = migration_entry_to_page(entry);
+			migration = true;
+		}
+	}
+	if (!page)
 		return;
 	if (PageAnon(page))
 		mss->anonymous_thp += HPAGE_PMD_SIZE;
@@ -650,7 +662,7 @@ static void smaps_pmd_entry(pmd_t *pmd, unsigned long addr,
 	else
 		mss->file_thp += HPAGE_PMD_SIZE;
 	smaps_account(mss, page, true, pmd_young(*pmd), pmd_dirty(*pmd),
-		      locked, false);
+		      locked, migration);
 }
 #else
 static void smaps_pmd_entry(pmd_t *pmd, unsigned long addr,
@@ -668,8 +680,7 @@ static int smaps_pte_range(pmd_t *pmd, unsigned long addr, unsigned long end,
 
 	ptl = pmd_trans_huge_lock(pmd, vma);
 	if (ptl) {
-		if (pmd_present(*pmd))
-			smaps_pmd_entry(pmd, addr, walk);
+		smaps_pmd_entry(pmd, addr, walk);
 		spin_unlock(ptl);
 		goto out;
 	}
