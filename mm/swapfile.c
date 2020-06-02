@@ -777,9 +777,6 @@ static int scan_swap_map_slots(struct swap_info_struct *si,
 	int n_ret = 0;
 	bool scanned_many = false;
 
-	if (nr > SWAP_BATCH)
-		nr = SWAP_BATCH;
-
 	/*
 	 * We try to cluster swap pages by allocating them sequentially
 	 * in swap.  Once we've allocated SWAPFILE_CLUSTER pages this
