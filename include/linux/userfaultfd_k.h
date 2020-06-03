@@ -107,7 +107,7 @@ struct mem_cgroup;
 extern int mfill_atomic_install_pte(struct mm_struct *dst_mm, pmd_t *dst_pmd,
 				    struct vm_area_struct *dst_vma,
 				    unsigned long dst_addr, struct page *page,
-				    bool newly_allocated, struct mem_cgroup *memcg);
+				    bool newly_allocated);
 
 extern ssize_t mcopy_atomic(struct userfaultfd_ctx *ctx,
 			    unsigned long dst_start, unsigned long src_start,

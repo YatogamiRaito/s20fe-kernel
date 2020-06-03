@@ -29,7 +29,7 @@
 int mfill_atomic_install_pte(struct mm_struct *dst_mm, pmd_t *dst_pmd,
 			     struct vm_area_struct *dst_vma,
 			     unsigned long dst_addr, struct page *page,
-			     bool newly_allocated, struct mem_cgroup *memcg)
+			     bool newly_allocated)
 {
 	int ret;
 	pte_t _dst_pte, *dst_pte;
@@ -63,14 +63,6 @@ int mfill_atomic_install_pte(struct mm_struct *dst_mm, pmd_t *dst_pmd,
 	ret = -EEXIST;
 	if (!pte_none(*dst_pte))
 		goto out_unlock;
-
-	/*
-	 * 4.19 memcg: the charge must be committed before the page can reach
-	 * the LRU (mem_cgroup_commit_charge(lrucare=false) asserts !PageLRU),
-	 * and before the rmap so NR_ANON_MAPPED lands in the page's memcg.
-	 */
-	if (memcg)
-		mem_cgroup_commit_charge(page, memcg, false);
 
 	if (page_in_cache)
 		page_add_file_rmap(page, false);
@@ -231,7 +223,6 @@ static int mcopy_atomic_pte(struct mm_struct *dst_mm,
 			    unsigned long src_addr,
 			    struct page **pagep)
 {
-	struct mem_cgroup *memcg;
 	void *page_kaddr;
 	int ret;
 	struct page *page;
@@ -270,15 +261,13 @@ static int mcopy_atomic_pte(struct mm_struct *dst_mm,
 	__SetPageUptodate(page);
 
 	ret = -ENOMEM;
-	if (mem_cgroup_try_charge(page, dst_mm, GFP_KERNEL, &memcg))
+	if (mem_cgroup_charge(page, dst_mm, GFP_KERNEL, false))
 		goto out_release;
 
 	ret = mfill_atomic_install_pte(dst_mm, dst_pmd, dst_vma, dst_addr,
-				       page, true, memcg);
-	if (ret) {
-		mem_cgroup_cancel_charge(page, memcg);
+				       page, true);
+	if (ret)
 		goto out_release;
-	}
 out:
 	return ret;
 out_release:
@@ -341,7 +330,7 @@ static int mcontinue_atomic_pte(struct mm_struct *dst_mm,
 	}
 
 	ret = mfill_atomic_install_pte(dst_mm, dst_pmd, dst_vma, dst_addr,
-				       page, false, NULL);
+				       page, false);
 	if (ret)
 		goto out_release;
 
