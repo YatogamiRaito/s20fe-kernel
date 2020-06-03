@@ -64,6 +64,14 @@ int mfill_atomic_install_pte(struct mm_struct *dst_mm, pmd_t *dst_pmd,
 	if (!pte_none(*dst_pte))
 		goto out_unlock;
 
+	/*
+	 * 4.19 memcg: the charge must be committed before the page can reach
+	 * the LRU (mem_cgroup_commit_charge(lrucare=false) asserts !PageLRU),
+	 * and before the rmap so NR_ANON_MAPPED lands in the page's memcg.
+	 */
+	if (memcg)
+		mem_cgroup_commit_charge(page, memcg, false);
+
 	if (page_in_cache)
 		page_add_file_rmap(page, false);
 	else
@@ -74,13 +82,6 @@ int mfill_atomic_install_pte(struct mm_struct *dst_mm, pmd_t *dst_pmd,
 	 * PageAnon()), which is set by __page_set_anon_rmap().
 	 */
 	inc_mm_counter(dst_mm, mm_counter(page));
-
-	/*
-	 * 4.19 memcg: the charge must be committed before the page can reach
-	 * the LRU (mem_cgroup_commit_charge(lrucare=false) asserts !PageLRU).
-	 */
-	if (memcg)
-		mem_cgroup_commit_charge(page, memcg, false);
 
 	if (newly_allocated)
 		lru_cache_add_active_or_unevictable(page, dst_vma);
