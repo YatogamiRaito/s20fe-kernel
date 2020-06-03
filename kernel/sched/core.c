@@ -6347,7 +6347,7 @@ again:
 	if (task_running(p_rq, p) || !task_is_running(p))
 		goto out_unlock;
 
-	yielded = curr->sched_class->yield_to_task(rq, p, preempt);
+	yielded = curr->sched_class->yield_to_task(rq, p);
 	if (yielded) {
 		schedstat_inc(rq->yld_count);
 		/*
