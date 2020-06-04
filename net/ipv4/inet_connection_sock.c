@@ -954,6 +954,7 @@ void inet_csk_prepare_forced_close(struct sock *sk)
 	if (sk->sk_protocol == IPPROTO_TCP)
 		tcp_clear_sock_ops_cb_flags(sk);
 	inet_csk_prepare_for_destroy_sock(sk);
+	inet_sk(sk)->inet_num = 0;
 }
 EXPORT_SYMBOL(inet_csk_prepare_forced_close);
 
