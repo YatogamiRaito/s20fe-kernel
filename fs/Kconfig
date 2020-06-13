@@ -335,7 +335,7 @@ source "fs/unicode/Kconfig"
 config SEC_DEBUG_FPUT_WATCHDOG
 	bool "fput watchdog"
 	depends on SEC_DEBUG
-	---help---
+	help
 	  Sets up a watchdog timer to capture file and task that are
 	  locked up attempting to fput.
 	  A detected lockup causes system panic with message.
