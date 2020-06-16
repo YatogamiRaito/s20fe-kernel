@@ -546,6 +546,8 @@ static int bareudp_validate(struct nlattr *tb[], struct nlattr *data[],
 
 static int bareudp2info(struct nlattr *data[], struct bareudp_conf *conf)
 {
+	memset(conf, 0, sizeof(*conf));
+
 	if (!data[IFLA_BAREUDP_PORT] || !data[IFLA_BAREUDP_ETHERTYPE])
 		return -EINVAL;
 
