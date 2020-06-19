@@ -168,7 +168,7 @@ static struct ion_buffer *ion_buffer_create(struct ion_heap *heap,
 		 * practice on our systems the only dma_address space is
 		 * physical addresses.
 		 */
-		for_each_sg(table->sgl, sg, table->nents, i) {
+		for_each_sgtable_sg(table, sg, i) {
 			sg_dma_address(sg) = sg_phys(sg);
 			sg_dma_len(sg) = sg->length;
 		}
@@ -273,14 +273,14 @@ static struct sg_table *dup_sg_table(struct sg_table *table)
 	if (!new_table)
 		return ERR_PTR(-ENOMEM);
 
-	ret = sg_alloc_table(new_table, table->nents, GFP_KERNEL);
+	ret = sg_alloc_table(new_table, table->orig_nents, GFP_KERNEL);
 	if (ret) {
 		kfree(new_table);
 		return ERR_PTR(-ENOMEM);
 	}
 
 	new_sg = new_table->sgl;
-	for_each_sg(table->sgl, sg, table->nents, i) {
+	for_each_sgtable_sg(table, sg, i) {
 		memcpy(new_sg, sg, sizeof(*sg));
 		sg_dma_address(new_sg) = 0;
 		sg_dma_len(new_sg) = 0;
@@ -381,11 +381,11 @@ static struct sg_table *ion_map_dma_buf(struct dma_buf_attachment *attachment,
 
 	if (map_attrs & DMA_ATTR_DELAYED_UNMAP) {
 		count = msm_dma_map_sg_attrs(attachment->dev, table->sgl,
-					     table->nents, direction,
+					     table->orig_nents, direction,
 					     attachment->dmabuf, map_attrs);
 	} else {
 		count = dma_map_sg_attrs(attachment->dev, table->sgl,
-					 table->nents, direction,
+					 table->orig_nents, direction,
 					 map_attrs);
 	}
 
@@ -430,11 +430,11 @@ static void ion_unmap_dma_buf(struct dma_buf_attachment *attachment,
 
 	if (map_attrs & DMA_ATTR_DELAYED_UNMAP)
 		msm_dma_unmap_sg_attrs(attachment->dev, table->sgl,
-				       table->nents, direction,
+				       table->orig_nents, direction,
 				       attachment->dmabuf,
 				       map_attrs);
 	else
-		dma_unmap_sg_attrs(attachment->dev, table->sgl, table->nents,
+		dma_unmap_sg_attrs(attachment->dev, table->sgl, table->orig_nents,
 				   direction, map_attrs);
 	a->dma_mapped = false;
 	mutex_unlock(&buffer->lock);
@@ -666,11 +666,11 @@ static int __ion_dma_buf_begin_cpu_access(struct dma_buf *dmabuf,
 
 		if (sync_only_mapped)
 			ret = ion_sgl_sync_mapped(dev, table->sgl,
-						  table->nents, &buffer->vmas,
+						  table->orig_nents, &buffer->vmas,
 						  direction, true);
 		else
 			dma_sync_sg_for_cpu(dev, table->sgl,
-					    table->nents, direction);
+					    table->orig_nents, direction);
 
 		if (!ret)
 			trace_ion_begin_cpu_access_cmo_apply(dev,
@@ -702,12 +702,12 @@ static int __ion_dma_buf_begin_cpu_access(struct dma_buf *dmabuf,
 
 		if (sync_only_mapped)
 			tmp = ion_sgl_sync_mapped(a->dev, a->table->sgl,
-						  a->table->nents,
+						  a->table->orig_nents,
 						  &buffer->vmas,
 						  direction, true);
 		else
 			dma_sync_sg_for_cpu(a->dev, a->table->sgl,
-					    a->table->nents, direction);
+					    a->table->orig_nents, direction);
 
 		if (!tmp) {
 			trace_ion_begin_cpu_access_cmo_apply(a->dev,
@@ -761,11 +761,11 @@ static int __ion_dma_buf_end_cpu_access(struct dma_buf *dmabuf,
 
 		if (sync_only_mapped)
 			ret = ion_sgl_sync_mapped(dev, table->sgl,
-						  table->nents, &buffer->vmas,
+						  table->orig_nents, &buffer->vmas,
 						  direction, false);
 		else
 			dma_sync_sg_for_device(dev, table->sgl,
-					       table->nents, direction);
+					       table->orig_nents, direction);
 
 		if (!ret)
 			trace_ion_end_cpu_access_cmo_apply(dev,
@@ -795,12 +795,12 @@ static int __ion_dma_buf_end_cpu_access(struct dma_buf *dmabuf,
 
 		if (sync_only_mapped)
 			tmp = ion_sgl_sync_mapped(a->dev, a->table->sgl,
-						  a->table->nents,
+						  a->table->orig_nents,
 						  &buffer->vmas, direction,
 						  false);
 		else
 			dma_sync_sg_for_device(a->dev, a->table->sgl,
-					       a->table->nents, direction);
+					       a->table->orig_nents, direction);
 
 		if (!tmp) {
 			trace_ion_end_cpu_access_cmo_apply(a->dev,
@@ -876,7 +876,7 @@ static int ion_dma_buf_begin_cpu_access_partial(struct dma_buf *dmabuf,
 		struct device *dev = buffer->heap->priv;
 		struct sg_table *table = buffer->sg_table;
 
-		ret = ion_sgl_sync_range(dev, table->sgl, table->nents,
+		ret = ion_sgl_sync_range(dev, table->sgl, table->orig_nents,
 					 offset, len, dir, true);
 
 		if (!ret)
@@ -905,7 +905,7 @@ static int ion_dma_buf_begin_cpu_access_partial(struct dma_buf *dmabuf,
 			continue;
 		}
 
-		tmp = ion_sgl_sync_range(a->dev, a->table->sgl, a->table->nents,
+		tmp = ion_sgl_sync_range(a->dev, a->table->sgl, a->table->orig_nents,
 					 offset, len, dir, true);
 
 		if (!tmp) {
@@ -957,7 +957,7 @@ static int ion_dma_buf_end_cpu_access_partial(struct dma_buf *dmabuf,
 		struct device *dev = buffer->heap->priv;
 		struct sg_table *table = buffer->sg_table;
 
-		ret = ion_sgl_sync_range(dev, table->sgl, table->nents,
+		ret = ion_sgl_sync_range(dev, table->sgl, table->orig_nents,
 					 offset, len, direction, false);
 
 		if (!ret)
@@ -986,7 +986,7 @@ static int ion_dma_buf_end_cpu_access_partial(struct dma_buf *dmabuf,
 			continue;
 		}
 
-		tmp = ion_sgl_sync_range(a->dev, a->table->sgl, a->table->nents,
+		tmp = ion_sgl_sync_range(a->dev, a->table->sgl, a->table->orig_nents,
 					 offset, len, direction, false);
 
 		if (!tmp) {

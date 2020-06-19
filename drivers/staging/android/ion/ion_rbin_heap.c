@@ -249,7 +249,7 @@ static void ion_rbin_heap_free(struct ion_buffer *buffer)
 	int i;
 
 	trace_ion_rbin_free_start(buffer->heap->name, buffer, size, NULL);
-	for_each_sg(table->sgl, sg, table->nents, i) {
+	for_each_sgtable_sg(table, sg, i) {
 		page = sg_page(sg);
 		ion_rbin_free(page_to_phys(page), page_private(page));
 	}

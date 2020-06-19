@@ -126,7 +126,7 @@ int ion_hyp_unassign_sg(struct sg_table *sgt, int *source_vm_list,
 		goto out;
 	}
 	if (clear_page_private)
-		for_each_sg(sgt->sgl, sg, sgt->nents, i)
+		for_each_sgtable_sg(sgt, sg, i)
 			ClearPagePrivate(sg_page(sg));
 out:
 	return ret;
@@ -166,7 +166,7 @@ int ion_hyp_assign_sg(struct sg_table *sgt, int *dest_vm_list,
 		goto out_free_dest;
 	}
 	if (set_page_private)
-		for_each_sg(sgt->sgl, sg, sgt->nents, i)
+		for_each_sgtable_sg(sgt, sg, i)
 			SetPagePrivate(sg_page(sg));
 
 out_free_dest:
