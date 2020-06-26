@@ -613,8 +613,8 @@ struct lruvec {
 	 */
 	unsigned long			anon_cost;
 	unsigned long			file_cost;
-	/* Evictions & activations on the inactive file list */
-	atomic_long_t			inactive_age;
+	/* Non-resident age, driven by LRU movement */
+	atomic_long_t			nonresident_age;
 	/* Refaults at the time of last reclaim cycle, anon=0, file=1 */
 	unsigned long			refaults[2];
 	/* Various lruvec state flags (enum lruvec_flags) */
