@@ -2248,7 +2248,7 @@ static int dm_keyslot_evict_callback(struct dm_target *ti, struct dm_dev *dev,
 	struct dm_keyslot_evict_args *args = data;
 	int err;
 
-	err = blk_crypto_evict_key(dev->bdev->bd_queue, args->key);
+	err = blk_crypto_evict_key(dev->bdev->bd_disk->queue, args->key);
 	if (!args->err)
 		args->err = err;
 	/* Always try to evict the key from all devices. */
@@ -2295,7 +2295,7 @@ static int dm_derive_raw_secret_callback(struct dm_target *ti,
 					 sector_t len, void *data)
 {
 	struct dm_derive_raw_secret_args *args = data;
-	struct request_queue *q = dev->bdev->bd_queue;
+	struct request_queue *q = dev->bdev->bd_disk->queue;
 
 	if (!args->err)
 		return 0;

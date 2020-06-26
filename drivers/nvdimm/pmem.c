@@ -231,7 +231,7 @@ static blk_qc_t pmem_submit_bio(struct bio *bio)
 static int pmem_rw_page(struct block_device *bdev, sector_t sector,
 		       struct page *page, unsigned int op)
 {
-	struct pmem_device *pmem = bdev->bd_queue->queuedata;
+	struct pmem_device *pmem = bdev->bd_disk->queue->queuedata;
 	blk_status_t rc;
 
 	rc = pmem_do_bvec(pmem, page, thp_nr_pages(page) * PAGE_SIZE,

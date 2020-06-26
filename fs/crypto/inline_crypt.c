@@ -269,7 +269,7 @@ int fscrypt_derive_raw_secret(struct super_block *sb,
 {
 	struct request_queue *q;
 
-	q = sb->s_bdev->bd_queue;
+	q = sb->s_bdev->bd_disk->queue;
 	if (!q->ksm)
 		return -EOPNOTSUPP;
 
