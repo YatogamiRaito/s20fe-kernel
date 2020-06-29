@@ -690,6 +690,9 @@ static inline u32 id_aa64mmfr0_parange_to_phys_shift(int parange)
 	default: return CONFIG_ARM64_PA_BITS;
 	}
 }
+
+void dump_cpu_features(void);
+
 #endif /* __ASSEMBLY__ */
 
 #endif

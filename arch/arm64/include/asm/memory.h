@@ -380,6 +380,8 @@ static inline void *phys_to_virt(phys_addr_t x)
 
 #define _virt_addr_valid(kaddr)	pfn_valid(__virt_to_phys((u64)(kaddr)) >> PAGE_SHIFT)
 #endif
+
+void dump_mem_limit(void);
 #endif
 
 #define _virt_addr_is_linear(kaddr)	\
