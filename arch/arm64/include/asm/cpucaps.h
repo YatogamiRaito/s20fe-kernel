@@ -65,7 +65,8 @@
 #define ARM64_HAS_DCPODP			44
 #define ARM64_HAS_32BIT_EL1			45
 
-/* kabi: reserve 46 - 62 for future cpu capabilities */
+#define ARM64_HAS_LDAPR				46
+/* kabi: reserve 47 - 62 for future cpu capabilities */
 #define ARM64_NCAPS				62
 
 #endif /* __ASM_CPUCAPS_H */
