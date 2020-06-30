@@ -21,10 +21,7 @@
 #ifndef __ASM_MEMORY_H
 #define __ASM_MEMORY_H
 
-#include <linux/compiler.h>
 #include <linux/const.h>
-#include <linux/types.h>
-#include <asm/bug.h>
 #include <asm/page-def.h>
 #include <linux/sizes.h>
 
@@ -176,7 +173,10 @@
 #ifndef __ASSEMBLY__
 
 #include <linux/bitops.h>
+#include <linux/compiler.h>
 #include <linux/mmdebug.h>
+#include <linux/types.h>
+#include <asm/bug.h>
 
 extern s64			memstart_addr;
 /* PHYS_OFFSET - the physical address of the start of memory. */
