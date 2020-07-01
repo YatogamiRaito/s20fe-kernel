@@ -324,8 +324,9 @@ split:
 	return do_split ? new : NULL;
 }
 
-void blk_queue_split(struct request_queue *q, struct bio **bio)
+void blk_queue_split(struct bio **bio)
 {
+	struct request_queue *q = (*bio)->bi_disk->queue;
 	struct bio *split, *res;
 	unsigned nsegs;
 

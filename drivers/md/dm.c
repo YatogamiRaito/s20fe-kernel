@@ -1579,7 +1579,7 @@ static blk_qc_t __split_and_process_bio(struct mapped_device *md,
 		return ret;
 	}
 
-	blk_queue_split(md->queue, &bio);
+	blk_queue_split(&bio);
 
 	init_clone_info(&ci, md, map, bio);
 

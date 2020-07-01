@@ -386,7 +386,7 @@ vs_block_client_make_request(struct request_queue *q, struct bio *bio)
 		goto fail_get_client;
 	}
 
-	blk_queue_split(q, &bio);
+	blk_queue_split(&bio);
 
 	if (!vs_state_lock_safe(&client->client)) {
 		err = -ENODEV;

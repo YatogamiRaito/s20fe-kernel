@@ -2214,7 +2214,7 @@ blk_qc_t blk_mq_make_request(struct request_queue *q, struct bio *bio)
 
 	blk_queue_bounce(q, &bio);
 
-	blk_queue_split(q, &bio);
+	blk_queue_split(&bio);
 
 	if (!bio_integrity_prep(bio))
 		goto queue_exit;
