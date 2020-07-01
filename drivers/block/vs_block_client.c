@@ -250,7 +250,10 @@ static int vs_block_client_check_sector_size(struct block_client *client,
 	return 0;
 }
 
+static blk_qc_t vs_block_client_make_request(struct bio *bio);
+
 static const struct block_device_operations block_client_ops = {
+	.submit_bio	= vs_block_client_make_request,
 	.getgeo		= vs_block_client_blkdev_getgeo,
 	.open		= vs_block_client_blkdev_open,
 	.release	= vs_block_client_blkdev_release,
@@ -374,7 +377,7 @@ static int block_client_send_read_req(struct block_client *client,
 }
 
 static blk_qc_t
-vs_block_client_make_request(struct request_queue *q, struct bio *bio)
+vs_block_client_make_request(struct bio *bio)
 {
 	struct vs_block_device *blkdev = bio->bi_disk->private_data;
 	struct block_client *client;
@@ -467,8 +470,7 @@ static int vs_block_client_disk_add(struct block_client *client)
 		goto fail_remove_ida;
 	}
 
-	blkdev->queue = blk_alloc_queue(vs_block_client_make_request,
-					 NUMA_NO_NODE);
+	blkdev->queue = blk_alloc_queue(NUMA_NO_NODE);
 	if (!blkdev->queue) {
 		dev_err(&client->service->dev,
 				"Error initializing blk queue\n");
