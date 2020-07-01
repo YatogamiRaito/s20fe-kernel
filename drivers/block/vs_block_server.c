@@ -563,7 +563,7 @@ static void vs_block_server_read_done(struct bio *bio)
  * segment limit of the device. Not clear whose responsibility that is; queue
  * might do it for us (if there is one)
  */
-#define vs_block_make_request(bio) generic_make_request(bio)
+#define vs_block_make_request(bio) submit_bio_noacct(bio)
 
 static int vs_block_submit_read(struct block_server *server,
 		struct block_server_request *req, gfp_t gfp)

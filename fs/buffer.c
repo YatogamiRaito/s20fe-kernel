@@ -3139,7 +3139,7 @@ static int submit_bh_wbc(int op, int op_flags, struct buffer_head *bh,
 
 	/*
 	 * from here on down, it's all bio -- do the initial mapping,
-	 * submit_bio -> generic_make_request may further map this bio around
+	 * submit_bio -> submit_bio_noacct may further map this bio around
 	 */
 	bio = bio_alloc(GFP_NOIO, 1);
 

@@ -771,7 +771,7 @@ int dd_submit_bio(struct dd_info *info, struct bio *bio) {
 
 			req->u.bio.clone->bi_private = req;
 			req->u.bio.clone->bi_end_io = dd_end_io;
-			generic_make_request(req->u.bio.clone);
+			submit_bio_noacct(req->u.bio.clone);
 		}
 	} else {
 		// clone a bio that shares original bio's biovec
@@ -803,7 +803,7 @@ int dd_submit_bio(struct dd_info *info, struct bio *bio) {
 		}
 #endif
 
-		generic_make_request(req->u.bio.clone);
+		submit_bio_noacct(req->u.bio.clone);
 	}
 
 	return err;

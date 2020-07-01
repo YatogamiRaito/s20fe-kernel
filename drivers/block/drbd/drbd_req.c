@@ -1176,7 +1176,7 @@ drbd_submit_req_private_bio(struct drbd_request *req)
 			 bio_op(bio) == REQ_OP_DISCARD)
 			drbd_process_discard_req(req);
 		else
-			generic_make_request(bio);
+			submit_bio_noacct(bio);
 		put_ldev(device);
 	} else
 		bio_io_error(bio);
