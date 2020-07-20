@@ -6,8 +6,6 @@
 #include <linux/sched.h>
 #include <linux/sched/wake_q.h>
 
-#define lockdep_assert_preemption_disabled()	do { } while (0)
-
 static inline bool owner_on_cpu(struct task_struct *owner)
 {
 	/*
