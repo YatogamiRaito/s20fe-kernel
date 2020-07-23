@@ -24,6 +24,7 @@ extern __wsum csum_partial(const void *, int, __wsum);
  * Here even more important to align src and dst on a 32-bit (or even
  * better 64-bit) boundary
  */
+#define _HAVE_ARCH_CSUM_AND_COPY
 extern __wsum csum_partial_copy_nocheck(const void *, void *, int, __wsum);
 
 /*

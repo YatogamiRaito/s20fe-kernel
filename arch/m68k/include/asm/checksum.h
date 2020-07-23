@@ -30,6 +30,7 @@ __wsum csum_partial(const void *buff, int len, __wsum sum);
  * better 64-bit) boundary
  */
 
+#define _HAVE_ARCH_CSUM_AND_COPY
 extern __wsum csum_partial_copy_from_user(const void __user *src,
 						void *dst,
 						int len, __wsum sum,
