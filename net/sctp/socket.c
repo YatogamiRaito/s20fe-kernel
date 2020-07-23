@@ -4351,8 +4351,9 @@ static int sctp_setsockopt_reuse_port(struct sock *sk, char __user *optval,
  *   optlen  - the size of the buffer.
  */
 static int sctp_setsockopt(struct sock *sk, int level, int optname,
-			   char __user *optval, unsigned int optlen)
+			   sockptr_t arg, unsigned int optlen)
 {
+	char __user *optval;
 	int retval = 0;
 
 	pr_debug("%s: sk:%p, optname:%d\n", __func__, sk, optname);
@@ -4365,9 +4366,14 @@ static int sctp_setsockopt(struct sock *sk, int level, int optname,
 	 */
 	if (level != SOL_SCTP) {
 		struct sctp_af *af = sctp_sk(sk)->pf->af;
-		retval = af->setsockopt(sk, level, optname, optval, optlen);
-		goto out_nounlock;
+
+		return af->setsockopt(sk, level, optname, arg, optlen);
 	}
+
+	/* The SOL_SCTP handlers below still work on user pointers. */
+	if (sockptr_is_kernel(arg))
+		return -EOPNOTSUPP;
+	optval = arg.user;
 
 	lock_sock(sk);
 
@@ -4534,8 +4540,6 @@ static int sctp_setsockopt(struct sock *sk, int level, int optname,
 	}
 
 	release_sock(sk);
-
-out_nounlock:
 	return retval;
 }
 
