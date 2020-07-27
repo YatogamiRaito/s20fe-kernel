@@ -450,7 +450,7 @@ struct util_est {
  * a CPU. For cfs_rq, it is the aggregated util_avg of all runnable
  * and blocked sched_entities.
  *
- * load_avg and util_avg don't direcly factor frequency scaling and CPU
+ * load_avg and util_avg don't directly factor frequency scaling and CPU
  * capacity scaling. The scaling is done through the rq_clock_pelt that
  * is used for computing those signals (see update_rq_clock_pelt())
  *
