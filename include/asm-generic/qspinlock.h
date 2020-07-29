@@ -20,6 +20,7 @@
 #define __ASM_GENERIC_QSPINLOCK_H
 
 #include <asm-generic/qspinlock_types.h>
+#include <linux/atomic.h>
 
 #ifdef CONFIG_DEBUG_QSPINLOCK_OWNER
 #include <asm/smp.h>
