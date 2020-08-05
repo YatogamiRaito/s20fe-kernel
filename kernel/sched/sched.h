@@ -2089,7 +2089,7 @@ static inline void sub_nr_running(struct rq *rq, unsigned count)
 	sched_update_nr_prod(cpu_of(rq), count, false);
 	rq->nr_running -= count;
 	if (tracepoint_enabled(sched_update_nr_running_tp)) {
-		call_trace_sched_update_nr_running(rq, count);
+		call_trace_sched_update_nr_running(rq, -count);
 	}
 
 	/* Check if we still need preemption */
