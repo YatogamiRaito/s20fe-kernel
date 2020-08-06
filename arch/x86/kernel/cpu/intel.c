@@ -29,6 +29,7 @@
 #ifdef CONFIG_X86_LOCAL_APIC
 #include <asm/mpspec.h>
 #include <asm/apic.h>
+#include <asm/numa.h>
 #endif
 
 /*
