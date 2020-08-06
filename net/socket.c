@@ -1841,8 +1841,7 @@ int __sys_accept4(int fd, struct sockaddr __user *upeer_sockaddr,
 	if (f.file) {
 		ret = __sys_accept4_file(f.file, 0, upeer_sockaddr,
 						upeer_addrlen, flags);
-		if (f.flags)
-			fput(f.file);
+		fdput(f);
 	}
 
 	return ret;
@@ -1909,8 +1908,7 @@ int __sys_connect(int fd, struct sockaddr __user *uservaddr, int addrlen)
 	f = fdget(fd);
 	if (f.file) {
 		ret = __sys_connect_file(f.file, uservaddr, addrlen, 0);
-		if (f.flags)
-			fput(f.file);
+		fdput(f);
 	}
 
 	return ret;
