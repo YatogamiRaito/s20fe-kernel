@@ -166,7 +166,7 @@ void scs_task_reset(struct task_struct *tsk)
 
 static void scs_account(struct task_struct *tsk, int account)
 {
-	mod_zone_page_state(page_zone(__scs_page(tsk)), NR_KERNEL_SCS_BYTES,
+	mod_node_page_state(page_pgdat(__scs_page(tsk)), NR_KERNEL_SCS_BYTES,
 		account * SCS_SIZE);
 }
 
