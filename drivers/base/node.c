@@ -218,7 +218,7 @@ static ssize_t node_read_vmstat(struct device *dev,
 		if (*node_stat_name(i) == '\0')
 			continue;
 		n += sprintf(buf+n, "%s %lu\n", node_stat_name(i),
-			     node_page_state(pgdat, i));
+			     node_page_state_pages(pgdat, i));
 	}
 
 	return n;
