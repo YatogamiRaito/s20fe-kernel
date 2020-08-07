@@ -4259,7 +4259,7 @@ static bool lruvec_is_reclaimable(struct lruvec *lruvec, struct scan_control *sc
 	DEFINE_MIN_SEQ(lruvec);
 
 	/* lru_gen_age_node() refreshed the protection top-down */
-	if (mem_cgroup_protected(NULL, memcg) == MEMCG_PROT_MIN)
+	if (mem_cgroup_below_min(memcg))
 		return false;
 
 	if (!lruvec_is_sizable(lruvec, sc))
@@ -4295,7 +4295,7 @@ static void lru_gen_age_node(struct pglist_data *pgdat, struct scan_control *sc)
 		 * stores the effective min/low that children read, so a top-down
 		 * walk keeps them fresh for shrink_one(), which walks the memcg LRU.
 		 */
-		mem_cgroup_protected(NULL, memcg);
+		mem_cgroup_calculate_protection(NULL, memcg);
 
 		if (!reclaimable)
 			reclaimable = lruvec_is_reclaimable(lruvec, sc, min_ttl);
@@ -5068,18 +5068,14 @@ static int shrink_one(struct lruvec *lruvec, struct scan_control *sc)
 	 * computes the effective min/low and reports the protection in one call,
 	 * from the parents' values refreshed above or by lru_gen_age_node().
 	 */
-	switch (mem_cgroup_protected(NULL, memcg)) {
-	case MEMCG_PROT_MIN:
+	if (mem_cgroup_below_min(memcg))
 		return MEMCG_LRU_YOUNG;
-	case MEMCG_PROT_LOW:
+	if (mem_cgroup_below_low(memcg)) {
 		/* see the comment on MEMCG_NR_GENS */
 		if (lru_gen_memcg_seg(lruvec) != MEMCG_LRU_TAIL)
 			return MEMCG_LRU_TAIL;
 
 		memcg_memory_event(memcg, MEMCG_LOW);
-		break;
-	case MEMCG_PROT_NONE:
-		break;
 	}
 
 	need_rotate = try_to_shrink_lruvec(lruvec, sc);
@@ -6493,14 +6489,15 @@ static void shrink_node_memcgs(pg_data_t *pgdat, struct scan_control *sc)
 		 */
 		cond_resched();
 
-		switch (mem_cgroup_protected(target_memcg, memcg)) {
-		case MEMCG_PROT_MIN:
+		mem_cgroup_calculate_protection(target_memcg, memcg);
+
+		if (mem_cgroup_below_min(memcg)) {
 			/*
 			 * Hard protection.
 			 * If there is no reclaimable memory, OOM.
 			 */
 			continue;
-		case MEMCG_PROT_LOW:
+		} else if (mem_cgroup_below_low(memcg)) {
 			/*
 			 * Soft protection.
 			 * Respect the protection only as long as
@@ -6512,16 +6509,6 @@ static void shrink_node_memcgs(pg_data_t *pgdat, struct scan_control *sc)
 				continue;
 			}
 			memcg_memory_event(memcg, MEMCG_LOW);
-			break;
-		case MEMCG_PROT_NONE:
-			/*
-			 * All protection thresholds breached. We may
-			 * still choose to vary the scan pressure
-			 * applied based on by how much the cgroup in
-			 * question has exceeded its protection
-			 * thresholds (see get_scan_count).
-			 */
-			break;
 		}
 
 		reclaimed = sc->nr_reclaimed;
