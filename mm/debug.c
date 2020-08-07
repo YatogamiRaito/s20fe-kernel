@@ -67,10 +67,12 @@ void __dump_page(struct page *page, const char *reason)
 		  page, page_ref_count(page), mapcount,
 		  page->mapping, page_to_pgoff(page));
 	if (PageCompound(page)) {
-		pr_cont(" compound_mapcount: %d", compound_mapcount(page));
+		struct page *head = compound_head(page);
+
+		pr_cont(" compound_mapcount: %d", head_mapcount(head));
 		if (hpage_pincount_available(page))
 			pr_cont(" compound_pincount: %d",
-				compound_pincount(page));
+				head_pincount(head));
 	}
 	pr_cont("\n");
 	BUILD_BUG_ON(ARRAY_SIZE(pageflag_names) != __NR_PAGEFLAGS + 1);
