@@ -6104,6 +6104,8 @@ build_all_zonelists_init(void)
  */
 void __ref build_all_zonelists(pg_data_t *pgdat)
 {
+	unsigned long vm_total_pages;
+
 	if (system_state == SYSTEM_BOOTING) {
 		build_all_zonelists_init();
 	} else {
@@ -8060,7 +8062,7 @@ static void __setup_per_zone_wmarks(void)
 		min = (u64)pages_min * zone_managed_pages(zone);
 		do_div(min, lowmem_pages);
 		low = (u64)pages_low * zone_managed_pages(zone);
-		do_div(low, vm_total_pages);
+		do_div(low, nr_free_pagecache_pages());
 
 		if (is_highmem(zone)) {
 			/*

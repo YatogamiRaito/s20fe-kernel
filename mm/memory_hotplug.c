@@ -924,8 +924,6 @@ int __ref online_pages(unsigned long pfn, unsigned long nr_pages, int online_typ
 		kcompactd_run(nid);
 	}
 
-	vm_total_pages = nr_free_pagecache_pages();
-
 	writeback_set_ratelimit();
 
 	if (onlined_pages)
@@ -1751,7 +1749,6 @@ repeat:
 		kcompactd_stop(node);
 	}
 
-	vm_total_pages = nr_free_pagecache_pages();
 	writeback_set_ratelimit();
 
 	memory_notify(MEM_OFFLINE, &arg);
