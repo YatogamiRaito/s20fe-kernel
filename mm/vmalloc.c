@@ -40,6 +40,7 @@
 #include <asm/shmparam.h>
 
 #include "internal.h"
+#include "pgalloc-track.h"
 
 struct vfree_deferred {
 	struct llist_head list;
