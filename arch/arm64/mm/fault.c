@@ -437,7 +437,7 @@ static vm_fault_t __do_page_fault(struct mm_struct *mm,
 	if (!(vma->vm_flags & vm_flags))
 		return VM_FAULT_BADACCESS;
 
-	return handle_mm_fault(vma, addr & PAGE_MASK, mm_flags);
+	return handle_mm_fault(vma, addr & PAGE_MASK, mm_flags, NULL);
 }
 
 static bool is_el0_instruction_abort(unsigned int esr)
@@ -508,7 +508,7 @@ static int __kprobes do_page_fault(unsigned long addr, unsigned int esr,
 		goto lock_mmap;
 	}
 	fault = handle_mm_fault(vma, addr & PAGE_MASK,
-				mm_flags | FAULT_FLAG_VMA_LOCK);
+				mm_flags | FAULT_FLAG_VMA_LOCK, NULL);
 	/* VM_FAULT_RETRY means the fault handler already dropped the VMA lock */
 	if (!(fault & VM_FAULT_RETRY))
 		vma_end_read(vma);
