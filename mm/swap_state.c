@@ -110,6 +110,20 @@ void show_swap_cache_info(void)
 	printk("Total swap = %lukB\n", total_swap_pages << (PAGE_SHIFT - 10));
 }
 
+void *get_shadow_from_swap_cache(swp_entry_t entry)
+{
+	struct address_space *address_space = swap_address_space(entry);
+	pgoff_t idx = swp_offset(entry);
+	struct page *page;
+
+	page = find_get_entry(address_space, idx);
+	if (xa_is_value(page))
+		return page;
+	if (page)
+		put_page(page);
+	return NULL;
+}
+
 /*
  * add_to_swap_cache resembles add_to_page_cache_locked on swapper_space,
  * but sets SwapCache flag and private instead of mapping and index.
@@ -521,14 +535,13 @@ struct page *__read_swap_cache_async(swp_entry_t entry, gfp_t gfp_mask,
 	}
 
 	/*
-	 * Caller will initiate read into locked page. The MGLRU refault
-	 * hook reads page_memcg(), so it runs after the charge (as
-	 * workingset_refault() does in upstream v5.10).
+	 * Caller will initiate read into locked page. Run workingset_refault()
+	 * (which dispatches to lru_gen_refault() under MGLRU) after charge.
 	 */
+	if (shadow)
+		workingset_refault(page, shadow);
 	if (!lru_gen_enabled())
 		SetPageWorkingset(page);
-	else if (shadow)
-		lru_gen_refault(page, shadow);
 	lru_cache_add_anon(page);
 	*new_page_allocated = true;
 got_page:
