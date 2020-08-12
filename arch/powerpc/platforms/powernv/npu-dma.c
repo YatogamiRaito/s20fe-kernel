@@ -942,7 +942,7 @@ int pnv_npu2_handle_fault(struct npu_context *context, uintptr_t *ea,
 
 	for (i = 0; i < count; i++) {
 		is_write = flags[i] & NPU2_WRITE;
-		rc = get_user_pages_remote(NULL, mm, ea[i], 1,
+		rc = get_user_pages_remote(mm, ea[i], 1,
 					is_write ? FOLL_WRITE : 0,
 					page, NULL, NULL);
 

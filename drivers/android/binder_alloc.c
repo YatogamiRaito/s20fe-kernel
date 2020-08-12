@@ -285,7 +285,7 @@ static struct page *binder_page_lookup(struct binder_alloc *alloc,
 		 * VM_FAULT_SIGBUS, so a missing page fails instead of
 		 * being faulted in, as with FOLL_NOFAULT upstream.
 		 */
-		npages = get_user_pages_remote(NULL, mm, addr, 1, 0,
+		npages = get_user_pages_remote(mm, addr, 1, 0,
 					       &page, NULL, NULL);
 	mmap_read_unlock(mm);
 

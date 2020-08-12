@@ -520,7 +520,7 @@ __i915_gem_userptr_get_pages_worker(struct work_struct *_work)
 			mmap_read_lock(mm);
 			while (pinned < npages) {
 				ret = get_user_pages_remote
-					(work->task, mm,
+					(mm,
 					 obj->userptr.ptr + pinned * PAGE_SIZE,
 					 npages - pinned,
 					 flags,
