@@ -46,8 +46,8 @@ then
 fi
 cat /dev/null > $file.diags
 
-# Check for proper termination, except that rcuperf runs don't indicate this.
-if test "$TORTURE_SUITE" != rcuperf
+# Check for proper termination, except that rcuscale runs don't indicate this.
+if test "$TORTURE_SUITE" != rcuscale
 then
 	# check for abject failure
 
