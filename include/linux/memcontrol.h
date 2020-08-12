@@ -43,6 +43,7 @@ enum memcg_stat_item {
 	MEMCG_SOCK,
 	/* XXX: why are these zone and not node counters? */
 	MEMCG_KERNEL_STACK_KB,
+	MEMCG_PERCPU_B,
 	MEMCG_NR_STAT,
 };
 
@@ -450,6 +451,13 @@ static inline bool PageMemcgKmem(struct page *page)
 {
 	VM_BUG_ON_PAGE(page->memcg_data & MEMCG_DATA_OBJCGS, page);
 	return page->memcg_data & MEMCG_DATA_KMEM;
+}
+
+static __always_inline bool memcg_stat_item_in_bytes(int idx)
+{
+	if (idx == MEMCG_PERCPU_B)
+		return true;
+	return vmstat_item_in_bytes(idx);
 }
 
 static inline bool mem_cgroup_is_root(struct mem_cgroup *memcg)
