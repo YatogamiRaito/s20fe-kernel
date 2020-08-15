@@ -2084,7 +2084,7 @@ static unsigned long isolate_lru_pages(unsigned long nr_to_scan,
 		scan++;
 		switch (__isolate_lru_page(page, mode)) {
 		case 0:
-			nr_pages = hpage_nr_pages(page);
+			nr_pages = thp_nr_pages(page);
 			nr_taken += nr_pages;
 			nr_zone_taken[page_zonenum(page)] += nr_pages;
 			list_move(&page->lru, dst);
@@ -2242,7 +2242,7 @@ putback_inactive_pages(struct lruvec *lruvec, struct list_head *page_list)
 
 		if (PageActive(page)) {
 			int file = page_is_file_cache(page);
-			int numpages = hpage_nr_pages(page);
+			int numpages = thp_nr_pages(page);
 			reclaim_stat->recent_rotated[file] += numpages;
 		}
 		if (put_page_testzero(page)) {
@@ -2452,7 +2452,7 @@ static unsigned move_active_pages_to_lru(struct lruvec *lruvec,
 			} else
 				list_add(&page->lru, pages_to_free);
 		} else {
-			nr_moved += hpage_nr_pages(page);
+			nr_moved += thp_nr_pages(page);
 		}
 	}
 
@@ -2522,7 +2522,7 @@ static void shrink_active_list(unsigned long nr_to_scan,
 
 		if (page_referenced(page, 0, sc->target_mem_cgroup,
 				    &vm_flags)) {
-			nr_rotated += hpage_nr_pages(page);
+			nr_rotated += thp_nr_pages(page);
 			/*
 			 * Identify referenced, file-backed active pages and
 			 * give them one more trip around the active list. So
@@ -3487,7 +3487,7 @@ static void update_batch_size(struct lru_gen_mm_walk *walk, struct page *page,
 			      int old_gen, int new_gen, int type)
 {
 	int zone = page_zonenum(page);
-	int delta = hpage_nr_pages(page);
+	int delta = thp_nr_pages(page);
 
 	VM_WARN_ON_ONCE(old_gen >= MAX_NR_GENS);
 	VM_WARN_ON_ONCE(new_gen >= MAX_NR_GENS);
@@ -4097,7 +4097,7 @@ static bool inc_min_seq(struct lruvec *lruvec, int type, int swappiness)
 			/* don't count the workingset being lazily promoted */
 			if (refs + workingset != BIT(LRU_REFS_WIDTH) + 1) {
 				int tier = lru_tier_from_refs(refs, workingset);
-				int delta = hpage_nr_pages(page);
+				int delta = thp_nr_pages(page);
 
 				WRITE_ONCE(lrugen->protected[hist][type][tier],
 					   lrugen->protected[hist][type][tier] + delta);
@@ -4694,7 +4694,7 @@ static bool sort_page(struct lruvec *lruvec, struct page *page, struct scan_cont
 	int gen = page_lru_gen(page);
 	int type = page_is_file_cache(page);
 	int zone = page_zonenum(page);
-	int delta = hpage_nr_pages(page);
+	int delta = thp_nr_pages(page);
 	int refs = page_lru_refs(page);
 	bool workingset = PageWorkingset(page);
 	int tier = lru_tier_from_refs(refs, workingset);
@@ -4802,7 +4802,7 @@ static int scan_pages(unsigned long nr_to_scan, struct lruvec *lruvec,
 
 		while (!list_empty(head)) {
 			struct page *page = lru_to_page(head);
-			int delta = hpage_nr_pages(page);
+			int delta = thp_nr_pages(page);
 
 			VM_WARN_ON_ONCE_PAGE(PageTail(page), page);
 			VM_WARN_ON_ONCE_PAGE(PageUnevictable(page), page);

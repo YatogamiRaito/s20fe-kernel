@@ -2893,7 +2893,7 @@ void unmap_mapping_page(struct page *page)
 
 	details.check_mapping = mapping;
 	details.first_index = page->index;
-	details.last_index = page->index + hpage_nr_pages(page) - 1;
+	details.last_index = page->index + thp_nr_pages(page) - 1;
 	details.single_page = page;
 
 	i_mmap_lock_write(mapping);

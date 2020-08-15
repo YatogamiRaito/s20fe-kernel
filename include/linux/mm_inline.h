@@ -171,7 +171,7 @@ static inline void lru_gen_update_size(struct lruvec *lruvec, struct page *page,
 {
 	int type = page_is_file_cache(page);
 	int zone = page_zonenum(page);
-	int delta = hpage_nr_pages(page);
+	int delta = thp_nr_pages(page);
 	enum lru_list lru = type * LRU_INACTIVE_FILE;
 	struct lru_gen_struct *lrugen = &lruvec->lrugen;
 
@@ -344,7 +344,7 @@ static __always_inline void add_page_to_lru_list(struct page *page,
 	if (lru_gen_add_page(lruvec, page, false))
 		return;
 
-	update_lru_size(lruvec, lru, page_zonenum(page), hpage_nr_pages(page));
+	update_lru_size(lruvec, lru, page_zonenum(page), thp_nr_pages(page));
 	list_add(&page->lru, &lruvec->lists[lru]);
 }
 
@@ -356,7 +356,7 @@ static __always_inline void add_page_to_lru_list_tail(struct page *page,
 	if (lru_gen_add_page(lruvec, page, true))
 		return;
 
-	update_lru_size(lruvec, lru, page_zonenum(page), hpage_nr_pages(page));
+	update_lru_size(lruvec, lru, page_zonenum(page), thp_nr_pages(page));
 	list_add_tail(&page->lru, &lruvec->lists[lru]);
 }
 
@@ -368,7 +368,7 @@ static __always_inline void del_page_from_lru_list(struct page *page,
 
 	list_del(&page->lru);
 	update_lru_size(lruvec, page_lru(page), page_zonenum(page),
-			-hpage_nr_pages(page));
+			-thp_nr_pages(page));
 }
 
 static inline bool vma_has_recency(struct vm_area_struct *vma)

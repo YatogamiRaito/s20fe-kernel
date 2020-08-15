@@ -414,7 +414,7 @@ static inline bool thp_contains(struct page *head, pgoff_t index)
 	/* HugeTLBfs indexes the page cache in units of hpage_size */
 	if (PageHuge(head))
 		return head->index == index;
-	return page_index(head) == (index & ~(hpage_nr_pages(head) - 1UL));
+	return page_index(head) == (index & ~(thp_nr_pages(head) - 1UL));
 }
 
 /*

@@ -223,7 +223,7 @@ void *lru_gen_eviction(struct page *page)
 	struct lruvec *lruvec;
 	struct lru_gen_struct *lrugen;
 	int type = page_is_file_cache(page);
-	int delta = hpage_nr_pages(page);
+	int delta = thp_nr_pages(page);
 	int refs = page_lru_refs(page);
 	bool workingset = PageWorkingset(page);
 	int tier = lru_tier_from_refs(refs, workingset);
@@ -285,7 +285,7 @@ void lru_gen_refault(struct page *page, void *shadow)
 	struct lruvec *lruvec;
 	struct lru_gen_struct *lrugen;
 	int type = page_is_file_cache(page);
-	int delta = hpage_nr_pages(page);
+	int delta = thp_nr_pages(page);
 
 	rcu_read_lock();
 

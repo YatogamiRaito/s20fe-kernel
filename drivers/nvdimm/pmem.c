@@ -232,7 +232,7 @@ static int pmem_rw_page(struct block_device *bdev, sector_t sector,
 	struct pmem_device *pmem = bdev->bd_queue->queuedata;
 	blk_status_t rc;
 
-	rc = pmem_do_bvec(pmem, page, hpage_nr_pages(page) * PAGE_SIZE,
+	rc = pmem_do_bvec(pmem, page, thp_nr_pages(page) * PAGE_SIZE,
 			  0, op, sector);
 
 	/*
