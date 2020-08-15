@@ -431,7 +431,7 @@ static void debug_object_is_on_stack(void *addr, int onstack)
 }
 
 static struct debug_obj *lookup_object_or_alloc(void *addr, struct debug_bucket *b,
-						struct debug_obj_descr *descr,
+						const struct debug_obj_descr *descr,
 						bool onstack, bool alloc_ifstatic)
 {
 	struct debug_obj *obj = lookup_object(addr, b);
