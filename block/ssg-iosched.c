@@ -360,8 +360,8 @@ static void ssg_completed_request(struct request *rq, u64 now)
 
 static void ssg_set_shallow_depth(struct ssg_data *ssg, struct blk_mq_tags *tags)
 {
-	unsigned int depth = tags->bitmap_tags.sb.depth;
-	unsigned int map_nr = tags->bitmap_tags.sb.map_nr;
+	unsigned int depth = tags->bitmap_tags->sb.depth;
+	unsigned int map_nr = tags->bitmap_tags->sb.map_nr;
 
 	ssg->max_async_write_rqs =
 		max_t(int, depth * max_async_write_ratio / 100U, 1);
@@ -381,7 +381,7 @@ static void ssg_depth_updated(struct blk_mq_hw_ctx *hctx)
 	struct request_queue *q = hctx->queue;
 	struct ssg_data *ssg = q->elevator->elevator_data;
 	struct blk_mq_tags *tags = hctx->sched_tags;
-	unsigned int depth = tags->bitmap_tags.sb.depth;
+	unsigned int depth = tags->bitmap_tags->sb.depth;
 
 	ssg->congestion_threshold_rqs = depth * congestion_threshold / 100U;
 
@@ -389,7 +389,7 @@ static void ssg_depth_updated(struct blk_mq_hw_ctx *hctx)
 	init_ssg_rq_info(ssg, depth);
 
 	ssg_set_shallow_depth(ssg, tags);
-	sbitmap_queue_min_shallow_depth(&tags->bitmap_tags,
+	sbitmap_queue_min_shallow_depth(tags->bitmap_tags,
 			ssg->async_write_shallow_depth);
 
 	ssg_blkcg_depth_updated(hctx);
@@ -457,7 +457,7 @@ static int ssg_init_hctx(struct blk_mq_hw_ctx *hctx, unsigned int hctx_idx)
 	struct blk_mq_tags *tags = hctx->sched_tags;
 
 	ssg_set_shallow_depth(ssg, tags);
-	sbitmap_queue_min_shallow_depth(&tags->bitmap_tags,
+	sbitmap_queue_min_shallow_depth(tags->bitmap_tags,
 			ssg->async_write_shallow_depth);
 
 	return 0;

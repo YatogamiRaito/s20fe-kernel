@@ -153,11 +153,11 @@ static void wb_all_tag_iter(struct blk_mq_tags *tags, struct io_amount_data *io_
 
 	if (tags->nr_reserved_tags) {
 		iter_data.reserved = true;
-		sbitmap_for_each_set(&tags->breserved_tags.sb, wb_count_io, &iter_data);
+		sbitmap_for_each_set(&tags->breserved_tags->sb, wb_count_io, &iter_data);
 	}
 
 	iter_data.reserved = false;
-	sbitmap_for_each_set(&tags->bitmap_tags.sb, wb_count_io, &iter_data);
+	sbitmap_for_each_set(&tags->bitmap_tags->sb, wb_count_io, &iter_data);
 }
 
 static void wb_get_io_amount(struct request_queue *q, struct io_amount_data *io_amount)
@@ -279,7 +279,7 @@ void ssg_wb_depth_updated(struct blk_mq_hw_ctx *hctx)
 	if (!ssg_wb)
 		return;
 
-	nr_rqs = hctx->sched_tags->bitmap_tags.sb.depth;
+	nr_rqs = hctx->sched_tags->bitmap_tags->sb.depth;
 	ssg_wb->params.on_rqs = nr_rqs * _on_rqs_ratio / 100U;
 	ssg_wb->params.off_rqs = nr_rqs * _off_rqs_ratio / 100U;
 }

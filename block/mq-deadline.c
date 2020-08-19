@@ -398,12 +398,12 @@ static struct request *dd_dispatch_request(struct blk_mq_hw_ctx *hctx)
 
 static unsigned int dd_sched_tags_map_nr(struct request_queue *q)
 {
-	return q->queue_hw_ctx[0]->sched_tags->bitmap_tags.sb.map_nr;
+	return q->queue_hw_ctx[0]->sched_tags->bitmap_tags->sb.map_nr;
 }
 
 static unsigned int dd_sched_tags_depth(struct request_queue *q)
 {
-	return q->queue_hw_ctx[0]->sched_tags->bitmap_tags.sb.depth;
+	return q->queue_hw_ctx[0]->sched_tags->bitmap_tags->sb.depth;
 }
 
 static void dd_set_shallow_depth(struct request_queue *q)
@@ -429,7 +429,7 @@ static void dd_depth_updated(struct blk_mq_hw_ctx *hctx)
 	struct deadline_data *dd = hctx->queue->elevator->elevator_data;
 
 	dd_set_shallow_depth(q);
-	sbitmap_queue_min_shallow_depth(&hctx->sched_tags->bitmap_tags,
+	sbitmap_queue_min_shallow_depth(hctx->sched_tags->bitmap_tags,
 			dd->async_write_depth);
 }
 
@@ -455,7 +455,7 @@ static int dd_init_hctx(struct blk_mq_hw_ctx *hctx, unsigned int hctx_idx)
 	struct deadline_data *dd = q->elevator->elevator_data;
 
 	dd_set_shallow_depth(q);
-	sbitmap_queue_min_shallow_depth(&hctx->sched_tags->bitmap_tags,
+	sbitmap_queue_min_shallow_depth(hctx->sched_tags->bitmap_tags,
 			dd->async_write_depth);
 	return 0;
 }
