@@ -526,7 +526,7 @@ struct sk_psock *sk_psock_init(struct sock *sk, int node)
 
 	prot = READ_ONCE(sk->sk_prot);
 	psock->sk = sk;
-	psock->eval =  __SK_NONE;
+	psock->eval = __SK_NONE;
 	psock->sk_proto = prot;
 	psock->saved_unhash = prot->unhash;
 	psock->saved_destroy = prot->destroy;
