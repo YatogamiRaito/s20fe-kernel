@@ -2,7 +2,6 @@
 #ifndef __MM_CMA_H__
 #define __MM_CMA_H__
 
-#define CMA_MAX_NAME 64
 
 struct cma {
 	unsigned long   base_pfn;
