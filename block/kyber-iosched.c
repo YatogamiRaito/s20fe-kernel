@@ -593,7 +593,7 @@ static bool kyber_bio_merge(struct blk_mq_hw_ctx *hctx, struct bio *bio)
 	rq_list = &kcq->rq_list[sched_domain];
 
 	spin_lock(&kcq->lock);
-	merged = blk_mq_bio_list_merge(q, rq_list, bio);
+	merged = blk_bio_list_merge(q, rq_list, bio);
 	spin_unlock(&kcq->lock);
 
 	return merged;
