@@ -441,8 +441,9 @@ typedef int (*dma_buf_destructor)(struct dma_buf *dmabuf, void *dtor_data);
  * @vmap_ptr: the current vmap ptr if vmapping_counter > 0
  * @exp_name: name of the exporter; useful for debugging.
  * @buf_name: unique name for the buffer
- * @name: userspace-provided name; useful for accounting and debugging.
- * @name_lock: lock to protect name.
+ * @name: userspace-provided name; useful for accounting and debugging,
+ *        protected by @resv.
+ * @name_lock: spinlock to protect name access
  * @ktime: time (in jiffies) at which the buffer was born
  * @owner: pointer to exporter module; used for refcounting when exporter is a
  *         kernel module.
@@ -474,7 +475,7 @@ struct dma_buf {
 	const char *exp_name;
 	char *buf_name;
 	const char *name;
-	spinlock_t name_lock; /* spinlock to protect name access */
+	spinlock_t name_lock;
 #if defined(CONFIG_DEBUG_FS)
 	ktime_t ktime;
 #endif
