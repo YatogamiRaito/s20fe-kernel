@@ -24,6 +24,7 @@ Contents:
    net_failover
    alias
    bridge
+   statistics
 
 .. only::  subproject
 
