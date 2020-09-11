@@ -5265,7 +5265,7 @@ skip_classify:
 		}
 	}
 
-	if (unlikely(skb_vlan_tag_present(skb))) {
+	if (unlikely(skb_vlan_tag_present(skb)) && !netdev_uses_dsa(skb->dev)) {
 		unsigned int priority_tag_depth = 1;
 
 check_vlan_id:
