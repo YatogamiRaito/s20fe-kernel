@@ -120,7 +120,18 @@ static inline bool bio_has_crypt_ctx(struct bio *bio)
 	return bio->bi_crypt_context;
 }
 
-void bio_crypt_clone(struct bio *dst, struct bio *src, gfp_t gfp_mask);
+/**
+ * bio_crypt_clone - clone bio encryption context
+ * @dst: destination bio
+ * @src: source bio
+ * @gfp_mask: memory allocation flags
+ *
+ * If @src has an encryption context, clone it to @dst.
+ *
+ * Return: 0 on success, -ENOMEM if out of memory.  -ENOMEM is only possible if
+ *	   @gfp_mask doesn't include %__GFP_DIRECT_RECLAIM.
+ */
+int bio_crypt_clone(struct bio *dst, struct bio *src, gfp_t gfp_mask);
 
 static inline void bio_crypt_set_ctx(struct bio *bio,
 				     const struct blk_crypto_key *key,
@@ -203,8 +214,11 @@ static inline bool bio_has_crypt_ctx(struct bio *bio)
 	return false;
 }
 
-static inline void bio_crypt_clone(struct bio *dst, struct bio *src,
-				   gfp_t gfp_mask) { }
+static inline int bio_crypt_clone(struct bio *dst, struct bio *src,
+				  gfp_t gfp_mask)
+{
+	return 0;
+}
 
 static inline void bio_crypt_free_ctx(struct bio *bio) { }
 
