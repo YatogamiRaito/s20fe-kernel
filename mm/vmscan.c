@@ -8357,8 +8357,14 @@ void check_move_unevictable_pages(struct page **pages, int nr_pages)
 	for (i = 0; i < nr_pages; i++) {
 		struct page *page = pages[i];
 		struct pglist_data *pagepgdat = page_pgdat(page);
+		int nr_pages;
 
-		pgscanned++;
+		if (PageTransTail(page))
+			continue;
+
+		nr_pages = thp_nr_pages(page);
+		pgscanned += nr_pages;
+
 		if (pagepgdat != pgdat) {
 			if (pgdat)
 				spin_unlock_irq(&pgdat->lru_lock);
@@ -8374,7 +8380,7 @@ void check_move_unevictable_pages(struct page **pages, int nr_pages)
 			del_page_from_lru_list(page, lruvec);
 			ClearPageUnevictable(page);
 			add_page_to_lru_list(page, lruvec);
-			pgrescued++;
+			pgrescued += nr_pages;
 		}
 	}
 
