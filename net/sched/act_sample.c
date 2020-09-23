@@ -111,8 +111,6 @@ static int tcf_sample_init(struct net *net, struct nlattr *nla,
 
 	if (psample_group)
 		psample_group_put(psample_group);
-	if (ret == ACT_P_CREATED)
-		tcf_idr_insert(tn, *a);
 	return ret;
 }
 
