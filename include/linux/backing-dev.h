@@ -137,7 +137,6 @@ int bdi_set_max_ratio(struct backing_dev_info *bdi, unsigned int max_ratio);
 #define BDI_CAP_NO_ACCT_DIRTY	0x00000001
 #define BDI_CAP_NO_WRITEBACK	0x00000002
 #define BDI_CAP_WRITEBACK_ACCT	0x00000004
-#define BDI_CAP_STABLE_WRITES	0x00000008
 #define BDI_CAP_STRICTLIMIT	0x00000010
 #define BDI_CAP_CGROUP_WRITEBACK 0x00000020
 #define BDI_CAP_SYNCHRONOUS_IO	0x00000040
@@ -190,11 +189,6 @@ long wait_iff_congested(int sync, long timeout);
 static inline bool bdi_cap_synchronous_io(struct backing_dev_info *bdi)
 {
 	return bdi->capabilities & BDI_CAP_SYNCHRONOUS_IO;
-}
-
-static inline bool bdi_cap_stable_pages_required(struct backing_dev_info *bdi)
-{
-	return bdi->capabilities & BDI_CAP_STABLE_WRITES;
 }
 
 static inline bool bdi_cap_writeback_dirty(struct backing_dev_info *bdi)
