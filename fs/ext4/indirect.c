@@ -1005,13 +1005,13 @@ static void ext4_free_branches(handle_t *handle, struct inode *inode,
 			}
 
 			/* Go read the buffer for the next level down */
-			bh = sb_bread(inode->i_sb, nr);
+			bh = ext4_sb_bread(inode->i_sb, nr, 0);
 
 			/*
 			 * A read failure? Report error and clear slot
 			 * (should be rare).
 			 */
-			if (!bh) {
+			if (IS_ERR(bh)) {
 				EXT4_ERROR_INODE_BLOCK(inode, nr,
 						       "Read failure");
 				continue;
