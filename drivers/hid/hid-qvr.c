@@ -365,6 +365,7 @@ static int register_smp2p(struct device *dev, char *node_name,
 
 static int kernel_map_gyro_buffer(void)
 {
+	struct dma_buf_map map;
 	struct qvr_external_sensor *sensor = &qvr_external_sensor;
 	int ret = 0;
 
@@ -380,7 +381,7 @@ static int kernel_map_gyro_buffer(void)
 		goto err_dma;
 	}
 	sensor->vsize = sensor->qvr_buf->size;
-	sensor->vaddr = dma_buf_vmap(sensor->qvr_buf);
+	sensor->vaddr = dma_buf_vmap(sensor->qvr_buf, &map) ? NULL : map.vaddr;
 	if (IS_ERR_OR_NULL(sensor->vaddr)) {
 		ret = -ENOMEM;
 		pr_err("dma_buf_vmap failed for fd: %d\n", sensor->fd);

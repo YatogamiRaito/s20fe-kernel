@@ -307,6 +307,7 @@ static int alloc_dma_mem(size_t size, u32 align, u32 flags, int map_kernel,
 	struct msm_cvp_platform_resources *res, u32 session_type,
 	struct msm_cvp_smem *mem)
 {
+	struct dma_buf_map map;
 	dma_addr_t iova = 0;
 	u32 buffer_size = 0;
 	unsigned long heap_mask = 0;
@@ -383,7 +384,7 @@ static int alloc_dma_mem(size_t size, u32 align, u32 flags, int map_kernel,
 
 	if (map_kernel) {
 		dma_buf_begin_cpu_access(dbuf, DMA_BIDIRECTIONAL);
-		mem->kvaddr = dma_buf_vmap(dbuf);
+		mem->kvaddr = dma_buf_vmap(dbuf, &map) ? NULL : map.vaddr;
 		if (!mem->kvaddr) {
 			dprintk(CVP_ERR,
 				"Failed to map shared mem in kernel\n");

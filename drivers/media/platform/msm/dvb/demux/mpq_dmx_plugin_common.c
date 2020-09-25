@@ -309,6 +309,7 @@ static int mpq_dmx_vaddr_map(int ion_fd,
 			struct dma_buf_attachment **attach,
 			size_t *sb_length, struct dma_buf **dmabuf)
 {
+	struct dma_buf_map map;
 	struct dma_buf *new_dma_buf = NULL;
 	struct dma_buf_attachment *new_attach = NULL;
 	struct sg_table *new_sgt = NULL;
@@ -330,7 +331,7 @@ static int mpq_dmx_vaddr_map(int ion_fd,
 	/* TODO: changing kmap to vmap otherwise you need to map
 	 * each 4K chunk need to be mapped and stored its address;
 	 */
-	new_va = dma_buf_vmap(new_dma_buf);
+	new_va = dma_buf_vmap(new_dma_buf, &map) ? NULL : map.vaddr;
 	if (!new_va) {
 		MPQ_DVB_ERR_PRINT("%s: dma_buf_vmap failed\n", __func__);
 		ret = -ENOMEM;
@@ -1253,6 +1254,7 @@ static int mpq_dmx_init_internal_buffers(
 	struct mpq_video_feed_info *feed_data,
 	struct dmx_decoder_buffers *dec_buffs)
 {
+	struct dma_buf_map map;
 	struct ion_dma_buff_info *dbuf = NULL;
 	int size = 0;
 	int ret = 0;
@@ -1301,7 +1303,7 @@ static int mpq_dmx_init_internal_buffers(
 	dbuf->len = dbuf->sgt->sgl->length;
 
 	dma_buf_begin_cpu_access(dbuf->dmabuf, DMA_BIDIRECTIONAL);
-	dbuf->va = dma_buf_vmap(dbuf->dmabuf);
+	dbuf->va = dma_buf_vmap(dbuf->dmabuf, &map) ? NULL : map.vaddr;
 	if (!dbuf->va) {
 		MPQ_DVB_ERR_PRINT("%s: dma_buf_vmap failed\n", __func__);
 		dma_buf_end_cpu_access(dbuf->dmabuf, DMA_BIDIRECTIONAL);

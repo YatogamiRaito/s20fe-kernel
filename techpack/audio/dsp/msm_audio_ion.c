@@ -232,6 +232,7 @@ int msm_audio_ion_get_smmu_info(struct device **cb_dev,
 /* This function is called with ion_data list mutex lock */
 static void *msm_audio_ion_map_kernel(struct dma_buf *dma_buf)
 {
+	struct dma_buf_map map;
 	int rc = 0;
 	void *addr = NULL;
 	struct msm_audio_alloc_data *alloc_data = NULL;
@@ -242,7 +243,7 @@ static void *msm_audio_ion_map_kernel(struct dma_buf *dma_buf)
 		goto exit;
 	}
 
-	addr = dma_buf_vmap(dma_buf);
+	addr = dma_buf_vmap(dma_buf, &map) ? NULL : map.vaddr;
 	if (!addr) {
 		pr_err("%s: kernel mapping of dma_buf failed\n",
 		       __func__);

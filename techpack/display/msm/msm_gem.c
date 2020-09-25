@@ -619,6 +619,7 @@ fail:
 
 static void *get_vaddr(struct drm_gem_object *obj, unsigned madv)
 {
+	struct dma_buf_map map;
 	struct msm_gem_object *msm_obj = to_msm_bo(obj);
 	int ret = 0;
 
@@ -652,8 +653,8 @@ static void *get_vaddr(struct drm_gem_object *obj, unsigned madv)
 			if (ret)
 				goto fail;
 
-			msm_obj->vaddr =
-				dma_buf_vmap(obj->import_attach->dmabuf);
+			msm_obj->vaddr = dma_buf_vmap(obj->import_attach->dmabuf, &map) ?
+				NULL : map.vaddr;
 		} else {
 			msm_obj->vaddr = vmap(pages, obj->size >> PAGE_SHIFT,
 				VM_MAP, pgprot_writecombine(PAGE_KERNEL));

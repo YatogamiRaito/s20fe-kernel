@@ -2185,6 +2185,7 @@ void mdss_fb_free_fb_ion_memory(struct msm_fb_data_type *mfd)
 
 int mdss_fb_alloc_fb_ion_memory(struct msm_fb_data_type *mfd, size_t fb_size)
 {
+	struct dma_buf_map map;
 	int rc = 0;
 	void *vaddr;
 	int domain;
@@ -2241,7 +2242,7 @@ int mdss_fb_alloc_fb_ion_memory(struct msm_fb_data_type *mfd, size_t fb_size)
 
 	dma_buf_begin_cpu_access(mfd->fbmem_buf, DMA_BIDIRECTIONAL);
 
-	vaddr  = dma_buf_vmap(mfd->fbmem_buf);
+	vaddr = dma_buf_vmap(mfd->fbmem_buf, &map) ? NULL : map.vaddr;
 	if (IS_ERR_OR_NULL(vaddr)) {
 		pr_err("ION memory mapping failed\n");
 		rc = -ENOMEM;

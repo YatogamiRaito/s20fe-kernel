@@ -500,6 +500,7 @@ err:
 
 static void *msm_audio_ion_map_kernel(void *handle)
 {
+	struct dma_buf_map map;
 	int rc = 0;
 	void *addr = NULL;
 	struct msm_audio_alloc_data *alloc_data = NULL;
@@ -511,7 +512,7 @@ static void *msm_audio_ion_map_kernel(void *handle)
 		goto exit;
 	}
 
-	addr = dma_buf_vmap((struct dma_buf*)handle);
+	addr = dma_buf_vmap((struct dma_buf*)handle, &map) ? NULL : map.vaddr;
 	if (!addr) {
 		pr_err("%s: kernel mapping of dma_buf failed\n",
 		       __func__);

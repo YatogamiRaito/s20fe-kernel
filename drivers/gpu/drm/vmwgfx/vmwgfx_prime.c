@@ -62,9 +62,9 @@ static void vmw_prime_unmap_dma_buf(struct dma_buf_attachment *attach,
 {
 }
 
-static void *vmw_prime_dmabuf_vmap(struct dma_buf *dma_buf)
+static int vmw_prime_dmabuf_vmap(struct dma_buf *dma_buf, struct dma_buf_map *map)
 {
-	return NULL;
+	return -ENOSYS;
 }
 
 static void vmw_prime_dmabuf_vunmap(struct dma_buf *dma_buf, void *vaddr)

@@ -1540,6 +1540,7 @@ static int qseecom_vaddr_map(int ion_fd,
 			struct dma_buf_attachment **attach,
 			size_t *sb_length, struct dma_buf **dmabuf)
 {
+	struct dma_buf_map map;
 	struct dma_buf *new_dma_buf = NULL;
 	struct dma_buf_attachment *new_attach = NULL;
 	struct sg_table *new_sgt = NULL;
@@ -1557,7 +1558,7 @@ static int qseecom_vaddr_map(int ion_fd,
 	*sb_length = new_sgt->sgl->length;
 
 	dma_buf_begin_cpu_access(new_dma_buf, DMA_BIDIRECTIONAL);
-	new_va = dma_buf_vmap(new_dma_buf);
+	new_va = dma_buf_vmap(new_dma_buf, &map) ? NULL : map.vaddr;
 	if (IS_ERR_OR_NULL(new_va)) {
 		pr_err("dma_buf_vmap failed\n");
 		ret = -ENOMEM;

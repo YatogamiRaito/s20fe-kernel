@@ -146,11 +146,13 @@ void udl_gem_put_pages(struct udl_gem_object *obj)
 
 int udl_gem_vmap(struct udl_gem_object *obj)
 {
+	struct dma_buf_map map;
 	int page_count = obj->base.size / PAGE_SIZE;
 	int ret;
 
 	if (obj->base.import_attach) {
-		obj->vmapping = dma_buf_vmap(obj->base.import_attach->dmabuf);
+		obj->vmapping = dma_buf_vmap(obj->base.import_attach->dmabuf, &map) ?
+			NULL : map.vaddr;
 		if (!obj->vmapping)
 			return -ENOMEM;
 		return 0;

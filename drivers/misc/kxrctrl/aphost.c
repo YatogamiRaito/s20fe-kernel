@@ -82,6 +82,7 @@ static ssize_t jsmem_show(struct device *dev,
 static ssize_t jsmem_store(struct device *dev,
 		struct device_attribute *attr, const char *buf, size_t count)
 {
+	struct dma_buf_map map;
 	int ret;
 	cp_buffer_t * inbuf;
 
@@ -121,7 +122,8 @@ static ssize_t jsmem_store(struct device *dev,
 		}
 
 		gspi_client->vsize = gspi_client->js_buf->size;
-		gspi_client->vaddr = dma_buf_vmap(gspi_client->js_buf);
+		gspi_client->vaddr = dma_buf_vmap(gspi_client->js_buf, &map) ?
+			NULL : map.vaddr;
 
 		if (IS_ERR_OR_NULL(gspi_client->vaddr)) {
 			dma_buf_end_cpu_access(gspi_client->js_buf,

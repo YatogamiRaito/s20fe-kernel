@@ -43,6 +43,7 @@ static int cam_mem_util_map_cpu_va(struct dma_buf *dmabuf,
 	uintptr_t *vaddr,
 	size_t *len)
 {
+	struct dma_buf_map map;
 	int rc;
 	void *addr;
 
@@ -56,7 +57,7 @@ static int cam_mem_util_map_cpu_va(struct dma_buf *dmabuf,
 		return rc;
 	}
 
-	addr = dma_buf_vmap(dmabuf);
+	addr = dma_buf_vmap(dmabuf, &map) ? NULL : map.vaddr;
 	if (!addr) {
 		CAM_ERR(CAM_MEM, "kernel map fail");
 		*vaddr = 0;

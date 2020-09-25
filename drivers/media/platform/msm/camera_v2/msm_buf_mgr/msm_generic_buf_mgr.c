@@ -356,6 +356,7 @@ static int msm_buf_mngr_handle_cont_cmd(struct msm_buf_mngr_device *dev,
 					struct msm_buf_mngr_main_cont_info
 					*cont_cmd)
 {
+	struct dma_buf_map map;
 	int rc = 0, i = 0;
 	struct dma_buf *dmabuf = NULL;
 	struct msm_camera_user_buf_cont_t *iaddr, *temp_addr;
@@ -415,7 +416,7 @@ static int msm_buf_mngr_handle_cont_cmd(struct msm_buf_mngr_device *dev,
 			pr_err("dma begin access failed rc=%d\n", rc);
 			return rc;
 		}
-		iaddr = dma_buf_vmap(dmabuf);
+		iaddr = dma_buf_vmap(dmabuf, &map) ? NULL : map.vaddr;
 		if (IS_ERR_OR_NULL(iaddr)) {
 			pr_err("dma_buf_vmap failed\n");
 			rc = -EINVAL;

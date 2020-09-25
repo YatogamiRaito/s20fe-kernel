@@ -184,6 +184,7 @@ void msm_framebuffer_set_kmap(struct drm_framebuffer *fb, bool enable)
 
 static int msm_framebuffer_kmap(struct drm_framebuffer *fb)
 {
+	struct dma_buf_map map;
 	struct msm_framebuffer *msm_fb;
 	int i, n;
 	struct drm_gem_object *bo;
@@ -205,7 +206,8 @@ static int msm_framebuffer_kmap(struct drm_framebuffer *fb)
 			continue;
 		}
 		dma_buf_begin_cpu_access(bo->dma_buf, DMA_BIDIRECTIONAL);
-		msm_fb->vaddr[i] = dma_buf_vmap(bo->dma_buf);
+		msm_fb->vaddr[i] = dma_buf_vmap(bo->dma_buf, &map) ?
+			NULL : map.vaddr;
 		if (msm_fb->vaddr[i]) {
 			get_dma_buf(bo->dma_buf);
 			msm_fb->kmap_buf[i] = bo->dma_buf;
