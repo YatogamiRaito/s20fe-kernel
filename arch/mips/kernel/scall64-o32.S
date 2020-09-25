@@ -361,8 +361,8 @@ EXPORT(sys32_call_table)
 	PTR	compat_sys_select
 	PTR	sys_flock
 	PTR	sys_msync
-	PTR	compat_sys_readv		/* 4145 */
-	PTR	compat_sys_writev
+	PTR	sys_readv		/* 4145 */
+	PTR	sys_writev
 	PTR	sys_cacheflush
 	PTR	sys_cachectl
 	PTR	__sys_sysmips

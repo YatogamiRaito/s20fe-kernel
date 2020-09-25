@@ -121,8 +121,8 @@ EXPORT(sysn32_call_table)
 	PTR	compat_sys_ioctl		/* 6015 */
 	PTR	sys_pread64
 	PTR	sys_pwrite64
-	PTR	compat_sys_readv
-	PTR	compat_sys_writev
+	PTR	sys_readv
+	PTR	sys_writev
 	PTR	sys_access			/* 6020 */
 	PTR	sysm_pipe
 	PTR	compat_sys_select
