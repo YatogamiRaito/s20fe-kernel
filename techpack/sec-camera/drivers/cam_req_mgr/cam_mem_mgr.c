@@ -105,6 +105,7 @@ fail:
 static int cam_mem_util_unmap_cpu_va(struct dma_buf *dmabuf,
 	uint64_t vaddr)
 {
+	struct dma_buf_map map = DMA_BUF_MAP_INIT_VADDR((void *)(uintptr_t)vaddr);
 	int rc = 0;
 
 	if (!dmabuf || !vaddr) {
@@ -112,7 +113,7 @@ static int cam_mem_util_unmap_cpu_va(struct dma_buf *dmabuf,
 		return -EINVAL;
 	}
 
-	dma_buf_vunmap(dmabuf, (void *)(uintptr_t)vaddr);
+	dma_buf_vunmap(dmabuf, &map);
 
 	/*
 	 * dma_buf_begin_cpu_access() and

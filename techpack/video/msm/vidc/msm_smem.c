@@ -458,6 +458,8 @@ fail_shared_mem_alloc:
 
 static int free_dma_mem(struct msm_smem *mem, u32 sid)
 {
+	struct dma_buf_map map;
+
 	s_vpr_h(sid,
 		"%s: dma_buf = %pK, device_addr = %x, size = %d, kvaddr = %pK, buffer_type = %#x\n",
 		__func__, mem->dma_buf, mem->device_addr, mem->size,
@@ -470,7 +472,8 @@ static int free_dma_mem(struct msm_smem *mem, u32 sid)
 	}
 
 	if (mem->kvaddr) {
-		dma_buf_vunmap(mem->dma_buf, mem->kvaddr);
+		dma_buf_map_set_vaddr(&map, mem->kvaddr);
+		dma_buf_vunmap(mem->dma_buf, &map);
 		mem->kvaddr = NULL;
 		dma_buf_end_cpu_access(mem->dma_buf, DMA_BIDIRECTIONAL);
 	}

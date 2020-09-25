@@ -270,6 +270,7 @@ exit:
 
 static int msm_audio_ion_unmap_kernel(struct dma_buf *dma_buf)
 {
+	struct dma_buf_map map;
 	int rc = 0;
 	void *vaddr = NULL;
 	struct msm_audio_alloc_data *alloc_data = NULL;
@@ -295,7 +296,8 @@ static int msm_audio_ion_unmap_kernel(struct dma_buf *dma_buf)
 		goto err;
 	}
 
-	dma_buf_vunmap(dma_buf, vaddr);
+	dma_buf_map_set_vaddr(&map, vaddr);
+	dma_buf_vunmap(dma_buf, &map);
 
 	rc = dma_buf_end_cpu_access(dma_buf, DMA_BIDIRECTIONAL);
 	if (rc) {

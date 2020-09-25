@@ -1211,6 +1211,7 @@ static void sde_hw_rotator_map_vaddr(struct sde_dbg_buf *dbgbuf,
 		struct sde_layer_buffer *buf, struct sde_mdp_data *data)
 {
 	struct dma_buf_map map;
+
 	dbgbuf->dmabuf = data->p[0].srcp_dma_buf;
 	dbgbuf->buflen = data->p[0].srcp_dma_buf->size;
 
@@ -1237,8 +1238,11 @@ static void sde_hw_rotator_map_vaddr(struct sde_dbg_buf *dbgbuf,
  */
 static void sde_hw_rotator_unmap_vaddr(struct sde_dbg_buf *dbgbuf)
 {
+	struct dma_buf_map map;
+
 	if (dbgbuf->vaddr) {
-		dma_buf_vunmap(dbgbuf->dmabuf, dbgbuf->vaddr);
+		dma_buf_map_set_vaddr(&map, dbgbuf->vaddr);
+		dma_buf_vunmap(dbgbuf->dmabuf, &map);
 		dma_buf_end_cpu_access(dbgbuf->dmabuf, DMA_FROM_DEVICE);
 	}
 

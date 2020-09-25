@@ -356,7 +356,9 @@ static void mpq_dmx_vaddr_unmap(void *vaddr, struct sg_table *sgt,
 		struct dma_buf_attachment *attach,
 		struct dma_buf *dmabuf)
 {
-	dma_buf_vunmap(dmabuf, vaddr);
+	struct dma_buf_map map = DMA_BUF_MAP_INIT_VADDR(vaddr);
+
+	dma_buf_vunmap(dmabuf, &map);
 	dma_buf_end_cpu_access(dmabuf, DMA_BIDIRECTIONAL);
 	mpq_dmx_dmabuf_unmap(sgt, attach, dmabuf);
 }

@@ -60,11 +60,12 @@ static void *tegra_bo_mmap(struct host1x_bo *bo)
 static void tegra_bo_munmap(struct host1x_bo *bo, void *addr)
 {
 	struct tegra_bo *obj = host1x_to_tegra_bo(bo);
+	struct dma_buf_map map = DMA_BUF_MAP_INIT_VADDR(addr);
 
 	if (obj->vaddr)
 		return;
 	else if (obj->gem.import_attach)
-		dma_buf_vunmap(obj->gem.import_attach->dmabuf, addr);
+		dma_buf_vunmap(obj->gem.import_attach->dmabuf, &map);
 	else
 		vunmap(addr);
 }
@@ -89,15 +90,17 @@ static void *tegra_bo_kmap(struct host1x_bo *bo, unsigned int page)
 static void tegra_bo_kunmap(struct host1x_bo *bo, unsigned int page,
 			    void *addr)
 {
+	struct dma_buf_map map;
 	struct tegra_bo *obj = host1x_to_tegra_bo(bo);
 
-	if (obj->vaddr)
+	if (obj->vaddr) {
 		return;
-	else if (obj->gem.import_attach)
-		dma_buf_vunmap(obj->gem.import_attach->dmabuf,
-			       addr - page * PAGE_SIZE);
-	else
+	} else if (obj->gem.import_attach) {
+		dma_buf_map_set_vaddr(&map, addr - page * PAGE_SIZE);
+		dma_buf_vunmap(obj->gem.import_attach->dmabuf, &map);
+	} else {
 		vunmap(addr);
+	}
 }
 
 static struct host1x_bo *tegra_bo_get(struct host1x_bo *bo)
@@ -613,7 +616,7 @@ static int tegra_gem_prime_vmap(struct dma_buf *buf, struct dma_buf_map *map)
 	return 0;
 }
 
-static void tegra_gem_prime_vunmap(struct dma_buf *buf, void *vaddr)
+static void tegra_gem_prime_vunmap(struct dma_buf *buf, struct dma_buf_map *map)
 {
 }
 

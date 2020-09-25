@@ -98,6 +98,7 @@ end:
 
 static void mdss_mdp_splash_free_memory(struct msm_fb_data_type *mfd)
 {
+	struct dma_buf_map map;
 	struct msm_fb_splash_info *sinfo;
 	struct mdss_data_type *mdata;
 
@@ -112,7 +113,8 @@ static void mdss_mdp_splash_free_memory(struct msm_fb_data_type *mfd)
 
 	dma_buf_end_cpu_access(sinfo->dma_buf,
 			       DMA_BIDIRECTIONAL);
-	dma_buf_vunmap(sinfo->dma_buf, sinfo->splash_buffer);
+	dma_buf_map_set_vaddr(&map, sinfo->splash_buffer);
+	dma_buf_vunmap(sinfo->dma_buf, &map);
 
 	mdss_smmu_unmap_dma_buf(sinfo->table, MDSS_IOMMU_DOMAIN_UNSECURE, 0,
 				sinfo->dma_buf);

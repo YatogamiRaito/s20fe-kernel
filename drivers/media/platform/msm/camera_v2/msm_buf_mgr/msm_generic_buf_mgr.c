@@ -275,6 +275,7 @@ static void msm_buf_mngr_contq_listdel(struct msm_buf_mngr_device *dev,
 				     uint32_t session, int32_t stream,
 				     bool unmap, uint32_t cnt)
 {
+	struct dma_buf_map map;
 	int rc;
 	struct msm_buf_mngr_user_buf_cont_info *cont_bufs, *cont_save;
 
@@ -283,9 +284,8 @@ static void msm_buf_mngr_contq_listdel(struct msm_buf_mngr_device *dev,
 		if ((cont_bufs->sessid == session) &&
 		(cont_bufs->strid == stream)) {
 			if (cnt == 1 && unmap) {
-				/* dma_buf_vunmap ignored vaddr(2nd argument) */
-				dma_buf_vunmap(cont_bufs->dmabuf,
-					cont_bufs->paddr);
+				dma_buf_map_set_vaddr(&map, cont_bufs->paddr);
+				dma_buf_vunmap(cont_bufs->dmabuf, &map);
 				rc = dma_buf_end_cpu_access(cont_bufs->dmabuf,
 					DMA_BIDIRECTIONAL);
 				if (rc) {
@@ -470,7 +470,8 @@ free_list:
 		}
 	}
 	// ion_unmap_kernel(dev->ion_client, ion_handle);
-	dma_buf_vunmap(dmabuf, iaddr);
+	dma_buf_map_set_vaddr(&map, iaddr);
+	dma_buf_vunmap(dmabuf, &map);
 	rc = dma_buf_end_cpu_access(dmabuf, DMA_BIDIRECTIONAL);
 	if (rc) {
 		pr_err("Failed in end cpu access, dmabuf=%pK\n", dmabuf);

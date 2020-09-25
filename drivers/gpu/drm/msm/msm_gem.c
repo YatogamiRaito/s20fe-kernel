@@ -827,6 +827,7 @@ void msm_gem_describe_objects(struct list_head *list, struct seq_file *m)
 /* don't call directly!  Use drm_gem_object_put() and friends */
 void msm_gem_free_object(struct drm_gem_object *obj)
 {
+	struct dma_buf_map map;
 	struct drm_device *dev = obj->dev;
 	struct msm_gem_object *msm_obj = to_msm_bo(obj);
 
@@ -842,8 +843,10 @@ void msm_gem_free_object(struct drm_gem_object *obj)
 	put_iova(obj);
 
 	if (obj->import_attach) {
-		if (msm_obj->vaddr)
-			dma_buf_vunmap(obj->import_attach->dmabuf, msm_obj->vaddr);
+		if (msm_obj->vaddr) {
+			dma_buf_map_set_vaddr(&map, msm_obj->vaddr);
+			dma_buf_vunmap(obj->import_attach->dmabuf, &map);
+		}
 
 		/* Don't drop the pages for imported dmabuf, as they are not
 		 * ours, just free the array we allocated:

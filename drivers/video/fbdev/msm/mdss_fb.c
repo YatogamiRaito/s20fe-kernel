@@ -2146,6 +2146,8 @@ end:
 
 void mdss_fb_free_fb_ion_memory(struct msm_fb_data_type *mfd)
 {
+	struct dma_buf_map map;
+
 	if (!mfd) {
 		pr_err("no mfd\n");
 		return;
@@ -2159,7 +2161,8 @@ void mdss_fb_free_fb_ion_memory(struct msm_fb_data_type *mfd)
 		return;
 	}
 
-	dma_buf_vunmap(mfd->fbmem_buf, mfd->fbi->screen_base);
+	dma_buf_map_set_vaddr(&map, (__force void *)mfd->fbi->screen_base);
+	dma_buf_vunmap(mfd->fbmem_buf, &map);
 
 	mfd->fbi->screen_base = NULL;
 	mfd->fbi->fix.smem_start = 0;

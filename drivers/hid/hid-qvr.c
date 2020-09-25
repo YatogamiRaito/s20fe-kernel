@@ -403,11 +403,13 @@ done:
 
 static void kernel_unmap_gyro_buffer(void)
 {
+	struct dma_buf_map map;
 	struct qvr_external_sensor *sensor = &qvr_external_sensor;
 
 	if (IS_ERR_OR_NULL(sensor->vaddr))
 		return;
-	dma_buf_vunmap(sensor->qvr_buf, sensor->vaddr);
+	dma_buf_map_set_vaddr(&map, sensor->vaddr);
+	dma_buf_vunmap(sensor->qvr_buf, &map);
 	dma_buf_end_cpu_access(sensor->qvr_buf, DMA_BIDIRECTIONAL);
 	sensor->vaddr = NULL;
 	dma_buf_put(sensor->qvr_buf);

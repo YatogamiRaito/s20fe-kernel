@@ -765,6 +765,7 @@ void msm_gem_purge(struct drm_gem_object *obj, enum msm_gem_lock subclass)
 
 static void msm_gem_vunmap_locked(struct drm_gem_object *obj)
 {
+	struct dma_buf_map map;
 	struct msm_gem_object *msm_obj = to_msm_bo(obj);
 
 	WARN_ON(!mutex_is_locked(&msm_obj->lock));
@@ -773,7 +774,8 @@ static void msm_gem_vunmap_locked(struct drm_gem_object *obj)
 		return;
 
 	if (obj->import_attach) {
-		dma_buf_vunmap(obj->import_attach->dmabuf, msm_obj->vaddr);
+		dma_buf_map_set_vaddr(&map, msm_obj->vaddr);
+		dma_buf_vunmap(obj->import_attach->dmabuf, &map);
 		dma_buf_end_cpu_access(obj->import_attach->dmabuf,
 						DMA_BIDIRECTIONAL);
 	} else {
@@ -905,6 +907,7 @@ void msm_gem_describe_objects(struct list_head *list, struct seq_file *m)
 /* don't call directly!  Use drm_gem_object_put() and friends */
 void msm_gem_free_object(struct drm_gem_object *obj)
 {
+	struct dma_buf_map map;
 	struct drm_device *dev = obj->dev;
 	struct msm_gem_object *msm_obj = to_msm_bo(obj);
 
@@ -926,8 +929,10 @@ void msm_gem_free_object(struct drm_gem_object *obj)
 	}
 
 	if (obj->import_attach) {
-		if (msm_obj->vaddr)
-			dma_buf_vunmap(obj->import_attach->dmabuf, msm_obj->vaddr);
+		if (msm_obj->vaddr) {
+			dma_buf_map_set_vaddr(&map, msm_obj->vaddr);
+			dma_buf_vunmap(obj->import_attach->dmabuf, &map);
+		}
 
 		/* Don't drop the pages for imported dmabuf, as they are not
 		 * ours, just free the array we allocated:

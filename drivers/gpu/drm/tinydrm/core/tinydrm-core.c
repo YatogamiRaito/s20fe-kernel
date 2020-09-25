@@ -72,7 +72,7 @@ tinydrm_gem_cma_prime_import_sg_table(struct drm_device *drm,
 
 	obj = drm_gem_cma_prime_import_sg_table(drm, attach, sgt);
 	if (IS_ERR(obj)) {
-		dma_buf_vunmap(attach->dmabuf, map.vaddr);
+		dma_buf_vunmap(attach->dmabuf, &map);
 		return obj;
 	}
 
@@ -96,11 +96,14 @@ EXPORT_SYMBOL(tinydrm_gem_cma_prime_import_sg_table);
  */
 void tinydrm_gem_cma_free_object(struct drm_gem_object *gem_obj)
 {
+	struct dma_buf_map map;
+
 	if (gem_obj->import_attach) {
 		struct drm_gem_cma_object *cma_obj;
 
 		cma_obj = to_drm_gem_cma_obj(gem_obj);
-		dma_buf_vunmap(gem_obj->import_attach->dmabuf, cma_obj->vaddr);
+		dma_buf_map_set_vaddr(&map, cma_obj->vaddr);
+		dma_buf_vunmap(gem_obj->import_attach->dmabuf, &map);
 		cma_obj->vaddr = NULL;
 	}
 

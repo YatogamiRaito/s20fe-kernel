@@ -97,7 +97,8 @@ static ssize_t jsmem_store(struct device *dev,
 			goto __end;
 
 		d_packet_set_instance(NULL);
-		dma_buf_vunmap(gspi_client->js_buf, gspi_client->vaddr);
+		dma_buf_map_set_vaddr(&map, gspi_client->vaddr);
+		dma_buf_vunmap(gspi_client->js_buf, &map);
 		dma_buf_end_cpu_access(gspi_client->js_buf, DMA_BIDIRECTIONAL);
 		dma_buf_put(gspi_client->js_buf);
 		gspi_client->vaddr = NULL;

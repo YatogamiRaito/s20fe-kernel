@@ -223,6 +223,7 @@ static int msm_framebuffer_kmap(struct drm_framebuffer *fb)
 
 static void msm_framebuffer_kunmap(struct drm_framebuffer *fb)
 {
+	struct dma_buf_map map;
 	struct msm_framebuffer *msm_fb;
 	int i, n;
 	struct drm_gem_object *bo;
@@ -242,7 +243,8 @@ static void msm_framebuffer_kunmap(struct drm_framebuffer *fb)
 		if (!bo || !msm_fb->vaddr[i])
 			continue;
 		/* bo->dma_buf is gone once the last handle is closed */
-		dma_buf_vunmap(msm_fb->kmap_buf[i], msm_fb->vaddr[i]);
+		dma_buf_map_set_vaddr(&map, msm_fb->vaddr[i]);
+		dma_buf_vunmap(msm_fb->kmap_buf[i], &map);
 		dma_buf_end_cpu_access(msm_fb->kmap_buf[i], DMA_BIDIRECTIONAL);
 		dma_buf_put(msm_fb->kmap_buf[i]);
 		msm_fb->kmap_buf[i] = NULL;

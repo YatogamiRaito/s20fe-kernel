@@ -170,8 +170,11 @@ int udl_gem_vmap(struct udl_gem_object *obj)
 
 void udl_gem_vunmap(struct udl_gem_object *obj)
 {
+	struct dma_buf_map map;
+
 	if (obj->base.import_attach) {
-		dma_buf_vunmap(obj->base.import_attach->dmabuf, obj->vmapping);
+		dma_buf_map_set_vaddr(&map, obj->vmapping);
+		dma_buf_vunmap(obj->base.import_attach->dmabuf, &map);
 		return;
 	}
 
