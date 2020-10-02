@@ -681,7 +681,7 @@ struct compat_cdrom_generic_command {
 	unsigned char	data_direction;
 	compat_int_t	quiet;
 	compat_int_t	timeout;
-	compat_caddr_t	reserved[1];
+	compat_caddr_t	unused;
 };
 
 static int compat_cdrom_generic_command(struct block_device *bdev, fmode_t mode,
@@ -709,8 +709,8 @@ static int compat_cdrom_generic_command(struct block_device *bdev, fmode_t mode,
 	    put_user(itmp, &cgc->quiet) ||
 	    get_user(itmp, &cgc32->timeout) ||
 	    put_user(itmp, &cgc->timeout) ||
-	    get_user(data, &cgc32->reserved[0]) ||
-	    put_user(compat_ptr(data), &cgc->reserved[0]))
+	    get_user(data, &cgc32->unused) ||
+	    put_user(compat_ptr(data), &cgc->unused))
 		return -EFAULT;
 
 	return __blkdev_driver_ioctl(bdev, mode, cmd, (unsigned long)cgc);
