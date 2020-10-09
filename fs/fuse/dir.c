@@ -2104,7 +2104,7 @@ static int fuse_setattr(struct dentry *entry, struct iattr *attr)
 		 *
 		 * This should be done on write(), truncate() and chown().
 		 */
-		if (!fc->handle_killpriv) {
+		if (!fc->handle_killpriv && !fc->handle_killpriv_v2) {
 #ifdef CONFIG_FUSE_BPF
 			struct fuse_err_ret fer;
 
