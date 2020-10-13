@@ -2543,7 +2543,7 @@ struct vm_struct *__get_vm_area_caller(unsigned long size, unsigned long flags,
  *	and reserved it for out purposes.  Returns the area descriptor
  *	on success or %NULL on failure.
  *
- * Return: pointer to the found area or %NULL on faulure
+ * Return: the area descriptor on success or %NULL on failure.
  */
 struct vm_struct *get_vm_area(unsigned long size, unsigned long flags)
 {
@@ -2598,7 +2598,7 @@ struct vm_struct *find_vm_area(const void *addr)
  *	This function returns the found VM area, but using it is NOT safe
  *	on SMP machines, except for its size or flags.
  *
- * Return: pointer to the found area or %NULL on faulure
+ * Return: the area descriptor on success or %NULL on failure.
  */
 struct vm_struct *remove_vm_area(const void *addr)
 {
