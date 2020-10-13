@@ -2987,7 +2987,6 @@ static void migrate_vma_finalize(struct migrate_vma *migrate)
 			lru_cache_add(newpage);
 		remove_migration_ptes(page, newpage, false);
 		unlock_page(page);
-		migrate->cpages--;
 
 		put_page(page);
 
