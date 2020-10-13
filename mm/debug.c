@@ -90,10 +90,11 @@ static void __dump_page(struct page *page)
 		  page->mapping, page_to_pgoff(page));
 	if (compound) {
 		pr_cont(" head:%px order:%u", head, compound_order(head));
-		pr_cont(" compound_mapcount: %d", head_mapcount(head));
+		pr_cont(" compound_mapcount: %d",
+			head_compound_mapcount(head));
 		if (hpage_pincount_available(head))
 			pr_cont(" compound_pincount: %d",
-				head_pincount(head));
+				head_compound_pincount(head));
 	}
 	pr_cont("\n");
 
