@@ -1177,7 +1177,6 @@ int __meminit vmemmap_populate(unsigned long start, unsigned long end, int node,
 	pgd_t *pgdp;
 	pud_t *pudp;
 	pmd_t *pmdp;
-	int ret = 0;
 
 	do {
 		next = pmd_addr_end(addr, end);
@@ -1196,11 +1195,9 @@ int __meminit vmemmap_populate(unsigned long start, unsigned long end, int node,
 
 			p = vmemmap_alloc_block_buf(PMD_SIZE, node);
 			if (!p) {
-#ifdef CONFIG_MEMORY_HOTPLUG
-				vmemmap_free(start, end, altmap);
-#endif
-				ret = -ENOMEM;
-				break;
+				if (vmemmap_populate_basepages(addr, next, node))
+					return -ENOMEM;
+				continue;
 			}
 
 			pmd_set_huge(pmdp, __pa(p), __pgprot(PROT_SECT_NORMAL));
@@ -1208,10 +1205,7 @@ int __meminit vmemmap_populate(unsigned long start, unsigned long end, int node,
 			vmemmap_verify((pte_t *)pmdp, node, addr, next);
 	} while (addr = next, addr != end);
 
-	if (ret)
-		return vmemmap_populate_basepages(start, end, node);
-	else
-		return ret;
+	return 0;
 }
 #endif	/* CONFIG_ARM64_64K_PAGES */
 void vmemmap_free(unsigned long start, unsigned long end,
