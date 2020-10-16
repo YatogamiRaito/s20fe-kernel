@@ -1231,7 +1231,8 @@ static int hmm_devmem_pages_create(struct hmm_devmem *devmem)
 	}
 	move_pfn_range_to_zone(&NODE_DATA(nid)->node_zones[ZONE_DEVICE],
 				align_start >> PAGE_SHIFT,
-				align_size >> PAGE_SHIFT, NULL);
+				align_size >> PAGE_SHIFT, NULL,
+				MIGRATE_MOVABLE);
 	mem_hotplug_done();
 
 	/*
