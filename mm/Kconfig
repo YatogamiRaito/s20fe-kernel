@@ -815,6 +815,9 @@ config DEVICE_PUBLIC
 	  memory; i.e., memory that is accessible from both the device and
 	  the CPU
 
+config VMAP_PFN
+	bool
+
 config FRAME_VECTOR
 	bool
 
