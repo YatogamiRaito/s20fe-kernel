@@ -601,6 +601,15 @@ static void exit_mm(void)
 	/* more a memory barrier than a real lock */
 	task_lock(current);
 	current->user_dumpable = (get_dumpable(mm) == SUID_DUMP_USER);
+	/*
+	 * When a thread stops operating on an address space, the loop
+	 * in membarrier_private_expedited() may not observe that
+	 * tsk->mm, and the loop in membarrier_global_expedited() may
+	 * not observe its MEMBARRIER_STATE_GLOBAL_EXPEDITED, so those
+	 * would not issue an IPI. Membarrier requires a memory barrier
+	 * after accessing user-space memory, before clearing tsk->mm.
+	 */
+	smp_mb__after_spinlock();
 	current->mm = NULL;
 	mmap_read_unlock(mm);
 	enter_lazy_tlb(mm, current);
