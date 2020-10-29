@@ -2763,7 +2763,10 @@ extern struct kmem_cache *names_cachep;
 #define __putname(name)		kmem_cache_free(names_cachep, (void *)(name))
 
 #ifdef CONFIG_BLOCK
-extern int register_blkdev(unsigned int, const char *);
+int __register_blkdev(unsigned int major, const char *name,
+		void (*probe)(dev_t devt));
+#define register_blkdev(major, name) \
+	__register_blkdev(major, name, NULL)
 extern void unregister_blkdev(unsigned int, const char *);
 extern void bdev_unhash_inode(dev_t dev);
 extern struct block_device *bdget(dev_t);
