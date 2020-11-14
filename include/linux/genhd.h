@@ -445,12 +445,6 @@ static inline void part_nr_sects_write(struct hd_struct *part, sector_t size)
 #else /* CONFIG_BLOCK */
 
 static inline void printk_all_partitions(void) { }
-
-static inline dev_t blk_lookup_devt(const char *name, int partno)
-{
-	dev_t devt = MKDEV(0, 0);
-	return devt;
-}
 #endif /* CONFIG_BLOCK */
 
 #endif /* _LINUX_GENHD_H */
