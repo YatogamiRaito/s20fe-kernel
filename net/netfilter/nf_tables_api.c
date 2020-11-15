@@ -1280,7 +1280,7 @@ static struct nft_chain *nft_chain_lookup(struct net *net,
 	if (nla == NULL)
 		return ERR_PTR(-EINVAL);
 
-	nla_strlcpy(search, nla, sizeof(search));
+	nla_strscpy(search, nla, sizeof(search));
 
 	WARN_ON(!rcu_read_lock_held() &&
 		!lockdep_commit_lock_is_held(net));
@@ -1710,7 +1710,7 @@ static int nft_chain_parse_hook(struct net *net,
 			return -EOPNOTSUPP;
 		}
 
-		nla_strlcpy(ifname, ha[NFTA_HOOK_DEV], IFNAMSIZ);
+		nla_strscpy(ifname, ha[NFTA_HOOK_DEV], IFNAMSIZ);
 		dev = __dev_get_by_name(net, ifname);
 		if (!dev) {
 			module_put(type->owner);
@@ -5775,7 +5775,7 @@ static int nf_tables_parse_devices(const struct nft_ctx *ctx,
 			goto err1;
 		}
 
-		nla_strlcpy(ifname, tmp, IFNAMSIZ);
+		nla_strscpy(ifname, tmp, IFNAMSIZ);
 		dev = __dev_get_by_name(ctx->net, ifname);
 		if (!dev) {
 			err = -ENOENT;

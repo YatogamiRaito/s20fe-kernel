@@ -3642,7 +3642,7 @@ hdd_extscan_passpoint_fill_network(struct nlattr *network,
 {
 	struct nlattr *tb[QCA_WLAN_VENDOR_ATTR_PNO_MAX + 1];
 	int id;
-	size_t len;
+	ssize_t len;
 
 	if (!network) {
 		hdd_err("attr network attr failed");
@@ -3672,11 +3672,11 @@ hdd_extscan_passpoint_fill_network(struct nlattr *network,
 		hdd_err("attr realm failed");
 		return -EINVAL;
 	}
-	len = nla_strlcpy(nw->realm, tb[id],
+	len = nla_strscpy(nw->realm, tb[id],
 			  WMI_PASSPOINT_REALM_LEN);
 	/* Don't send partial realm to firmware */
-	if (len >= WMI_PASSPOINT_REALM_LEN) {
-		hdd_err("user passed invalid realm, len:%zu", len);
+	if (len < 0) {
+		hdd_err("user passed invalid realm, len:%zd", len);
 		return -EINVAL;
 	}
 
