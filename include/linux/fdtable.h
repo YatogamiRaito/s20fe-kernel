@@ -133,8 +133,6 @@ int iterate_fd(struct files_struct *, unsigned,
 
 extern int __alloc_fd(struct files_struct *files,
 		      unsigned start, unsigned end, unsigned flags);
-extern void __fd_install(struct files_struct *files,
-		      unsigned int fd, struct file *file);
 extern int close_fd(unsigned int fd);
 extern int __close_fd_get_file(unsigned int fd, struct file **res);
 extern struct file *file_close_fd(unsigned int fd);
