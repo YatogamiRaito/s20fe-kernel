@@ -119,7 +119,6 @@ struct file *task_lookup_fd_rcu(struct task_struct *task, unsigned int fd);
 
 struct task_struct;
 
-struct files_struct *get_files_struct(struct task_struct *);
 void put_files_struct(struct files_struct *fs);
 int unshare_files(void);
 struct fd_range {
