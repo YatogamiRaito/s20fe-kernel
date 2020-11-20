@@ -7,6 +7,8 @@
  *
  */
 
+#include <linux/ethtool.h>
+
 #include "ipvlan.h"
 
 static unsigned int ipvlan_netid __read_mostly;

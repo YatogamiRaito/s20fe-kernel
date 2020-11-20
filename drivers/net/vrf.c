@@ -13,6 +13,7 @@
  * (at your option) any later version.
  */
 
+#include <linux/ethtool.h>
 #include <linux/module.h>
 #include <linux/kernel.h>
 #include <linux/netdevice.h>

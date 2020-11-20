@@ -13,6 +13,7 @@
  * published by the Free Software Foundation.
  */
 
+#include <linux/ethtool.h>
 #include <linux/netdevice.h>
 #include <linux/debugfs.h>
 #include <linux/list.h>
