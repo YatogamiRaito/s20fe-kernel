@@ -26,7 +26,7 @@
 static inline bool sbitmap_deferred_clear(struct sbitmap_word *map,
 		unsigned int depth, unsigned int alloc_hint, bool wrap)
 {
-	unsigned long mask, val, word_mask;
+	unsigned long mask, word_mask;
 	bool ret = false;
 	unsigned long flags;
 
@@ -59,10 +59,8 @@ static inline bool sbitmap_deferred_clear(struct sbitmap_word *map,
 	/*
 	 * Now clear the masked bits in our free word
 	 */
-	do {
-		val = map->word;
-	} while (cmpxchg(&map->word, val, val & ~mask) != val);
-
+	atomic_long_andnot(mask, (atomic_long_t *)&map->word);
+	BUILD_BUG_ON(sizeof(atomic_long_t) != sizeof(map->word));
 	ret = true;
 out_unlock:
 	raw_spin_unlock_irqrestore(&map->swap_lock, flags);
