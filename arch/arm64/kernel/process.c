@@ -82,7 +82,7 @@ EXPORT_SYMBOL_GPL(arm_pm_restart);
 /*
  * This is our default idle handler.
  */
-void arch_cpu_idle(void)
+void noinstr arch_cpu_idle(void)
 {
 	/*
 	 * This should do all the clock switching and wait for interrupt
