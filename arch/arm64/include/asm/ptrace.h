@@ -167,6 +167,10 @@ struct pt_regs {
 	u64 orig_addr_limit;
 	u64 unused;	// maintain 16 byte alignment
 	u64 stackframe[2];
+
+	/* Only valid for some EL1 exceptions. */
+	u64 lockdep_hardirqs;
+	u64 exit_rcu;
 };
 
 static inline bool in_syscall(struct pt_regs const *regs)
