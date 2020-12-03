@@ -1086,7 +1086,7 @@ static inline int blk_partition_remap(struct bio *bio)
 		if (bio_check_eod(bio, part_nr_sects_read(p)))
 			goto out;
 		bio->bi_iter.bi_sector += p->start_sect;
-		trace_block_bio_remap(bio->bi_disk->queue, bio, part_devt(p),
+		trace_block_bio_remap(bio, part_devt(p),
 				      bio->bi_iter.bi_sector - p->start_sect);
 	}
 	bio->bi_partno = 0;
