@@ -898,7 +898,7 @@ static struct request *attempt_merge(struct request_queue *q,
 	blk_account_io_merge_request(next);
 	blk_queue_io_vol_merge(q, next->cmd_flags, -1, 0);
 
-	trace_block_rq_merge(q, next);
+	trace_block_rq_merge(next);
 
 	/*
 	 * ownership of bio passed from next to req, return 'next' for
