@@ -1053,7 +1053,7 @@ static enum bio_merge_status bio_attempt_back_merge(struct request_queue *q,
 	if (!ll_back_merge_fn(q, req, bio))
 		return BIO_MERGE_FAILED;
 
-	trace_block_bio_backmerge(q, req, bio);
+	trace_block_bio_backmerge(bio);
 	rq_qos_merge(q, req, bio);
 
 	if ((req->cmd_flags & REQ_FAILFAST_MASK) != ff)
@@ -1078,7 +1078,7 @@ static enum bio_merge_status bio_attempt_front_merge(struct request_queue *q,
 	if (!ll_front_merge_fn(q, req, bio))
 		return BIO_MERGE_FAILED;
 
-	trace_block_bio_frontmerge(q, req, bio);
+	trace_block_bio_frontmerge(bio);
 	rq_qos_merge(q, req, bio);
 
 	if ((req->cmd_flags & REQ_FAILFAST_MASK) != ff)
