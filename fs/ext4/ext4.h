@@ -3442,7 +3442,6 @@ static inline int ext4_io_submit_to_dd(struct inode *inode, struct ext4_io_submi
 extern int ext4_bio_write_page(struct ext4_io_submit *io,
 			       struct page *page,
 			       int len,
-			       struct writeback_control *wbc,
 			       bool keep_towrite);
 
 /* mmp.c */
