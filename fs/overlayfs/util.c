@@ -67,6 +67,9 @@ ssize_t ovl_vfs_getxattr(struct dentry *dentry, const char *name, void *buf,
  */
 int ovl_can_decode_fh(struct super_block *sb)
 {
+	if (!capable(CAP_DAC_READ_SEARCH))
+		return 0;
+
 	if (!sb->s_export_op || !sb->s_export_op->fh_to_dentry)
 		return 0;
 
