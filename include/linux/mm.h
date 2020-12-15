@@ -3365,14 +3365,6 @@ static inline bool debug_pagealloc_enabled_static(void)
 }
 
 #ifdef CONFIG_DEBUG_PAGEALLOC
-static inline void
-kernel_map_pages(struct page *page, int numpages, int enable)
-{
-	if (!debug_pagealloc_enabled())
-		return;
-
-	__kernel_map_pages(page, numpages, enable);
-}
 
 static inline void debug_pagealloc_map_pages(struct page *page, int numpages)
 {
@@ -3390,8 +3382,6 @@ static inline void debug_pagealloc_unmap_pages(struct page *page, int numpages)
 extern bool kernel_page_present(struct page *page);
 #endif	/* CONFIG_HIBERNATION */
 #else	/* CONFIG_DEBUG_PAGEALLOC */
-static inline void
-kernel_map_pages(struct page *page, int numpages, int enable) {}
 static inline void debug_pagealloc_map_pages(struct page *page, int numpages) {}
 static inline void debug_pagealloc_unmap_pages(struct page *page, int numpages) {}
 #ifdef CONFIG_HIBERNATION
