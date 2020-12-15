@@ -2698,13 +2698,31 @@ static int internal_get_user_pages_fast(unsigned long start, int nr_pages,
 	 */
 	if (IS_ENABLED(CONFIG_HAVE_FAST_GUP) && gup_fast_permitted(start, end)) {
 		unsigned long fast_flags = gup_flags;
+		unsigned seq = 0;
+
 		if (!(gup_flags & FOLL_FAST_ONLY))
 			fast_flags |= FOLL_WRITE;
 
-		local_irq_save(flags);
-		gup_pgd_range(addr, end, fast_flags, pages, &nr_pinned);
-		local_irq_restore(flags);
-		ret = nr_pinned;
+		if ((gup_flags & FOLL_PIN) &&
+		    (seq = raw_read_seqcount(&current->mm->write_protect_seq), seq & 1)) {
+			ret = 0;
+		} else {
+			local_irq_save(flags);
+			gup_pgd_range(addr, end, fast_flags, pages, &nr_pinned);
+			local_irq_restore(flags);
+
+			/*
+			 * When pinning pages for DMA there could be a concurrent
+			 * write protect from fork() via copy_page_range(), in
+			 * this case always fail fast GUP.
+			 */
+			if ((gup_flags & FOLL_PIN) &&
+			    read_seqcount_retry(&current->mm->write_protect_seq, seq)) {
+				unpin_user_pages(pages, nr_pinned);
+				nr_pinned = 0;
+			}
+			ret = nr_pinned;
+		}
 	}
 
 	if (nr_pinned < nr_pages && !(gup_flags & FOLL_FAST_ONLY)) {
