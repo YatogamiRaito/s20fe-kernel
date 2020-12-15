@@ -1599,19 +1599,20 @@ int __sched __lock_page_or_retry(struct page *page, struct vm_fault *vmf)
 		else
 			wait_on_page_locked(page);
 		return 0;
-	} else {
-		if (flags & FAULT_FLAG_KILLABLE) {
-			int ret;
-
-			ret = __lock_page_killable(page);
-			if (ret) {
-				release_fault_lock(vmf);
-				return 0;
-			}
-		} else
-			__lock_page(page);
-		return 1;
 	}
+	if (flags & FAULT_FLAG_KILLABLE) {
+		int ret;
+
+		ret = __lock_page_killable(page);
+		if (ret) {
+			release_fault_lock(vmf);
+			return 0;
+		}
+	} else {
+		__lock_page(page);
+	}
+	return 1;
+
 }
 
 /**
