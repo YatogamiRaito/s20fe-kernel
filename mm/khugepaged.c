@@ -1609,7 +1609,7 @@ out_unlock:
 		goto xa_unlocked;
 	}
 
-	__inc_node_page_state(new_page, NR_SHMEM_THPS);
+	__inc_lruvec_page_state(new_page, NR_SHMEM_THPS);
 	if (nr_none) {
 		__mod_lruvec_page_state(new_page, NR_FILE_PAGES, nr_none);
 		__mod_lruvec_page_state(new_page, NR_SHMEM, nr_none);
