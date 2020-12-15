@@ -617,7 +617,7 @@ static void __init mm_init(void)
 	 */
 	page_ext_init_flatmem();
 	kfence_alloc_pool();
-	init_debug_pagealloc();
+	init_mem_debugging_and_hardening();
 	report_meminit();
 	mem_init();
 	set_memsize_kernel_type(MEMSIZE_KERNEL_STOP);
