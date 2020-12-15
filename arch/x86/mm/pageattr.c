@@ -2120,6 +2120,7 @@ bool kernel_page_present(struct page *page)
 }
 
 #endif /* CONFIG_HIBERNATION */
+#endif /* CONFIG_DEBUG_PAGEALLOC */
 
 #endif /* CONFIG_DEBUG_PAGEALLOC */
 

@@ -3365,7 +3365,10 @@ static inline bool debug_pagealloc_enabled_static(void)
 }
 
 #ifdef CONFIG_DEBUG_PAGEALLOC
-
+/*
+ * To support DEBUG_PAGEALLOC architecture must ensure that
+ * __kernel_map_pages() never fails
+ */
 static inline void debug_pagealloc_map_pages(struct page *page, int numpages)
 {
 	if (debug_pagealloc_enabled_static())
