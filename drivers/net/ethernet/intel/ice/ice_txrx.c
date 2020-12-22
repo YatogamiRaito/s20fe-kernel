@@ -963,6 +963,7 @@ static int ice_clean_rx_irq(struct ice_ring *rx_ring, int budget)
 
 	/* start the loop to process RX packets bounded by 'budget' */
 	while (likely(total_rx_pkts < (unsigned int)budget)) {
+		unsigned int offset = ice_rx_offset(rx_ring);
 		union ice_32b_rx_flex_desc *rx_desc;
 		struct sk_buff *skb;
 		u16 stat_err_bits;
