@@ -10540,6 +10540,9 @@ static struct rq *find_busiest_queue(struct lb_env *env,
 		if (rq->active_balance && rq->nr_running <= 2)
 			continue;
 
+		if (!rq->cfs.h_nr_running)
+			continue;
+
 		capacity = capacity_of(i);
 
 		/*
