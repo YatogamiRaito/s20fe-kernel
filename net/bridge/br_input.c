@@ -51,7 +51,7 @@ static int br_pass_frame_up(struct sk_buff *skb)
 	br_switchdev_frame_unmark(skb);
 
 	/* Bridge is just like any other port.  Make sure the
-	 * packet is allowed except in promisc modue when someone
+	 * packet is allowed except in promisc mode when someone
 	 * may be running packet capture.
 	 */
 	if (!(brdev->flags & IFF_PROMISC) &&
