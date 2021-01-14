@@ -260,7 +260,7 @@ void __init reset_all_zones_managed_pages(void)
  *
  * Return: the number of pages actually released.
  */
-unsigned long __init free_all_bootmem(void)
+void __init free_all_bootmem(void)
 {
 	unsigned long pages;
 
@@ -269,8 +269,6 @@ unsigned long __init free_all_bootmem(void)
 
 	pages = free_low_memory_core_early();
 	totalram_pages_add(pages);
-
-	return pages;
 }
 
 /**
