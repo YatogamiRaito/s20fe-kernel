@@ -207,6 +207,7 @@ void scsi_finish_command(struct scsi_cmnd *cmd)
 	unsigned int good_bytes;
 
 	scsi_device_unbusy(sdev);
+	cmd->budget_token = -1;
 
 	/*
 	 * Clear the flags that say that the device/target/host is no longer
