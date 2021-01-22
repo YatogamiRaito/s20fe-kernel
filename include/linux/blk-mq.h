@@ -156,6 +156,15 @@ struct blk_mq_ops {
 	void (*put_budget)(struct request_queue *);
 
 	/*
+	 * @set_rq_budget_token: store rq's budget token
+	 */
+	void (*set_rq_budget_token)(struct request *, int);
+	/*
+	 * @get_rq_budget_token: retrieve rq's budget token
+	 */
+	int (*get_rq_budget_token)(struct request *);
+
+	/*
 	 * Called on request timeout
 	 */
 	enum blk_eh_timer_return (*timeout)(struct request *, bool);
