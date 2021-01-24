@@ -236,7 +236,6 @@ void disk_part_iter_init(struct disk_part_iter *piter, struct gendisk *disk,
 
 	rcu_read_unlock();
 }
-EXPORT_SYMBOL_GPL(disk_part_iter_init);
 
 /**
  * disk_part_iter_next - proceed iterator to the next partition and return it
@@ -298,7 +297,6 @@ struct hd_struct *disk_part_iter_next(struct disk_part_iter *piter)
 
 	return piter->part;
 }
-EXPORT_SYMBOL_GPL(disk_part_iter_next);
 
 /**
  * disk_part_iter_exit - finish up partition iteration
@@ -314,7 +312,6 @@ void disk_part_iter_exit(struct disk_part_iter *piter)
 	disk_put_part(piter->part);
 	piter->part = NULL;
 }
-EXPORT_SYMBOL_GPL(disk_part_iter_exit);
 
 static inline int sector_in_part(struct hd_struct *part, sector_t sector)
 {
@@ -689,6 +686,18 @@ static void blk_unregister_region(struct gendisk *disk)
 	mutex_unlock(&bdev_map_lock);
 }
 
+void disk_uevent(struct gendisk *disk, enum kobject_action action)
+{
+	struct disk_part_iter piter;
+	struct hd_struct *part;
+
+	disk_part_iter_init(&piter, disk, DISK_PITER_INCL_PART0);
+	while ((part = disk_part_iter_next(&piter)))
+		kobject_uevent(&part_to_dev(part)->kobj, action);
+	disk_part_iter_exit(&piter);
+}
+EXPORT_SYMBOL_GPL(disk_uevent);
+
 static void disk_scan_partitions(struct gendisk *disk)
 {
 	struct block_device *bdev;
@@ -750,7 +759,7 @@ static void register_disk(struct device *parent, struct gendisk *disk)
 
 	disk_scan_partitions(disk);
 
-	/* announce disk after possible partitions are created */
+	/* announce the disk and partitions after all partitions are created */
 	dev_set_uevent_suppress(ddev, 0);
 	kobject_uevent(&ddev->kobj, KOBJ_ADD);
 	ST_LOG("<%s> KOBJ_ADD %d:%d", __func__, major, first_minor);
@@ -1855,7 +1864,7 @@ static void disk_release(struct device *dev)
 }
 
 #ifdef CONFIG_USB_STORAGE_DETECT
-static int disk_uevent(struct device *dev, struct kobj_uevent_env *env)
+static int disk_usb_uevent(struct device *dev, struct kobj_uevent_env *env)
 {
 	struct gendisk *disk = dev_to_disk(dev);
 	struct disk_part_iter piter;
@@ -1897,7 +1906,7 @@ const struct device_type disk_type = {
 	.release	= disk_release,
 	.devnode	= block_devnode,
 #ifdef CONFIG_USB_STORAGE_DETECT
-	.uevent		= disk_uevent,
+	.uevent		= disk_usb_uevent,
 #endif
 };
 
