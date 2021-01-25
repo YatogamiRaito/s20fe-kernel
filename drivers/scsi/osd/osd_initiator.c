@@ -528,7 +528,7 @@ int osd_execute_request_async(struct osd_request *or,
 	or->async_private = private;
 	or->async_done = done;
 
-	blk_execute_rq_nowait(or->request->q, NULL, or->request, 0,
+	blk_execute_rq_nowait(NULL, or->request, 0,
 			      osd_request_async_done);
 	return 0;
 }

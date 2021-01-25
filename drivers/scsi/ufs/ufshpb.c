@@ -1530,7 +1530,7 @@ static int ufshpb_execute_map_req(struct ufshpb_lu *hpb,
 	TMSG(hpb->ufsf, hpb->lun, "Noti: I RB %d - %d", map_req->rgn_idx,
 	     map_req->srgn_idx);
 #endif
-	blk_execute_rq_nowait(q, NULL, req, 1, ufshpb_map_req_compl_fn);
+	blk_execute_rq_nowait(NULL, req, 1, ufshpb_map_req_compl_fn);
 
 	if (ufshpb_is_triggered_by_fs(rgn))
 		atomic64_inc(&hpb->set_rt_req_cnt);
@@ -1826,7 +1826,6 @@ static int ufshpb_execute_unset_rt_req(struct ufshpb_lu *hpb,
 				       struct scsi_device *sdev,
 				       struct ufshpb_req *pre_req)
 {
-	struct request_queue *q = sdev->request_queue;
 	struct request *req;
 	struct scsi_request *rq;
 
@@ -1842,7 +1841,7 @@ static int ufshpb_execute_unset_rt_req(struct ufshpb_lu *hpb,
 
 	TMSG(hpb->ufsf, hpb->lun, "ISSUE UNSET_RT %d", pre_req->rgn_idx);
 #endif
-	blk_execute_rq_nowait(q, NULL, req, 1, ufshpb_unset_rt_req_compl_fn);
+	blk_execute_rq_nowait(NULL, req, 1, ufshpb_unset_rt_req_compl_fn);
 
 	atomic64_inc(&hpb->unset_rt_req_cnt);
 

@@ -416,7 +416,7 @@ static int osst_execute(struct osst_request *SRpnt, const unsigned char *cmd,
 	rq->retries = retries;
 	req->end_io_data = SRpnt;
 
-	blk_execute_rq_nowait(req->q, NULL, req, 1, osst_end_async);
+	blk_execute_rq_nowait(NULL, req, 1, osst_end_async);
 	return 0;
 free_req:
 	blk_put_request(req);
