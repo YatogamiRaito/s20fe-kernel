@@ -488,7 +488,7 @@ static void _set_error_resid(struct osd_request *or, struct request *req,
 
 int osd_execute_request(struct osd_request *or)
 {
-	blk_execute_rq(or->request->q, NULL, or->request, 0);
+	blk_execute_rq(NULL, or->request, 0);
 
 	if (scsi_req(or->request)->result) {
 		_set_error_resid(or, or->request, BLK_STS_IOERR);

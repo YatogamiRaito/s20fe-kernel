@@ -2379,7 +2379,7 @@ static int ufshpb_execute_map_req_wait(struct ufshpb_lu *hpb,
 	rq->cmd_len = scsi_command_size(cmd);
 	memcpy(rq->cmd, cmd, rq->cmd_len);
 
-	blk_execute_rq(q, NULL, req, 1);
+	blk_execute_rq(NULL, req, 1);
 	if (rq->result) {
 		ret = -EIO;
 		scsi_normalize_sense(rq->sense, SCSI_SENSE_BUFFERSIZE, &sshdr);
