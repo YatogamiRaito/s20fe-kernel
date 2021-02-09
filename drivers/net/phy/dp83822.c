@@ -276,6 +276,9 @@ static int dp83822_phy_reset(struct phy_device *phydev)
 
 	dp83822_config_init(phydev);
 
+	if (dp83822->fx_enabled)
+		phydev->port = PORT_FIBRE;
+
 	return 0;
 }
 

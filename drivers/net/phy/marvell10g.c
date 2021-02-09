@@ -370,6 +370,7 @@ static int mv3310_read_10gbr_status(struct phy_device *phydev)
 	phydev->link = 1;
 	phydev->speed = SPEED_10000;
 	phydev->duplex = DUPLEX_FULL;
+	phydev->port = PORT_FIBRE;
 
 	mv3310_update_interface(phydev);
 
