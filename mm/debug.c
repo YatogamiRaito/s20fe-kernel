@@ -91,6 +91,11 @@ void __dump_page(struct page *page, const char *reason)
 				head_pincount(head));
 	}
 	pr_cont("\n");
+
+#ifdef CONFIG_MEMCG
+	if (head->memcg_data)
+		pr_warn("memcg:%lx\n", head->memcg_data);
+#endif
 	BUILD_BUG_ON(ARRAY_SIZE(pageflag_names) != __NR_PAGEFLAGS + 1);
 
 	pr_emerg("flags: %#lx(%pGp)%s\n", page->flags, &page->flags,
@@ -107,11 +112,6 @@ hex_only:
 
 	if (reason)
 		pr_alert("page dumped because: %s\n", reason);
-
-#ifdef CONFIG_MEMCG
-	if (!page_poisoned && page->memcg_data)
-		pr_alert("page's memcg:%lx\n", page->memcg_data);
-#endif
 }
 
 void dump_page(struct page *page, const char *reason)
