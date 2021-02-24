@@ -1615,6 +1615,7 @@ out_unlock:
 		put_page(page);
 		goto xa_unlocked;
 	}
+	nr = thp_nr_pages(new_page);
 
 	__inc_lruvec_page_state(new_page, NR_SHMEM_THPS);
 	if (nr_none) {
