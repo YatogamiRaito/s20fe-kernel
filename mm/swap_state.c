@@ -540,8 +540,6 @@ struct page *__read_swap_cache_async(swp_entry_t entry, gfp_t gfp_mask,
 	 */
 	if (shadow)
 		workingset_refault(page, shadow);
-	if (!lru_gen_enabled())
-		SetPageWorkingset(page);
 	lru_cache_add(page);
 	*new_page_allocated = true;
 got_page:
