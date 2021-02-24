@@ -219,6 +219,9 @@ enum node_stat_item {
 	NR_KERNEL_SCS_BYTES,	/* measured in bytes */
 #endif
 	NR_PAGETABLE,		/* used for pagetables */
+#ifdef CONFIG_SWAP
+	NR_SWAPCACHE,
+#endif
 	NR_UNRECLAIMABLE_PAGES,
 	NR_ION_HEAP,
 	NR_ION_HEAP_POOL,
