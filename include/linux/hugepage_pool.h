@@ -26,7 +26,8 @@ unsigned long total_hugepage_pool_pages(void) { return 0; }
 #define MAX_ANON_NUM (1024) /* 2GB */
 static inline bool check_max_thp_limit_violation(void)
 {
-	return global_node_page_state(NR_ANON_THPS) >= MAX_ANON_NUM
+	return global_node_page_state(NR_ANON_THPS) / HPAGE_PMD_NR >=
+			MAX_ANON_NUM
 		? true : false;
 }
 
