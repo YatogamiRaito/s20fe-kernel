@@ -85,6 +85,8 @@ bool bio_crypt_fallback_crypted(const struct bio_crypt_ctx *bc)
 	return bc && bc->bc_ksm == blk_crypto_ksm;
 }
 
+static struct bio_set crypto_bio_split;
+
 /*
  * This is the key we set when evicting a keyslot. This *should* be the all 0's
  * key, but AES-XTS rejects that key, so we use some random bytes instead.
@@ -236,7 +238,8 @@ static int blk_crypto_split_bio_if_needed(struct bio **bio_ptr)
 	if (num_sectors < bio_sectors(bio)) {
 		struct bio *split_bio;
 
-		split_bio = bio_split(bio, num_sectors, GFP_NOIO, NULL);
+		split_bio = bio_split(bio, num_sectors, GFP_NOIO,
+				      &crypto_bio_split);
 		if (!split_bio) {
 			bio->bi_status = BLK_STS_RESOURCE;
 			return -ENOMEM;
@@ -594,6 +597,9 @@ int __init blk_crypto_fallback_init(void)
 	unsigned int crypto_mode_supported[BLK_ENCRYPTION_MODE_MAX];
 
 	prandom_bytes(blank_key, BLK_CRYPTO_MAX_KEY_SIZE);
+
+	if (bioset_init(&crypto_bio_split, 64, 0, 0))
+		return -ENOMEM;
 
 	/* All blk-crypto modes have a crypto API fallback. */
 	for (i = 0; i < BLK_ENCRYPTION_MODE_MAX; i++)
