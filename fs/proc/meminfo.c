@@ -168,7 +168,7 @@ static int meminfo_proc_show(struct seq_file *m, void *v)
 	show_val_kb(m, "FileHugePages: ",
 		    global_node_page_state(NR_FILE_THPS));
 	show_val_kb(m, "FilePmdMapped: ",
-		    global_node_page_state(NR_FILE_PMDMAPPED) * HPAGE_PMD_NR);
+		    global_node_page_state(NR_FILE_PMDMAPPED));
 #ifdef CONFIG_HUGEPAGE_POOL
 	show_val_kb(m, "HugepagePool:   ", hugepage_pool_pages);
 #endif
