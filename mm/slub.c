@@ -1380,12 +1380,22 @@ static int is_kmem_cache_excluded(const char *str)
 slab_flags_t kmem_cache_flags(unsigned int object_size,
 	slab_flags_t flags, const char *name)
 {
+	slab_flags_t slub_debug_local = slub_debug;
+
+	/*
+	 * If the slab cache is for debugging (e.g. kmemleak) then
+	 * don't store user (stack trace) information by default,
+	 * but let the user enable it via the command line below.
+	 */
+	if ((flags & SLAB_NOLEAKTRACE) && !slub_debug_slabs)
+		slub_debug_local &= ~SLAB_STORE_USER;
+
 	/*
 	 * Enable debugging if selected on the kernel commandline.
 	 */
 	if (slub_debug && (!slub_debug_slabs || (name &&
 		!strncmp(slub_debug_slabs, name, strlen(slub_debug_slabs))))) {
-		flags |= slub_debug;
+		flags |= slub_debug_local;
 		if (name && is_kmem_cache_excluded(name))
 			flags &= ~SLAB_STORE_USER;
 	}
