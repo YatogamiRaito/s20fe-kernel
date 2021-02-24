@@ -2620,7 +2620,7 @@ generic_file_read_iter(struct kiocb *iocb, struct iov_iter *iter)
 	ssize_t retval = 0;
 
 	if (!count)
-		goto out; /* skip atime */
+		return 0; /* skip atime */
 
 	if (iocb->ki_flags & IOCB_DIRECT) {
 		struct file *file = iocb->ki_filp;
@@ -2638,7 +2638,7 @@ generic_file_read_iter(struct kiocb *iocb, struct iov_iter *iter)
 						iocb->ki_pos,
 					        iocb->ki_pos + count - 1);
 			if (retval < 0)
-				goto out;
+				return retval;
 		}
 
 		file_accessed(file);
@@ -2662,22 +2662,19 @@ generic_file_read_iter(struct kiocb *iocb, struct iov_iter *iter)
 		 */
 		if (retval < 0 || !count || iocb->ki_pos >= size ||
 		    IS_DAX(inode))
-			goto out;
+			return retval;
 	}
 
 #ifdef CONFIG_FSCRYPT_SDP
 	//Check after writeback is completed.
-	if (fscrypt_sdp_file_not_readable(iocb->ki_filp)) {
-		retval = -EIO;
-		goto out;
-	}
+	if (fscrypt_sdp_file_not_readable(iocb->ki_filp))
+		return -EIO;
 #endif
 
 	retval = filemap_read(iocb, iter, retval);
 #ifdef CONFIG_FSCRYPT_SDP
 	fscrypt_sdp_unset_file_io_ongoing(iocb->ki_filp);
 #endif
-out:
 	return retval;
 }
 EXPORT_SYMBOL(generic_file_read_iter);
