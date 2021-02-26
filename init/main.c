@@ -95,6 +95,7 @@
 #include <linux/jump_label.h>
 #include <linux/mem_encrypt.h>
 #include <linux/kcsan.h>
+#include <linux/stackdepot.h>
 
 #include <asm/io.h>
 #include <asm/setup.h>
@@ -619,6 +620,7 @@ static void __init mm_init(void)
 	kfence_alloc_pool();
 	init_mem_debugging_and_hardening();
 	report_meminit();
+	stack_depot_init();
 	mem_init();
 	set_memsize_kernel_type(MEMSIZE_KERNEL_STOP);
 	/* page_owner must be initialized after buddy is ready */
