@@ -394,8 +394,8 @@ flow_dissector_init_keys(struct flow_dissector_key_control *key_control,
 struct bpf_flow_dissector {
 	struct bpf_flow_keys	*flow_keys;
 	const struct sk_buff	*skb;
-	void			*data;
-	void			*data_end;
+	const void		*data;
+	const void		*data_end;
 };
 
 #ifdef CONFIG_BPF_SYSCALL
