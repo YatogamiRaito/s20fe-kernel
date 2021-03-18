@@ -125,7 +125,7 @@ retry:
 		 * When looking at the vector, we need to read the counter,
 		 * do a memory barrier, then read the mask.
 		 *
-		 * Note: This is still all racey, but we can deal with it.
+		 * Note: This is still all racy, but we can deal with it.
 		 *  Ideally, we only want to look at masks that are set.
 		 *
 		 *  If a mask is not set, then the only thing wrong is that we
