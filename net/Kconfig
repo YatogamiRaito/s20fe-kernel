@@ -248,6 +248,14 @@ source "net/ncsi/Kconfig"
 source "net/ncm/Kconfig"
 # SEC_PRODUCT_FEATURE_KNOX_SUPPORT_NPA }
 
+config PCPU_DEV_REFCNT
+	bool "Use percpu variables to maintain network device refcount"
+	depends on SMP
+	default y
+	help
+	  network device refcount are using per cpu variables if this option is set.
+	  This can be forced to N to detect underflows (with a performance drop).
+
 config RPS
 	bool
 	depends on SMP && SYSFS
