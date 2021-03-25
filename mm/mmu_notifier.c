@@ -474,8 +474,31 @@ static int mn_hlist_invalidate_range_start(
 				pr_info("%pS callback failed with %d in %sblockable context.\n",
 					mn->ops->invalidate_range_start, _ret,
 					!mmu_notifier_range_blockable(range) ? "non-" : "");
+				WARN_ON(mmu_notifier_range_blockable(range) ||
+					_ret != -EAGAIN);
+				/*
+				 * We call all the notifiers on any EAGAIN,
+				 * there is no way for a notifier to know if
+				 * its start method failed, thus a start that
+				 * does EAGAIN can't also do end.
+				 */
+				WARN_ON(mn->ops->invalidate_range_end);
 				ret = _ret;
 			}
+		}
+	}
+
+	if (ret) {
+		/*
+		 * Must be non-blocking to get here.  If there are multiple
+		 * notifiers and one or more failed start, any that succeeded
+		 * start are expecting their end to be called.  Do so now.
+		 */
+		hlist_for_each_entry_rcu(mn, &subscriptions->list, hlist) {
+			if (!mn->ops->invalidate_range_end)
+				continue;
+
+			mn->ops->invalidate_range_end(mn, range);
 		}
 	}
 	srcu_read_unlock(&srcu, id);
