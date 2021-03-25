@@ -616,6 +616,7 @@ static void nft_request_module(struct net *net, const char *fmt, ...)
 	WARN_ON_ONCE(!list_empty(&nft_net->commit_list));
 	list_splice(&commit_list, &nft_net->commit_list);
 }
+EXPORT_SYMBOL_GPL(nft_request_module);
 #endif
 
 static void lockdep_nfnl_nft_mutex_not_held(void)
