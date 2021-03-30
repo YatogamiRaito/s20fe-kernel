@@ -506,7 +506,11 @@ static int qrtr_tx_wait(struct qrtr_node *node, struct sockaddr_qrtr *to,
 				return 1;
 			}
 			INIT_LIST_HEAD(&flow->waiters);
-			radix_tree_insert(&node->qrtr_tx_flow, key, flow);
+			if (radix_tree_insert(&node->qrtr_tx_flow, key, flow)) {
+				kfree(flow);
+				mutex_unlock(&node->qrtr_tx_lock);
+				return 1;
+			}
 		}
 
 		if (atomic_read(&flow->pending) < QRTR_TX_FLOW_HIGH) {
