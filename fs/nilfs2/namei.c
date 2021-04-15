@@ -461,10 +461,9 @@ static struct dentry *nilfs_get_parent(struct dentry *child)
 	ino_t ino;
 	int res;
 	struct inode *inode;
-	struct qstr dotdot = QSTR_INIT("..", 2);
 	struct nilfs_root *root;
 
-	res = nilfs_inode_by_name(d_inode(child), &dotdot, &ino);
+	res = nilfs_inode_by_name(d_inode(child), &dotdot_name, &ino);
 	if (res)
 		return ERR_PTR(res);
 
