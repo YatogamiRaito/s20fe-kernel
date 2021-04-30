@@ -74,7 +74,6 @@ void __init mem_init(void)
 
 	/* this will put all memory onto the freelists */
 	free_all_bootmem();
-	mem_init_print_info(NULL);
 }
 
 void __init mmu_init(void)

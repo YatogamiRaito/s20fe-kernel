@@ -484,7 +484,6 @@ void __init mem_init(void)
 
 	free_highpages();
 
-	mem_init_print_info(NULL);
 
 
 	pr_notice("Virtual kernel memory layout:\n"

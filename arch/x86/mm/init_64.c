@@ -1187,7 +1187,6 @@ void __init mem_init(void)
 	if (get_gate_vma(&init_mm))
 		kclist_add(&kcore_vsyscall, (void *)VSYSCALL_ADDR, PAGE_SIZE, KCORE_USER);
 
-	mem_init_print_info(NULL);
 }
 
 int kernel_set_to_readonly;

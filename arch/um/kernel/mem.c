@@ -54,7 +54,6 @@ void __init mem_init(void)
 	free_all_bootmem();
 	max_low_pfn = totalram_pages();
 	max_pfn = max_low_pfn;
-	mem_init_print_info(NULL);
 	kmalloc_ok = 1;
 }
 
