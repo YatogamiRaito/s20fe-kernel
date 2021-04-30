@@ -334,7 +334,7 @@ static int mdss_pll_util_parse_dt_dfps(struct platform_device *pdev,
 
 addr_err:
 	if (virt_add)
-		unmap_kernel_range(virt_add, (unsigned long) size);
+		vunmap_range(virt_add, virt_add + (unsigned long) size);
 ioremap_err:
 	if (area)
 		vfree(area->addr);
