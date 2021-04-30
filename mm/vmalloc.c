@@ -2397,6 +2397,15 @@ void __init vmalloc_init(void)
 	vmap_initialized = true;
 }
 
+int map_vm_area(struct vm_struct *area, pgprot_t prot, struct page **pages)
+{
+	unsigned long addr = (unsigned long)area->addr;
+
+	return vmap_pages_range(addr, addr + get_vm_area_size(area), prot, pages,
+				PAGE_SHIFT);
+}
+EXPORT_SYMBOL_GPL(map_vm_area);
+
 static inline void setup_vmalloc_vm_locked(struct vm_struct *vm,
 	struct vmap_area *va, unsigned long flags, const void *caller)
 {
