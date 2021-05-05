@@ -576,7 +576,7 @@ restart:
 		if (pmd_downgrade) {
 			dax_disassociate_entry(entry, mapping, false);
 			radix_tree_delete(&mapping->i_pages, index);
-			mapping->nrexceptional--;
+			mapping->nrpages -= PG_PMD_NR;
 			dax_wake_mapping_entry_waiter(mapping, index, entry,
 					true);
 		}
@@ -599,7 +599,7 @@ restart:
 			return ERR_PTR(err);
 		}
 		/* Good, we have inserted empty locked entry into the tree. */
-		mapping->nrexceptional++;
+		mapping->nrpages += 1UL << dax_radix_order(entry);
 		xa_unlock_irq(&mapping->i_pages);
 		return entry;
 	}
@@ -726,7 +726,7 @@ static int __dax_invalidate_mapping_entry(struct address_space *mapping,
 		goto out;
 	dax_disassociate_entry(entry, mapping, trunc);
 	radix_tree_delete(pages, index);
-	mapping->nrexceptional--;
+	mapping->nrpages -= 1UL << dax_radix_order(entry);
 	ret = 1;
 out:
 	put_unlocked_mapping_entry(mapping, index, entry);
