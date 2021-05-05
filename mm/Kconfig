@@ -155,6 +155,9 @@ config MEMORY_ISOLATION
 config HAVE_BOOTMEM_INFO_NODE
 	def_bool n
 
+config ARCH_ENABLE_MEMORY_HOTPLUG
+	bool
+
 # eventually, we can have this option just 'select SPARSEMEM'
 config MEMORY_HOTPLUG
 	bool "Allow for memory hot-add"
@@ -200,6 +203,9 @@ config MEMORY_HOTPLUG_MOVABLE_NODE
 	  'ZONE_MOVABLE' type.state by default.
 	  Say N here if you want the default policy to add all hot-added
 	  memory blocks in 'ZONE_NORMAL' type.
+
+config ARCH_ENABLE_MEMORY_HOTREMOVE
+	bool
 
 config MEMORY_HOTREMOVE
 	bool "Allow for memory hot remove"
