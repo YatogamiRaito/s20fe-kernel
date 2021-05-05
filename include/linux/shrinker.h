@@ -95,8 +95,8 @@ struct shrinker {
 #define SHRINKER_NONSLAB	(1 << 2)
 
 /*
- * Internal flags of the dynamically allocated shrinker API (upstream
- * renumbers all flags; here the existing user flags keep their values).
+ * Internal flags (upstream renumbers all flags; here the existing user
+ * flags keep their values).
  */
 #define SHRINKER_ALLOCATED	(1U << 30)
 #define SHRINKER_REGISTERED	(1U << 31)
