@@ -7970,7 +7970,7 @@ static int kswapd(void *p)
 {
 	unsigned int alloc_order, reclaim_order;
 	unsigned int highest_zoneidx = MAX_NR_ZONES - 1;
-	pg_data_t *pgdat = (pg_data_t*)p;
+	pg_data_t *pgdat = (pg_data_t *)p;
 	struct task_struct *tsk = current;
 #ifdef CONFIG_KSWAPD_PERFTUNE
 	const struct cpumask *cpumask = &kswapd_cpumask;
