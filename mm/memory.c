@@ -3599,7 +3599,7 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
 	if (unlikely(!si))
 		goto out;
 
-	delayacct_set_flag(DELAYACCT_PF_SWAPIN);
+	delayacct_set_flag(current, DELAYACCT_PF_SWAPIN);
 
 	/*
 	 * lookup_swap_cache below can fail and before the SWP_SYNCHRONOUS_IO
@@ -3635,7 +3635,7 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
 				add_wait_queue(&swapcache_wq, &wait);
 				schedule_timeout_uninterruptible(1);
 				remove_wait_queue(&swapcache_wq, &wait);
-				delayacct_clear_flag(DELAYACCT_PF_SWAPIN);
+				delayacct_clear_flag(current, DELAYACCT_PF_SWAPIN);
 				goto out;
 			}
 			need_clear_cache = true;
@@ -3682,7 +3682,7 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
 					vmf->address, &vmf->ptl);
 			if (likely(pte_same(*vmf->pte, vmf->orig_pte)))
 				ret = VM_FAULT_OOM;
-			delayacct_clear_flag(DELAYACCT_PF_SWAPIN);
+			delayacct_clear_flag(current, DELAYACCT_PF_SWAPIN);
 			goto unlock;
 		}
 
@@ -3696,13 +3696,13 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
 		 * owner processes (which may be unknown at hwpoison time)
 		 */
 		ret = VM_FAULT_HWPOISON;
-		delayacct_clear_flag(DELAYACCT_PF_SWAPIN);
+		delayacct_clear_flag(current, DELAYACCT_PF_SWAPIN);
 		goto out_release;
 	}
 
 	locked = lock_page_or_retry(page, vmf);
 
-	delayacct_clear_flag(DELAYACCT_PF_SWAPIN);
+	delayacct_clear_flag(current, DELAYACCT_PF_SWAPIN);
 	if (!locked) {
 		ret |= VM_FAULT_RETRY;
 		goto out_release;
