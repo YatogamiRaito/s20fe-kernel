@@ -12,6 +12,7 @@
 #include <linux/fsnotify.h>
 #include <linux/fsverity.h>
 #include <linux/namei.h>
+#include <linux/pagemap.h>
 #include <linux/parser.h>
 #include <linux/seq_file.h>
 
