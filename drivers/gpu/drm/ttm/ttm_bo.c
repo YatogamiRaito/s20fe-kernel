@@ -365,7 +365,7 @@ static void ttm_bo_flush_all_fences(struct ttm_buffer_object *bo)
 	int i;
 
 	fobj = dma_resv_get_list(&bo->ttm_resv);
-	fence = dma_resv_get_excl(&bo->ttm_resv);
+	fence = dma_resv_excl_fence(&bo->ttm_resv);
 	if (fence && !fence->ops->signaled)
 		dma_fence_enable_sw_signaling(fence);
 

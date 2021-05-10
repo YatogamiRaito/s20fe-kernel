@@ -4733,7 +4733,7 @@ retry:
 	seq = raw_read_seqcount(&obj->resv->seq);
 
 	/* Translate the exclusive fence to the READ *and* WRITE engine */
-	args->busy = busy_check_writer(rcu_dereference(obj->resv->fence_excl));
+	args->busy = busy_check_writer(dma_resv_excl_fence(obj->resv));
 
 	/* Translate shared fences to READ set of engines */
 	list = rcu_dereference(obj->resv->fence);

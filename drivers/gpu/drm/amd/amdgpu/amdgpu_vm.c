@@ -1668,7 +1668,7 @@ int amdgpu_vm_bo_update(struct amdgpu_device *adev,
 			ttm = container_of(bo->tbo.ttm, struct ttm_dma_tt, ttm);
 			pages_addr = ttm->dma_address;
 		}
-		exclusive = dma_resv_get_excl(bo->tbo.resv);
+		exclusive = dma_resv_excl_fence(bo->tbo.resv);
 	}
 
 	if (bo)
