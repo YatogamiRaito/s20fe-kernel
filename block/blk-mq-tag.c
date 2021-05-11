@@ -201,10 +201,16 @@ struct bt_iter_data {
 static struct request *blk_mq_find_and_get_req(struct blk_mq_tags *tags,
 		unsigned int bitnr)
 {
-	struct request *rq = tags->rqs[bitnr];
+	struct ext_blk_mq_tags *etags =
+		container_of(tags, struct ext_blk_mq_tags, tags);
+	struct request *rq;
+	unsigned long flags;
 
+	spin_lock_irqsave(&etags->lock, flags);
+	rq = tags->rqs[bitnr];
 	if (!rq || !refcount_inc_not_zero(&rq->ref))
-		return NULL;
+		rq = NULL;
+	spin_unlock_irqrestore(&etags->lock, flags);
 	return rq;
 }
 
