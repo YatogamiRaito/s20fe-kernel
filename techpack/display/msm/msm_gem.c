@@ -866,7 +866,7 @@ void msm_gem_describe(struct drm_gem_object *obj, struct seq_file *m)
 	seq_printf(m, " %zu%s\n", obj->size, madv);
 
 	rcu_read_lock();
-	fobj = rcu_dereference(robj->fence);
+	fobj = dma_resv_shared_list(robj);
 	if (fobj) {
 		unsigned int i, shared_count = fobj->shared_count;
 

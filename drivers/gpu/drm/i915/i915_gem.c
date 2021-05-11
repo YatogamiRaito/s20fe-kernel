@@ -4736,7 +4736,7 @@ retry:
 	args->busy = busy_check_writer(dma_resv_excl_fence(obj->resv));
 
 	/* Translate shared fences to READ set of engines */
-	list = rcu_dereference(obj->resv->fence);
+	list = dma_resv_shared_list(obj->resv);
 	if (list) {
 		unsigned int shared_count = list->shared_count, i;
 

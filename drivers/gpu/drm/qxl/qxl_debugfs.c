@@ -62,7 +62,7 @@ qxl_debugfs_buffers_info(struct seq_file *m, void *data)
 		int rel;
 
 		rcu_read_lock();
-		fobj = rcu_dereference(bo->tbo.resv->fence);
+		fobj = dma_resv_shared_list(bo->tbo.resv);
 		rel = fobj ? fobj->shared_count : 0;
 		rcu_read_unlock();
 
