@@ -4798,6 +4798,12 @@ union bpf_attr {
  * 	Return
  * 		Returns btf_id and btf_obj_fd in lower and upper 32 bits.
  *
+ * long bpf_sys_close(u32 fd)
+ * 	Description
+ * 		Execute close syscall for given FD.
+ * 	Return
+ * 		A syscall result.
+ *
  * long bpf_timer_init(struct bpf_timer *timer, struct bpf_map *map, u64 flags)
  *	Description
  *		Initialize the timer.
