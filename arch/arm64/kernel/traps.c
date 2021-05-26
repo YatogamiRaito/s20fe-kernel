@@ -225,7 +225,7 @@ void dump_backtrace(struct pt_regs *regs, struct task_struct *tsk,
 
 #ifdef CONFIG_SEC_DEBUG
 		if (prev_fp >= frame.fp) {
-			if (on_accessible_stack(tsk, frame.fp, NULL)) {
+			if (on_accessible_stack(tsk, frame.fp, 16, NULL)) {
 				printk("FP looks invalid : 0x%016lx state(0x%016lx) on_cpu(%d)@cpu%u\n",
 						frame.fp, tsk->state, tsk->on_cpu, tsk->cpu);
 			}
