@@ -82,7 +82,7 @@ int notrace unwind_frame(struct task_struct *tsk, struct stackframe *frame)
 	if (!fp)
 		return -ENOENT;
 
-	if (fp & 0xf)
+	if (fp & 0x7)
 		return -EINVAL;
 
 	if (!tsk)
