@@ -88,7 +88,7 @@ __i915_vma_retire(struct i915_vma *vma, struct i915_request *rq)
 
 	/* Prune the shared fence arrays iff completely idle (inc. external) */
 	if (dma_resv_trylock(obj->resv)) {
-		if (dma_resv_test_signaled_rcu(obj->resv, true))
+		if (dma_resv_test_signaled(obj->resv, true))
 			dma_resv_add_excl_fence(obj->resv, NULL);
 		dma_resv_unlock(obj->resv);
 	}

@@ -98,7 +98,7 @@ i915_gem_batch_pool_get(struct i915_gem_batch_pool *pool,
 		if (i915_gem_object_is_active(obj)) {
 			struct dma_resv *resv = obj->resv;
 
-			if (!dma_resv_test_signaled_rcu(resv, true))
+			if (!dma_resv_test_signaled(resv, true))
 				break;
 
 			i915_retire_requests(pool->engine->i915);
@@ -119,8 +119,8 @@ i915_gem_batch_pool_get(struct i915_gem_batch_pool *pool,
 			}
 		}
 
-		GEM_BUG_ON(!dma_resv_test_signaled_rcu(obj->resv,
-								 true));
+		GEM_BUG_ON(!dma_resv_test_signaled(obj->resv,
+						   true));
 
 		if (obj->base.size >= size)
 			goto found;

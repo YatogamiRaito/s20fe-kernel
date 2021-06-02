@@ -389,8 +389,8 @@ static void ttm_bo_cleanup_refs_or_queue(struct ttm_buffer_object *bo)
 		/* Last resort, if we fail to allocate memory for the
 		 * fences block for the BO to become idle
 		 */
-		dma_resv_wait_timeout_rcu(bo->resv, true, false,
-						    30 * HZ);
+		dma_resv_wait_timeout(bo->resv, true, false,
+				      30 * HZ);
 		spin_lock(&glob->lru_lock);
 		goto error;
 	}
@@ -398,7 +398,7 @@ static void ttm_bo_cleanup_refs_or_queue(struct ttm_buffer_object *bo)
 	spin_lock(&glob->lru_lock);
 	ret = dma_resv_trylock(bo->resv) ? 0 : -EBUSY;
 	if (!ret) {
-		if (dma_resv_test_signaled_rcu(&bo->ttm_resv, true)) {
+		if (dma_resv_test_signaled(&bo->ttm_resv, true)) {
 			ttm_bo_del_from_lru(bo);
 			spin_unlock(&glob->lru_lock);
 			if (bo->resv != &bo->ttm_resv)
@@ -461,7 +461,7 @@ static int ttm_bo_cleanup_refs(struct ttm_buffer_object *bo,
 	else
 		resv = &bo->ttm_resv;
 
-	if (dma_resv_test_signaled_rcu(resv, true))
+	if (dma_resv_test_signaled(resv, true))
 		ret = 0;
 	else
 		ret = -EBUSY;
@@ -473,9 +473,9 @@ static int ttm_bo_cleanup_refs(struct ttm_buffer_object *bo,
 			dma_resv_unlock(bo->resv);
 		spin_unlock(&glob->lru_lock);
 
-		lret = dma_resv_wait_timeout_rcu(resv, true,
-							   interruptible,
-							   30 * HZ);
+		lret = dma_resv_wait_timeout(resv, true,
+					     interruptible,
+					     30 * HZ);
 
 		if (lret < 0)
 			return lret;
@@ -1619,14 +1619,14 @@ int ttm_bo_wait(struct ttm_buffer_object *bo,
 	long timeout = 15 * HZ;
 
 	if (no_wait) {
-		if (dma_resv_test_signaled_rcu(bo->resv, true))
+		if (dma_resv_test_signaled(bo->resv, true))
 			return 0;
 		else
 			return -EBUSY;
 	}
 
-	timeout = dma_resv_wait_timeout_rcu(bo->resv, true,
-						      interruptible, timeout);
+	timeout = dma_resv_wait_timeout(bo->resv, true,
+					interruptible, timeout);
 	if (timeout < 0)
 		return timeout;
 

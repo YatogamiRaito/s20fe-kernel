@@ -452,9 +452,9 @@ v3d_wait_bo_ioctl(struct drm_device *dev, void *data,
 	}
 	bo = to_v3d_bo(gem_obj);
 
-	ret = dma_resv_wait_timeout_rcu(bo->resv,
-						  true, true,
-						  timeout_jiffies);
+	ret = dma_resv_wait_timeout(bo->resv,
+				    true, true,
+				    timeout_jiffies);
 
 	if (ret == 0)
 		ret = -ETIME;
