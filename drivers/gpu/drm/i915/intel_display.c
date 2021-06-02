@@ -13125,7 +13125,7 @@ intel_prepare_plane_fb(struct drm_plane *plane,
 		if (ret < 0)
 			return ret;
 
-		fence = dma_resv_get_excl_rcu(obj->resv);
+		fence = dma_resv_get_excl_unlocked(obj->resv);
 		if (fence) {
 			add_rps_boost_after_vblank(new_state->crtc, fence);
 			dma_fence_put(fence);

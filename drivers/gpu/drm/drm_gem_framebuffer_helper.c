@@ -258,7 +258,7 @@ int drm_gem_fb_prepare_fb(struct drm_plane *plane,
 
 	dma_buf = drm_gem_fb_get_obj(state->fb, 0)->dma_buf;
 	if (dma_buf) {
-		fence = dma_resv_get_excl_rcu(dma_buf->resv);
+		fence = dma_resv_get_excl_unlocked(dma_buf->resv);
 		drm_atomic_set_fence_for_plane(state, fence);
 	}
 

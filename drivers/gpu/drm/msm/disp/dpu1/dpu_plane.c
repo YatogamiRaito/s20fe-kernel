@@ -1017,7 +1017,7 @@ static int dpu_plane_prepare_fb(struct drm_plane *plane,
 	 */
 	obj = msm_framebuffer_bo(new_state->fb, 0);
 	msm_obj = to_msm_bo(obj);
-	fence = dma_resv_get_excl_rcu(msm_obj->resv);
+	fence = dma_resv_get_excl_unlocked(msm_obj->resv);
 	if (fence)
 		drm_atomic_set_fence_for_plane(new_state, fence);
 
