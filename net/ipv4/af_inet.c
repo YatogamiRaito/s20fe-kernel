@@ -589,7 +589,7 @@ int inet_dgram_connect(struct socket *sock, struct sockaddr *uaddr,
 			return err;
 	}
 
-	if (!inet_sk(sk)->inet_num && inet_autobind(sk))
+	if (data_race(!inet_sk(sk)->inet_num) && inet_autobind(sk))
 		return -EAGAIN;
 	return prot->connect(sk, uaddr, addr_len);
 }
@@ -825,7 +825,7 @@ int inet_send_prepare(struct sock *sk)
 	prot = READ_ONCE(sk->sk_prot);
 
 	/* We may need to bind the socket. */
-	if (!inet_sk(sk)->inet_num && !prot->no_autobind &&
+	if (data_race(!inet_sk(sk)->inet_num) && !prot->no_autobind &&
 	    inet_autobind(sk))
 		return -EAGAIN;
 
