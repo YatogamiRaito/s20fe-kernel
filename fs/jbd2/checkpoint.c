@@ -80,33 +80,6 @@ static inline void __buffer_relink_io(struct journal_head *jh)
 }
 
 /*
- * Try to release a checkpointed buffer from its transaction.
- * Returns 1 if we released it and 2 if we also released the
- * whole transaction.
- *
- * Requires j_list_lock
- */
-static int __try_to_free_cp_buf(struct journal_head *jh)
-{
-	struct buffer_head *bh = jh2bh(jh);
-	bool busy;
-
-	/*
-	 * Test the buffer under its lock: it may be redirtied, or its write
-	 * may still be running, between two separate state checks.
-	 */
-	if (jh->b_transaction != NULL || !trylock_buffer(bh))
-		return 0;
-	busy = buffer_dirty(bh);
-	unlock_buffer(bh);
-	if (busy)
-		return 0;
-
-	JBUFFER_TRACE(jh, "remove from checkpoint list");
-	return __jbd2_journal_remove_checkpoint(jh) + 1;
-}
-
-/*
  * __jbd2_log_wait_for_space: wait until there is space in the journal.
  *
  * Called under j-state_lock *only*.  It will be unlocked if we have to wait
@@ -459,13 +432,17 @@ static int journal_clean_one_cp_list(struct journal_head *jh, bool destroy)
 	do {
 		jh = next_jh;
 		next_jh = jh->b_cpnext;
-		if (!destroy)
-			ret = __try_to_free_cp_buf(jh);
-		else
-			ret = __jbd2_journal_remove_checkpoint(jh) + 1;
-		if (!ret)
+
+		if (destroy)
+			ret = __jbd2_journal_remove_checkpoint(jh);
+		else if (jh->b_transaction)
 			return 0;
-		if (ret == 2)
+		else
+			ret = jbd2_journal_try_remove_checkpoint(jh);
+
+		if (ret < 0)
+			return 0;
+		if (ret)
 			return 1;
 		/*
 		 * This function only frees up some memory
