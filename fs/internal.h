@@ -77,7 +77,6 @@ void dlog_hook_rmdir(struct dentry *, struct path *);
  * fs_context.c
  */
 extern int parse_monolithic_mount_data(struct fs_context *, void *);
-extern void fc_drop_locked(struct fs_context *);
 
 /*
  * namei.c
