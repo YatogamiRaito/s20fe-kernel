@@ -1569,7 +1569,7 @@ static struct request *_make_request(struct request_queue *q, bool has_write,
 	struct bio *bio = oii->bio;
 	int ret;
 
-	req = blk_get_request(q, has_write ? REQ_OP_SCSI_OUT : REQ_OP_SCSI_IN,
+	req = blk_get_request(q, has_write ? REQ_OP_DRV_OUT : REQ_OP_DRV_IN,
 			0);
 	if (IS_ERR(req))
 		return req;

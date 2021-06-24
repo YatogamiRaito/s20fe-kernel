@@ -1556,7 +1556,7 @@ static int ufshpb_issue_map_req(struct ufshpb_lu *hpb,
 	int ret = 0;
 
 	if (ufshpb_mq(hpb) && !map_req->req) {
-		map_req->req = ufshpb_mq_get_req(hpb, REQ_OP_SCSI_IN);
+		map_req->req = ufshpb_mq_get_req(hpb, REQ_OP_DRV_IN);
 		if (!map_req->req)
 			return -EAGAIN;
 	}
@@ -1881,7 +1881,7 @@ static int ufshpb_prepare_unset_rt_req(struct ufshpb_lu *hpb,
 	int ret = 0;
 
 	if (ufshpb_mq(hpb)) {
-		mq_req = ufshpb_mq_get_req(hpb, REQ_OP_SCSI_OUT);
+		mq_req = ufshpb_mq_get_req(hpb, REQ_OP_DRV_OUT);
 		if (!mq_req)
 			return -EAGAIN;
 	}
@@ -2006,7 +2006,7 @@ static int ufshpb_prepare_map_req(struct ufshpb_lu *hpb,
 	 * the caller simply keeps the subregion on the active list.
 	 */
 	if (ufshpb_mq(hpb)) {
-		mq_req = ufshpb_mq_get_req(hpb, REQ_OP_SCSI_IN);
+		mq_req = ufshpb_mq_get_req(hpb, REQ_OP_DRV_IN);
 		if (!mq_req)
 			return -EAGAIN;
 	}
@@ -2351,7 +2351,7 @@ static int ufshpb_execute_map_req_wait(struct ufshpb_lu *hpb,
 	if (ret)
 		return ret;
 
-	req = blk_get_request(q, REQ_OP_SCSI_IN, BLK_MQ_REQ_PREEMPT);
+	req = blk_get_request(q, REQ_OP_DRV_IN, BLK_MQ_REQ_PREEMPT);
 	if (IS_ERR(req)) {
 		WARNING_MSG("cannot get request");
 		ret = -EIO;
