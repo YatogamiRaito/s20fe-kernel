@@ -137,6 +137,7 @@ extern void *__vmalloc_node_range(unsigned long size, unsigned long align,
 			const void *caller);
 void *__vmalloc_node(unsigned long size, unsigned long align, gfp_t gfp_mask,
 		int node, const void *caller);
+void *vmalloc_no_huge(unsigned long size);
 
 void * __must_check vrealloc(const void *p, size_t size, gfp_t flags)
 		__realloc_size(2);
