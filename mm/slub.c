@@ -1340,6 +1340,8 @@ check_slabs:
 out:
 	if (slub_debug != 0 || slub_debug_slabs)
 		static_branch_enable(&slub_debug_enabled);
+	else
+		static_branch_disable(&slub_debug_enabled);
 	if ((static_branch_unlikely(&init_on_alloc) ||
 	     static_branch_unlikely(&init_on_free)) &&
 	    (slub_debug & SLAB_POISON))
