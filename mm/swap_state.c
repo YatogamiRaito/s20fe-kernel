@@ -259,24 +259,18 @@ void clear_shadow_from_swap_cache(int type, unsigned long begin,
 				unsigned long end)
 {
 	unsigned long curr = begin;
+	void *old;
 
 	for (;;) {
-		void *item;
-		void __rcu **slot;
-		struct radix_tree_iter iter;
 		swp_entry_t entry = swp_entry(type, curr);
 		struct address_space *address_space = swap_address_space(entry);
+		XA_STATE(xas, &address_space->i_pages, curr);
 
 		xa_lock_irq(&address_space->i_pages);
-		radix_tree_for_each_slot(slot, &address_space->i_pages,
-					 &iter, curr) {
-			item = radix_tree_deref_slot_protected(slot,
-					&address_space->i_pages.xa_lock);
-			if (xa_is_value(item))
-				radix_tree_iter_delete(&address_space->i_pages,
-						       &iter, slot);
-			if (iter.next_index > end)
-				break;
+		xas_for_each(&xas, old, end) {
+			if (!xa_is_value(old))
+				continue;
+			xas_store(&xas, NULL);
 		}
 		xa_unlock_irq(&address_space->i_pages);
 
