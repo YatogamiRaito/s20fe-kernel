@@ -291,7 +291,7 @@ void lru_gen_refault(struct page *page, void *shadow)
 
 	recent = lru_gen_test_recent(shadow, &lruvec, &token, &workingset);
 
-	if (lruvec != mem_cgroup_page_lruvec(page, page_pgdat(page)))
+	if (lruvec != mem_cgroup_page_lruvec(page))
 		goto unlock;
 
 	/* every refault counts, as on the classic LRU; tiers only see recent ones */
@@ -529,7 +529,7 @@ void workingset_activation(struct page *page)
 	memcg = page_memcg_rcu(page);
 	if (!mem_cgroup_disabled() && !memcg)
 		goto out;
-	lruvec = mem_cgroup_page_lruvec(page, page_pgdat(page));
+	lruvec = mem_cgroup_page_lruvec(page);
 	workingset_age_nonresident(lruvec, thp_nr_pages(page));
 out:
 	rcu_read_unlock();
