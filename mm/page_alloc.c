@@ -7501,7 +7501,7 @@ static void __init free_area_init_core(struct pglist_data *pgdat)
 	}
 }
 
-#ifdef CONFIG_FLAT_NODE_MEM_MAP
+#ifdef CONFIG_FLATMEM
 static void __init alloc_node_mem_map(struct pglist_data *pgdat)
 {
 	unsigned long __maybe_unused start = 0;
@@ -7550,7 +7550,7 @@ static void __init alloc_node_mem_map(struct pglist_data *pgdat)
 }
 #else
 static void __init alloc_node_mem_map(struct pglist_data *pgdat) { }
-#endif /* CONFIG_FLAT_NODE_MEM_MAP */
+#endif /* CONFIG_FLATMEM */
 
 #ifdef CONFIG_DEFERRED_STRUCT_PAGE_INIT
 static inline void pgdat_set_deferred_range(pg_data_t *pgdat)
@@ -7593,7 +7593,7 @@ void __init free_area_init_node(int nid, unsigned long *zones_size,
 	lru_gen_init_pgdat(pgdat);
 }
 
-#if defined(CONFIG_HAVE_MEMBLOCK) && !defined(CONFIG_FLAT_NODE_MEM_MAP)
+#if defined(CONFIG_HAVE_MEMBLOCK) && !defined(CONFIG_FLATMEM)
 
 /*
  * Initialize all valid struct pages in the range [spfn, epfn) and mark them
@@ -7674,7 +7674,7 @@ static void __init init_unavailable_mem(void)
 static inline void __init init_unavailable_mem(void)
 {
 }
-#endif /* CONFIG_HAVE_MEMBLOCK && !CONFIG_FLAT_NODE_MEM_MAP */
+#endif /* CONFIG_HAVE_MEMBLOCK && !CONFIG_FLATMEM */
 
 #ifdef CONFIG_HAVE_MEMBLOCK_NODE_MAP
 
