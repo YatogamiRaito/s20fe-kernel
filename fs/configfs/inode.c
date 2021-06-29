@@ -45,6 +45,7 @@ static struct lock_class_key default_group_class[MAX_LOCK_DEPTH];
 #endif
 
 static const struct address_space_operations configfs_aops = {
+	.set_page_dirty	= __set_page_dirty_no_writeback,
 	.readpage	= simple_readpage,
 	.write_begin	= simple_write_begin,
 	.write_end	= simple_write_end,
