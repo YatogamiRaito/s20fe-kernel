@@ -68,7 +68,7 @@
  * node or NUMA variant of the allocation APIs.
  */
 
-#ifndef CONFIG_NEED_MULTIPLE_NODES
+#ifndef CONFIG_NUMA
 struct pglist_data __refdata contig_page_data = {
 	.bdata = &bootmem_node_data[0]
 };

@@ -54,15 +54,6 @@ config FLAT_NODE_MEM_MAP
 	def_bool y
 	depends on !SPARSEMEM
 
-#
-# Both the NUMA code and DISCONTIGMEM use arrays of pg_data_t's
-# to represent different areas of memory.  This variable allows
-# those dependencies to exist individually.
-#
-config NEED_MULTIPLE_NODES
-	def_bool y
-	depends on NUMA
-
 config HAVE_MEMORY_PRESENT
 	def_bool y
 	depends on ARCH_HAVE_MEMORY_PRESENT || SPARSEMEM
@@ -997,7 +988,7 @@ config PAGE_BOOST_RECORDING
 config KZEROD
 	bool "Support kzerod"
 	default n
-	depends on !NEED_MULTIPLE_NODES
+	depends on !NUMA
 	help
 	  Support kzerod kernel thread which does prezeroing of free pages.
 
