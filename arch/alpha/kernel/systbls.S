@@ -319,7 +319,7 @@ sys_call_table:
 	.quad alpha_ni_syscall
 	.quad alpha_ni_syscall
 /* linux-specific system calls start at 300 */
-	.quad sys_bdflush			/* 300 */
+	.quad sys_ni_syscall			/* 300 */
 	.quad sys_sethae
 	.quad sys_mount
 	.quad sys_old_adjtimex

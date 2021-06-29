@@ -214,7 +214,7 @@
 	ENTRY_SAME(quotactl)
 	ENTRY_SAME(getpgid)
 	ENTRY_SAME(fchdir)
-	ENTRY_SAME(bdflush)
+	ENTRY_SAME(ni_syscall)
 	ENTRY_SAME(sysfs)		/* 135 */
 	ENTRY_OURS(personality)
 	ENTRY_SAME(ni_syscall)	/* for afs_syscall */

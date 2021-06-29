@@ -451,7 +451,7 @@ __SYSCALL(205, sys_ni_syscall, 0)			/* old nfsservctl */
 #define __NR__sysctl 				206
 __SYSCALL(206, sys_sysctl, 1)
 #define __NR_bdflush 				207
-__SYSCALL(207, sys_bdflush, 2)
+__SYSCALL(207, sys_ni_syscall, 2)
 #define __NR_uname 				208
 __SYSCALL(208, sys_newuname, 1)
 #define __NR_sysinfo 				209
