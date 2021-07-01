@@ -14,7 +14,6 @@
 #error "Page size not supported"
 #endif
 
-#define FIRST_USER_ADDRESS	0UL
 
 /*
  * Size of EA range mapped by our pagetables.
