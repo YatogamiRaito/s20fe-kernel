@@ -49,7 +49,7 @@ vm_fault_t device_private_entry_fault(struct vm_area_struct *vma,
 		       unsigned int flags,
 		       pmd_t *pmdp)
 {
-	struct page *page = device_private_entry_to_page(entry);
+	struct page *page = pfn_swap_entry_to_page(entry);
 
 	/*
 	 * The page_fault() callback must migrate page back to system memory
