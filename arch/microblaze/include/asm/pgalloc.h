@@ -99,7 +99,6 @@ static inline void free_pgd_slow(pgd_t *pgd)
 #define pgd_free(mm, pgd)        free_pgd_fast(pgd)
 #define pgd_alloc(mm)		get_pgd_fast()
 
-#define pmd_pgtable(pmd)	pmd_page(pmd)
 
 /*
  * We don't have any real pmd's, and this code never triggers because

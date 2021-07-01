@@ -259,6 +259,7 @@ extern char empty_zero_page[PAGE_SIZE];
 
 /* find the logical addr (phy for ARC) of the Page Tbl ref by PMD entry */
 #define pmd_page_vaddr(pmd)	(pmd_val(pmd) & PAGE_MASK)
+#define pmd_pgtable(pmd)	((pgtable_t) pmd_page_vaddr(pmd))
 
 /* In a 2 level sys, setup the PGD entry with PTE value */
 static inline void pmd_set(pmd_t *pmdp, pte_t *ptep)
@@ -380,6 +381,8 @@ void update_mmu_cache(struct vm_area_struct *vma, unsigned long address,
 #define __swp_entry_to_pte(x)	((pte_t) { (x).val })
 
 #define kern_addr_valid(addr)	(1)
+
+#define pmd_pgtable(pmd)       ((pgtable_t) pmd_page_vaddr(pmd))
 
 /*
  * remap a physical page `pfn' of size `size' with page protection `prot'

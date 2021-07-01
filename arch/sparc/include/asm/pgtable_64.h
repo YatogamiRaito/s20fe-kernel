@@ -793,6 +793,7 @@ static inline int pmd_present(pmd_t pmd)
 }
 
 #define pmd_none(pmd)			(!pmd_val(pmd))
+#define pmd_pgtable(PMD)			((pte_t *)__pmd_page(PMD))
 
 /* pmd_bad() is only called on non-trans-huge PMDs.  Our encoding is
  * very simple, it's just the physical address.  PTE tables are of
