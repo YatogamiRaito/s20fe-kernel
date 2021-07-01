@@ -101,6 +101,9 @@ config HAVE_FAST_GUP
 	depends on MMU
 	bool
 
+config HOLES_IN_ZONE
+	bool
+
 config ARCH_DISCARD_MEMBLOCK
 	bool
 
