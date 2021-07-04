@@ -1554,6 +1554,7 @@ void sock_map_close(struct sock *sk, long timeout)
 	release_sock(sk);
 	saved_close(sk, timeout);
 }
+EXPORT_SYMBOL_GPL(sock_map_close);
 
 static int sock_map_iter_check_prog(const struct bpf_prog *prog,
 				    const struct bpf_iter_aux_info *aux)
