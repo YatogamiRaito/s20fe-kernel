@@ -1682,7 +1682,7 @@ void update_io_ticks(struct hd_struct *part, unsigned long now)
 	int cpu;
 again:
 	stamp = READ_ONCE(part->stamp);
-	if (unlikely(stamp != now)) {
+	if (unlikely(time_after(now, stamp))) {
 		if (likely(cmpxchg(&part->stamp, stamp, now) == stamp)) {
 			cpu = part_stat_lock();
 			__part_stat_add(cpu, part, io_ticks, 1);
