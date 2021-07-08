@@ -88,8 +88,7 @@ long do_mknodat(int dfd, struct filename *name, umode_t mode,
 long do_mkdirat(int dfd, struct filename *name, umode_t mode);
 long do_rmdir(int dfd, struct filename *name);
 long do_unlinkat(int dfd, struct filename *name);
-long do_symlinkat(const char __user *oldname, int newdfd,
-		  const char __user *newname);
+long do_symlinkat(struct filename *from, int newdfd, struct filename *to);
 int do_linkat(int olddfd, const char __user *oldname, int newdfd,
 	      const char __user *newname, int flags);
 int do_renameat2(int olddfd, struct filename *oldname, int newdfd,

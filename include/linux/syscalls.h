@@ -1328,13 +1328,13 @@ static inline long ksys_mkdir(const char __user *pathname, umode_t mode)
 	return do_mkdirat(AT_FDCWD, getname(pathname), mode);
 }
 
-extern long do_symlinkat(const char __user *oldname, int newdfd,
-			 const char __user *newname);
+extern long do_symlinkat(struct filename *from, int newdfd,
+			 struct filename *to);
 
 static inline long ksys_symlink(const char __user *oldname,
 				const char __user *newname)
 {
-	return do_symlinkat(oldname, AT_FDCWD, newname);
+	return do_symlinkat(getname(oldname), AT_FDCWD, getname(newname));
 }
 
 extern long do_mknodat(int dfd, struct filename *name, umode_t mode,
