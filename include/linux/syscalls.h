@@ -1321,11 +1321,11 @@ static inline long ksys_rmdir(const char __user *pathname)
 	return do_rmdir(AT_FDCWD, getname(pathname));
 }
 
-extern long do_mkdirat(int dfd, const char __user *pathname, umode_t mode);
+extern long do_mkdirat(int dfd, struct filename *name, umode_t mode);
 
 static inline long ksys_mkdir(const char __user *pathname, umode_t mode)
 {
-	return do_mkdirat(AT_FDCWD, pathname, mode);
+	return do_mkdirat(AT_FDCWD, getname(pathname), mode);
 }
 
 extern long do_symlinkat(const char __user *oldname, int newdfd,
