@@ -98,4 +98,6 @@
 #define DEVMEM_MAGIC		0x454d444d	/* "DMEM" */
 #define Z3FOLD_MAGIC		0x33
 #define KZEROD_MAGIC		0x58296829
+#define SECRETMEM_MAGIC		0x5345434d	/* "SECM" */
+
 #endif /* __LINUX_MAGIC_H__ */
