@@ -412,7 +412,7 @@ static void walk_pmd_level(struct seq_file *m, struct pg_state *st, pud_t addr,
 	pmd_t *start, *pmd_start;
 	pgprotval_t prot, eff;
 
-	pmd_start = start = (pmd_t *)pud_page_vaddr(addr);
+	pmd_start = start = pud_pgtable(addr);
 	for (i = 0; i < PTRS_PER_PMD; i++) {
 		st->current_address = normalize_addr(P + i * PMD_LEVEL_MULT);
 		if (!pmd_none(*start)) {

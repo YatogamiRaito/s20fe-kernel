@@ -953,7 +953,7 @@ extern struct page *pgd_page(pgd_t pgd);
 #define __pgtable_ptr_val(ptr)	__pa(ptr)
 
 #define pmd_page_vaddr(pmd)	__va(pmd_val(pmd) & ~PMD_MASKED_BITS)
-#define pud_page_vaddr(pud)	__va(pud_val(pud) & ~PUD_MASKED_BITS)
+#define pud_pgtable(pud)	((pmd_t *)__va(pud_val(pud) & ~PUD_MASKED_BITS))
 #define pgd_page_vaddr(pgd)	__va(pgd_val(pgd) & ~PGD_MASKED_BITS)
 
 static inline unsigned long pgd_index(unsigned long address)
@@ -986,7 +986,7 @@ static inline unsigned long pte_index(unsigned long address)
 #define pud_offset(pgdp, addr)	\
 	(((pud_t *) pgd_page_vaddr(*(pgdp))) + pud_index(addr))
 #define pmd_offset(pudp,addr) \
-	(((pmd_t *) pud_page_vaddr(*(pudp))) + pmd_index(addr))
+	((pud_pgtable(*(pudp))) + pmd_index(addr))
 #define pte_offset_kernel(dir,addr) \
 	(((pte_t *) pmd_page_vaddr(*(dir))) + pte_index(addr))
 

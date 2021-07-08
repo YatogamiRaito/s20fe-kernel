@@ -844,7 +844,7 @@ static void free_pmd_table(pud_t *pud, bool direct)
 	struct page *page;
 	int i;
 
-	pmd_start = (pmd_t *) pud_page_vaddr(*pud);
+	pmd_start = pud_pgtable(*pud);
 	/* Check if there is no valid entry in the PMD */
 	for (i = 0; i < PTRS_PER_PMD; i++) {
 		pmd = pmd_start + i;

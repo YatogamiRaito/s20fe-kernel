@@ -825,7 +825,7 @@ int pud_free_pmd_page(pud_t *pud, unsigned long addr)
 	if (pud_none(*pud))
 		return 1;
 
-	pmd = (pmd_t *)pud_page_vaddr(*pud);
+	pmd = pud_pgtable(*pud);
 	pmd_sv = (pmd_t *)__get_free_page(GFP_KERNEL);
 	if (!pmd_sv)
 		return 0;

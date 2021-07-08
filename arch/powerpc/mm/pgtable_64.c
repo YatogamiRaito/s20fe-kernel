@@ -297,7 +297,7 @@ struct page *pud_page(pud_t pud)
 {
 	if (pud_huge(pud))
 		return pte_page(pud_pte(pud));
-	return virt_to_page(pud_page_vaddr(pud));
+	return virt_to_page(pud_pgtable(pud));
 }
 
 /*
