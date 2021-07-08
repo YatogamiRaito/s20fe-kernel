@@ -41,6 +41,7 @@
 #include <asm/hwcap.h>
 #include <asm/mmu_context.h>
 #include <asm/processor.h>
+#include <asm/smp.h>
 #include <asm/sysreg.h>
 #include <asm/traps.h>
 #include <asm/vectors.h>
