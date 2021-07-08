@@ -83,7 +83,7 @@ extern int parse_monolithic_mount_data(struct fs_context *, void *);
  */
 extern int filename_lookup(int dfd, struct filename *name, unsigned flags,
 			   struct path *path, struct path *root);
-long do_mknodat(int dfd, const char __user *filename, umode_t mode,
+long do_mknodat(int dfd, struct filename *name, umode_t mode,
 		unsigned int dev);
 long do_mkdirat(int dfd, struct filename *name, umode_t mode);
 long do_rmdir(int dfd, struct filename *name);
