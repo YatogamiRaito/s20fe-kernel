@@ -446,7 +446,7 @@ static void walk_pud_level(struct seq_file *m, struct pg_state *st, p4d_t addr,
 	pgprotval_t prot, eff;
 	pud_t *prev_pud = NULL;
 
-	pud_start = start = (pud_t *)p4d_page_vaddr(addr);
+	pud_start = start = p4d_pgtable(addr);
 
 	for (i = 0; i < PTRS_PER_PUD; i++) {
 		st->current_address = normalize_addr(P + i * PUD_LEVEL_MULT);

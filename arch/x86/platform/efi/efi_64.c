@@ -176,7 +176,7 @@ void __init efi_call_phys_epilog(pgd_t *save_pgd)
 			if (!p4d_present(*p4d))
 				continue;
 
-			pud = (pud_t *)p4d_page_vaddr(*p4d);
+			pud = p4d_pgtable(*p4d);
 			pud_free(&init_mm, pud);
 		}
 
