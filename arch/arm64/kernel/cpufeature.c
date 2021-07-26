@@ -1346,8 +1346,6 @@ kpti_install_ng_mappings(const struct arm64_cpu_capabilities *__unused)
 
 	if (!cpu)
 		kpti_applied = true;
-
-	return;
 }
 #else
 static void
