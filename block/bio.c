@@ -508,16 +508,11 @@ EXPORT_SYMBOL(bio_kmalloc);
 
 void zero_fill_bio_iter(struct bio *bio, struct bvec_iter start)
 {
-	unsigned long flags;
 	struct bio_vec bv;
 	struct bvec_iter iter;
 
-	__bio_for_each_segment(bv, bio, iter, start) {
-		char *data = bvec_kmap_irq(&bv, &flags);
-		memset(data, 0, bv.bv_len);
-		flush_dcache_page(bv.bv_page);
-		bvec_kunmap_irq(data, &flags);
-	}
+	__bio_for_each_segment(bv, bio, iter, start)
+		memzero_bvec(&bv);
 }
 EXPORT_SYMBOL(zero_fill_bio_iter);
 
