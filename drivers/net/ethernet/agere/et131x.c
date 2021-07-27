@@ -3935,7 +3935,7 @@ static const struct net_device_ops et131x_netdev_ops = {
 	.ndo_set_mac_address	= eth_mac_addr,
 	.ndo_validate_addr	= eth_validate_addr,
 	.ndo_get_stats		= et131x_stats,
-	.ndo_do_ioctl		= et131x_ioctl,
+	.ndo_eth_ioctl		= et131x_ioctl,
 };
 
 static int et131x_pci_setup(struct pci_dev *pdev,
