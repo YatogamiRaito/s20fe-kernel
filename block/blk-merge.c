@@ -367,6 +367,8 @@ void blk_queue_split(struct bio **bio)
 		trace_block_split(split, (*bio)->bi_iter.bi_sector);
 		submit_bio_noacct(*bio);
 		*bio = split;
+
+		blk_throtl_charge_bio_split(*bio);
 	}
 }
 EXPORT_SYMBOL(blk_queue_split);
