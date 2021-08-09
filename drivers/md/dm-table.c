@@ -1966,7 +1966,7 @@ void dm_table_set_restrictions(struct dm_table *t, struct request_queue *q,
 	if (blk_queue_is_zoned(q))
 		blk_revalidate_disk_zones(t->md->disk);
 
-	blk_queue_update_readahead(q);
+	disk_update_readahead(t->md->disk);
 }
 
 unsigned int dm_table_get_num_targets(struct dm_table *t)
