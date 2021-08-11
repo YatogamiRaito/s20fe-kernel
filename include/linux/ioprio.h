@@ -46,6 +46,12 @@ enum {
  * Fallback BE priority
  */
 #define IOPRIO_NORM	(4)
+#define IOPRIO_BE_NORM	IOPRIO_NORM
+
+/*
+ * Default IO priority.
+ */
+#define IOPRIO_DEFAULT	IOPRIO_PRIO_VALUE(IOPRIO_CLASS_BE, IOPRIO_BE_NORM)
 
 /*
  * if process has set io priority explicitly, use that. if not, convert
@@ -80,7 +86,7 @@ static inline int get_current_ioprio(void)
 
 	if (ioc)
 		return ioc->ioprio;
-	return IOPRIO_PRIO_VALUE(IOPRIO_CLASS_NONE, 0);
+	return IOPRIO_DEFAULT;
 }
 
 /*
