@@ -369,11 +369,9 @@ out_putf:
 int rw_verify_area(int read_write, struct file *file, const loff_t *ppos, size_t count)
 {
 	int mask = read_write == READ ? MAY_READ : MAY_WRITE;
-	struct inode *inode;
 	loff_t pos;
 	int retval = -EINVAL;
 
-	inode = file_inode(file);
 	if (unlikely((ssize_t) count < 0))
 		return retval;
 	pos = *ppos;
@@ -387,12 +385,6 @@ int rw_verify_area(int read_write, struct file *file, const loff_t *ppos, size_t
 			return retval;
 	}
 
-	if (unlikely(inode->i_flctx && mandatory_lock(inode))) {
-		retval = locks_mandatory_area(inode, file, pos, pos + count - 1,
-				read_write == READ ? F_RDLCK : F_WRLCK);
-		if (retval < 0)
-			return retval;
-	}
 	retval = security_file_permission(file, mask);
 	if (retval)
 		return retval;
@@ -1832,23 +1824,12 @@ static int clone_verify_area(struct file *file, loff_t pos, u64 len, bool write)
 {
 	int mask = write ? MAY_WRITE : MAY_READ;
 	int ret;
-	struct inode *inode = file_inode(file);
 
 	if (unlikely(pos < 0))
 		return -EINVAL;
 
 	 if (unlikely((loff_t) (pos + len) < 0))
 		return -EINVAL;
-
-	if (unlikely(inode->i_flctx && mandatory_lock(inode))) {
-		loff_t end = len ? pos + len - 1 : OFFSET_MAX;
-		int retval;
-
-		retval = locks_mandatory_area(inode, file, pos, end,
-				write ? F_WRLCK : F_RDLCK);
-		if (retval < 0)
-			return retval;
-	}
 
 	ret = security_file_permission(file, mask);
 	if (ret)
