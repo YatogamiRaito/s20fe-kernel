@@ -523,38 +523,6 @@ void unregister_blkdev(unsigned int major, const char *name)
 EXPORT_SYMBOL(unregister_blkdev);
 
 /**
- * blk_mangle_minor - scatter minor numbers apart
- * @minor: minor number to mangle
- *
- * Scatter consecutively allocated @minor number apart if MANGLE_DEVT
- * is enabled.  Mangling twice gives the original value.
- *
- * RETURNS:
- * Mangled value.
- *
- * CONTEXT:
- * Don't care.
- */
-static int blk_mangle_minor(int minor)
-{
-#ifdef CONFIG_DEBUG_BLOCK_EXT_DEVT
-	int i;
-
-	for (i = 0; i < MINORBITS / 2; i++) {
-		int low = minor & (1 << i);
-		int high = minor & (1 << (MINORBITS - 1 - i));
-		int distance = MINORBITS - 1 - 2 * i;
-
-		minor ^= low | high;	/* clear both bits */
-		low <<= distance;	/* swap the positions */
-		high >>= distance;
-		minor |= low | high;	/* and set */
-	}
-#endif
-	return minor;
-}
-
-/**
  * blk_alloc_devt - allocate a dev_t for a partition
  * @part: partition to allocate dev_t for
  * @devt: out parameter for resulting dev_t
@@ -590,7 +558,7 @@ int blk_alloc_devt(struct hd_struct *part, dev_t *devt)
 	if (idx < 0)
 		return idx == -ENOSPC ? -EBUSY : idx;
 
-	*devt = MKDEV(BLOCK_EXT_MAJOR, blk_mangle_minor(idx));
+	*devt = MKDEV(BLOCK_EXT_MAJOR, idx);
 	return 0;
 }
 
@@ -610,7 +578,7 @@ void blk_free_devt(dev_t devt)
 
 	if (MAJOR(devt) == BLOCK_EXT_MAJOR) {
 		spin_lock_bh(&ext_devt_lock);
-		idr_remove(&ext_devt_idr, blk_mangle_minor(MINOR(devt)));
+		idr_remove(&ext_devt_idr, MINOR(devt));
 		spin_unlock_bh(&ext_devt_lock);
 	}
 }
@@ -622,7 +590,7 @@ void blk_invalidate_devt(dev_t devt)
 {
 	if (MAJOR(devt) == BLOCK_EXT_MAJOR) {
 		spin_lock_bh(&ext_devt_lock);
-		idr_replace(&ext_devt_idr, NULL, blk_mangle_minor(MINOR(devt)));
+		idr_replace(&ext_devt_idr, NULL, MINOR(devt));
 		spin_unlock_bh(&ext_devt_lock);
 	}
 }
@@ -1043,7 +1011,7 @@ struct gendisk *get_gendisk(dev_t devt, int *partno)
 		struct hd_struct *part;
 
 		spin_lock_bh(&ext_devt_lock);
-		part = idr_find(&ext_devt_idr, blk_mangle_minor(MINOR(devt)));
+		part = idr_find(&ext_devt_idr, MINOR(devt));
 		if (part && get_disk_and_module(part_to_disk(part))) {
 			*partno = part->partno;
 			disk = part_to_disk(part);
