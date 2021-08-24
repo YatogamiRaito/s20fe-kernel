@@ -4858,6 +4858,12 @@ union bpf_attr {
  *		Value specified by user at BPF link creation/attachment time
  *		or 0, if it was not specified.
  *
+ * long bpf_task_pt_regs(struct task_struct *task)
+ *	Description
+ *		Get the struct pt_regs associated with **task**.
+ *	Return
+ *		A pointer to struct pt_regs.
+ *
  * int bpf_get_retval(void)
  *	Description
  *		Get the syscall's return value that will be returned to userspace.
