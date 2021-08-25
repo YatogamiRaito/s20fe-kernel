@@ -439,6 +439,9 @@ static struct dentry * configfs_lookup(struct inode *dir,
 	struct configfs_dirent * sd;
 	struct inode *inode = NULL;
 
+	if (dentry->d_name.len > NAME_MAX)
+		return ERR_PTR(-ENAMETOOLONG);
+
 	/*
 	 * Fake invisibility if dir belongs to a group/default groups hierarchy
 	 * being attached
@@ -477,9 +480,6 @@ static struct dentry * configfs_lookup(struct inode *dir,
 		}
 	}
 
-	/* A missing item that is NOT_PINNED must be negative. */
-	if (!inode && dentry->d_name.len > NAME_MAX)
-		return ERR_PTR(-ENAMETOOLONG);
 	d_add(dentry, inode);
 	return NULL;
 }
