@@ -6164,3 +6164,5 @@ struct module *btf_try_get_module(const struct btf *btf)
 
 	return res;
 }
+
+BTF_ID_LIST_GLOBAL_SINGLE(btf_task_struct_ids, struct, task_struct)
