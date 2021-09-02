@@ -98,32 +98,6 @@ static inline int sparse_index_init(unsigned long section_nr, int nid)
 }
 #endif
 
-#ifdef CONFIG_SPARSEMEM_EXTREME
-int __section_nr(struct mem_section* ms)
-{
-	unsigned long root_nr;
-	struct mem_section *root = NULL;
-
-	for (root_nr = 0; root_nr < NR_SECTION_ROOTS; root_nr++) {
-		root = __nr_to_section(root_nr * SECTIONS_PER_ROOT);
-		if (!root)
-			continue;
-
-		if ((ms >= root) && (ms < (root + SECTIONS_PER_ROOT)))
-		     break;
-	}
-
-	VM_BUG_ON(!root);
-
-	return (root_nr * SECTIONS_PER_ROOT) + (ms - root);
-}
-#else
-int __section_nr(struct mem_section* ms)
-{
-	return (int)(ms - mem_section[0]);
-}
-#endif
-
 /*
  * During early boot, before section_mem_map is used for an actual
  * mem_map, we use section_mem_map to store the section's NUMA
@@ -809,7 +783,8 @@ static void free_section_usage(struct mem_section *ms, struct page *memmap,
 		free_map_bootmem(memmap);
 }
 
-void sparse_remove_one_section(struct mem_section *ms, unsigned long map_offset,
+void sparse_remove_one_section(struct mem_section *ms, unsigned long section_nr,
+			       unsigned long map_offset,
 			       struct vmem_altmap *altmap)
 {
 	struct page *memmap = NULL;
@@ -818,7 +793,7 @@ void sparse_remove_one_section(struct mem_section *ms, unsigned long map_offset,
 	if (ms->section_mem_map) {
 		usage = ms->usage;
 		memmap = sparse_decode_mem_map(ms->section_mem_map,
-						__section_nr(ms));
+						section_nr);
 		ms->section_mem_map = 0;
 		ms->usage = NULL;
 	}
@@ -826,7 +801,7 @@ void sparse_remove_one_section(struct mem_section *ms, unsigned long map_offset,
 	clear_hwpoisoned_pages(memmap + map_offset,
 			PAGES_PER_SECTION - map_offset);
 	free_section_usage(ms, memmap, usage,
-			section_nr_to_pfn(__section_nr(ms)),
+			section_nr_to_pfn(section_nr),
 			PAGES_PER_SECTION, altmap);
 }
 #endif /* CONFIG_MEMORY_HOTPLUG */

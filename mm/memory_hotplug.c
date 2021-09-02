@@ -499,19 +499,16 @@ void __ref remove_pfn_range_from_zone(struct zone *zone,
 	set_zone_contiguous(zone);
 }
 
-static void __remove_section(struct mem_section *ms, unsigned long map_offset,
+static void __remove_section(unsigned long pfn, unsigned long map_offset,
 			     struct vmem_altmap *altmap)
 {
-	unsigned long start_pfn;
-	int scn_nr;
+	struct mem_section *ms = __pfn_to_section(pfn);
 
 	if (WARN_ON_ONCE(!valid_section(ms)))
 		return;
 
-	scn_nr = __section_nr(ms);
-	start_pfn = section_nr_to_pfn((unsigned long)scn_nr);
-
-	sparse_remove_one_section(ms, map_offset, altmap);
+	sparse_remove_one_section(ms, pfn_to_section_nr(pfn), map_offset,
+				  altmap);
 }
 
 /**
@@ -546,7 +543,7 @@ void __remove_pages(unsigned long phys_start_pfn, unsigned long nr_pages,
 		unsigned long pfn = phys_start_pfn + i*PAGES_PER_SECTION;
 
 		cond_resched();
-		__remove_section(__pfn_to_section(pfn), map_offset, altmap);
+		__remove_section(pfn, map_offset, altmap);
 		map_offset = 0;
 	}
 }
