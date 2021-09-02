@@ -808,7 +808,7 @@ void sg_miter_stop(struct sg_mapping_iter *miter)
 
 		if ((miter->__flags & SG_MITER_TO_SG) &&
 		    !PageSlab(miter->page))
-			flush_kernel_dcache_page(miter->page);
+			flush_dcache_page(miter->page);
 
 		if (miter->__flags & SG_MITER_ATOMIC) {
 			WARN_ON_ONCE(preemptible());

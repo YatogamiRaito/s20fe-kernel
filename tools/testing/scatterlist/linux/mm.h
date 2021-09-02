@@ -120,6 +120,5 @@ static inline void *kmalloc(unsigned int size, unsigned int flags)
 #define kmemleak_free(a)
 
 #define PageSlab(p) (0)
-#define flush_kernel_dcache_page(p)
 
 #endif
