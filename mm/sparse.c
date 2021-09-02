@@ -417,9 +417,7 @@ struct page __init *__populate_section_memmap(unsigned long pfn,
 	if (map)
 		return map;
 
-	map = memblock_virt_alloc_try_nid_raw(size, size,
-					      __pa(MAX_DMA_ADDRESS),
-					      BOOTMEM_ALLOC_ACCESSIBLE, nid);
+	map = memmap_alloc(size, size, __pa(MAX_DMA_ADDRESS), nid);
 	return map;
 }
 #endif /* !CONFIG_SPARSEMEM_VMEMMAP */
@@ -441,10 +439,8 @@ static void __init sparse_buffer_init(unsigned long size, int nid)
 	 * and we want it to be properly aligned to the section size - this is
 	 * especially the case for VMEMMAP which maps memmap to PMDs
 	 */
-	sparsemap_buf =
-		memblock_virt_alloc_try_nid_raw(size, section_map_size(),
-						__pa(MAX_DMA_ADDRESS),
-						BOOTMEM_ALLOC_ACCESSIBLE, nid);
+	sparsemap_buf = memmap_alloc(size, section_map_size(),
+				     __pa(MAX_DMA_ADDRESS), nid);
 	sparsemap_buf_end = sparsemap_buf + size;
 }
 

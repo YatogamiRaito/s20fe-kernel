@@ -6764,6 +6764,21 @@ void __meminit __weak memmap_init(unsigned long size, int nid,
 			 MIGRATE_MOVABLE);
 }
 
+void __init *memmap_alloc(phys_addr_t size, phys_addr_t align,
+			  phys_addr_t min_addr, int nid)
+{
+	void *ptr;
+
+	ptr = memblock_virt_alloc_try_nid_raw(size, align, min_addr,
+					      BOOTMEM_ALLOC_ACCESSIBLE, nid);
+#ifdef CONFIG_DEBUG_VM
+	if (ptr && size > 0)
+		memset(ptr, PAGE_POISON_PATTERN, size);
+#endif
+
+	return ptr;
+}
+
 static int zone_batchsize(struct zone *zone)
 {
 #ifdef CONFIG_MMU
@@ -7637,7 +7652,8 @@ static void __init alloc_node_mem_map(struct pglist_data *pgdat)
 		end = pgdat_end_pfn(pgdat);
 		end = ALIGN(end, MAX_ORDER_NR_PAGES);
 		size =  (end - start) * sizeof(struct page);
-		map = memblock_virt_alloc_node_nopanic(size, pgdat->node_id);
+		map = memmap_alloc(size, SMP_CACHE_BYTES, BOOTMEM_LOW_LIMIT,
+				   pgdat->node_id);
 		if (!map)
 			panic("Failed to allocate %ld bytes for node %d memory map\n",
 			      size, pgdat->node_id);
