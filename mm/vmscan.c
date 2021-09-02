@@ -8295,14 +8295,13 @@ void update_kswapd_threads(void)
  * This kswapd start function will be called by init and node-hot-add.
  * On node-hot-add, kswapd will moved to proper cpus if cpus are hot-added.
  */
-int kswapd_run(int nid)
+void kswapd_run(int nid)
 {
 	pg_data_t *pgdat = NODE_DATA(nid);
-	int ret = 0;
 	int hid, nr_threads;
 
 	if (pgdat->kswapd[0])
-		return 0;
+		return;
 
 	nr_threads = kswapd_threads;
 	for (hid = 0; hid < nr_threads; hid++) {
@@ -8313,12 +8312,10 @@ int kswapd_run(int nid)
 			BUG_ON(system_state < SYSTEM_RUNNING);
 			pr_err("Failed to start kswapd%d on node %d\n",
 				hid, nid);
-			ret = PTR_ERR(pgdat->kswapd[hid]);
 			pgdat->kswapd[hid] = NULL;
 		}
 	}
 	kswapd_threads_current = nr_threads;
-	return ret;
 }
 
 /*

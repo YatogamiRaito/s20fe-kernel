@@ -418,7 +418,7 @@ static inline bool node_reclaim_enabled(void)
 
 extern void check_move_unevictable_pages(struct page **, int nr_pages);
 
-extern int kswapd_run(int nid);
+extern void kswapd_run(int nid);
 extern void kswapd_stop(int nid);
 #ifdef CONFIG_KSWAPD_PERFTUNE
 extern int kswapd_perftune_cpumask;
