@@ -1703,19 +1703,12 @@ void * __init memblock_virt_alloc_try_nid_raw(
 			phys_addr_t min_addr, phys_addr_t max_addr,
 			int nid)
 {
-	void *ptr;
-
 	memblock_dbg("%s: %llu bytes align=0x%llx nid=%d from=%pa max_addr=%pa %pS\n",
 		     __func__, (u64)size, (u64)align, nid, &min_addr,
 		     &max_addr, (void *)_RET_IP_);
 
-	ptr = memblock_virt_alloc_internal(size, align,
-					   min_addr, max_addr, nid);
-#ifdef CONFIG_DEBUG_VM
-	if (ptr && size > 0)
-		memset(ptr, PAGE_POISON_PATTERN, size);
-#endif
-	return ptr;
+	return memblock_virt_alloc_internal(size, align,
+					    min_addr, max_addr, nid);
 }
 
 /**
