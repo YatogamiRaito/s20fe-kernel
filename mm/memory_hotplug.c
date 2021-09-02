@@ -897,7 +897,7 @@ int __ref online_pages(unsigned long pfn, unsigned long nr_pages, int online_typ
 	 * We can't use pfn_to_nid() because nid might be stored in struct page
 	 * which is not yet initialized. Instead, we find nid from memory block.
 	 */
-	mem = find_memory_block(__pfn_to_section(pfn));
+	mem = find_memory_block(pfn_to_section_nr(pfn));
 	nid = mem->nid;
 	put_device(&mem->dev);
 
@@ -1842,7 +1842,6 @@ int walk_memory_range(unsigned long start_pfn, unsigned long end_pfn,
 		void *arg, int (*func)(struct memory_block *, void *))
 {
 	struct memory_block *mem = NULL;
-	struct mem_section *section;
 	unsigned long pfn, section_nr;
 	int ret;
 
@@ -1851,14 +1850,13 @@ int walk_memory_range(unsigned long start_pfn, unsigned long end_pfn,
 		if (!present_section_nr(section_nr))
 			continue;
 
-		section = __nr_to_section(section_nr);
 		/* same memblock? */
 		if (mem)
 			if ((section_nr >= mem->start_section_nr) &&
 			    (section_nr <= mem->end_section_nr))
 				continue;
 
-		mem = find_memory_block_hinted(section, mem);
+		mem = find_memory_block_hinted(section_nr, mem);
 		if (!mem)
 			continue;
 
