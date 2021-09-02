@@ -39,8 +39,6 @@
 #include <linux/fs_parser.h>
 #include <linux/frontswap.h>
 
-#include <asm/tlbflush.h> /* for arch/microblaze update_mmu_cache() */
-
 static struct vfsmount *shm_mnt;
 
 #ifdef CONFIG_SHMEM
