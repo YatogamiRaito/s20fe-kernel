@@ -7676,7 +7676,7 @@ static void __init alloc_node_mem_map(struct pglist_data *pgdat)
 #endif
 }
 #else
-static void __init alloc_node_mem_map(struct pglist_data *pgdat) { }
+static inline void alloc_node_mem_map(struct pglist_data *pgdat) { }
 #endif /* CONFIG_FLATMEM */
 
 #ifdef CONFIG_DEFERRED_STRUCT_PAGE_INIT
