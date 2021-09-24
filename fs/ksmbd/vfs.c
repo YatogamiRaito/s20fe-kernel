@@ -1972,6 +1972,8 @@ struct dentry *ksmbd_vfs_kern_path_create(struct ksmbd_work *work,
 	abs_name = convert_to_unix_name(work->tcon->share_conf, name);
 	if (!abs_name)
 		return ERR_PTR(-ENOMEM);
+	if (IS_ERR(abs_name))
+		return ERR_CAST(abs_name);
 
 	dent = kern_path_create(AT_FDCWD, abs_name, path, flags);
 	kfree(abs_name);
@@ -2896,7 +2898,7 @@ void ksmbd_vfs_kern_path_unlock(struct path *parent_path, struct path *path)
  *
  * Return:	0 on success, otherwise error
  */
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 6, 0)
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 6, 0) || defined(LOOKUP_BENEATH)
 int ksmbd_vfs_kern_path(struct ksmbd_work *work, char *name,
 			unsigned int flags, struct path *path, bool caseless)
 {
