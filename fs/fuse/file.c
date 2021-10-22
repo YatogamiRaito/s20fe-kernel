@@ -3586,6 +3586,8 @@ out:
 
 	fuse_flush_time_update(inode);
 
+	fuse_flush_time_update(inode);
+
 	return err;
 }
 
@@ -3709,6 +3711,8 @@ out:
 
 	inode_unlock(inode_out);
 	file_accessed(file_in);
+
+	fuse_flush_time_update(inode_out);
 
 	return err;
 }
