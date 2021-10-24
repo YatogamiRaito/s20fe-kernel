@@ -650,6 +650,8 @@ int phy_ethtool_ksettings_set(struct phy_device *phydev,
 	      duplex != DUPLEX_FULL)))
 		return -EINVAL;
 
+	mutex_lock(&phydev->lock);
+	mutex_lock(&phydev->lock);
 	phydev->autoneg = autoneg;
 
 	if (autoneg == AUTONEG_DISABLE) {
@@ -666,14 +668,15 @@ int phy_ethtool_ksettings_set(struct phy_device *phydev,
 
 	/* Restart the PHY */
 	if (phy_is_started(phydev)) {
-		mutex_lock(&phydev->lock);
 		phydev->state = PHY_UP;
-		mutex_unlock(&phydev->lock);
 		phy_trigger_machine(phydev);
 	} else {
-		phy_start_aneg(phydev);
+		_phy_start_aneg(phydev);
 	}
 
+	mutex_unlock(&phydev->lock);
+
+	mutex_unlock(&phydev->lock);
 	return 0;
 }
 EXPORT_SYMBOL(phy_ethtool_ksettings_set);
