@@ -312,6 +312,8 @@ int phy_ethtool_sset(struct phy_device *phydev, struct ethtool_cmd *cmd)
 }
 EXPORT_SYMBOL(phy_ethtool_sset);
 
+static void phy_trigger_machine(struct phy_device *phydev);
+
 int phy_ethtool_ksettings_set(struct phy_device *phydev,
 			      const struct ethtool_link_ksettings *cmd)
 {
@@ -358,7 +360,14 @@ int phy_ethtool_ksettings_set(struct phy_device *phydev,
 	phydev->mdix_ctrl = cmd->base.eth_tp_mdix_ctrl;
 
 	/* Restart the PHY */
-	phy_start_aneg(phydev);
+	if (phy_is_started(phydev)) {
+		mutex_lock(&phydev->lock);
+		phydev->state = PHY_UP;
+		mutex_unlock(&phydev->lock);
+		phy_trigger_machine(phydev);
+	} else {
+		phy_start_aneg(phydev);
+	}
 
 	return 0;
 }
