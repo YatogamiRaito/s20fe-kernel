@@ -3770,13 +3770,13 @@ static int s_show(struct seq_file *m, void *p)
 			(void *)va->va_start, (void *)va->va_end,
 			va->va_end - va->va_start);
 
-		return 0;
+		goto final;
 	}
 
 	v = va->vm;
 
 	if (v->flags & VM_LOWMEM)
-		return 0;
+		goto final;
 
 	seq_printf(m, "0x%pK-0x%pK %7ld",
 		v->addr, v->addr + v->size, v->size);
@@ -3817,6 +3817,7 @@ static int s_show(struct seq_file *m, void *p)
 	 * be address sorted, because the purge list is not
 	 * sorted.
 	 */
+final:
 	if (list_is_last(&va->list, &vmap_area_list))
 		show_purge_info(m);
 
