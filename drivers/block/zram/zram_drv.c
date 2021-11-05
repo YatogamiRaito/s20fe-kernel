@@ -941,7 +941,7 @@ static int read_from_bdev_async(struct zram *zram, struct bio_vec *bvec,
 {
 	struct bio *bio;
 
-	bio = bio_alloc(GFP_ATOMIC, 1);
+	bio = bio_alloc(GFP_NOIO, 1);
 	if (!bio)
 		return -ENOMEM;
 
@@ -2069,7 +2069,7 @@ static int read_comp_from_bdev(struct zram *zram, struct bio_vec *bvec,
 	atomic64_inc(&zram->stats.bd_reads);
 	count_vm_event(SQZR_READ);
 
-	bio = bio_alloc(GFP_ATOMIC, 1);
+	bio = bio_alloc(GFP_NOIO, 1);
 	if (!bio)
 		return -ENOMEM;
 
@@ -2079,7 +2079,7 @@ static int read_comp_from_bdev(struct zram *zram, struct bio_vec *bvec,
 		bio_put(bio);
 		return -ENOMEM;
 	}
-	zw = kzalloc(sizeof(struct zram_wb_work), GFP_ATOMIC);
+	zw = kzalloc(sizeof(struct zram_wb_work), GFP_NOIO);
 	if (!zw) {
 		__free_page(page);
 		bio_put(bio);
@@ -2113,7 +2113,7 @@ static int read_comp_from_bdev(struct zram *zram, struct bio_vec *bvec,
 	bio->bi_end_io = zram_comp_page_end_io;
 
 	if (parent) {
-		zw->bio_chain = bio_alloc(GFP_ATOMIC, 1);
+		zw->bio_chain = bio_alloc(GFP_NOIO, 1);
 		if (!zw->bio_chain) {
 			kfree(zw);
 			__free_page(page);
