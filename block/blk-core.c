@@ -1606,7 +1606,7 @@ static int discard_size_group(unsigned int bytes)
 	return sg;
 }
 
-static void update_io_ticks(struct hd_struct *part, unsigned long now, bool end)
+void update_io_ticks(struct hd_struct *part, unsigned long now, bool end)
 {
 	unsigned long stamp;
 again:
