@@ -444,8 +444,10 @@ void *kvmalloc_node_align(size_t size, unsigned long align, gfp_t flags,
 		return ret;
 
 	/* Don't even allow crazy sizes */
-	if (WARN_ON_ONCE(size > INT_MAX))
+	if (unlikely(size > INT_MAX)) {
+		WARN_ON_ONCE(!(flags & __GFP_NOWARN));
 		return NULL;
+	}
 
 	return __vmalloc_node(size, align, flags, node,
 			__builtin_return_address(0));
