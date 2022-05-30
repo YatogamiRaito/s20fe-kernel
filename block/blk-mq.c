@@ -105,7 +105,9 @@ static bool blk_mq_check_inflight(struct blk_mq_hw_ctx *hctx,
 {
 	struct mq_inflight *mi = priv;
 
-	if (rq->part == mi->part && blk_mq_rq_state(rq) == MQ_RQ_IN_FLIGHT)
+	if (rq->part && blk_do_io_stat(rq) &&
+	    rq->part == mi->part &&
+	    blk_mq_rq_state(rq) == MQ_RQ_IN_FLIGHT)
 		mi->inflight[rq_data_dir(rq)]++;
 
 	return true;
@@ -122,7 +124,8 @@ static bool blk_mq_check_disk_inflight(struct blk_mq_hw_ctx *hctx,
 	 * every request of the queue is counted without checking whether
 	 * the rq is for this mi->part or not.
 	 */
-	mi->inflight[rq_data_dir(rq)]++;
+	if (rq->part && blk_do_io_stat(rq))
+		mi->inflight[rq_data_dir(rq)]++;
 
 	return true;
 }
