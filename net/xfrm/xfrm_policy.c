@@ -3169,7 +3169,7 @@ ok:
 	return dst;
 
 nopol:
-	if (!(dst_orig->dev->flags & IFF_LOOPBACK) &&
+	if ((!dst_orig->dev || !(dst_orig->dev->flags & IFF_LOOPBACK)) &&
 	    !xfrm_default_allow(net, dir)) {
 		err = -EPERM;
 		goto error;
