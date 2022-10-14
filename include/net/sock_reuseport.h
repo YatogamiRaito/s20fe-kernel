@@ -42,18 +42,15 @@ struct sock *reuseport_migrate_sock(struct sock *sk,
 				    struct sk_buff *skb);
 extern int reuseport_attach_prog(struct sock *sk, struct bpf_prog *prog);
 
-static inline bool reuseport_has_conns(struct sock *sk, bool set)
+static inline bool reuseport_has_conns(struct sock *sk)
 {
 	struct sock_reuseport *reuse;
 	bool ret = false;
 
 	rcu_read_lock();
 	reuse = rcu_dereference(sk->sk_reuseport_cb);
-	if (reuse) {
-		if (set)
-			reuse->has_conns = 1;
-		ret = reuse->has_conns;
-	}
+	if (reuse && reuse->has_conns)
+		ret = true;
 	rcu_read_unlock();
 
 	return ret;
@@ -62,5 +59,5 @@ static inline bool reuseport_has_conns(struct sock *sk, bool set)
 extern int reuseport_detach_prog(struct sock *sk);
 
 int reuseport_get_id(struct sock_reuseport *reuse);
-
+void reuseport_has_conns_set(struct sock *sk);
 #endif  /* _SOCK_REUSEPORT_H */

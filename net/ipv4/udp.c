@@ -476,7 +476,7 @@ rescore:
 			}
 
 			/* Fall back to scoring if group has connections */
-			if (!reuseport_has_conns(sk, false))
+			if (!reuseport_has_conns(sk))
 				return result;
 
 			/* Reuseport logic returned an error, keep original score. */
