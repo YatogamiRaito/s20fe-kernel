@@ -515,6 +515,9 @@ struct request *blk_mq_alloc_request_hctx(struct request_queue *q,
 	if (!rq)
 		return ERR_PTR(-EWOULDBLOCK);
 
+	rq->__data_len = 0;
+	rq->__sector = (sector_t) -1;
+	rq->bio = rq->biotail = NULL;
 	return rq;
 }
 EXPORT_SYMBOL_GPL(blk_mq_alloc_request_hctx);
