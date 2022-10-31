@@ -3073,8 +3073,8 @@ err_tag_set:
 err_hctxs:
 	mutex_unlock(&set->tag_list_lock);
 	memalloc_noio_restore(memflags);
-	kfree(q->queue_hw_ctx);
-	q->nr_hw_queues = 0;
+	blk_mq_release(q);
+	goto err_poll;
 err_sys_init:
 	blk_mq_sysfs_deinit(q);
 err_poll:
