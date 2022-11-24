@@ -6555,21 +6555,6 @@ static int check_bpf_snprintf_call(struct bpf_verifier_env *env,
 	return err;
 }
 
-/* Helpers which are only available to sleepable programs because they sleep. */
-static bool helper_might_sleep(int func_id)
-{
-	switch (func_id) {
-	case BPF_FUNC_copy_from_user:
-	case BPF_FUNC_ima_inode_hash:
-	case BPF_FUNC_sys_bpf:
-	case BPF_FUNC_btf_find_by_name_kind:
-	case BPF_FUNC_sys_close:
-		return true;
-	default:
-		return false;
-	}
-}
-
 static int check_helper_call(struct bpf_verifier_env *env, struct bpf_insn *insn,
 			     int *insn_idx_p)
 {
@@ -6607,7 +6592,12 @@ static int check_helper_call(struct bpf_verifier_env *env, struct bpf_insn *insn
 		return -EINVAL;
 	}
 
-	if (helper_might_sleep(func_id) && in_rcu_callback(env)) {
+	if (!env->prog->aux->sleepable && fn->might_sleep) {
+		verbose(env, "helper call might sleep in a non-sleepable prog\n");
+		return -EINVAL;
+	}
+
+	if (fn->might_sleep && in_rcu_callback(env)) {
 		verbose(env, "sleepable helper %s#%d in callback running under rcu_read_lock\n",
 			func_id_name(func_id), func_id);
 		return -EINVAL;
