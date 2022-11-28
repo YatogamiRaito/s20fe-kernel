@@ -214,7 +214,7 @@ static int omap_vout_get_userptr(struct videobuf_buffer *vb, long virtp,
 	if (!vec)
 		return -ENOMEM;
 
-	ret = get_vaddr_frames(virtp, 1, vec);
+	ret = get_vaddr_frames(virtp, 1, true, vec);
 	if (ret != 1) {
 		frame_vector_destroy(vec);
 		return -EINVAL;
