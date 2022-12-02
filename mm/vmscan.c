@@ -4258,7 +4258,7 @@ static bool lruvec_is_reclaimable(struct lruvec *lruvec, struct scan_control *sc
 	DEFINE_MIN_SEQ(lruvec);
 
 	/* lru_gen_age_node() refreshed the protection top-down */
-	if (mem_cgroup_below_min(memcg))
+	if (mem_cgroup_below_min(sc->target_mem_cgroup, memcg))
 		return false;
 
 	if (!lruvec_is_sizable(lruvec, sc))
@@ -5067,9 +5067,9 @@ static int shrink_one(struct lruvec *lruvec, struct scan_control *sc)
 	 * computes the effective min/low and reports the protection in one call,
 	 * from the parents' values refreshed above or by lru_gen_age_node().
 	 */
-	if (mem_cgroup_below_min(memcg))
+	if (mem_cgroup_below_min(sc->target_mem_cgroup, memcg))
 		return MEMCG_LRU_YOUNG;
-	if (mem_cgroup_below_low(memcg)) {
+	if (mem_cgroup_below_low(sc->target_mem_cgroup, memcg)) {
 		/* see the comment on MEMCG_NR_GENS */
 		if (lru_gen_memcg_seg(lruvec) != MEMCG_LRU_TAIL)
 			return MEMCG_LRU_TAIL;
@@ -6496,13 +6496,13 @@ static void shrink_node_memcgs(pg_data_t *pgdat, struct scan_control *sc)
 
 		mem_cgroup_calculate_protection(target_memcg, memcg);
 
-		if (mem_cgroup_below_min(memcg)) {
+		if (mem_cgroup_below_min(target_memcg, memcg)) {
 			/*
 			 * Hard protection.
 			 * If there is no reclaimable memory, OOM.
 			 */
 			continue;
-		} else if (mem_cgroup_below_low(memcg)) {
+		} else if (mem_cgroup_below_low(target_memcg, memcg)) {
 			/*
 			 * Soft protection.
 			 * Respect the protection only as long as
