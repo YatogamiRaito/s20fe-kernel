@@ -654,7 +654,7 @@ int z_erofs_map_blocks_iter(struct inode *inode,
 
 	err = z_erofs_get_extent_compressedlen(&m, initial_lcn);
 	if (err)
-		goto out;
+		goto unmap_out;
 
 	if (flags & EROFS_GET_BLOCKS_FIEMAP) {
 		err = z_erofs_get_extent_decompressedlen(&m);
