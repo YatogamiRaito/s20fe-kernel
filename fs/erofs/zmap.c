@@ -656,6 +656,13 @@ int z_erofs_map_blocks_iter(struct inode *inode,
 	if (err)
 		goto unmap_out;
 
+	/* uncompressed (PLAIN) extents cannot be longer than the pcluster */
+	if (!(map->m_flags & EROFS_MAP_ZIPPED) && map->m_llen > map->m_plen) {
+		DBG_BUGON(1);
+		err = -EFSCORRUPTED;
+		goto unmap_out;
+	}
+
 	if (flags & EROFS_GET_BLOCKS_FIEMAP) {
 		err = z_erofs_get_extent_decompressedlen(&m);
 		if (!err)
