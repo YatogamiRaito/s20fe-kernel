@@ -1267,8 +1267,8 @@ static int __remove_mapping(struct address_space *mapping, struct page *page,
 			shadow = lru_gen_eviction(page);
 		else if (reclaimed && !mapping_exiting(mapping))
 			shadow = workingset_eviction(page, target_memcg);
-		mem_cgroup_swapout(page, swap);
 		__delete_from_swap_cache(page, swap, shadow);
+		mem_cgroup_swapout(page, swap);
 		xa_unlock_irq(&mapping->i_pages);
 		put_swap_page(page, swap);
 	} else {
