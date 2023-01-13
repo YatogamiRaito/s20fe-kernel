@@ -457,7 +457,7 @@ static bool hugepage_vma_check(struct vm_area_struct *vma,
 
 	/* Enabled via shmem mount options or sysfs settings. */
 	if (shmem_file(vma->vm_file))
-		return shmem_huge_enabled(vma);
+		return shmem_huge_enabled(vma, vm_flags);
 
 	/* THP settings require madvise. */
 	if (!(vm_flags & VM_HUGEPAGE) && !khugepaged_always())
@@ -1867,7 +1867,7 @@ skip:
 				struct file *file;
 				pgoff_t pgoff = linear_page_index(vma,
 						khugepaged_scan.address);
-				if (!shmem_huge_enabled(vma))
+				if (!shmem_huge_enabled(vma, vma->vm_flags))
 					goto skip;
 				file = get_file(vma->vm_file);
 				mmap_read_unlock(mm);
