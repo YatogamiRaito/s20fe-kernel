@@ -603,7 +603,7 @@ static int do_mprotect_pkey(unsigned long start, size_t len,
 		/* newflags >> 4 shift VM_MAY% in place of VM_% */
 		if ((newflags & ~(newflags >> 4)) & (VM_READ | VM_WRITE | VM_EXEC)) {
 			error = -EACCES;
-			goto out;
+			break;
 		}
 
 		if (map_deny_write_exec(vma->vm_flags, newflags)) {
