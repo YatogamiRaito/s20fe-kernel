@@ -3258,6 +3258,18 @@ static void kfree_rcu_work(struct work_struct *work)
 	}
 }
 
+static bool
+need_wait_for_krwp_work(struct kfree_rcu_cpu_work *krwp)
+{
+	int i;
+
+	for (i = 0; i < FREE_N_CHANNELS; i++)
+		if (krwp->bkvhead_free[i])
+			return true;
+
+	return !!krwp->head_free;
+}
+
 /*
  * Schedule the kfree batch RCU work to run in workqueue context after a GP.
  *
@@ -3276,29 +3288,26 @@ static inline bool queue_kfree_rcu_work(struct kfree_rcu_cpu *krcp)
 		krwp = &(krcp->krw_arr[i]);
 
 		/*
-		 * Try to detach bkvhead or head and attach it over any
-		 * available corresponding free channel. It can be that
-		 * a previous RCU batch is in progress, it means that
-		 * immediately to queue another one is not possible so
-		 * return false to tell caller to retry.
+		 * Try to detach bkvhead or head and attach it, only when
+		 * all channels are free. Any channel that is not free means
+		 * there is on-going RCU work at krwp to handle its free
+		 * business, and new objects must not be attached to it:
+		 * they would be freed after the old grace period.
 		 */
-		if ((krcp->bkvhead[0] && !krwp->bkvhead_free[0]) ||
-			(krcp->bkvhead[1] && !krwp->bkvhead_free[1]) ||
-				(krcp->head && !krwp->head_free)) {
+		if (need_wait_for_krwp_work(krwp))
+			continue;
+
+		if (krcp->bkvhead[0] || krcp->bkvhead[1] || krcp->head) {
 			// Channel 1 corresponds to SLAB ptrs.
 			// Channel 2 corresponds to vmalloc ptrs.
 			for (j = 0; j < FREE_N_CHANNELS; j++) {
-				if (!krwp->bkvhead_free[j]) {
-					krwp->bkvhead_free[j] = krcp->bkvhead[j];
-					krcp->bkvhead[j] = NULL;
-				}
+				krwp->bkvhead_free[j] = krcp->bkvhead[j];
+				krcp->bkvhead[j] = NULL;
 			}
 
 			// Channel 3 corresponds to emergency path.
-			if (!krwp->head_free) {
-				krwp->head_free = krcp->head;
-				krcp->head = NULL;
-			}
+			krwp->head_free = krcp->head;
+			krcp->head = NULL;
 
 			WRITE_ONCE(krcp->count, 0);
 
@@ -3311,11 +3320,11 @@ static inline bool queue_kfree_rcu_work(struct kfree_rcu_cpu *krcp)
 			 */
 			queue_rcu_work(system_wq, &krwp->rcu_work);
 		}
-
-		// Repeat if any "free" corresponding channel is still busy.
-		if (krcp->bkvhead[0] || krcp->bkvhead[1] || krcp->head)
-			repeat = true;
 	}
+
+	// Repeat if any "free" corresponding channel is still busy.
+	if (krcp->bkvhead[0] || krcp->bkvhead[1] || krcp->head)
+		repeat = true;
 
 	return !repeat;
 }
