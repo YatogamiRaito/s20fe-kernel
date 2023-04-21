@@ -6213,8 +6213,8 @@ BPF_CALL_4(bpf_btf_find_by_name_kind, char *, name, int, name_sz, u32, kind, int
 				}
 				return ret | (((u64)btf_obj_fd) << 32);
 			}
-			spin_lock_bh(&btf_idr_lock);
 			btf_put(mod_btf);
+			spin_lock_bh(&btf_idr_lock);
 		}
 		spin_unlock_bh(&btf_idr_lock);
 	}
