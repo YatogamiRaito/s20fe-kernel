@@ -88,15 +88,22 @@ static inline void __buffer_relink_io(struct journal_head *jh)
  */
 static int __try_to_free_cp_buf(struct journal_head *jh)
 {
-	int ret = 0;
 	struct buffer_head *bh = jh2bh(jh);
+	bool busy;
 
-	if (jh->b_transaction == NULL && !buffer_locked(bh) &&
-	    !buffer_dirty(bh) && !buffer_write_io_error(bh)) {
-		JBUFFER_TRACE(jh, "remove from checkpoint list");
-		ret = __jbd2_journal_remove_checkpoint(jh) + 1;
-	}
-	return ret;
+	/*
+	 * Test the buffer under its lock: it may be redirtied, or its write
+	 * may still be running, between two separate state checks.
+	 */
+	if (jh->b_transaction != NULL || !trylock_buffer(bh))
+		return 0;
+	busy = buffer_dirty(bh) || buffer_write_io_error(bh);
+	unlock_buffer(bh);
+	if (busy)
+		return 0;
+
+	JBUFFER_TRACE(jh, "remove from checkpoint list");
+	return __jbd2_journal_remove_checkpoint(jh) + 1;
 }
 
 /*
@@ -609,6 +616,34 @@ int __jbd2_journal_remove_checkpoint(struct journal_head *jh)
 	ret = 1;
 out:
 	return ret;
+}
+
+/*
+ * Check the checkpoint buffer and try to remove it from the checkpoint
+ * list if it's clean. Returns -EBUSY if it is not clean, returns 1 if
+ * it frees the transaction, 0 otherwise.
+ *
+ * This function is called with j_list_lock held.
+ */
+int jbd2_journal_try_remove_checkpoint(struct journal_head *jh)
+{
+	struct buffer_head *bh = jh2bh(jh);
+
+	if (!trylock_buffer(bh))
+		return -EBUSY;
+	if (buffer_dirty(bh)) {
+		unlock_buffer(bh);
+		return -EBUSY;
+	}
+	unlock_buffer(bh);
+
+	/*
+	 * Buffer is clean and the IO has finished (we held the buffer
+	 * lock) so the checkpoint is done. We can safely remove the
+	 * buffer from this transaction.
+	 */
+	JBUFFER_TRACE(jh, "remove from checkpoint list");
+	return __jbd2_journal_remove_checkpoint(jh);
 }
 
 /*
