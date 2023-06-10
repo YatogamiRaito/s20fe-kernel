@@ -38,7 +38,12 @@ static void blk_mq_update_wake_batch(struct blk_mq_tags *tags,
  */
 bool __blk_mq_tag_busy(struct blk_mq_hw_ctx *hctx)
 {
+	struct blk_mq_tags *tags = hctx->tags;
+	struct ext_blk_mq_tags *etags =
+		container_of(tags, struct ext_blk_mq_tags, tags);
+	atomic_t *active;
 	unsigned int users;
+	unsigned long flags;
 
 	if (blk_mq_is_sbitmap_shared(hctx->flags)) {
 		struct request_queue *q = hctx->queue;
@@ -48,16 +53,19 @@ bool __blk_mq_tag_busy(struct blk_mq_hw_ctx *hctx)
 		    test_and_set_bit(QUEUE_FLAG_HCTX_ACTIVE, &q->queue_flags)) {
 			return true;
 		}
-		users = atomic_inc_return(&set->active_queues_shared_sbitmap);
+		active = &set->active_queues_shared_sbitmap;
 	} else {
 		if (test_bit(BLK_MQ_S_TAG_ACTIVE, &hctx->state) ||
 		    test_and_set_bit(BLK_MQ_S_TAG_ACTIVE, &hctx->state)) {
 			return true;
 		}
-		users = atomic_inc_return(&hctx->tags->active_queues);
+		active = &tags->active_queues;
 	}
 
-	blk_mq_update_wake_batch(hctx->tags, users);
+	spin_lock_irqsave(&etags->lock, flags);
+	users = atomic_inc_return(active);
+	blk_mq_update_wake_batch(tags, users);
+	spin_unlock_irqrestore(&etags->lock, flags);
 
 	return true;
 }
@@ -79,22 +87,29 @@ void blk_mq_tag_wakeup_all(struct blk_mq_tags *tags, bool include_reserve)
 void __blk_mq_tag_idle(struct blk_mq_hw_ctx *hctx)
 {
 	struct blk_mq_tags *tags = hctx->tags;
+	struct ext_blk_mq_tags *etags =
+		container_of(tags, struct ext_blk_mq_tags, tags);
 	struct request_queue *q = hctx->queue;
 	struct blk_mq_tag_set *set = q->tag_set;
+	atomic_t *active;
 	unsigned int users;
+	unsigned long flags;
 
 	if (blk_mq_is_sbitmap_shared(hctx->flags)) {
 		if (!test_and_clear_bit(QUEUE_FLAG_HCTX_ACTIVE,
 					&q->queue_flags))
 			return;
-		users = atomic_dec_return(&set->active_queues_shared_sbitmap);
+		active = &set->active_queues_shared_sbitmap;
 	} else {
 		if (!test_and_clear_bit(BLK_MQ_S_TAG_ACTIVE, &hctx->state))
 			return;
-		users = atomic_dec_return(&tags->active_queues);
+		active = &tags->active_queues;
 	}
 
+	spin_lock_irqsave(&etags->lock, flags);
+	users = atomic_dec_return(active);
 	blk_mq_update_wake_batch(tags, users);
+	spin_unlock_irqrestore(&etags->lock, flags);
 
 	blk_mq_tag_wakeup_all(tags, false);
 }
