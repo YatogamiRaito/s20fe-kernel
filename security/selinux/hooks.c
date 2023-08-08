@@ -2750,6 +2750,50 @@ static int selinux_umount(struct vfsmount *mnt, int flags)
 				   FILESYSTEM__UNMOUNT, NULL);
 }
 
+static int selinux_sid_to_mnt_opt(u32 sid, const char **opt)
+{
+	char *context;
+	u32 len;
+	int rc;
+
+	rc = security_sid_to_context(&selinux_state, sid, &context, &len);
+	if (!rc)
+		*opt = context;
+	return rc;
+}
+
+static int selinux_fs_context_submount(struct fs_context *fc,
+				   struct super_block *reference)
+{
+	const struct superblock_security_struct *sbsec = reference->s_security;
+	struct selinux_mnt_opts *opts;
+	int rc;
+
+	opts = kzalloc(sizeof(*opts), GFP_KERNEL);
+	if (!opts)
+		return -ENOMEM;
+
+	/* On failure put_fs_context() releases whatever was filled in. */
+	fc->security = opts;
+
+	if (sbsec->flags & FSCONTEXT_MNT) {
+		rc = selinux_sid_to_mnt_opt(sbsec->sid, &opts->fscontext);
+		if (rc)
+			return rc;
+	}
+	if (sbsec->flags & CONTEXT_MNT) {
+		rc = selinux_sid_to_mnt_opt(sbsec->mntpoint_sid, &opts->context);
+		if (rc)
+			return rc;
+	}
+	if (sbsec->flags & DEFCONTEXT_MNT) {
+		rc = selinux_sid_to_mnt_opt(sbsec->def_sid, &opts->defcontext);
+		if (rc)
+			return rc;
+	}
+	return 0;
+}
+
 static int selinux_fs_context_dup(struct fs_context *fc,
 				  struct fs_context *src_fc)
 {
@@ -7221,6 +7265,7 @@ static struct security_hook_list selinux_hooks[] __lsm_ro_after_init = {
 	/*
 	 * PUT "CLONING" (ACCESSING + ALLOCATING) HOOKS HERE
 	 */
+	LSM_HOOK_INIT(fs_context_submount, selinux_fs_context_submount),
 #ifdef CONFIG_SECURITY_NETWORK_XFRM
 	LSM_HOOK_INIT(xfrm_policy_clone_security, selinux_xfrm_policy_clone),
 #endif
