@@ -238,6 +238,9 @@ static inline void rps_unlock(struct softnet_data *sd)
 #endif
 }
 
+#define netdev_for_each_altname(dev, namenode)				\
+	list_for_each_entry((namenode), &(dev)->name_node->list, list)
+
 static struct netdev_name_node *netdev_name_node_alloc(struct net_device *dev,
 						       const char *name)
 {
@@ -1215,7 +1218,8 @@ static int __dev_alloc_name(struct net *net, const char *name, char *buf)
 
 		for_each_netdev(net, d) {
 			struct netdev_name_node *name_node;
-			list_for_each_entry(name_node, &d->name_node->list, list) {
+
+			netdev_for_each_altname(d, name_node) {
 				if (!sscanf(name_node->name, name, &i))
 					continue;
 				if (i < 0 || i >= max_netdevices)
@@ -10816,6 +10820,7 @@ EXPORT_SYMBOL(unregister_netdev);
 
 int dev_change_net_namespace(struct net_device *dev, struct net *net, const char *pat)
 {
+	struct netdev_name_node *name_node;
 	struct net *net_old = dev_net(dev);
 	int err, new_nsid, new_ifindex;
 
@@ -10847,6 +10852,11 @@ int dev_change_net_namespace(struct net_device *dev, struct net *net, const char
 		if (err < 0)
 			goto out;
 	}
+	/* Check that none of the altnames conflicts. */
+	err = -EEXIST;
+	netdev_for_each_altname(dev, name_node)
+		if (__dev_get_by_name(net, name_node->name))
+			goto out;
 
 	/*
 	 * And now a mini version of register_netdevice unregister_netdevice.
