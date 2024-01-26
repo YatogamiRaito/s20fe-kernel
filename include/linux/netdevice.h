@@ -978,6 +978,7 @@ struct netdev_name_node {
 	struct list_head list;
 	struct net_device *dev;
 	const char *name;
+	struct rcu_head rcu;
 };
 
 int netdev_name_node_alt_create(struct net_device *dev, const char *name);
