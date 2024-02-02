@@ -253,7 +253,7 @@ static int f_getowner_uids(struct file *filp, unsigned long arg)
 }
 #endif
 
-static bool rw_hint_valid(enum rw_hint hint)
+static bool rw_hint_valid(u64 hint)
 {
 	switch (hint) {
 	case RWH_WRITE_LIFE_NOT_SET:
@@ -285,9 +285,9 @@ static long fcntl_rw_hint(struct file *file, unsigned int cmd,
 	case F_SET_FILE_RW_HINT:
 		if (copy_from_user(&h, argp, sizeof(h)))
 			return -EFAULT;
-		hint = (enum rw_hint) h;
-		if (!rw_hint_valid(hint))
+		if (!rw_hint_valid(h))
 			return -EINVAL;
+		hint = (enum rw_hint) h;
 
 		spin_lock(&file->f_lock);
 		file->f_write_hint = hint;
@@ -301,9 +301,9 @@ static long fcntl_rw_hint(struct file *file, unsigned int cmd,
 	case F_SET_RW_HINT:
 		if (copy_from_user(&h, argp, sizeof(h)))
 			return -EFAULT;
-		hint = (enum rw_hint) h;
-		if (!rw_hint_valid(hint))
+		if (!rw_hint_valid(h))
 			return -EINVAL;
+		hint = (enum rw_hint) h;
 
 		inode_lock(inode);
 		inode->i_write_hint = hint;
