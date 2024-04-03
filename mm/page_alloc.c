@@ -644,7 +644,7 @@ static inline unsigned int order_to_pindex(int migratetype, int order)
 
 #if NR_PCP_THP
 	if (order > PAGE_ALLOC_COSTLY_ORDER) {
-		VM_BUG_ON(order != pageblock_order);
+		VM_BUG_ON(order != HPAGE_PMD_ORDER);
 		base = PAGE_ALLOC_COSTLY_ORDER + 1;
 	}
 #else
@@ -660,8 +660,7 @@ static inline int pindex_to_order(unsigned int pindex)
 
 #if NR_PCP_THP
 	if (order > PAGE_ALLOC_COSTLY_ORDER) {
-		order = pageblock_order;
-		VM_BUG_ON(order != pageblock_order);
+		order = HPAGE_PMD_ORDER;
 	}
 #else
 	VM_BUG_ON(order > PAGE_ALLOC_COSTLY_ORDER);
@@ -675,7 +674,7 @@ static inline bool pcp_allowed_order(unsigned int order)
 	if (order <= PAGE_ALLOC_COSTLY_ORDER)
 		return true;
 #if NR_PCP_THP
-	if (order == pageblock_order)
+	if (order == HPAGE_PMD_ORDER)
 		return true;
 #endif
 	return false;
