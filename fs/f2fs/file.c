@@ -2410,6 +2410,9 @@ static int f2fs_ioc_start_atomic_write(struct file *filp, bool truncate)
 			goto out;
 		}
 
+		/* Set the COW inode's atomic_inode to the atomic inode */
+		F2FS_I(fi->cow_inode)->atomic_inode = inode;
+
 		set_inode_flag(fi->cow_inode, FI_COW_FILE);
 		clear_inode_flag(fi->cow_inode, FI_INLINE_DATA);
 	} else {
