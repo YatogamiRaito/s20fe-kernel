@@ -2357,7 +2357,6 @@ static int f2fs_ioc_start_atomic_write(struct file *filp, bool truncate)
 	struct inode *inode = file_inode(filp);
 	struct f2fs_inode_info *fi = F2FS_I(inode);
 	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
-	struct inode *pinode;
 	loff_t isize;
 	int ret;
 
@@ -2409,14 +2408,10 @@ static int f2fs_ioc_start_atomic_write(struct file *filp, bool truncate)
 	/* Check if the inode already has a COW inode */
 	if (fi->cow_inode == NULL) {
 		/* Create a COW inode for atomic write */
-		pinode = f2fs_iget(inode->i_sb, fi->i_pino);
-		if (IS_ERR(pinode)) {
-			ret = PTR_ERR(pinode);
-			goto out_unlock;
-		}
+		struct dentry *dentry = file_dentry(filp);
+		struct inode *dir = d_inode(dentry->d_parent);
 
-		ret = f2fs_get_tmpfile(pinode, &fi->cow_inode);
-		iput(pinode);
+		ret = f2fs_get_tmpfile(dir, &fi->cow_inode);
 		if (ret)
 			goto out_unlock;
 
