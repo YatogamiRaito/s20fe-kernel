@@ -1051,6 +1051,7 @@ static void sock_hash_free(struct bpf_map *map)
 			release_sock(elem->sk);
 			sock_hash_free_elem(htab, elem);
 		}
+		cond_resched();
 	}
 
 	/* wait for psock readers accessing its map link */
