@@ -30,7 +30,7 @@ static inline bool sbitmap_deferred_clear(struct sbitmap *sb, int index,
 	bool ret = false;
 	unsigned long flags;
 
-	spin_lock_irqsave(&sb->map[index].swap_lock, flags);
+	raw_spin_lock_irqsave(&sb->map[index].swap_lock, flags);
 
 	if (!sb->map[index].cleared) {
 		if (depth == 0)
@@ -65,7 +65,7 @@ static inline bool sbitmap_deferred_clear(struct sbitmap *sb, int index,
 
 	ret = true;
 out_unlock:
-	spin_unlock_irqrestore(&sb->map[index].swap_lock, flags);
+	raw_spin_unlock_irqrestore(&sb->map[index].swap_lock, flags);
 	return ret;
 }
 
@@ -108,7 +108,7 @@ int sbitmap_init_node(struct sbitmap *sb, unsigned int depth, int shift,
 	for (i = 0; i < sb->map_nr; i++) {
 		sb->map[i].depth = min(depth, bits_per_word);
 		depth -= sb->map[i].depth;
-		spin_lock_init(&sb->map[i].swap_lock);
+		raw_spin_lock_init(&sb->map[i].swap_lock);
 	}
 	return 0;
 }
