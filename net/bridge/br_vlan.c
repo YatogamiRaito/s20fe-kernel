@@ -1980,12 +1980,21 @@ static int br_vlan_rtm_process(struct sk_buff *skb, struct nlmsghdr *nlh,
 	return err;
 }
 
-void br_vlan_rtnl_init(void)
+int br_vlan_rtnl_init(void)
 {
-	rtnl_register_module(THIS_MODULE, PF_BRIDGE, RTM_GETVLAN, NULL,
-			     br_vlan_rtm_dump, 0);
-	rtnl_register_module(THIS_MODULE, PF_BRIDGE, RTM_NEWVLAN,
-			     br_vlan_rtm_process, NULL, 0);
+	int err;
+
+	err = rtnl_register_module(THIS_MODULE, PF_BRIDGE, RTM_GETVLAN, NULL,
+				   br_vlan_rtm_dump, 0);
+	if (err)
+		return err;
+
+	err = rtnl_register_module(THIS_MODULE, PF_BRIDGE, RTM_NEWVLAN,
+				   br_vlan_rtm_process, NULL, 0);
+	if (err)
+		rtnl_unregister(PF_BRIDGE, RTM_GETVLAN);
+
+	return err;
 }
 
 void br_vlan_rtnl_uninit(void)
