@@ -1838,9 +1838,12 @@ static blk_status_t __blk_mq_try_issue_directly(struct blk_mq_hw_ctx *hctx,
 	 * When queue is stopped or quiesced, ignore 'bypass_insert' from
 	 * blk_mq_request_issue_directly(), and return BLK_STS_OK to caller,
 	 * and avoid driver to try to dispatch again.
+	 *
+	 * The queue is still run after the insert: it may have been started
+	 * or unquiesced in between, and blk_mq_run_hw_queue() does nothing
+	 * while it stays stopped or quiesced.
 	 */
 	if (blk_mq_hctx_stopped(hctx) || blk_queue_quiesced(q)) {
-		run_queue = false;
 		bypass_insert = false;
 		goto insert;
 	}
