@@ -1480,9 +1480,11 @@ static int get_serial_info(struct usb_serial_port *port,
 	struct serial_struct tmp;
 
 	memset(&tmp, 0, sizeof(tmp));
+	mutex_lock(&priv->cfg_lock);
 	tmp.flags = priv->flags;
 	tmp.baud_base = priv->baud_base;
 	tmp.custom_divisor = priv->custom_divisor;
+	mutex_unlock(&priv->cfg_lock);
 	if (copy_to_user(retinfo, &tmp, sizeof(*retinfo)))
 		return -EFAULT;
 	return 0;
