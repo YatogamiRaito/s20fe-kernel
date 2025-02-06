@@ -1693,7 +1693,7 @@ static void __percpu *pcpu_alloc(size_t size, size_t align, bool reserved,
 	gfp = current_gfp_context(gfp);
 	/* whitelisted flags that can be passed to the backing allocators */
 	pcpu_gfp = gfp & (GFP_KERNEL | __GFP_NORETRY | __GFP_NOWARN);
-	is_atomic = (gfp & GFP_KERNEL) != GFP_KERNEL;
+	is_atomic = !gfpflags_allow_blocking(gfp);
 	do_warn = !(gfp & __GFP_NOWARN);
 
 	/*
@@ -2063,9 +2063,12 @@ retry_pop:
 static void pcpu_balance_workfn(struct work_struct *work)
 {
 	enum pcpu_chunk_type type;
+	unsigned int flags = memalloc_noio_save();
 
 	for (type = 0; type < PCPU_NR_CHUNK_TYPES; type++)
 		__pcpu_balance_workfn(type);
+
+	memalloc_noio_restore(flags);
 }
 
 /**
