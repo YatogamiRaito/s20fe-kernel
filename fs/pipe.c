@@ -540,7 +540,7 @@ out:
 static long pipe_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 {
 	struct pipe_inode_info *pipe = filp->private_data;
-	int count, head, tail, mask;
+	unsigned int count, head, tail, mask;
 
 	switch (cmd) {
 		case FIONREAD:
@@ -550,7 +550,7 @@ static long pipe_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 			tail = pipe->tail;
 			mask = pipe->ring_size - 1;
 
-			while (tail != head) {
+			while (!pipe_empty(head, tail)) {
 				count += pipe->bufs[tail & mask].len;
 				tail++;
 			}
