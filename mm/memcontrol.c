@@ -2372,9 +2372,13 @@ static int memcg_hotplug_cpu_dead(unsigned int cpu)
 {
 	struct memcg_stock_pcp *stock;
 	struct mem_cgroup *memcg;
+	unsigned long flags;
 
 	stock = &per_cpu(memcg_stock, cpu);
+	local_irq_save(flags);
+	drain_obj_stock(stock);
 	drain_stock(stock);
+	local_irq_restore(flags);
 
 	for_each_mem_cgroup(memcg) {
 		struct memcg_vmstats_percpu *statc;
