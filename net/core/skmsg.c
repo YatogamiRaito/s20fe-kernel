@@ -618,6 +618,7 @@ static void sk_psock_skb_state(struct sk_psock *psock,
 		state->len = len;
 		state->off = off;
 	} else {
+		skb_bpf_redirect_clear(skb);
 		sock_drop(psock->sk, skb);
 	}
 	spin_unlock_bh(&psock->ingress_lock);
@@ -657,6 +658,8 @@ start:
 							  len, ingress);
 			if (ret <= 0) {
 				if (ret == -EAGAIN) {
+					/* Restore redir info we cleared before */
+					skb_bpf_set_redir(skb, psock->sk, ingress);
 					sk_psock_skb_state(psock, state, skb,
 							   len, off);
 					goto end;
@@ -758,6 +761,8 @@ static void __sk_psock_zap_ingress(struct sk_psock *psock)
 		skb_bpf_redirect_clear(skb);
 		sock_drop(psock->sk, skb);
 	}
+	if (psock->work_state.skb)
+		skb_bpf_redirect_clear(psock->work_state.skb);
 	kfree_skb(psock->work_state.skb);
 	/* We null the skb here to ensure that calls to sk_psock_backlog
 	 * do not pick up the free'd skb.
