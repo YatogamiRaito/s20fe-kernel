@@ -12,6 +12,7 @@
 struct user_namespace;
 extern struct user_namespace init_user_ns;
 
+struct seq_file;
 struct timens_offsets {
 	struct timespec64 monotonic;
 	struct timespec64 boottime;
