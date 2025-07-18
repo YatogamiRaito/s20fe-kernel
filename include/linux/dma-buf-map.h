@@ -182,12 +182,7 @@ static inline bool dma_buf_map_is_set(const struct dma_buf_map *map)
  */
 static inline void dma_buf_map_clear(struct dma_buf_map *map)
 {
-	if (map->is_iomem) {
-		map->vaddr_iomem = NULL;
-		map->is_iomem = false;
-	} else {
-		map->vaddr = NULL;
-	}
+	memset(map, 0, sizeof(*map));
 }
 
 #endif /* __DMA_BUF_MAP_H__ */
