@@ -189,6 +189,9 @@ static int task_storage_delete(struct task_struct *task, struct bpf_map *map)
 	if (!sdata)
 		return -ENOENT;
 
+	if (in_nmi())
+		return -EOPNOTSUPP;
+
 	bpf_selem_unlink(SELEM(sdata));
 
 	return 0;

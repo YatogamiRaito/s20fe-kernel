@@ -147,6 +147,9 @@ static int inode_storage_delete(struct inode *inode, struct bpf_map *map)
 	if (!sdata)
 		return -ENOENT;
 
+	if (in_nmi())
+		return -EOPNOTSUPP;
+
 	bpf_selem_unlink(SELEM(sdata));
 
 	return 0;

@@ -38,6 +38,9 @@ static int bpf_sk_storage_del(struct sock *sk, struct bpf_map *map)
 	if (!sdata)
 		return -ENOENT;
 
+	if (in_nmi())
+		return -EOPNOTSUPP;
+
 	bpf_selem_unlink(SELEM(sdata));
 
 	return 0;
