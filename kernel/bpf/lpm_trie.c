@@ -10,6 +10,7 @@
 #include <linux/btf.h>
 #include <linux/err.h>
 #include <linux/slab.h>
+#include <linux/rcupdate_trace.h>
 #include <linux/spinlock.h>
 #include <linux/vmalloc.h>
 #include <net/ipv6.h>
@@ -235,7 +236,9 @@ static void *trie_lookup_elem(struct bpf_map *map, void *_key)
 
 	/* Start walking the trie from the root node ... */
 
-	for (node = rcu_dereference_check(trie->root, rcu_read_lock_bh_held());
+	for (node = rcu_dereference_check(trie->root,
+					  rcu_read_lock_trace_held() ||
+					  rcu_read_lock_bh_held());
 	     node;) {
 		unsigned int next_bit;
 		size_t matchlen;
@@ -269,6 +272,7 @@ static void *trie_lookup_elem(struct bpf_map *map, void *_key)
 		 */
 		next_bit = extract_bit(key->data, node->prefixlen);
 		node = rcu_dereference_check(node->child[next_bit],
+					     rcu_read_lock_trace_held() ||
 					     rcu_read_lock_bh_held());
 	}
 
