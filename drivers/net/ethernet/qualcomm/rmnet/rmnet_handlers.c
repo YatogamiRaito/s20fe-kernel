@@ -294,6 +294,36 @@ free_skb:
 	kfree_skb(skb);
 }
 
+/* The deaggregation path checks each frame in rmnet_map_deaggregate(). A
+ * frame that is passed on as is needs the same checks.
+ */
+static bool rmnet_map_validate_packet_len(struct sk_buff *skb,
+					  struct rmnet_port *port)
+{
+	struct rmnet_map_header *maph;
+	u32 packet_len;
+
+	if (skb->len < sizeof(*maph))
+		return false;
+
+	maph = (struct rmnet_map_header *)rmnet_map_data_ptr(skb);
+
+	/* Some hardware can send us empty frames. Catch them */
+	if (!maph->pkt_len)
+		return false;
+
+	packet_len = ntohs(maph->pkt_len) + sizeof(*maph);
+
+	if (port->data_format & RMNET_FLAGS_INGRESS_MAP_CKSUMV4)
+		packet_len += sizeof(struct rmnet_map_dl_csum_trailer);
+	else if (!maph->cd_bit && maph->next_hdr &&
+		 (port->data_format & (RMNET_FLAGS_INGRESS_COALESCE |
+				       RMNET_FLAGS_INGRESS_MAP_CKSUMV5)))
+		packet_len += sizeof(struct rmnet_map_v5_csum_header);
+
+	return skb->len >= packet_len;
+}
+
 int (*rmnet_perf_deag_entry)(struct sk_buff *skb,
 			     struct rmnet_port *port) __rcu __read_mostly;
 EXPORT_SYMBOL(rmnet_perf_deag_entry);
@@ -327,7 +357,10 @@ rmnet_map_ingress_handler(struct sk_buff *skb,
 
 	/* No aggregation. Pass the frame on as is */
 	if (!(port->data_format & RMNET_FLAGS_INGRESS_DEAGGREGATION)) {
-		__rmnet_map_ingress_handler(skb, port);
+		if (rmnet_map_validate_packet_len(skb, port))
+			__rmnet_map_ingress_handler(skb, port);
+		else
+			kfree_skb(skb);
 		return;
 	}
 
