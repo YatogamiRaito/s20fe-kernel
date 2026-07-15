@@ -245,6 +245,8 @@ int blk_rq_map_kern(struct request_queue *q, struct request *rq, void *kbuf,
 	ret = blk_rq_append_bio(rq, &bio);
 	if (unlikely(ret)) {
 		/* request is too big */
+		if (do_copy)
+			bio_free_pages(orig_bio);
 		bio_put(orig_bio);
 		return ret;
 	}
