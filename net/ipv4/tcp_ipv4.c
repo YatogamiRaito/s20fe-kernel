@@ -2807,23 +2807,29 @@ static unsigned int bpf_iter_tcp_established_batch(struct seq_file *seq,
 	struct bpf_tcp_iter_state *iter = seq->private;
 	struct tcp_iter_state *st = &iter->state;
 	struct hlist_nulls_node *node;
-	unsigned int expected = 1;
-	struct sock *sk;
+	struct sock *sk = start_sk;
+	unsigned int expected = 0;
+	bool left = false;
 
-	sock_hold(start_sk);
-	iter->batch[iter->end_sk++] = start_sk;
-
-	sk = sk_nulls_next(start_sk);
 	sk_nulls_for_each_from(sk, node) {
-		if (seq_sk_match(seq, sk)) {
-			if (iter->end_sk < iter->max_sk) {
-				sock_hold(sk);
-				iter->batch[iter->end_sk++] = sk;
-			}
-			expected++;
+		if (!seq_sk_match(seq, sk))
+			continue;
+		expected++;
+		if (iter->end_sk < iter->max_sk) {
+			/* reqsk_queue_hash_req() inserts with sk_refcnt == 0
+			 * and refcount_set()s it after the bucket lock drops.
+			 */
+			if (unlikely(!refcount_inc_not_zero(&sk->sk_refcnt)))
+				continue;
+			iter->batch[iter->end_sk++] = sk;
+		} else {
+			left = true;
 		}
 	}
 	spin_unlock_bh(inet_ehash_lockp(&tcp_hashinfo, st->bucket));
+
+	/* A skipped socket is in expected, but not in the batch */
+	iter->st_bucket_done = !left;
 
 	return expected;
 }
@@ -2836,6 +2842,7 @@ static struct sock *bpf_iter_tcp_batch(struct seq_file *seq)
 	bool resized = false;
 	struct sock *sk;
 
+next_bucket:
 	/* The st->bucket is done.  Directly advance to the next
 	 * bucket instead of having the tcp_seek_last_pos() to skip
 	 * one by one in the current bucket and eventually find out
@@ -2866,9 +2873,13 @@ again:
 	else
 		expected = bpf_iter_tcp_established_batch(seq, sk);
 
-	if (iter->end_sk == expected) {
+	if (iter->end_sk == expected)
 		iter->st_bucket_done = true;
-		return sk;
+
+	if (iter->st_bucket_done) {
+		if (unlikely(!iter->end_sk))
+			goto next_bucket;
+		return iter->batch[0];
 	}
 
 	if (!resized && !bpf_iter_tcp_realloc_batch(iter, expected * 3 / 2)) {
@@ -2876,7 +2887,7 @@ again:
 		goto again;
 	}
 
-	return sk;
+	return iter->batch[0];
 }
 
 static void *bpf_iter_tcp_seq_start(struct seq_file *seq, loff_t *pos)
