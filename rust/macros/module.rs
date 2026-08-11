@@ -392,6 +392,22 @@ pub(crate) fn module(ts: TokenStream) -> TokenStream {
 
             impl ::kernel::ModuleMetadata for {type_} {{
                 const NAME: &'static ::kernel::str::CStr = ::kernel::c_str!(\"{name}\");
+
+                #[cfg(MODULE)]
+                const THIS_MODULE: ::kernel::ThisModule = {{
+                    extern \"C\" {{
+                        static __this_module: ::kernel::types::Opaque<::kernel::bindings::module>;
+                    }}
+
+                    // SAFETY: `__this_module` is constructed by the kernel at load time
+                    // and lives until the module is unloaded.
+                    unsafe {{ ::kernel::ThisModule::from_ptr(__this_module.get()) }}
+                }};
+
+                #[cfg(not(MODULE))]
+                const THIS_MODULE: ::kernel::ThisModule = unsafe {{
+                    ::kernel::ThisModule::from_ptr(::core::ptr::null_mut())
+                }};
             }}
 
             // Double nested modules, since then nobody can access the public items inside.
@@ -501,8 +517,9 @@ pub(crate) fn module(ts: TokenStream) -> TokenStream {
                     ///
                     /// This function must only be called once.
                     unsafe fn __init() -> ::kernel::ffi::c_int {{
-                        let initer =
-                            <{type_} as ::kernel::InPlaceModule>::init(&super::super::THIS_MODULE);
+                        let initer = <{type_} as ::kernel::InPlaceModule>::init(
+                            ::kernel::module::this_module::<super::super::LocalModule>(),
+                        );
                         // SAFETY: No data race, since `__MOD` can only be accessed by this module
                         // and there only `__init` and `__exit` access it. These functions are only
                         // called once and `__exit` cannot be called before or during `__init`.
