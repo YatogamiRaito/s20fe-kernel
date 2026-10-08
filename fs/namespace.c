@@ -3701,7 +3701,7 @@ static int mntns_install(struct nsset *nsset, struct ns_common *ns)
 	    !ns_capable(user_ns, CAP_SYS_ADMIN))
 		return -EPERM;
 
-	if (fs->users != 1)
+	if (current->fs->users != 1)
 		return -EINVAL;
 
 	get_mnt_ns(mnt_ns);
