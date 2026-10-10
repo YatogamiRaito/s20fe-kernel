@@ -274,8 +274,6 @@ tcf_exts_stats_update(const struct tcf_exts *exts,
 #ifdef CONFIG_NET_CLS_ACT
 	int i;
 
-	preempt_disable();
-
 	for (i = 0; i < exts->nr_actions; i++) {
 		struct tc_action *a = exts->actions[i];
 
@@ -284,8 +282,6 @@ tcf_exts_stats_update(const struct tcf_exts *exts,
 		a->used_hw_stats = used_hw_stats;
 		a->used_hw_stats_valid = used_hw_stats_valid;
 	}
-
-	preempt_enable();
 #endif
 }
 
