@@ -432,13 +432,17 @@ EXPORT_SYMBOL(kmem_cache_create);
  * Note that there will be a slight delay in the deletion of sysfs files
  * if kmem_cache_release() is called indrectly from a work function.
  */
-static void kmem_cache_release(struct kmem_cache *s)
+static void kmem_cache_release(struct kmem_cache *s, bool sysfs_ready)
 {
-	sysfs_slab_unlink(s);
-	sysfs_slab_release(s);
+	if (sysfs_ready) {
+		sysfs_slab_unlink(s);
+		sysfs_slab_release(s);
+	} else {
+		slab_kmem_cache_release(s);
+	}
 }
 #else
-static void kmem_cache_release(struct kmem_cache *s)
+static void kmem_cache_release(struct kmem_cache *s, bool sysfs_ready)
 {
 	slab_kmem_cache_release(s);
 }
@@ -470,7 +474,7 @@ static void slab_caches_to_rcu_destroy_workfn(struct work_struct *work)
 	list_for_each_entry_safe(s, s2, &to_destroy, list) {
 		debugfs_slab_release(s);
 		kfence_shutdown_cache(s);
-		kmem_cache_release(s);
+		kmem_cache_release(s, slab_state >= FULL);
 	}
 }
 
@@ -504,7 +508,7 @@ void slab_kmem_cache_release(struct kmem_cache *s)
 
 void kmem_cache_destroy(struct kmem_cache *s)
 {
-	bool rcu_set;
+	bool rcu_set, sysfs_ready;
 	int err = -EBUSY;
 
 	if (unlikely(!s))
@@ -526,10 +530,17 @@ void kmem_cache_destroy(struct kmem_cache *s)
 		dump_stack();
 	}
 out_unlock:
+	/*
+	 * slab_sysfs_init() sets slab_state to FULL under slab_mutex and adds
+	 * sysfs entries only for caches still on the list. Sample the state
+	 * here, so that a cache unlinked before that point is not handed to
+	 * sysfs_slab_release() with an uninitialized kobject.
+	 */
+	sysfs_ready = slab_state >= FULL;
 	mutex_unlock(&slab_mutex);
 	cpus_read_unlock();
 	if (!err && !rcu_set)
-		kmem_cache_release(s);
+		kmem_cache_release(s, sysfs_ready);
 }
 EXPORT_SYMBOL(kmem_cache_destroy);
 
