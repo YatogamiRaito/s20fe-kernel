@@ -379,6 +379,8 @@ void play_idle(unsigned long duration_ms)
 	while (!READ_ONCE(it.done))
 		do_idle();
 
+	destroy_hrtimer_on_stack(&it.timer);
+
 	cpuidle_use_deepest_state(false);
 	current->flags &= ~PF_IDLE;
 
