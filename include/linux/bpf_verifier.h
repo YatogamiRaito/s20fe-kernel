@@ -228,6 +228,10 @@ struct bpf_func_state {
 	u32 async_entry_cnt;
 	bool in_callback_fn;
 	bool in_async_callback_fn;
+	/* The helper invokes this callback under rcu_read_lock(), so the
+	 * callback and its callees run in an RCU read-side critical section.
+	 */
+	bool in_rcu_callback_fn;
 
 	/* The following fields should be last. See copy_func_state() */
 	int acquired_refs;

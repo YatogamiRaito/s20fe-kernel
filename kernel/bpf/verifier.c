@@ -6009,6 +6009,18 @@ typedef int (*set_callee_state_fn)(struct bpf_verifier_env *env,
 				   struct bpf_func_state *callee,
 				   int insn_idx);
 
+/* Is any frame on the current path a callback that runs under RCU? */
+static bool in_rcu_callback(struct bpf_verifier_env *env)
+{
+	struct bpf_verifier_state *state = env->cur_state;
+	int i;
+
+	for (i = 0; i <= state->curframe; i++)
+		if (state->frame[i]->in_rcu_callback_fn)
+			return true;
+	return false;
+}
+
 static int __check_func_call(struct bpf_verifier_env *env, struct bpf_insn *insn,
 			     int *insn_idx, int subprog,
 			     set_callee_state_fn set_callee_state_cb)
@@ -6043,6 +6055,10 @@ static int __check_func_call(struct bpf_verifier_env *env, struct bpf_insn *insn
 			verbose(env, "Caller passes invalid args into func#%d\n",
 				subprog);
 			return err;
+		} else if (env->prog->aux->sleepable && in_rcu_callback(env)) {
+			/* Global functions are verified on their own and may sleep. */
+			verbose(env, "global functions are not allowed in callback running under rcu_read_lock\n");
+			return -EINVAL;
 		} else {
 			if (env->log.level & BPF_LOG_LEVEL)
 				verbose(env,
@@ -6214,6 +6230,18 @@ static int set_map_elem_callback_state(struct bpf_verifier_env *env,
 	err = map->ops->map_set_for_each_callback_args(env, caller, callee);
 	if (err)
 		return err;
+
+	switch (map->map_type) {
+	case BPF_MAP_TYPE_HASH:
+	case BPF_MAP_TYPE_PERCPU_HASH:
+	case BPF_MAP_TYPE_LRU_HASH:
+	case BPF_MAP_TYPE_LRU_PERCPU_HASH:
+		/* Hash tables run the callback under rcu_read_lock(). */
+		callee->in_rcu_callback_fn = true;
+		break;
+	default:
+		break;
+	}
 
 	callee->in_callback_fn = true;
 	return 0;
@@ -6527,6 +6555,21 @@ static int check_bpf_snprintf_call(struct bpf_verifier_env *env,
 	return err;
 }
 
+/* Helpers which are only available to sleepable programs because they sleep. */
+static bool helper_might_sleep(int func_id)
+{
+	switch (func_id) {
+	case BPF_FUNC_copy_from_user:
+	case BPF_FUNC_ima_inode_hash:
+	case BPF_FUNC_sys_bpf:
+	case BPF_FUNC_btf_find_by_name_kind:
+	case BPF_FUNC_sys_close:
+		return true;
+	default:
+		return false;
+	}
+}
+
 static int check_helper_call(struct bpf_verifier_env *env, struct bpf_insn *insn,
 			     int *insn_idx_p)
 {
@@ -6561,6 +6604,12 @@ static int check_helper_call(struct bpf_verifier_env *env, struct bpf_insn *insn
 
 	if (fn->allowed && !fn->allowed(env->prog)) {
 		verbose(env, "helper call is not allowed in probe\n");
+		return -EINVAL;
+	}
+
+	if (helper_might_sleep(func_id) && in_rcu_callback(env)) {
+		verbose(env, "sleepable helper %s#%d in callback running under rcu_read_lock\n",
+			func_id_name(func_id), func_id);
 		return -EINVAL;
 	}
 
@@ -10745,6 +10794,9 @@ static bool func_states_equal(struct bpf_verifier_env *env, struct bpf_func_stat
 			      struct bpf_func_state *cur)
 {
 	int i;
+
+	if (old->in_rcu_callback_fn != cur->in_rcu_callback_fn)
+		return false;
 
 	memset(env->idmap_scratch, 0, sizeof(env->idmap_scratch));
 	for (i = 0; i < MAX_BPF_REG; i++)
