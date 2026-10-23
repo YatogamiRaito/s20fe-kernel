@@ -217,7 +217,7 @@ out:
 static int blk_complete_sgv4_hdr_rq(struct request *rq, struct sg_io_v4 *hdr,
 				    struct bio *bio, struct bio *bidi_bio)
 {
-	int ret;
+	int ret, unmap_ret;
 
 	ret = rq->q->bsg_dev.ops->complete_rq(rq, hdr);
 
@@ -226,7 +226,9 @@ static int blk_complete_sgv4_hdr_rq(struct request *rq, struct sg_io_v4 *hdr,
 		blk_put_request(rq->next_rq);
 	}
 
-	blk_rq_unmap_user(bio);
+	unmap_ret = blk_rq_unmap_user(bio);
+	if (!ret)
+		ret = unmap_ret;
 	rq->q->bsg_dev.ops->free_rq(rq);
 	blk_put_request(rq);
 	return ret;
