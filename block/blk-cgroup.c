@@ -121,7 +121,7 @@ static void blkg_async_bio_workfn(struct work_struct *work)
 	struct blk_plug plug;
 	bool need_plug = false;
 
-	/* as long as there are pending bios, @blkg can't go away */
+	/* as long as the work ref is held, @blkg can't go away */
 	spin_lock_bh(&blkg->async_bio_lock);
 	bio_list_merge(&bios, &blkg->async_bios);
 	bio_list_init(&blkg->async_bios);
@@ -136,6 +136,8 @@ static void blkg_async_bio_workfn(struct work_struct *work)
 		submit_bio(bio);
 	if (need_plug)
 		blk_finish_plug(&plug);
+
+	blkg_put(blkg);
 }
 
 /**
@@ -1559,11 +1561,13 @@ bool __blkcg_punt_bio_submit(struct bio *bio)
 	if (!blkg->parent)
 		return false;
 
+	blkg_get(blkg);
 	spin_lock_bh(&blkg->async_bio_lock);
 	bio_list_add(&blkg->async_bios, bio);
 	spin_unlock_bh(&blkg->async_bio_lock);
 
-	queue_work(blkcg_punt_bio_wq, &blkg->async_bio_work);
+	if (!queue_work(blkcg_punt_bio_wq, &blkg->async_bio_work))
+		blkg_put(blkg);
 	return true;
 }
 
