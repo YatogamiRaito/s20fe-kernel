@@ -227,7 +227,13 @@ static void flush_end_io(struct request *flush_rq, blk_status_t error)
 	spin_lock_irqsave(&fq->mq_flush_lock, flags);
 
 	if (!refcount_dec_and_test(&flush_rq->ref)) {
-		fq->rq_status = error;
+		/*
+		 * Remember the status of the flush for whoever drops the last
+		 * reference. blk_mq_put_rq_ref() gets here with BLK_STS_OK and
+		 * must not wipe it out.
+		 */
+		if (error != BLK_STS_OK)
+			fq->rq_status = error;
 		spin_unlock_irqrestore(&fq->mq_flush_lock, flags);
 		return;
 	}
