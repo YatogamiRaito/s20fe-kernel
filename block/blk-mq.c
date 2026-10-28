@@ -2830,6 +2830,8 @@ static void blk_mq_queue_reinit(struct request_queue *q)
 	 * involves freeing and re-allocating memory, worth doing?)
 	 */
 	blk_mq_map_swqueue(q);
+	if (q->tag_set->flags & BLK_MQ_F_TAG_SHARED)
+		queue_set_hctx_shared(q, true);
 
 	blk_mq_sysfs_register(q);
 	blk_mq_debugfs_register_hctxs(q);
