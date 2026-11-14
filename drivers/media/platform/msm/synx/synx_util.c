@@ -832,7 +832,7 @@ void generate_timestamp(char *timestamp, size_t size)
 	struct tm tm;
 
 	do_gettimeofday(&tv);
-	time_to_tm(tv.tv_sec, 0, &tm);
+	time64_to_tm(tv.tv_sec, 0, &tm);
 	snprintf(timestamp, size, "%02d-%02d %02d:%02d:%02d",
 		tm.tm_mon + 1, tm.tm_mday, tm.tm_hour,
 		tm.tm_min, tm.tm_sec);

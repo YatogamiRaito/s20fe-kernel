@@ -188,7 +188,7 @@ struct blk_integrity {
 #endif	/* CONFIG_BLK_DEV_INTEGRITY */
 
 struct accumulated_io_stats {
-	struct timespec uptime;
+	struct timespec64 uptime;
 	unsigned long sectors[3];	/* READ, WRITE, DISCARD */
 	unsigned long ios[3];
 	unsigned long size_cnt[3][IO_SIZE_GROUP_MAX];
