@@ -1157,7 +1157,7 @@ static ssize_t disk_ios_show(struct device *dev,
 	discard_ios = UNSIGNED_DIFF(new.ios[STAT_DISCARD], old->ios[STAT_DISCARD]);
 	discard_sectors = UNSIGNED_DIFF(new.sectors[STAT_DISCARD], old->sectors[STAT_DISCARD]);
 
-	get_monotonic_boottime(&(new.uptime));
+	ktime_get_boottime_ts64(&(new.uptime));
 	hours = (new.uptime.tv_sec - old->uptime.tv_sec) / 60; /* to minutes */
 	hours = (hours + 30) / 60 ; /* round up to hours */
 

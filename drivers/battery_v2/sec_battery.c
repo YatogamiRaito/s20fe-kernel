@@ -2000,7 +2000,7 @@ int sec_bat_set_charge(struct sec_battery_info *battery,
 {
 	union power_supply_propval val = {0, };
 	ktime_t current_time = {0, };
-	struct timespec ts = {0, };
+	struct timespec64 ts = {0, };
 
 #if defined(CONFIG_PREVENT_USB_CONN_OVERHEAT)
 	if ((battery->cable_type == SEC_BATTERY_CABLE_HMT_CONNECTED) ||
@@ -2025,7 +2025,7 @@ int sec_bat_set_charge(struct sec_battery_info *battery,
 	psy_do_property(battery->pdata->charger_name, set,
 		POWER_SUPPLY_PROP_STATUS, val);
 	current_time = ktime_get_boottime();
-	ts = ktime_to_timespec(current_time);
+	ts = ktime_to_timespec64(current_time);
 
 	if (chg_mode == SEC_BAT_CHG_MODE_CHARGING) {
 		/*Reset charging start time only in initial charging start */
@@ -3533,7 +3533,7 @@ static void sec_bat_do_test_function(
 static bool sec_bat_time_management(
 				struct sec_battery_info *battery)
 {
-	struct timespec ts = {0, };
+	struct timespec64 ts = {0, };
 	unsigned long charging_time;
 
 	if (battery->charging_start_time == 0 || !battery->safety_timer_set) {
@@ -3542,7 +3542,7 @@ static bool sec_bat_time_management(
 		return true;
 	}
 
-	get_monotonic_boottime(&ts);
+	ktime_get_boottime_ts64(&ts);
 
 	if (ts.tv_sec >= battery->charging_start_time) {
 		charging_time = ts.tv_sec - battery->charging_start_time;
@@ -4678,11 +4678,11 @@ static void sec_bat_swelling_fullcharged_check(struct sec_battery_info *battery)
 
 __visible_for_testing void sec_bat_handle_tx_misalign(struct sec_battery_info *battery, bool trigger_misalign)
 {
-	struct timespec ts = {0, };
+	struct timespec64 ts = {0, };
 
 	if (trigger_misalign) {
 		if (battery->tx_misalign_start_time == 0) {
-			ts = ktime_to_timespec(ktime_get_boottime());
+			ts = ktime_to_timespec64(ktime_get_boottime());
 			battery->tx_misalign_start_time = ts.tv_sec;
 		}
 		pr_info("@Tx_Mode %s: misalign is triggered!!(%d)\n", __func__, ++battery->tx_misalign_cnt);
@@ -4703,7 +4703,7 @@ __visible_for_testing void sec_bat_handle_tx_misalign(struct sec_battery_info *b
 			sec_wireless_set_tx_enable(battery, false);
 		}
 	} else if (battery->tx_retry_case & SEC_BAT_TX_RETRY_MISALIGN) {
-		get_monotonic_boottime(&ts);
+		ktime_get_boottime_ts64(&ts);
 		if (ts.tv_sec >= battery->tx_misalign_start_time) {
 			battery->tx_misalign_passed_time = ts.tv_sec - battery->tx_misalign_start_time;
 		} else {
@@ -4735,11 +4735,11 @@ __visible_for_testing void sec_bat_handle_tx_misalign(struct sec_battery_info *b
 
 void sec_bat_handle_tx_ocp(struct sec_battery_info *battery, bool trigger_ocp)
 {
-	struct timespec ts = {0, };
+	struct timespec64 ts = {0, };
 
 	if (trigger_ocp) {
 		if (battery->tx_ocp_start_time == 0) {
-			ts = ktime_to_timespec(ktime_get_boottime());
+			ts = ktime_to_timespec64(ktime_get_boottime());
 			battery->tx_ocp_start_time = ts.tv_sec;
 		}
 		pr_info("@Tx_Mode %s: ocp is triggered!!(%d)\n", __func__, ++battery->tx_ocp_cnt);
@@ -4762,7 +4762,7 @@ void sec_bat_handle_tx_ocp(struct sec_battery_info *battery, bool trigger_ocp)
 			sec_wireless_set_tx_enable(battery, false);
 		}
 	} else if (battery->tx_retry_case & SEC_BAT_TX_RETRY_OCP) {
-		ts = ktime_to_timespec(ktime_get_boottime());
+		ts = ktime_to_timespec64(ktime_get_boottime());
 		if (ts.tv_sec >= battery->tx_ocp_start_time) {
 			battery->tx_ocp_passed_time = ts.tv_sec - battery->tx_ocp_start_time;
 		} else {
@@ -5534,7 +5534,7 @@ static void sec_bat_misc_event_work(struct work_struct *work)
 static void sec_bat_calculate_safety_time(struct sec_battery_info *battery)
 {
 	unsigned long long expired_time = battery->expired_time;
-	struct timespec ts = {0, };
+	struct timespec64 ts = {0, };
 	int curr = 0;
 	int input_power = 0;
 	int charging_power = battery->charging_current * (battery->pdata->chg_float_voltage / battery->pdata->chg_float_voltage_conv);
@@ -5581,7 +5581,7 @@ static void sec_bat_calculate_safety_time(struct sec_battery_info *battery)
 		return;
 	}
 
-	get_monotonic_boottime(&ts);
+	ktime_get_boottime_ts64(&ts);
 
 	if (battery->prev_safety_time == 0) {
 		battery->prev_safety_time = ts.tv_sec;
@@ -5610,7 +5610,7 @@ static void sec_bat_calculate_safety_time(struct sec_battery_info *battery)
 
 	expired_time = (expired_time * battery->pdata->standard_curr) / curr;
 
-	pr_info("%s : CAL_EXPIRED_TIME(%llu) TIME NOW(%ld) TIME PREV(%ld)\n", __func__, expired_time, ts.tv_sec, battery->prev_safety_time);
+	pr_info("%s : CAL_EXPIRED_TIME(%llu) TIME NOW(%lld) TIME PREV(%ld)\n", __func__, expired_time, ts.tv_sec, battery->prev_safety_time);
 
 	if (expired_time <= ((ts.tv_sec - battery->prev_safety_time) * 1000))
 		expired_time = 0;

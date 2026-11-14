@@ -875,7 +875,7 @@ struct SEC_UFS_TW_info {
 	u64 hibern8_enter_count_100ms;
 	u64 hibern8_max_ms;
 	ktime_t hibern8_enter_ts;
-	struct timespec timestamp;
+	struct timespec64 timestamp;
 	bool tw_info_disable;
 };
 
@@ -892,8 +892,8 @@ struct SEC_UFS_HPB_info {
 	unsigned int hpb_WB_ID_UNSET_RT_err_count;
 	unsigned int hpb_WB_ID_UNSET_RT_ALL_err_count;
 
-	struct timespec timestamp_old;
-	struct timespec timestamp_new;
+	struct timespec64 timestamp_old;
+	struct timespec64 timestamp_new;
 	bool hpb_info_disable;
 	bool hpb_err_count_disable;
 };

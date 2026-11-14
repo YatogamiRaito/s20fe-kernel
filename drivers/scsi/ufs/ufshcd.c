@@ -304,7 +304,7 @@ static void SEC_UFS_TW_info_get_diff(struct SEC_UFS_TW_info *target,
 
 		// initialize min, max h8 time values.
 		new->hibern8_max_ms = 0;
-		get_monotonic_boottime(&(old->timestamp));	/* update timestamp */
+		ktime_get_boottime_ts64(&(old->timestamp));	/* update timestamp */
 }
 #endif	/* CONFIG_BLK_TURBO_WRITE */
 
@@ -10667,7 +10667,7 @@ reinit:
 	if (hba->support_tw) {
 		if (!ufshcd_eh_in_progress(hba) && !hba->pm_op_in_progress) {
 			hba->SEC_tw_info.tw_state_ts = jiffies;
-			get_monotonic_boottime(&(hba->SEC_tw_info_old.timestamp));
+			ktime_get_boottime_ts64(&(hba->SEC_tw_info_old.timestamp));
 		}
 	}
 #endif
@@ -10722,7 +10722,7 @@ reinit:
 		ufsf_hpb_init(&hba->ufsf);
 		if (hba->ufsf.hpb_dev_info.hpb_device) {
 			ufshcd_add_hpb_info_sysfs_node(hba);
-			get_monotonic_boottime(&(hba->SEC_hpb_info.timestamp_old));
+			ktime_get_boottime_ts64(&(hba->SEC_hpb_info.timestamp_old));
 		}
 #endif
 		pm_runtime_put_sync(hba->dev);
@@ -12651,7 +12651,7 @@ static ssize_t SEC_UFS_TW_info_show(struct device *dev, struct device_attribute 
 	struct SEC_UFS_TW_info *tw_info_new = &(hba->SEC_tw_info);
 	long hours = 0;
 
-	get_monotonic_boottime(&(tw_info_new->timestamp));
+	ktime_get_boottime_ts64(&(tw_info_new->timestamp));
 	hours = (tw_info_new->timestamp.tv_sec - tw_info_old->timestamp.tv_sec) / 60;	/* min */
 	hours = (hours + 30) / 60;	/* round up to hours */
 
@@ -12724,10 +12724,10 @@ static ssize_t SEC_UFS_HPB_info_show(struct device *dev, struct device_attribute
 	hpb_amount_R_kb_diff = hpb_info->hpb_amount_R_kb - hpb_info->hpb_amount_R_kb_old;
 	hpb_info->hpb_amount_R_kb_old = hpb_info->hpb_amount_R_kb;
 
-	get_monotonic_boottime(&(hpb_info->timestamp_new));
+	ktime_get_boottime_ts64(&(hpb_info->timestamp_new));
 	hours = (hpb_info->timestamp_new.tv_sec - hpb_info->timestamp_old.tv_sec) / 60;	/* min */
 	hours = (hours + 30) / 60;	/* round up to hours */
-	get_monotonic_boottime(&(hpb_info->timestamp_old));	/* update timestamp */
+	ktime_get_boottime_ts64(&(hpb_info->timestamp_old));	/* update timestamp */
 
 	return sprintf(buf, "\"HCNT\":\"%llu\","
 			"\"MCNT\":\"%llu\","

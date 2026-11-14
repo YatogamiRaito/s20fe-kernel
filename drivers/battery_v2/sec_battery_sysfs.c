@@ -2354,8 +2354,8 @@ ssize_t sec_bat_store_attrs(
 	case BATT_EVENT_LCD:
 		if (sscanf(buf, "%10d\n", &x) == 1) {
 #if !defined(CONFIG_SEC_FACTORY)
-			struct timespec ts;
-			get_monotonic_boottime(&ts);
+			struct timespec64 ts;
+			ktime_get_boottime_ts64(&ts);
 			if (x) {
 				battery->lcd_status = true;
 			} else {

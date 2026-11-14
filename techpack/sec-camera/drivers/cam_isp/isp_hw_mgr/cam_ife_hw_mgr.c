@@ -6562,7 +6562,7 @@ static int cam_ife_hw_mgr_handle_hw_sof(
 			CAM_ISP_HW_EVENT_SOF);
 		if (!rc) {
 			if (ife_hw_mgr_ctx->custom_enabled) {
-				get_monotonic_boottime64(&ts);
+				ktime_get_boottime_ts64(&ts);
 				sof_done_event_data.boot_time =
 					(uint64_t)((ts.tv_sec * 1000000000) +
 					ts.tv_nsec);

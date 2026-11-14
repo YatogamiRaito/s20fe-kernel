@@ -582,7 +582,7 @@ static inline void __ss_logger_level_header(char *buffer, size_t count)
 
 	tv_kernel = local_clock();
 	rem_nsec = do_div(tv_kernel, 1000000000);
-	time_to_tm(logger.tv_sec, 0, &tmBuf);
+	time64_to_tm(logger.tv_sec, 0, &tmBuf);
 
 	logbuf_len = scnprintf(logbuf, SS_LOGGER_HEADER_SIZE,
 			"\n[%5llu.%06llu][%d:%16s] %02d-%02d "
