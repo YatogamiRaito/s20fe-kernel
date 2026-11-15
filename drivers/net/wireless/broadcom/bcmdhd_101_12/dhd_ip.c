@@ -126,7 +126,7 @@ typedef struct {
 #ifndef TCPACK_SUPPRESS_HOLD_HRT
 	timer_list_compat_t timer;
 #else
-	struct tasklet_hrtimer timer;
+	struct hrtimer timer;
 #endif /* TCPACK_SUPPRESS_HOLD_HRT */
 } tcpack_info_t;
 
@@ -501,8 +501,9 @@ int dhd_tcpack_suppress_set(dhd_pub_t *dhdp, uint8 mode)
 				init_timer_compat(&tcpack_info_tbl->timer, dhd_tcpack_send,
 					tcpack_info_tbl);
 #else
-				tasklet_hrtimer_init(&tcpack_info_tbl->timer,
-					dhd_tcpack_send, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+				hrtimer_init(&tcpack_info_tbl->timer, CLOCK_MONOTONIC,
+					HRTIMER_MODE_REL_SOFT);
+				tcpack_info_tbl->timer.function = dhd_tcpack_send;
 #endif /* TCPACK_SUPPRESS_HOLD_HRT */
 			}
 			break;
@@ -1354,9 +1355,9 @@ dhd_tcpack_hold(dhd_pub_t *dhdp, void *pkt, int ifidx)
 		mod_timer(&tcpack_sup_mod->tcpack_info_tbl[free_slot].timer,
 			jiffies + msecs_to_jiffies(dhdp->tcpack_sup_delay));
 #else
-		tasklet_hrtimer_start(&tcpack_sup_mod->tcpack_info_tbl[free_slot].timer,
+		hrtimer_start(&tcpack_sup_mod->tcpack_info_tbl[free_slot].timer,
 			ktime_set(0, dhdp->tcpack_sup_delay*1000000),
-			HRTIMER_MODE_REL);
+			HRTIMER_MODE_REL_SOFT);
 #endif /* TCPACK_SUPPRESS_HOLD_HRT */
 		tcpack_sup_mod->tcpack_info_cnt++;
 	} else {
