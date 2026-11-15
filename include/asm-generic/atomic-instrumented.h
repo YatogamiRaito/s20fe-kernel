@@ -770,6 +770,36 @@ atomic_add_negative(int i, atomic_t *v)
 #define atomic_add_negative atomic_add_negative
 #endif
 
+#if defined(arch_atomic_add_negative_acquire)
+static inline bool
+atomic_add_negative_acquire(int i, atomic_t *v)
+{
+	kasan_check_write(v, sizeof(*v));
+	return arch_atomic_add_negative_acquire(i, v);
+}
+#define atomic_add_negative_acquire atomic_add_negative_acquire
+#endif
+
+#if defined(arch_atomic_add_negative_release)
+static inline bool
+atomic_add_negative_release(int i, atomic_t *v)
+{
+	kasan_check_write(v, sizeof(*v));
+	return arch_atomic_add_negative_release(i, v);
+}
+#define atomic_add_negative_release atomic_add_negative_release
+#endif
+
+#if defined(arch_atomic_add_negative_relaxed)
+static inline bool
+atomic_add_negative_relaxed(int i, atomic_t *v)
+{
+	kasan_check_write(v, sizeof(*v));
+	return arch_atomic_add_negative_relaxed(i, v);
+}
+#define atomic_add_negative_relaxed atomic_add_negative_relaxed
+#endif
+
 #if defined(arch_atomic_fetch_add_unless)
 static inline int
 atomic_fetch_add_unless(atomic_t *v, int a, int u)
@@ -1578,6 +1608,36 @@ atomic64_add_negative(s64 i, atomic64_t *v)
 	return arch_atomic64_add_negative(i, v);
 }
 #define atomic64_add_negative atomic64_add_negative
+#endif
+
+#if defined(arch_atomic64_add_negative_acquire)
+static inline bool
+atomic64_add_negative_acquire(s64 i, atomic64_t *v)
+{
+	kasan_check_write(v, sizeof(*v));
+	return arch_atomic64_add_negative_acquire(i, v);
+}
+#define atomic64_add_negative_acquire atomic64_add_negative_acquire
+#endif
+
+#if defined(arch_atomic64_add_negative_release)
+static inline bool
+atomic64_add_negative_release(s64 i, atomic64_t *v)
+{
+	kasan_check_write(v, sizeof(*v));
+	return arch_atomic64_add_negative_release(i, v);
+}
+#define atomic64_add_negative_release atomic64_add_negative_release
+#endif
+
+#if defined(arch_atomic64_add_negative_relaxed)
+static inline bool
+atomic64_add_negative_relaxed(s64 i, atomic64_t *v)
+{
+	kasan_check_write(v, sizeof(*v));
+	return arch_atomic64_add_negative_relaxed(i, v);
+}
+#define atomic64_add_negative_relaxed atomic64_add_negative_relaxed
 #endif
 
 #if defined(arch_atomic64_fetch_add_unless)

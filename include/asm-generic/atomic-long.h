@@ -478,6 +478,24 @@ atomic_long_add_negative(long i, atomic_long_t *v)
 	return atomic64_add_negative(i, v);
 }
 
+static inline bool
+atomic_long_add_negative_acquire(long i, atomic_long_t *v)
+{
+	return atomic64_add_negative_acquire(i, v);
+}
+
+static inline bool
+atomic_long_add_negative_release(long i, atomic_long_t *v)
+{
+	return atomic64_add_negative_release(i, v);
+}
+
+static inline bool
+atomic_long_add_negative_relaxed(long i, atomic_long_t *v)
+{
+	return atomic64_add_negative_relaxed(i, v);
+}
+
 static inline long
 atomic_long_fetch_add_unless(atomic_long_t *v, long a, long u)
 {
@@ -970,6 +988,24 @@ static inline bool
 atomic_long_add_negative(long i, atomic_long_t *v)
 {
 	return atomic_add_negative(i, v);
+}
+
+static inline bool
+atomic_long_add_negative_acquire(long i, atomic_long_t *v)
+{
+	return atomic_add_negative_acquire(i, v);
+}
+
+static inline bool
+atomic_long_add_negative_release(long i, atomic_long_t *v)
+{
+	return atomic_add_negative_release(i, v);
+}
+
+static inline bool
+atomic_long_add_negative_relaxed(long i, atomic_long_t *v)
+{
+	return atomic_add_negative_relaxed(i, v);
 }
 
 static inline long
