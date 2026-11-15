@@ -68,6 +68,8 @@ module_param(prove_locking, int, 0644);
 #ifdef CONFIG_LOCK_STAT
 int lock_stat = 1;
 module_param(lock_stat, int, 0644);
+
+static struct task_struct *lockdep_selftest_task_struct;
 #else
 #define lock_stat 0
 #endif
@@ -359,6 +361,11 @@ void lockdep_off(void)
 	current->lockdep_recursion++;
 }
 EXPORT_SYMBOL(lockdep_off);
+
+void lockdep_set_selftest_task(struct task_struct *task)
+{
+	lockdep_selftest_task_struct = task;
+}
 
 void lockdep_on(void)
 {
