@@ -1052,15 +1052,21 @@ atomic_inc_and_test(atomic_t *v)
 #define atomic_inc_and_test atomic_inc_and_test
 #endif
 
+#ifndef atomic_add_negative_relaxed
+#ifdef atomic_add_negative
+#define atomic_add_negative_acquire atomic_add_negative
+#define atomic_add_negative_release atomic_add_negative
+#define atomic_add_negative_relaxed atomic_add_negative
+#endif /* atomic_add_negative */
+
 #ifndef atomic_add_negative
 /**
- * atomic_add_negative - add and test if negative
+ * atomic_add_negative - Add and test if negative
  * @i: integer value to add
  * @v: pointer of type atomic_t
  *
- * Atomically adds @i to @v and returns true
- * if the result is negative, or false when
- * result is greater than or equal to zero.
+ * Atomically adds @i to @v and returns true if the result is negative,
+ * or false when the result is greater than or equal to zero.
  */
 static inline bool
 atomic_add_negative(int i, atomic_t *v)
@@ -1069,6 +1075,95 @@ atomic_add_negative(int i, atomic_t *v)
 }
 #define atomic_add_negative atomic_add_negative
 #endif
+
+#ifndef atomic_add_negative_acquire
+/**
+ * atomic_add_negative_acquire - Add and test if negative
+ * @i: integer value to add
+ * @v: pointer of type atomic_t
+ *
+ * Atomically adds @i to @v and returns true if the result is negative,
+ * or false when the result is greater than or equal to zero.
+ */
+static inline bool
+atomic_add_negative_acquire(int i, atomic_t *v)
+{
+	return atomic_add_return_acquire(i, v) < 0;
+}
+#define atomic_add_negative_acquire atomic_add_negative_acquire
+#endif
+
+#ifndef atomic_add_negative_release
+/**
+ * atomic_add_negative_release - Add and test if negative
+ * @i: integer value to add
+ * @v: pointer of type atomic_t
+ *
+ * Atomically adds @i to @v and returns true if the result is negative,
+ * or false when the result is greater than or equal to zero.
+ */
+static inline bool
+atomic_add_negative_release(int i, atomic_t *v)
+{
+	return atomic_add_return_release(i, v) < 0;
+}
+#define atomic_add_negative_release atomic_add_negative_release
+#endif
+
+#ifndef atomic_add_negative_relaxed
+/**
+ * atomic_add_negative_relaxed - Add and test if negative
+ * @i: integer value to add
+ * @v: pointer of type atomic_t
+ *
+ * Atomically adds @i to @v and returns true if the result is negative,
+ * or false when the result is greater than or equal to zero.
+ */
+static inline bool
+atomic_add_negative_relaxed(int i, atomic_t *v)
+{
+	return atomic_add_return_relaxed(i, v) < 0;
+}
+#define atomic_add_negative_relaxed atomic_add_negative_relaxed
+#endif
+
+#else /* atomic_add_negative_relaxed */
+
+#ifndef atomic_add_negative_acquire
+static inline bool
+atomic_add_negative_acquire(int i, atomic_t *v)
+{
+	bool ret = atomic_add_negative_relaxed(i, v);
+	__atomic_acquire_fence();
+	return ret;
+}
+#define atomic_add_negative_acquire atomic_add_negative_acquire
+#endif
+
+#ifndef atomic_add_negative_release
+static inline bool
+atomic_add_negative_release(int i, atomic_t *v)
+{
+	__atomic_release_fence();
+	return atomic_add_negative_relaxed(i, v);
+}
+#define atomic_add_negative_release atomic_add_negative_release
+#endif
+
+#ifndef atomic_add_negative
+static inline bool
+atomic_add_negative(int i, atomic_t *v)
+{
+	bool ret;
+	__atomic_pre_full_fence();
+	ret = atomic_add_negative_relaxed(i, v);
+	__atomic_post_full_fence();
+	return ret;
+}
+#define atomic_add_negative atomic_add_negative
+#endif
+
+#endif /* atomic_add_negative_relaxed */
 
 #ifndef atomic_fetch_add_unless
 /**
@@ -2162,15 +2257,21 @@ atomic64_inc_and_test(atomic64_t *v)
 #define atomic64_inc_and_test atomic64_inc_and_test
 #endif
 
+#ifndef atomic64_add_negative_relaxed
+#ifdef atomic64_add_negative
+#define atomic64_add_negative_acquire atomic64_add_negative
+#define atomic64_add_negative_release atomic64_add_negative
+#define atomic64_add_negative_relaxed atomic64_add_negative
+#endif /* atomic64_add_negative */
+
 #ifndef atomic64_add_negative
 /**
- * atomic64_add_negative - add and test if negative
+ * atomic64_add_negative - Add and test if negative
  * @i: integer value to add
  * @v: pointer of type atomic64_t
  *
- * Atomically adds @i to @v and returns true
- * if the result is negative, or false when
- * result is greater than or equal to zero.
+ * Atomically adds @i to @v and returns true if the result is negative,
+ * or false when the result is greater than or equal to zero.
  */
 static inline bool
 atomic64_add_negative(s64 i, atomic64_t *v)
@@ -2179,6 +2280,95 @@ atomic64_add_negative(s64 i, atomic64_t *v)
 }
 #define atomic64_add_negative atomic64_add_negative
 #endif
+
+#ifndef atomic64_add_negative_acquire
+/**
+ * atomic64_add_negative_acquire - Add and test if negative
+ * @i: integer value to add
+ * @v: pointer of type atomic64_t
+ *
+ * Atomically adds @i to @v and returns true if the result is negative,
+ * or false when the result is greater than or equal to zero.
+ */
+static inline bool
+atomic64_add_negative_acquire(s64 i, atomic64_t *v)
+{
+	return atomic64_add_return_acquire(i, v) < 0;
+}
+#define atomic64_add_negative_acquire atomic64_add_negative_acquire
+#endif
+
+#ifndef atomic64_add_negative_release
+/**
+ * atomic64_add_negative_release - Add and test if negative
+ * @i: integer value to add
+ * @v: pointer of type atomic64_t
+ *
+ * Atomically adds @i to @v and returns true if the result is negative,
+ * or false when the result is greater than or equal to zero.
+ */
+static inline bool
+atomic64_add_negative_release(s64 i, atomic64_t *v)
+{
+	return atomic64_add_return_release(i, v) < 0;
+}
+#define atomic64_add_negative_release atomic64_add_negative_release
+#endif
+
+#ifndef atomic64_add_negative_relaxed
+/**
+ * atomic64_add_negative_relaxed - Add and test if negative
+ * @i: integer value to add
+ * @v: pointer of type atomic64_t
+ *
+ * Atomically adds @i to @v and returns true if the result is negative,
+ * or false when the result is greater than or equal to zero.
+ */
+static inline bool
+atomic64_add_negative_relaxed(s64 i, atomic64_t *v)
+{
+	return atomic64_add_return_relaxed(i, v) < 0;
+}
+#define atomic64_add_negative_relaxed atomic64_add_negative_relaxed
+#endif
+
+#else /* atomic64_add_negative_relaxed */
+
+#ifndef atomic64_add_negative_acquire
+static inline bool
+atomic64_add_negative_acquire(s64 i, atomic64_t *v)
+{
+	bool ret = atomic64_add_negative_relaxed(i, v);
+	__atomic_acquire_fence();
+	return ret;
+}
+#define atomic64_add_negative_acquire atomic64_add_negative_acquire
+#endif
+
+#ifndef atomic64_add_negative_release
+static inline bool
+atomic64_add_negative_release(s64 i, atomic64_t *v)
+{
+	__atomic_release_fence();
+	return atomic64_add_negative_relaxed(i, v);
+}
+#define atomic64_add_negative_release atomic64_add_negative_release
+#endif
+
+#ifndef atomic64_add_negative
+static inline bool
+atomic64_add_negative(s64 i, atomic64_t *v)
+{
+	bool ret;
+	__atomic_pre_full_fence();
+	ret = atomic64_add_negative_relaxed(i, v);
+	__atomic_post_full_fence();
+	return ret;
+}
+#define atomic64_add_negative atomic64_add_negative
+#endif
+
+#endif /* atomic64_add_negative_relaxed */
 
 #ifndef atomic64_fetch_add_unless
 /**
