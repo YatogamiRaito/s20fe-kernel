@@ -76,6 +76,7 @@ static inline long long arch_atomic64_cmpxchg(atomic64_t *v, long long o,
 {
 	return arch_cmpxchg64(&v->counter, o, n);
 }
+#define arch_atomic64_cmpxchg arch_atomic64_cmpxchg
 
 /**
  * arch_atomic64_xchg - xchg atomic64 variable
@@ -95,6 +96,7 @@ static inline long long arch_atomic64_xchg(atomic64_t *v, long long n)
 			     : "memory");
 	return o;
 }
+#define arch_atomic64_xchg arch_atomic64_xchg
 
 /**
  * arch_atomic64_set - set atomic64 variable
@@ -139,6 +141,7 @@ static inline long long arch_atomic64_add_return(long long i, atomic64_t *v)
 			     ASM_NO_INPUT_CLOBBER("memory"));
 	return i;
 }
+#define arch_atomic64_add_return arch_atomic64_add_return
 
 /*
  * Other variants with different arithmetic operators:
@@ -150,6 +153,7 @@ static inline long long arch_atomic64_sub_return(long long i, atomic64_t *v)
 			     ASM_NO_INPUT_CLOBBER("memory"));
 	return i;
 }
+#define arch_atomic64_sub_return arch_atomic64_sub_return
 
 static inline long long arch_atomic64_inc_return(atomic64_t *v)
 {
@@ -244,6 +248,7 @@ static inline int arch_atomic64_add_unless(atomic64_t *v, long long a,
 			     "S" (v) : "memory");
 	return (int)a;
 }
+#define arch_atomic64_add_unless arch_atomic64_add_unless
 
 static inline int arch_atomic64_inc_not_zero(atomic64_t *v)
 {
@@ -283,6 +288,7 @@ static inline long long arch_atomic64_fetch_and(long long i, atomic64_t *v)
 
 	return old;
 }
+#define arch_atomic64_fetch_and arch_atomic64_fetch_and
 
 static inline void arch_atomic64_or(long long i, atomic64_t *v)
 {
@@ -301,6 +307,7 @@ static inline long long arch_atomic64_fetch_or(long long i, atomic64_t *v)
 
 	return old;
 }
+#define arch_atomic64_fetch_or arch_atomic64_fetch_or
 
 static inline void arch_atomic64_xor(long long i, atomic64_t *v)
 {
@@ -319,6 +326,7 @@ static inline long long arch_atomic64_fetch_xor(long long i, atomic64_t *v)
 
 	return old;
 }
+#define arch_atomic64_fetch_xor arch_atomic64_fetch_xor
 
 static inline long long arch_atomic64_fetch_add(long long i, atomic64_t *v)
 {
@@ -329,6 +337,7 @@ static inline long long arch_atomic64_fetch_add(long long i, atomic64_t *v)
 
 	return old;
 }
+#define arch_atomic64_fetch_add arch_atomic64_fetch_add
 
 #define arch_atomic64_fetch_sub(i, v)	arch_atomic64_fetch_add(-(i), (v))
 
