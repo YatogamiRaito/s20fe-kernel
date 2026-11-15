@@ -909,8 +909,8 @@ flush:
 int __rmnet_perf_core_deaggregate(struct sk_buff *skb, struct rmnet_port *port)
 {
 	struct rmnet_perf_pkt_info pkt_info;
-	struct timespec curr_time, diff;
-	static struct timespec last_drop_time;
+	struct timespec64 curr_time, diff;
+	static struct timespec64 last_drop_time;
 	struct rmnet_map_header *maph;
 	struct rmnet_endpoint *ep;
 	u32 map_frame_len;
@@ -979,13 +979,13 @@ int __rmnet_perf_core_deaggregate(struct sk_buff *skb, struct rmnet_port *port)
 #endif
 
 		if (enable_packet_dropper) {
-			getnstimeofday(&curr_time);
+			ktime_get_real_ts64(&curr_time);
 			if (last_drop_time.tv_sec == 0 &&
 			    last_drop_time.tv_nsec == 0)
-				getnstimeofday(&last_drop_time);
-			diff = timespec_sub(curr_time, last_drop_time);
+				ktime_get_real_ts64(&last_drop_time);
+			diff = timespec64_sub(curr_time, last_drop_time);
 			if (diff.tv_sec > packet_dropper_time) {
-				getnstimeofday(&last_drop_time);
+				ktime_get_real_ts64(&last_drop_time);
 				pr_err("%s(): Dropped a packet!\n",
 				       __func__);
 				goto skip_frame;

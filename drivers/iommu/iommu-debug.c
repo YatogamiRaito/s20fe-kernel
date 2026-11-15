@@ -408,21 +408,21 @@ static void iommu_debug_device_profiling(struct seq_file *s,
 		u64 map_elapsed_ns = 0, unmap_elapsed_ns = 0;
 		u64 map_elapsed_us = 0, unmap_elapsed_us = 0;
 		u32 map_elapsed_rem = 0, unmap_elapsed_rem = 0;
-		struct timespec tbefore, tafter, diff;
+		ktime_t tbefore, tafter, diff;
 		int i;
 
 		for (i = 0; i < iters_per_op; ++i) {
-			getnstimeofday(&tbefore);
+			tbefore = ktime_get();
 			if (iommu_map(domain, iova, paddr, size,
 				      IOMMU_READ | IOMMU_WRITE)) {
 				seq_puts(s, "Failed to map\n");
 				continue;
 			}
-			getnstimeofday(&tafter);
-			diff = timespec_sub(tafter, tbefore);
-			map_elapsed_ns += timespec_to_ns(&diff);
+			tafter = ktime_get();
+			diff = ktime_sub(tafter, tbefore);
+			map_elapsed_ns += ktime_to_ns(diff);
 
-			getnstimeofday(&tbefore);
+			tbefore = ktime_get();
 			unmapped = iommu_unmap(domain, iova, size);
 			if (unmapped != size) {
 				seq_printf(s,
@@ -430,9 +430,9 @@ static void iommu_debug_device_profiling(struct seq_file *s,
 					   unmapped, size);
 				continue;
 			}
-			getnstimeofday(&tafter);
-			diff = timespec_sub(tafter, tbefore);
-			unmap_elapsed_ns += timespec_to_ns(&diff);
+			tafter = ktime_get();
+			diff = ktime_sub(tafter, tbefore);
+			unmap_elapsed_ns += ktime_to_ns(diff);
 		}
 
 		map_elapsed_ns = div_u64_rem(map_elapsed_ns, iters_per_op,
@@ -459,7 +459,7 @@ static void iommu_debug_device_profiling(struct seq_file *s,
 		u64 map_elapsed_ns = 0, unmap_elapsed_ns = 0;
 		u64 map_elapsed_us = 0, unmap_elapsed_us = 0;
 		u32 map_elapsed_rem = 0, unmap_elapsed_rem = 0;
-		struct timespec tbefore, tafter, diff;
+		ktime_t tbefore, tafter, diff;
 		struct sg_table table;
 		unsigned long chunk_size = SZ_4K;
 		int i;
@@ -472,17 +472,17 @@ static void iommu_debug_device_profiling(struct seq_file *s,
 		}
 
 		for (i = 0; i < iters_per_op; ++i) {
-			getnstimeofday(&tbefore);
+			tbefore = ktime_get();
 			if (iommu_map_sg(domain, iova, table.sgl, table.nents,
 					 IOMMU_READ | IOMMU_WRITE) != size) {
 				seq_puts(s, "Failed to map_sg\n");
 				goto next;
 			}
-			getnstimeofday(&tafter);
-			diff = timespec_sub(tafter, tbefore);
-			map_elapsed_ns += timespec_to_ns(&diff);
+			tafter = ktime_get();
+			diff = ktime_sub(tafter, tbefore);
+			map_elapsed_ns += ktime_to_ns(diff);
 
-			getnstimeofday(&tbefore);
+			tbefore = ktime_get();
 			unmapped = iommu_unmap(domain, iova, size);
 			if (unmapped != size) {
 				seq_printf(s,
@@ -490,9 +490,9 @@ static void iommu_debug_device_profiling(struct seq_file *s,
 					   unmapped, size);
 				goto next;
 			}
-			getnstimeofday(&tafter);
-			diff = timespec_sub(tafter, tbefore);
-			unmap_elapsed_ns += timespec_to_ns(&diff);
+			tafter = ktime_get();
+			diff = ktime_sub(tafter, tbefore);
+			unmap_elapsed_ns += ktime_to_ns(diff);
 		}
 
 		map_elapsed_ns = div_u64_rem(map_elapsed_ns, iters_per_op,
@@ -635,29 +635,29 @@ static int iommu_debug_profiling_fast_dma_api_show(struct seq_file *s,
 		size_t map_avg = 0, unmap_avg = 0;
 
 		for (i = 0; i < 10; ++i) {
-			struct timespec tbefore, tafter, diff;
+			ktime_t tbefore, tafter, diff;
 			u64 ns;
 
-			getnstimeofday(&tbefore);
+			tbefore = ktime_get();
 			dma_addr = dma_map_single_attrs(
 				dev, virt, SZ_4K, DMA_TO_DEVICE,
 				extra_attrs[experiment]);
-			getnstimeofday(&tafter);
-			diff = timespec_sub(tafter, tbefore);
-			ns = timespec_to_ns(&diff);
+			tafter = ktime_get();
+			diff = ktime_sub(tafter, tbefore);
+			ns = ktime_to_ns(diff);
 			if (dma_mapping_error(dev, dma_addr)) {
 				seq_puts(s, "dma_map_single failed\n");
 				goto out_disable_config_clocks;
 			}
 			map_elapsed_ns[i] = ns;
 
-			getnstimeofday(&tbefore);
+			tbefore = ktime_get();
 			dma_unmap_single_attrs(
 				dev, dma_addr, SZ_4K, DMA_TO_DEVICE,
 				extra_attrs[experiment]);
-			getnstimeofday(&tafter);
-			diff = timespec_sub(tafter, tbefore);
-			ns = timespec_to_ns(&diff);
+			tafter = ktime_get();
+			diff = ktime_sub(tafter, tbefore);
+			ns = ktime_to_ns(diff);
 			unmap_elapsed_ns[i] = ns;
 		}
 

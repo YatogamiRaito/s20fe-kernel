@@ -86,8 +86,8 @@ int alarm_set_alarm(char *alarm_data)
 	struct rtc_time     rtc_tm;
 	unsigned long       rtc_sec;
 	unsigned long       rtc_alm_sec;
-	struct timespec     delta;
-	struct timespec     ktm_ts;
+	struct timespec64     delta;
+	struct timespec64     ktm_ts;
 	struct rtc_time     ktm_tm;
 
 	if (!rtcdev) {
@@ -122,8 +122,8 @@ int alarm_set_alarm(char *alarm_data)
 
 	if (alm.enabled) {
 		/* read kernel time */
-		getnstimeofday(&ktm_ts);
-		ktm_tm = rtc_ktime_to_tm(timespec_to_ktime(ktm_ts));
+		ktime_get_real_ts64(&ktm_ts);
+		ktm_tm = rtc_ktime_to_tm(timespec64_to_ktime(ktm_ts));
 		pr_info("set_sapa: <KTM > %4d-%02d-%02d %02d:%02d:%02d\n",
 			ktm_tm.tm_year+1900, ktm_tm.tm_mon+1, ktm_tm.tm_mday,
 			ktm_tm.tm_hour, ktm_tm.tm_min, ktm_tm.tm_sec);
@@ -142,7 +142,7 @@ int alarm_set_alarm(char *alarm_data)
 			rtc_tm.tm_hour, rtc_tm.tm_min, rtc_tm.tm_sec, rtc_sec);
 
 		/* calculate offset */
-		set_normalized_timespec(&delta,
+		set_normalized_timespec64(&delta,
 					ktm_ts.tv_sec - rtc_sec,
 					ktm_ts.tv_nsec);
 

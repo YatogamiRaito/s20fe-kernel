@@ -74,8 +74,8 @@ struct rmnet_port {
 	struct sk_buff *agg_skb;
 	int agg_state;
 	u8 agg_count;
-	struct timespec agg_time;
-	struct timespec agg_last;
+	struct timespec64 agg_time;
+	struct timespec64 agg_last;
 	struct hrtimer hrtimer;
 	struct work_struct agg_wq;
 	u8 agg_size_order;
