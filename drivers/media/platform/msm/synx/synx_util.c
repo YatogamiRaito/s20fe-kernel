@@ -828,10 +828,10 @@ struct bind_operations *synx_get_bind_ops(u32 type)
 
 void generate_timestamp(char *timestamp, size_t size)
 {
-	struct timeval tv;
+	struct timespec64 tv;
 	struct tm tm;
 
-	do_gettimeofday(&tv);
+	ktime_get_real_ts64(&tv);
 	time64_to_tm(tv.tv_sec, 0, &tm);
 	snprintf(timestamp, size, "%02d-%02d %02d:%02d:%02d",
 		tm.tm_mon + 1, tm.tm_mday, tm.tm_hour,

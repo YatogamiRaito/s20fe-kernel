@@ -840,7 +840,7 @@ unsigned long qdf_mc_timer_get_system_time(void)
 {
 	struct timeval tv;
 
-	do_gettimeofday(&tv);
+	tv = ns_to_timeval(ktime_get_real_ns());
 	return tv.tv_sec * 1000 + tv.tv_usec / 1000;
 }
 qdf_export_symbol(qdf_mc_timer_get_system_time);
@@ -876,7 +876,7 @@ qdf_time_t qdf_get_time_of_the_day_ms(void)
 	qdf_time_t local_time;
 	struct rtc_time tm;
 
-	do_gettimeofday(&tv);
+	tv = ns_to_timeval(ktime_get_real_ns());
 	local_time = (qdf_time_t)(tv.tv_sec - (sys_tz.tz_minuteswest * 60));
 	rtc_time_to_tm(local_time, &tm);
 
@@ -927,7 +927,7 @@ void qdf_get_time_of_the_day_in_hr_min_sec_usec(char *tbuf, int len)
 	unsigned long local_time;
 
 	/* Format the Log time R#: [hr:min:sec.microsec] */
-	do_gettimeofday(&tv);
+	tv = ns_to_timeval(ktime_get_real_ns());
 	/* Convert rtc to local time */
 	local_time = (u32)(tv.tv_sec - (sys_tz.tz_minuteswest * 60));
 	rtc_time_to_tm(local_time, &tm);

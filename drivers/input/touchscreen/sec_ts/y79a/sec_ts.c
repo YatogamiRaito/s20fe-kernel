@@ -731,11 +731,11 @@ static int sec_ts_write_to_sponge(struct sec_ts_data *ts, u8 *data, int len)
 
 static void sec_ts_set_utc_sponge(struct sec_ts_data *ts)
 {
-	struct timeval current_time;
+	struct timespec64 current_time;
 	int ret;
 	u8 data[6] = {SEC_TS_CMD_SPONGE_OFFSET_UTC, 0};
 
-	do_gettimeofday(&current_time);
+	ktime_get_real_ts64(&current_time);
 	data[2] = (0xFF & (u8)((current_time.tv_sec) >> 0));
 	data[3] = (0xFF & (u8)((current_time.tv_sec) >> 8));
 	data[4] = (0xFF & (u8)((current_time.tv_sec) >> 16));
@@ -1599,9 +1599,9 @@ static irqreturn_t sec_ts_irq_thread(int irq, void *ptr)
 
 	prev_touch_count = ts->touch_count;
 	
-	do_gettimeofday(&enter_time);
+	enter_time = ns_to_timeval(ktime_get_real_ns());
 	sec_ts_read_event(ts);
-	do_gettimeofday(&current_time);
+	current_time = ns_to_timeval(ktime_get_real_ns());
 
 	mutex_unlock(&ts->eventlock);
 

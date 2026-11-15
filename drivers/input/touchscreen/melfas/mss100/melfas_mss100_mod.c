@@ -865,7 +865,7 @@ static void mms_set_utc_sponge(struct mms_ts_info *info)
 	struct timeval current_time;
 	u32 time_val = 0;
 
-	do_gettimeofday(&current_time);
+	current_time = ns_to_timeval(ktime_get_real_ns());
 	time_val = (u32)current_time.tv_sec;
 	mip4_ts_sponge_write_time(info, time_val);
 }

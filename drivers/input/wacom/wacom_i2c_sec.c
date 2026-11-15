@@ -937,7 +937,7 @@ int wacom_ble_charge_mode(struct wacom_i2c *wac_i2c, int mode)
 	/* need to check mode */
 	if (ble_charge_command[mode] == COM_BLE_C_RESET
 			|| ble_charge_command[mode] == COM_BLE_C_START) {
-		do_gettimeofday(&current_time);
+		current_time = ns_to_timeval(ktime_get_real_ns());
 		wac_i2c->chg_time_stamp = current_time.tv_sec;
 		input_err(true, &client->dev, "%s: chg_time_stamp(%ld)\n",
 			  __func__, wac_i2c->chg_time_stamp);
@@ -1048,7 +1048,7 @@ int get_wacom_scan_info(bool mode)
 		return -ENODEV;
 	}
 
-	do_gettimeofday(&current_time);
+	current_time = ns_to_timeval(ktime_get_real_ns());
 	diff_time = current_time.tv_sec - wac_i2c->chg_time_stamp;
 	input_info(true, &wac_i2c->client->dev, "%s: START mode[%d] & ble[%x] & diff time[%ld]\n",
 			__func__, mode, wac_i2c->ble_mode, diff_time);

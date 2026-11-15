@@ -53,7 +53,7 @@ void ktd2692_set_low_bit(void)
 #endif
 
 #ifdef DEBUG_LED_TIME
-	do_gettimeofday(&start_low);
+	start_low = ns_to_timeval(ktime_get_real_ns());
 #endif
 
 	if (gpio_is_valid(global_ktd2692data->flash_control))
@@ -61,9 +61,9 @@ void ktd2692_set_low_bit(void)
 	udelay(T_L_LB);
 
 #ifdef DEBUG_LED_TIME
-	do_gettimeofday(&end_low);
+	end_low = ns_to_timeval(ktime_get_real_ns());
 
-	do_gettimeofday(&start_high);
+	start_high = ns_to_timeval(ktime_get_real_ns());
 #endif
 
 	if (gpio_is_valid(global_ktd2692data->flash_control))
@@ -71,7 +71,7 @@ void ktd2692_set_low_bit(void)
 	udelay(T_H_LB);
 
 #ifdef DEBUG_LED_TIME
-	do_gettimeofday(&end_high);
+	end_high = ns_to_timeval(ktime_get_real_ns());
 
 	time_low = (end_low.tv_sec - start_low.tv_sec) * 1000000 + (end_low.tv_usec - start_low.tv_usec);
 	time_high = (end_high.tv_sec - start_high.tv_sec) * 1000000 + (end_high.tv_usec - start_high.tv_usec);
@@ -90,7 +90,7 @@ void ktd2692_set_high_bit(void)
 #endif
 
 #ifdef DEBUG_LED_TIME
-	do_gettimeofday(&start_low);
+	start_low = ns_to_timeval(ktime_get_real_ns());
 #endif
 
 	if (gpio_is_valid(global_ktd2692data->flash_control))
@@ -98,9 +98,9 @@ void ktd2692_set_high_bit(void)
 	udelay(T_L_HB);
 
 #ifdef DEBUG_LED_TIME
-	do_gettimeofday(&end_low);
+	end_low = ns_to_timeval(ktime_get_real_ns());
 
-	do_gettimeofday(&start_high);
+	start_high = ns_to_timeval(ktime_get_real_ns());
 #endif
 
 	if (gpio_is_valid(global_ktd2692data->flash_control))
@@ -108,7 +108,7 @@ void ktd2692_set_high_bit(void)
 	udelay(T_H_HB);
 
 #ifdef DEBUG_LED_TIME
-	do_gettimeofday(&end_high);
+	end_high = ns_to_timeval(ktime_get_real_ns());
 
 	time_low = (end_low.tv_sec - start_low.tv_sec) * 1000000 + (end_low.tv_usec - start_low.tv_usec);
 	time_high = (end_high.tv_sec - start_high.tv_sec) * 1000000 + (end_high.tv_usec - start_high.tv_usec);

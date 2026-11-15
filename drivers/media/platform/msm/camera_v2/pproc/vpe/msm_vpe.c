@@ -714,7 +714,7 @@ static int msm_vpe_notify_frame_done(struct vpe_device *vpe_dev)
 			return -EINVAL;
 		}
 		processed_frame = frame_qcmd->command;
-		do_gettimeofday(&(processed_frame->out_time));
+		processed_frame->out_time = ns_to_timeval(ktime_get_real_ns());
 		kfree(frame_qcmd);
 		event_qcmd = kzalloc(sizeof(struct msm_queue_cmd), GFP_ATOMIC);
 		if (!event_qcmd) {
@@ -1149,7 +1149,7 @@ static int msm_vpe_send_frame_to_hardware(struct vpe_device *vpe_dev,
 			process_frame->dest_phyaddr
 			+ process_frame->dest_chroma_plane_offset);
 		vpe_start(vpe_dev);
-		do_gettimeofday(&(process_frame->in_time));
+		process_frame->in_time = ns_to_timeval(ktime_get_real_ns());
 	}
 	return 0;
 }

@@ -137,10 +137,10 @@ static void sr100_stop_throughput_measurement(unsigned int type,
 static void sr100_start_throughput_measurement(unsigned int type) {
   if (type == READ_THROUGH_PUT) {
     memset(&sr100_through_put_t.rstart_tv, 0x00, sizeof(struct timeval));
-    do_gettimeofday(&sr100_through_put_t.rstart_tv);
+    sr100_through_put_t.rstart_tv = ns_to_timeval(ktime_get_real_ns());
   } else if (type == WRITE_THROUGH_PUT) {
     memset(&sr100_through_put_t.wstart_tv, 0x00, sizeof(struct timeval));
-    do_gettimeofday(&sr100_through_put_t.wstart_tv);
+    sr100_through_put_t.wstart_tv = ns_to_timeval(ktime_get_real_ns());
 
   } else {
     pr_err(" sr100_start_throughput_measurement: wrong type = %d", type);
@@ -160,7 +160,7 @@ static void sr100_stop_throughput_measurement(unsigned int type,
                                               int no_of_bytes) {
   if (type == READ_THROUGH_PUT) {
     memset(&sr100_through_put_t.rstop_tv, 0x00, sizeof(struct timeval));
-    do_gettimeofday(&sr100_through_put_t.rstop_tv);
+    sr100_through_put_t.rstop_tv = ns_to_timeval(ktime_get_real_ns());
     sr100_through_put_t.total_through_put_rbytes += no_of_bytes;
     sr100_through_put_t.total_through_put_rtime +=
         (sr100_through_put_t.rstop_tv.tv_usec -
@@ -170,7 +170,7 @@ static void sr100_stop_throughput_measurement(unsigned int type,
          1000000);
   } else if (type == WRITE_THROUGH_PUT) {
     memset(&sr100_through_put_t.wstop_tv, 0x00, sizeof(struct timeval));
-    do_gettimeofday(&sr100_through_put_t.wstop_tv);
+    sr100_through_put_t.wstop_tv = ns_to_timeval(ktime_get_real_ns());
     sr100_through_put_t.total_through_put_wbytes += no_of_bytes;
     sr100_through_put_t.total_through_put_wtime +=
         (sr100_through_put_t.wstop_tv.tv_usec -

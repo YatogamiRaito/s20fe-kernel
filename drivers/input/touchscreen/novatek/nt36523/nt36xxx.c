@@ -1333,7 +1333,7 @@ static void nvt_ts_set_utc_sponge(struct nvt_ts_data *ts)
 	int ret;
 	u8 data[4] = { 0, };
 
-	do_gettimeofday(&current_time);
+	current_time = ns_to_timeval(ktime_get_real_ns());
 	data[0] = (0xFF & (u8)((current_time.tv_sec) >> 0));
 	data[1] = (0xFF & (u8)((current_time.tv_sec) >> 8));
 	data[2] = (0xFF & (u8)((current_time.tv_sec) >> 16));

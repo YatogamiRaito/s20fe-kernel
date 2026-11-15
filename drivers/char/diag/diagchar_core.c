@@ -650,7 +650,7 @@ void diag_get_timestamp(char *time_str)
 	struct timeval t;
 	struct tm broken_tm;
 
-	do_gettimeofday(&t);
+	t = ns_to_timeval(ktime_get_real_ns());
 	if (!time_str)
 		return;
 	time64_to_tm(t.tv_sec, 0, &broken_tm);
