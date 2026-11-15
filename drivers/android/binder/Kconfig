@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: GPL-2.0
+
+config ANDROID_BINDER_IPC_RUST
+	bool "Rust version of Android Binder IPC Driver"
+	depends on RUST && MMU && NET
+	help
+	  This enables the Rust implementation of the Binder driver. At this
+	  time, the Rust implementation can only be built as an alternative to
+	  the C implementation. By default, the C implementation is used, but
+	  if the binder.impl=rust kernel command-line parameter is provided,
+	  then the Rust implementation is used instead.
+
+	  On this 4.19 tree the driver can only be built in. When the C driver
+	  is built in too, both are part of the kernel image and the inactive
+	  one registers no binderfs, devices, shrinker or netlink family.
+
+config ANDROID_BINDER_IPC_DEFAULT_RUST
+	bool "Use the Rust Binder driver by default"
+	depends on ANDROID_BINDER_IPC_RUST && ANDROID_BINDER_IPC
+	default n
+	help
+	  Make the Rust implementation the default one, as if binder.impl=rust
+	  were given on the kernel command line. binder.impl=c still selects
+	  the C implementation.
+
+	  If unsure, say N.

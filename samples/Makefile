@@ -1,0 +1,7 @@
+# Makefile for Linux samples code
+
+obj-y			+= kobject/ kprobes/ trace_events/ livepatch/ \
+			   hw_breakpoint/ kfifo/ kdb/ hidraw/ rpmsg/ seccomp/ \
+			   configfs/ connector/ v4l/ trace_printk/ \
+			   vfio-mdev/ statx/ qmi/
+obj-$(CONFIG_SAMPLES_RUST)	+= rust/

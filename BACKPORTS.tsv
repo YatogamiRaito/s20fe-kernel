@@ -1,0 +1,1557 @@
+upstream_commit	subject
+-	Add 'fs/ksmbd/' from commit '999cee7cc044a9a803e040020dc2385c18779190'
+-	fs: Add KSMBD entries
+-	arm64: configs: samsung: Enable KSMBD
+-	fs: ksmbd: fix file_lock usage
+-	fs: ksmbd: fix SO_RCVTIMEO_OLD and SO_SNDTIMEO_OLD macros
+-	fs: ksmbd: fix genlink policy build
+-	fs: ksmbd: fix usage of vfs_clone_file_range()
+-	fs: ksmbd: remove usage of in_dev_for_each_ifa_rcu()
+-	fs: ksmbd: use generic DES cipher
+-	fs: ksmbd: fix comparison of distinct pointer types warning
+-	Revert "display: P230622-05552 : Race condition between Finger Mask & VRR(HS - PHS Switching)"
+-	Revert "techpack: display: sde: Control optical fingerprint support before the mask operations"
+-	fs: f2fs: Backport DNODE relocation support
+-	fs: f2fs: Backport ML based stream seperation
+-	techpack: audio: Remove merge artifact
+-	drivers: hwmon: sec_thermistor: Update from G990BXXSBGYA2
+-	fixup! UPSTREAM: fork: extend clone3() to support setting a PID
+-	UPSTREAM: clone3: switch to copy_struct_from_user()
+-	r8q: enable TCP BBR (default) and fq qdisc
+fbee43fde9b3b7c284bff464995518b38eed6ba7	BACKPORT: mm: introduce MADV_COLD
+370dec6a74b130362baf8c4a3135b2dde8c06ef6	BACKPORT: mm: introduce MADV_PAGEOUT
+cbce88d9f2acae8f572b45075ea11798e9e86d26	UPSTREAM: mm: factor out common parts between MADV_COLD and MADV_PAGEOUT
+2d93a240868160296e2e001850218c7e7ff839c5	UPSTREAM: mm: fix trying to reclaim unevictable lru page when calling madvise_pageout
+e7891d114d56b46a774634d70c2b8ddc2af63164	UPSTREAM: mm: do not allow MADV_PAGEOUT for CoW pages
+6ae34a1bb2243c67412df0b34e55ec0d0178533b	UPSTREAM: mm: check that mm is still valid in madvise()
+-	BACKPORT: mm/madvise: pass mm to do_madvise
+a22beb6d61a4fdfef747a74b91aa146ecebc5a03	BACKPORT: mm/madvise: introduce process_madvise() syscall: an external memory hinting API
+f5c7bc0ea778eba1d78447b21977618c96ba8c62	UPSTREAM: mm/madvise: fix memory leak from process_madvise
+35efa9f878a82437a7627ca98fb614b19120b6e4	UPSTREAM: mm/madvise: replace ptrace attach requirement for process_madvise
+731e14b2b4d235426327653deabacb7c00b9a9ad	UPSTREAM: mm: madvise: return correct bytes advised with process_madvise
+-	mm: backport process_mrelease syscall (448)
+-	r8q: enable zram deduplication (CONFIG_ZRAM_DEDUP)
+-	mm: sync exit_mmap with process_mrelease for non-oom-victim mms
+-	mm: add deactivate_page/reclaim_pages for the 4.19 MADV_COLD/PAGEOUT backport
+-	r8q: enable DMA-BUF sysfs stats (/sys/kernel/dmabuf/buffers)
+bca6b067b0b269a7b8ba129e2a918309ca8b4a55	BACKPORT: block: Move power management code into a new source file
+-	BACKPORT: block: Schedule runtime resume earlier
+18c9a6bbe0645a05172a900740b9d2d379d54320	UPSTREAM: percpu-refcount: Introduce percpu_ref_resurrect()
+bdd6316094e0370cd183bc979dd7e322b68dc993	UPSTREAM: block: Allow unfreezing of a queue while requests are in
+-	BACKPORT: block: Make blk_get_request() block for non-PM requests while
+-	UPSTREAM: blk-mq: Enable support for runtime power management
+-	BACKPORT: block: pm: bring runtime PM in line with v5.16
+-	scsi: ufs: switch UFS to blk-mq; never run Samsung HPB on it
+-	block: add SamSung Generic (ssg) I/O scheduler v2 (boost + cgroup), 4.19 port
+-	BACKPORT: block: make QUEUE_FLAG_STATS accounting a refcount; PM: QoS: add cpu_latency_qos_*() names
+-	BACKPORT: PM: QoS: add frequency QoS (v5.4) and apply it in cpufreq
+-	block: add Samsung blk_sec_common and blk_sec_stats (4.19 port)
+e7a1aaf28770c1f7a06c50cbd02ca0f27ce61ec5	UPSTREAM: mm: replace list_move_tail() with add_page_to_lru_list_tail()
+47d7b15b88f96a90694cfc607d0717d62dff6c45	UPSTREAM: arm64: cpufeature: introduce helper cpu_has_hw_af()
+a892cb6b977ffe209683809e5e9d627656d20aa8	UPSTREAM: mm/vmscan.c: use update_lru_size() in update_lru_sizes()
+3852f6768ede542ed48b9077bedf482c7ecb6327	BACKPORT: mm/swapcache: support to handle the shadow entries
+-	mglru: 257e605179bf already present
+ed0173733dd468883198c3136284394320b8fad6	BACKPORT: mm: use self-explanatory macros rather than "2"
+42895ea73bcd37c4a79e4c9f681ab8b82243c7f7	BACKPORT: mm/vmscan.c: use add_page_to_lru_list()
+f90d8191ac864df33b1898bc7edc54eaa24e22bc	BACKPORT: include/linux/mm_inline.h: shuffle lru list addition and deletion functions
+3a9c9788a3149d9745b7eb2eae811e57ef3b127c	BACKPORT: mm: don't pass "enum lru_list" to lru list addition functions
+861404536a3af3c39f1b10959a40def3d8efa2dd	UPSTREAM: mm/swap.c: don't pass "enum lru_list" to trace_mm_lru_insertion()
+46ae6b2cc2a47904a368d238425531ea91f3a2a5	BACKPORT: mm/swap.c: don't pass "enum lru_list" to del_page_from_lru_list()
+875601796267214f286d3581fe74f2805d060fe8	BACKPORT: mm: add __clear_page_lru_flags() to replace page_off_lru()
+bc7112719e1e80e4208eef3fc9bd8d2b6c263e7d	UPSTREAM: mm: VM_BUG_ON lru page flags
+c1770e34f3e7640887d8129fc05d13fe17101301	BACKPORT: include/linux/mm_inline.h: fold page_lru_base_type() into its sole caller
+-	FROMLIST: mm: x86, arm64: add arch_has_hw_pte_young()
+-	mglru: e1776f1046eb already present
+-	FROMLIST: mm: multi-gen LRU: groundwork
+-	FROMLIST: mm: multi-gen LRU: minimal implementation
+-	FROMLIST: mm: multi-gen LRU: exploit locality in rmap
+-	FROMLIST: mm: multi-gen LRU: support page table walks
+-	FROMLIST: mm: multi-gen LRU: optimize multiple memcgs
+-	FROMLIST: mm: multi-gen LRU: kill switch
+-	FROMLIST: mm: multi-gen LRU: thrashing prevention
+-	FROMLIST: mm: multi-gen LRU: debugfs interface
+-	FROMLIST: mm: multi-gen LRU: admin guide
+-	FROMLIST: mm: multi-gen LRU: design doc
+-	mm: multi-gen LRU: log when min_ttl is unsatisfied
+-	mm: multi-gen LRU: export min_ttl unsatisfied counter to sysfs
+-	mglru: fixes
+-	mm: multi-gen LRU: adapt the utsav/sapphire backport to the r8q 4.19 tree
+-	dma-buf: fix the sysfs stats setup error path
+-	zram: dedup: don't rb_erase() an entry that was never inserted
+-	mm: multi-gen LRU: keep one kswapd thread per node
+-	arm64: compat: do not wire process_madvise for 32-bit tasks
+-	dma-buf: fix the previous error path fix
+-	zram: dedup: don't touch dup_data_size when freeing a never-inserted entry
+-	dma-buf: release the file on the stats setup error path without leaking
+-	scsi: ufs: keep Samsung HPB off on blk-mq for HPB 2.1/2.2 devices too
+-	mm: multi-gen LRU: Samsung Heimdall, memory boost and kswapd OOM on r8q
+-	mm: multi-gen LRU: keep Heimdall anon shrink anon only
+-	usb: dwc3-msm: keep USB3 PHY SUSPHY across controller soft reset (r8q)
+-	mm: let deactivate_page() work with multi-gen LRU
+-	blkcg: allow blkcg_policy::cpd_init_fn to be NULL in blkcg_policy_register()
+-	block: drive UFS turbo write from SSG under blk-mq (ssg-wb + blk-sec-wb, 4.19 port)
+-	block: ssg-wb: include <linux/elevator.h> (4.19 has no block/elevator.h)
+-	sched/tune: raise BOOSTGROUPS_COUNT from 6 to 8
+-	r8q: default transparent hugepages to madvise
+-	r8q: make fq the default qdisc
+-	driver core: don't WARN on deferred probe timeout
+-	block: blk_sec_stats: accept a plain frequency in cpufreq_min
+-	r8q: enable DMA-BUF heaps (system heap)
+-	block: blk_sec_stats: send IO_TRAFFIC uevent from the internal disk
+-	scsi: ufs: run Samsung HPB on blk-mq (UFSHPB_MQ)
+-	scsi: ufs: hpb: undo a requeued HPB READ_16 on blk-mq
+-	scsi: ufs: hpb: do not use ufsf->hba before ufsf_device_check()
+-	power: sec_battery: add support_functions, batt_after_manufactured, cycle_count
+-	power: sec_battery: report the learned full capacity as charge_full
+-	Revert "r8q: enable DMA-BUF heaps (system heap)"
+-	cgroup: introduce cgroup.kill
+-	mm: memcg: add memory.reclaim with swappiness= argument
+-	cgroup: freezer: don't change task and cgroups status unnecessarily
+-	cgroup: fix race between fork and cgroup.kill
+-	scsi: block: pm: Always set request queue runtime active in blk_post_runtime_resume()
+-	scsi: core: pair EH runtime PM get and put
+-	mm: multi-gen LRU: fix crash during cgroup migration
+-	mm: multi-gen LRU: fix workingset accounting
+-	mm/mglru: wake up flushers only when the coldest file pages are dirty
+-	mm/mglru: skip special VMAs in lru_gen_look_around()
+-	mm/mglru: fix potential generation page number leak
+-	mm/mglru: fix underprotected page cache
+-	mm/mglru: try to stop at high watermarks
+-	r8q: enable CONFIG_UCLAMP_TASK
+-	sched: let per-task uclamp coexist with schedtune
+-	sched/uclamp: kick WALT cpufreq when a waking task raises the rq min clamp
+-	sched: Skip priority checks with SCHED_FLAG_KEEP_PARAMS
+-	sched/debug: Add task uclamp values to SCHED_DEBUG procfs
+-	sched/uclamp: Allow to reset a task uclamp constraint value
+-	sched/uclamp: Fix iowait boost escaping uclamp restriction
+-	mm: multi-gen LRU: update from v10 to v11
+-	mm: multi-gen LRU: v11 out-of-block alignment
+-	bitops: Fix up set_mask_bits() to return old value
+-	mm/vmscan: set reclaim_state in all reclaim paths
+-	mm/vma: make vma_is_accessible() available for general use
+-	mm: multi-gen LRU: update from v11 to v12
+-	mm: multi-gen LRU: update from v12 to v13
+-	mm: multi-gen LRU: update from v13 to the 6.1 merge
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: retry folios written back while isolated"
+-	mm: multi-gen LRU: backport "mm: introduce arch_has_hw_nonleaf_pmd_young()"
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: remove NULL checks on NODE_DATA()"
+-	mm: multi-gen LRU: backport "mm: vmscan: use sysfs_emit() to instead of scnprintf()"
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: fix crash during cgroup migration"
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: remove eviction fairness safeguard"
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: remove aging fairness safeguard"
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: shuffle should_run_aging()"
+-	mm: multi-gen LRU: backport "per-node lru_gen_folio lists" (memcg LRU)
+-	mm: multi-gen LRU: backport "clarify scan_control flags"
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: simplify arch_has_hw_pte_young() check"
+-	mm: multi-gen LRU: backport "mm: add vma_has_recency()"
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: section for working set protection"
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: section for rmap/PT walk feedback"
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: section for Bloom filters"
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: section for memcg LRU"
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: improve lru_gen_exit_memcg()"
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: improve walk_pmd_range()"
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: simplify lru_gen_look_around()"
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: avoid futile retries"
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: clean up sysfs code"
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: improve design doc"
+-	mm: multi-gen LRU: backport "mm: vmscan: ignore non-LRU-based reclaim in memcg reclaim"
+-	mm: multi-gen LRU: backport "mm: Multi-gen LRU: remove wait_event_killable()"
+-	mm: multi-gen LRU: backport "workingset: refactor LRU refault to expose refault recency check"
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: use macro for bitmap"
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: cleanup lru_gen_soft_reclaim()"
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: add helpers in page table walks"
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: cleanup lru_gen_test_recent()"
+-	mm: multi-gen LRU: backport "mm: ptep_get() conversion"
+-	mm: multi-gen LRU: backport "mm: memcg: rename and document global_reclaim()"
+-	mm: multi-gen LRU: backport "Multi-gen LRU: fix per-zone reclaim"
+-	mm: multi-gen LRU: backport "Multi-gen LRU: avoid race in inc_min_seq()"
+-	mm: multi-gen LRU: backport "Multi-gen LRU: fix can_swap in lru_gen_look_around()"
+-	mm: multi-gen LRU: backport "Multi-gen LRU: skip CMA pages when they are not eligible"
+-	mm: multi-gen LRU: backport "mm/mglru: fix underprotected page cache"
+-	mm: multi-gen LRU: backport "mm/mglru: respect min_ttl_ms with memcgs"
+-	mm: multi-gen LRU: backport "mm/mglru: reclaim offlined memcgs harder"
+-	mm: multi-gen LRU: backport "mm/mglru: skip special VMAs in lru_gen_look_around()"
+-	mm: multi-gen LRU: backport "mm/mglru: drop unused parameter"
+-	mm: multi-gen LRU: backport "mm/mglru: improve should_run_aging()"
+-	mm: multi-gen LRU: backport "mm/mglru: improve swappiness handling"
+-	mm: multi-gen LRU: backport "mm/mglru: fix div-by-zero in vmpressure_calc_level()"
+-	mm: multi-gen LRU: backport "mm/mglru: only clear kswapd_failures if reclaimable"
+-	mm: multi-gen LRU: backport "mm/mglru: fix overshooting shrinker memory"
+2f40316e6ba6ae7501e91b5def536f3db4ed90a3	scsi: sd: do not drain a blk-mq UFS queue with __blk_drain_queue() on shutdown
+-	mm: multi-gen LRU: backport "mm/mglru: fix ineffective protection calculation"
+-	mm: multi-gen LRU: backport "Revert "mm: skip CMA pages when they are not available""
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: ignore non-leaf pmd_young for force_scan=true"
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: remove MM_LEAF_OLD and MM_NONLEAF_TOTAL stats"
+-	mm: multi-gen LRU: backport "mm: multi-gen LRU: use {ptep,pmdp}_clear_young_notify()"
+-	mm: multi-gen LRU: backport "mm: migrate LRU_REFS_MASK bits in folio_migrate_flags"
+-	mm: multi-gen LRU: backport "mm/mglru: reset page lru tier bits when activating"
+-	mm: multi-gen LRU: backport "mm/mglru: optimize deactivation"
+-	mm: multi-gen LRU: backport "mm/mglru: rework aging feedback"
+-	mm: multi-gen LRU: backport "mm/mglru: rework type selection"
+-	mm: multi-gen LRU: update the Samsung memory boost comment
+-	mm: multi-gen LRU: backport "mm/mglru: rework refault detection"
+-	mm: multi-gen LRU: backport "mm/mglru: rework workingset protection"
+-	mm: multi-gen LRU: backport "mm/mglru: fix PTE-mapped large folios"
+-	mm: multi-gen LRU: backport "mm: add max swappiness arg to lru_gen for anonymous memory only"
+-	mm: multi-gen LRU: backport "mm: use SWAPPINESS_ANON_ONLY in MGLRU"
+-	mm: multi-gen LRU: backport "mm/mglru: stop try_to_inc_min_seq() if min_seq[type] has not increased"
+-	mm: multi-gen LRU: backport "mm/vmscan: mitigate spurious kswapd_failures reset from direct reclaim"
+-	mm: multi-gen LRU: backport "mm/mglru: fix cgroup OOM during MGLRU state switching"
+-	mm: multi-gen LRU: backport "mm: remove '!root_reclaim' checking in should_abort_scan()"
+-	mm: multi-gen LRU: backport "mm/vmscan: avoid false-positive -Wuninitialized warning"
+-	mm: multi-gen LRU: backport "mm/mglru: use folio_mark_accessed to replace folio_set_active"
+-	mm: multi-gen LRU: backport "mm/mglru: consolidate common code for retrieving evictable size"
+-	mm: multi-gen LRU: backport "mm/mglru: rename variables related to aging and rotation"
+-	mm: multi-gen LRU: backport "mm/mglru: restructure the reclaim loop"
+-	mm: multi-gen LRU: backport "mm/mglru: scan and count the exact number of folios"
+-	mm: multi-gen LRU: backport "mm/mglru: avoid reclaim type fall back when isolation makes no progress"
+-	mm: multi-gen LRU: backport "mm/mglru: use a smaller batch for reclaim"
+-	mm: multi-gen LRU: backport "mm/mglru: don't abort scan immediately right after aging"
+-	mm: multi-gen LRU: backport "mm/mglru: remove redundant swap constrained check upon isolation"
+-	mm: multi-gen LRU: backport "mm/mglru: use the common routine for dirty/writeback reactivation"
+-	mm: multi-gen LRU: backport "mm/mglru: simplify and improve dirty writeback handling"
+-	mm: multi-gen LRU: backport "mm/mglru: remove no longer used reclaim argument for folio protection"
+-	mm: multi-gen LRU: backport "mm/vmscan: unify writeback reclaim statistic and throttling"
+-	mm: multi-gen LRU: backport "mm: mglru: promote mapped executable folios after first usage"
+-	r8q: drop fq as the default qdisc
+-	r8q: make fq_codel the default qdisc
+-	r8q: decompress EROFS in per-CPU kthreads
+-	tcp_bbr: fix quantization code to not raise cwnd if not probing bandwidth
+-	tcp: ensure to use the most recently sent skb when filling the rate sample
+-	f2fs: fix data loss caused by incorrect use of nat_entry flag
+-	f2fs: fix to avoid potential deadloop in f2fs_fsync_node_pages()
+-	zram: fix out-of-bounds access in read_block_state()
+-	locking/rwsem: replace rwsem-xadd with the v6.6 implementation
+-	zram: recompress idle pages with a secondary algorithm
+-	scsi: ufs: core: fix a race condition related to device management
+-	pid: backport the pidfd_getfd() syscall
+-	zram: make recompression usable from Android mmd
+-	binder: fix UAF in binder_thread_release()
+-	f2fs: fix deadlock in i_xattr_sem and inode page lock
+-	f2fs: fix to abort atomic write only during do_exist()
+-	f2fs: fix to add missing iput() in gc_data_segment()
+-	f2fs: fix several potential integer overflows in file offsets
+-	mm/madvise: fix potential pte_unmap_unlock pte error
+-	mm/page_alloc.c: fix freeing non-compound pages
+-	mm/rmap: fix missing barrier between anon_vma init and vma->anon_vma publish
+-	f2fs: fix to wait on page writeback in __clone_blkaddrs()
+-	blk-mq: fix ordering between QUEUE_FLAG_QUIESCED and request adding
+-	f2fs: fix races around f2fs_stop_gc_thread() in shutdown ioctl
+-	f2fs: set fsync and dentry marks in __write_node_page() under node_write
+-	erofs: fix incorrect symlink detection in fast symlink
+-	f2fs: fix uninitialized skipped_gc_rwsem
+-	f2fs: fix to update user block counts in block_operations()
+-	f2fs: fix missing discard for active segments
+-	f2fs: fix zero-sized extent for precache extents
+-	scsi: ufs: Fix imprecise load calculation in devfreq window
+-	f2fs: fix to truncate first page in error path of f2fs_truncate()
+-	f2fs: fix to truncate meta inode pages forcely
+-	filemap: Fix bounds checking in generic_file_buffered_read()
+-	zram: clear the access time when freeing a slot
+-	mm: drop leftover speculative page fault fields from struct vm_fault
+-	mm: add mmap_assert_locked(), mmap_assert_write_locked() and vma_lookup()
+-	mm: introduce vm_flags modifier functions and make vma->vm_flags const
+-	mm: replace the old Android anon_name with upstream anon_vma_name
+-	lib: add the maple tree from android14-6.1
+42be8b42535183f84df99acbaf799e38724348f3	binfmt: don't use MAP_DENYWRITE when loading shared libraries via uselib()
+35d7bdc86031a2c1ae05ac27dfa93b2acdcbaecc	kernel/fork: factor out replacing the current MM exe_file
+fe69d560b5bd9ec77b5d5749bd7027344daef47e	kernel/fork: always deny write access to current MM exe_file
+4589ff7ca81516381393649dec8dd4948884b2b2	binfmt: remove in-tree usage of MAP_DENYWRITE
+8d0920bde5eb8ec7e567939b85e65a0596c8580d	mm: remove VM_DENYWRITE
+6128b3af2a5e42386aa7faf37609b57f39fb7d00	mm: ignore MAP_DENYWRITE in ksys_mmap_pgoff()
+-	mm: manage VMAs with the maple tree (port of android14-6.1)
+-	mm, fork, userfaultfd: fixes found by auditing the maple tree port
+-	mm, fs, arm64: more fixes found by auditing upstream/ACK fix commits
+-	proc, uffd, exec, uprobes, bpf: third batch of audit fixes
+-	mm: vmscan and gup fixes found by the audit
+-	mm/userfaultfd: commit the memcg charge before the page reaches the LRU
+-	maple_tree: reset mas->index and mas->last on write retries
+-	fs/proc: smaps_rollup: drop mmap_lock when contended (maple form)
+-	mm, swap: fix race between swapoff and some swap operations
+-	mm/swap_state.c: simplify total_swapcache_pages() with get_swap_device()
+-	mm/mincore.c: fix race between swapoff and mincore
+-	mm/swapfile: use percpu_ref to serialize against concurrent swapoff
+-	swap: fix do_swap_page() race with swapoff
+-	swap: remove get/put_swap_device() in __swap_count()
+-	swap, __read_swap_cache_async(): enlarge get/put_swap_device protection range
+-	swap: comments get_swap_device() with usage rule
+-	mm: swap: fix race between free_swap_and_cache() and swapoff()
+-	mm: vmscan: skip CMA pages when they are not eligible
+-	exec: Add exec_update_mutex to replace cred_guard_mutex
+-	exec: Fix a deadlock in strace
+-	kernel/kcmp.c: Use new infrastructure to fix deadlocks in execve
+-	proc: Use new infrastructure to fix deadlocks in execve
+-	proc: io_accounting: Use new infrastructure to fix deadlocks in execve
+-	perf: Use new infrastructure to fix deadlocks in execve
+-	pidfd: Use new infrastructure to fix deadlocks in execve
+-	exec: Run sync_mm_rss before taking exec_update_mutex
+-	perf: Break deadlock involving exec_update_mutex
+-	exec: Transform exec_update_mutex into a rw_semaphore
+-	proc: Ensure we see the exit of each process tid exactly once
+-	rculist: Add hlists_swap_heads_rcu
+-	mm: refactor mm_access() to not return NULL
+-	proc: protect ptrace_may_access() with exec_update_lock (part 1)
+-	proc: protect ptrace_may_access() with exec_update_lock (FD links)
+-	exec: do_close_on_exec() before taking exec_update_lock
+-	futex: Don't leak robust_list pointer on exec race
+-	mm: introduce per-VMA lock infrastructure
+-	mm: write-lock VMAs before modifying them
+-	mm, arm64: handle anonymous page faults under the per-VMA lock
+-	maple_tree: add mas_is_active() to detect in-tree walks
+-	maple_tree: add MAS_UNDERFLOW and MAS_OVERFLOW states
+-	mm: drop the VMA lock on VM_FAULT_RETRY and handle swap faults under it
+-	mm: handle userfaults under VMA lock
+-	mm: handle file-backed faults under the VMA lock
+-	mm: handle COW, shared, read and RO-write faults under the VMA lock
+-	mm: fix (harmless) type confusion in lock_vma_under_rcu()
+-	fork: defer linking file vma until vma is fully initialized
+-	arm64: mm: account major faults handled under the VMA lock
+f91e6b41dd11daffb138e3afdb4804aefc3d4e1b	BACKPORT: userfaultfd: move userfaultfd_ctx struct to header file
+5e4c24a57b0c126686534b5b159a406c5dd02400	BACKPORT: userfaultfd: protect mmap_changing with rw_sem in userfaulfd_ctx
+867a43a34ff8a38772212045262b2c9b77807ea3	BACKPORT: userfaultfd: use per-vma locks in userfaultfd operations
+-	mm/userfaultfd: fix uninitialized output field for -EAGAIN race
+-	userfaultfd: fix checks for huge PMDs
+-	userfaultfd: prevent unregistering VMAs through a different userfaultfd
+-	mm: fix unaccount of memory on vma_link() failure
+-	mm: swap: check for stable address space before operating on the VMA
+-	cip136 fixups: f2fs orphan check and Samsung dm-verity-debug
+-	mm/swap: fix race when skipping swapcache
+-	arm64: configs: r8q: enable SLAB_FREELIST_RANDOM/HARDENED and EROFS HIPRI
+-	binder: add binderfs features/ and BINDER_GET_EXTENDED_ERROR
+-	proc: add config & param to block forcing mem writes
+ee8ab1903e3d912d8f10bedbf96c3b6a1c8cbede	mm: rmap: explicitly reset vma->anon_vma in unlink_anon_vmas()
+1583aa278f5f6a58b6ff8e9e703d0cca2b953d97	mm: mremap: unlink anon_vmas when mremap with MREMAP_DONTUNMAP success
+35b0fb391b0df57383bc15985bb769f4555c97ba	mm/mremap: reset unfaulted VMA page offset for MREMAP_DONTUNMAP
+8bdcf96eb135aebacac319667f87db034fb38406	usb: gadget: f_fs: Tie read_buffer lifetime to ffs_epfile
+d18a3b5d337fa412a38e776e6b4b857a58836575	erofs: fix the out-of-bounds nameoff handling for trailing dirents
+e1d8c966dbf11afcac1d115f3fca5a29060bba18	mm/page_isolation: fix potential missing call to unset_migratetype_isolate()
+f07116d77b5b9a4fecdcb470fc6ea08378b98ff7	mm/vmalloc.c: preload a CPU with one object for split purpose
+-	ANDROID: incfs: allow vmalloc fallback for the read log buffer
+e0bd441f088d01efa53f0dface6d5b4e9c912d13	ANDROID: Incremental fs: Retry page faults on non-fatal errors
+afbe7973173a7ce0a68af8b33e44c967582297be	tracepoints: Add helper to test if tracepoint is enabled in a header
+9023691d75f29fde884f6e243bcdad6a9dbadb19	mm: mmap_lock: add tracepoints around lock acquisition
+dc1f7893a70fe403983bd8492f177bf993940e2c	locking: Add lock contention tracepoints
+05b24ff9b2cfabfcfd951daaa915a036ab53c9e1	bpf: Prevent bpf program recursion for raw tracepoint probes
+-	ANDROID: uid_sys_stats: port ACK fine-grained locking and deferred exit update
+997f0ecb11da15602a3d34e10f9ca8418db794d0	mm/memory: change vmf_anon_prepare() to be non-static
+3be51060599ff01899b6d8c3f8aca456506cf5ea	mm: assert the mmap_lock is held in __anon_vma_prepare()
+a373baed5a9dca65a4d9fa55e61800a18c9936f1	mm: delay the check for a NULL anon_vma
+737019cf6ac5babb75645ad324aeead7bc04749d	mm: optimise vmf_anon_prepare() for VMAs without an anon_vma
+ea81bae46032022656d45d4a395f1bf3b96697f0	mm: Remove BUG_ON mmap_sem not held from xxx_trans_huge_lock()
+21b85b09527c28e242db55c1b751f7f7549b830c	madvise: use zap_page_range_single for madvise dontneed
+a6fde7add78d122f5e09cb6280f99c4b5ead7d56	mm: use per_vma lock for MADV_DONTNEED
+366a4532d96fc357998465133db34d34edb79e4c	mm: fix the race between collapse and PT_RECLAIM under per-vma lock
+-	arm64: configs: r8q: enable INIT_ON_ALLOC_DEFAULT_ON
+9f531973dff39c671219352573ad5df6d0d9a58c	mm/vmalloc: do not adjust the search size for alignment overhead
+3f489c2067c5824528212b0fc18b28d51332d906	binder: fix use-after-free in shinker's callback
+8be7258aad44b5e25977a98db136f677fa6f4370	mseal: add mseal syscall
+-	mseal: return -EPERM from mmap(MAP_FIXED) over a sealed range
+b83a908498d68fafca931e1276e145b339cac5fb	compiler_attributes.h: move __compiletime_{error|warning}
+1c7f4e5c1b6c9d9b508007c141dca77cab9434b4	Compiler Attributes: Add __diagnose_as for Clang
+d694dbaefd6fa6bdde84b704779eab53942753a5	Compiler Attributes: Add __overloadable for Clang
+f0202b8ca48cef152d4cdf775f39be6d3b372e1e	Compiler Attributes: Add __pass_object_size for Clang
+f747e6667ebb2ffb8133486c9cd19800d72b0d98	linux/bits.h: fix compilation error with GENMASK
+-	fortify: bring fortify-string.h to its v5.18 state, allow Clang
+-	arm64: configs: r8q: enable FORTIFY_SOURCE
+-	fortify: add the field overflow warning placeholders
+44d8047f1d87adc2fd7eccc88533794f6d88c15e	binder: use standard functions to allocate fds
+80cd795630d6526ba729a089a435bf74a57af927	binder: fix use-after-free due to ksys_close() during fdget()
+-	binder: return errors from buffer copy functions
+-	binder: Remove bogus warning on failed same-process transaction
+-	binder: make sure fd closes complete
+-	binder: don't detect sender/target during buffer cleanup
+-	binder: fix handling of error during copy
+-	binder: avoid potential data leakage when copying txn
+-	binder: read pre-translated fds from sender buffer
+-	binder: defer copies of pre-patched txn data
+a8a570c6d0fd9e96d52697133f33962bf08b445b	binder: hold fd_install until allocating fds first
+-	binder: Address corner cases in deferred copy and fixup
+-	binder: Gracefully handle BINDER_TYPE_FDA objects with num_fds=0
+-	binder: fix UAF caused by offsets overwrite
+bdc1c5fac982845a58d28690cdb56db8c88a530d	binder: fix UAF caused by faulty buffer cleanup
+-	binder: check offset alignment in binder_get_object()
+-	binder: fix memory leaks of spam and pending work
+33caa19f4b318378bf54692b30724f442c981dad	android/binder: don't abuse current->group_leader
+a170919d1b670f531f31192bef4dff08be636a7c	android/binder: use same_thread_group(proc->tsk, current) in binder_mmap()
+9864bb4801331daa48514face9d0f4861e4d485b	Binder: add TF_UPDATE_TXN to replace outdated txn
+d579b04a52a183db47dfcb7a44304d7747d551e1	binder: frozen notification
+30b968b002a92870325a5c9d1ce78eba0ce386e7	binder: frozen notification binder_features flag
+dc8aea47b928cc153b591b3558829ce42f685074	binder: fix node UAF in binder_add_freeze_work()
+011e69a1b23011c0db3af4b8293fdd4522cc97b0	binder: fix OOB in binder_add_freeze_work()
+7e20434cbca814cb91a0a261ca0106815ef48e5f	binder: fix freeze UAF in binder_release_work()
+830d7db744b42c693bf1db7e94db86d7efd91f0e	binder: fix BINDER_WORK_FROZEN_BINDER debug logs
+595ea72efff9fa65bc52b6406e0822f90841f266	binder: fix BINDER_WORK_CLEAR_FREEZE_NOTIFICATION debug logs
+ca63c66935b978441055e3d87d30225267f99329	binder: allow freeze notification for dead nodes
+1db76ec2b4b206ff943e292a0b55e68ff3443598	binder: fix memleak of proc->delivered_freeze
+cb2aeb2ec25884133110ffe5a67ff3cf7dee5ceb	binder: add delivered_freeze to debugfs output
+c4c02084d6687d5cd5edccaf52cc45e5160f1184	binder: fix leaked fd fixups on TF_UPDATE_TXN supersede
+3ebcd3460cad351f198c39c6edb4af519a0ed934	binder: fix double-free in dbitmap
+22c135635fdd9816c0ef140d6de7b2e4fdf73e89	binder: fix is_failure flag for superseded transaction cleanup
+65b6721522892a4994472fbac41386c63c769511	binder: use current_euid() for transaction sender identity
+7a30df49f63ad92318ddf1f7498d1129a77dd4bd	mm: mmu_gather: remove __tlb_reset_range() for force flush
+baed735a956f2a7badb5436bef6810303034f920	maple_tree: fix maple_range_64 crashes in RCU mode
+23bc8f69f0eceecbb87c3801d2e48827d2dca92b	arm64: mm: fix p?d_leaf()
+da13e0e72a7329c95642c44b2d03d194ab071e04	cgroup: fix cgroup.kill for exited thread group leader
+5f4a3f743acc96987ae5c2e966947942c34ba56c	cgroup: don't kill migrated processes through their exiting threads
+20ea1e7d13c1b544fe67c4a8dc3943bb1ab33e6f	file: always lock position for FMODE_ATOMIC_POS
+4969f8a073977123504609d7310b42a588297aa4	pidfd: Add missing sock updates for pidfd_getfd()
+62c4d31d78294bd61cf3403626b789e854357177	pidfd: refuse access to tasks that have started exiting harder
+5b306375a4aa3d002a0e0e5c508b21e581286cf7	mm/mglru: restore accidentally removed seq < max_seq check
+183895979c441e52dbd651b388553b09eaa35cfa	mm: multi-gen LRU: fix NULL lruvec->pgdat deref with memcg disabled on cmdline
+246c8cc33438a71c28f9b86baa492d9a0a130316	mm/madvise: atomically clear the young bit on THP MADV_COLD
+e9a40e1585d792751d3a122392695e5a53032809	fortify: Do not cast to "unsigned char"
+06717a7b6c86514dbd6ab322e8083ffaa4db5712	memcg: always call cond_resched() after fn()
+c6a3aea93571a5393602256d8f74772bd64c8225	PM / QoS: Redefine FREQ_QOS_MAX_DEFAULT_VALUE to S32_MAX
+20de765f6d9da0c47b756429c60b41063b990a10	blk-stat: fix QUEUE_FLAG_STATS clear
+514c9247db305922591d806ec65d3c3fe420538d	mm/userfaultfd: only allocate anon_vma in CoW mappings
+498bf715b77c68e54d0289fa66e3f112278f87dc	ANDROID: binder: fold common setup of node_prio
+759d98484b5b51932d3d11651fa83c6bb268ce03	ANDROID: binder: switch task argument for binder_thread
+52d85f8a16467ce0bca374f885de24918f017371	ANDROID: binder: pass desired priority by reference
+cac827f2619b280d418e546a09f25da600dafe5a	ANDROID: binder: fix race in priority restore
+72193be6d4bd9ad29dacd998c14dff97f7a6c6c9	ANDROID: binder: fix pending prio state for early exit
+e7a034a56fc1eeecfe30d374a70793cf22824eee	ANDROID: binder: fix minimum node priority comparison
+ca4b5039c76a39a14bf9d85f45dbde2e64b5d83f	ANDROID: binder: use task->prio for transaction PI
+942341dcc5748d9c1fc7009a359fc1916bfe0ef0	mm: fix use-after-free when anon vma name is used after vma is freed
+dd94d8c7660a60dbfcd425e0d10120de6d02a7bd	mm: memcontrol: fix NULL pointer deref and UAF from high_work_func() on dying memcg
+-	arm64: configs: r8q: disable SLAB_MERGE_DEFAULT
+-	mm: vmscan: add sc->proactive for memory.reclaim
+dc37771a43d4a8762f05060c28463b0c20e6dc9b	mm: vmscan: abort proactive reclaim early when freezing for suspend
+5b2100f723bd5c2b5552b27208f3e7d7447910d3	maple_tree: fix alloc node fail issue
+5f0bc0b042fc77ff70e14c790abdec960cde4ec1	mm: suppress mm fault logging if fatal signal already pending
+570e2ccc7cb35fe720106964e65060602d3d2ac4	f2fs: avoid reading already updated pages during GC
+0e8d040bfa4c476d7d2a23119527c744c7de13cd	f2fs: clear atomic_write_task in f2fs_abort_atomic_write()
+4b836a1426cb0f1ef2a6e211d7e553221594f8fc	binder: Prevent context manager from incrementing ref 0
+c6d05e0762ab276102246d24affd1e116a46aa0c	binder: fix unused alloc->free_async_space
+122a3c1cb0ff304c2b8934584fcfea4edb2fe5e3	binder: fix trivial typo of binder_free_buf_locked()
+da483f8b390546fbe36abd72f58d612a8032e2a8	binder: remove extern from function prototypes
+df9aabead791d7a3d59938abe288720f5c1367f7	binder: keep vma addresses type as unsigned long
+0d35bf3bf2da8d43fd12fea7699dc936999bf96e	binder: split up binder_update_page_range()
+377e1684db7a1e23261f3c3ebf76523c0554d512	binder: do unlocked work in binder_alloc_new_buf()
+89f71743bf42217dd4092fda703a8e4f6f4e55ac	binder: remove pid param in binder_alloc_new_buf()
+9409af24e4503d14093b27db9425f7c99e64fef4	binder: separate the no-space debugging logic
+c13500eaabd2343aa4cbb76b54ec624cb0c0ef8d	binder: relocate low space calculation
+cbc174a64b8d0ab542752c167dc1334b52b88624	binder: relocate binder_alloc_clear_buf()
+-	binder: port binder_alloc to the v6.14 state
+5542d17a216dfc390b0349d8e43b30f337bbbc01	binder: make shrinker rely solely on per-VMA lock
+56d21267663bad91e8b10121224ec46366a7937e	binder: don't use %pK through printk
+7c8199e24fa09d2344ae0204527d55d7803e8409	bpf: Introduce any context BPF specific memory allocator.
+fba1a1c6c912b383f86bf5d4aea732dcad3ec420	bpf: Convert hash map to bpf_mem_alloc.
+34dd3bad1a6f1dc7d18ee8dd53f1d31bffd2aee8	bpf: Relax the requirement to use preallocated hash maps in tracing progs.
+86fe28f7692d96d20232af0fc6d7632d5cc89a01	bpf: Optimize element count in non-preallocated hash map.
+0fd7c5d43339b783ee3301a05f925d1e52ac87c9	bpf: Optimize call_rcu in non-preallocated hash map.
+7c266178aa51dd2d4fda1312c5990a8a82c83d70	bpf: Adjust low/high watermarks in bpf_mem_cache
+8d5a8011b35d387c490a5c977b1d9eb4798aa071	bpf: Batch call_rcu callbacks instead of SLAB_TYPESAFE_BY_RCU.
+4ab67149f3c6e97c5c506a726f0ebdec38241679	bpf: Add percpu allocation support to bpf_mem_alloc.
+ee4ed53c5eb62f49f23560cc2642353547e46c32	bpf: Convert percpu hash map to per-cpu bpf_mem_alloc.
+96da3f7d489d11b43e7c1af90d876b9a2492cca8	bpf: Remove tracing program restriction on map types
+dccb4a9013a68ddcb8303cd60f2fca1742014f3f	bpf: Prepare bpf_mem_alloc to be used by sleepable bpf programs.
+02cc5aa29e8cef4c1d710accd423546ab63f4eda	bpf: Remove prealloc-only restriction for sleepable bpf programs.
+bfc03c15bebf5e0028e21ca5fc0fe4a60a6b6681	bpf: Remove usage of kmem_cache from bpf_mem_cache.
+9f2c6e96c65e6fa1aebef546be0c30a5895fcb37	bpf: Optimize rcu_barrier usage between hash map and bpf_mem_alloc.
+36024d023d139a0c8b552dc3b7f4dc7b4c139e8f	bpf: Fix off-by-one error in bpf_mem_cache_idx()
+997849c4b969034e225153f41026657def66d286	bpf: Zeroing allocated object from slab in bpf memory allocator
+-	bpf: hashtab: do not use the percpu_counter element count
+3d05818707bb2cf133ccdcd29f2d5585b5bc1298	bpf: Wait for busy refill_work when destroying bpf memory allocator
+-	bpf: memalloc: 4.19 build fixes for the bpf_mem_alloc backport
+-	rcu-tasks: add synchronize_rcu_tasks_trace() and rcu_barrier_tasks_trace()
+bc6df812a1529ab0cbac7f17ac6c4f4aff2a8bbf	fixdep: parse Makefile more correctly to handle comments etc.
+871d657385466d380133e457fc86672bedf14cd9	fixdep: refactor hash table lookup
+faa91c472be8ffa3121c9db803d3e529d48e246a	fixdep: avoid parsing the same file over again
+93c656de8da8b53317bd88ecb7cce592310995d8	fixdep: do not parse *.rlib, *.rmeta, *.so
+-	rust: import the Rust support files from ACK android16-6.12
+d93a18f27e3701a8cdc2228aee1c22451d1292e4	kbuild: move samples/ to KBUILD_VMLINUX_OBJS
+-	kconfig: generate include/generated/rustc_cfg
+-	kbuild: add Rust support (ACK android16-6.12 level, adapted to 4.19)
+-	rust: Makefile: adapt to the 4.19 Kbuild
+-	kbuild: rust: add RUSTC_HAS_UNNECESSARY_TRANSMUTES and RUST_BITMAP_HARDENED
+-	rust: import trace/events/rust_sample.h from ACK android16-6.12
+57f5677e535ba24b8926a7125be2ef8d7f09323c	printf: add support for printing symbolic error names
+0c2baf6509af1d11310ae4c1c839481a6e9a4bc4	printf: fix errname.c list
+21db931445d85a14c0a64a9d54c7617a8c6e5762	lib: Export errname
+63740349eba78f242bcbf60d5244d7f2b2600853	binder: introduce transaction reports via netlink
+86cffecdeaa278444870c8745ab166a65865dbf0	Compiler Attributes: add __alloc_size() for better bounds checking
+9ed9cac1850a2a55674b4a17100c50b46f645921	slab: Remove __malloc attribute from realloc functions
+3ddc2fefe6f34ec870fcb22f4cd656e53db079f2	mm: vmalloc: implement vrealloc()
+590b9d576caec6b4c46bba49ed36223a399c3fc5	mm: kvmalloc: align kvrealloc() with krealloc()
+a0309faf1cb0622cac7c820150b7abf2024acff5	mm: vmalloc: support more granular vrealloc() sizing
+f7a35a3c36d1e36059c5654737d9bee3454f01a3	mm: vmalloc: actually use the in-place vrealloc region
+70d1eb031a68cbde4eed8099674be21778441c94	mm: vmalloc: only zero-init on vrealloc shrink
+-	highmem: provide kmap_local_page() and kunmap_local() for !HIGHMEM
+-	list_lru: include <linux/spinlock.h> directly
+aecaf181651c91b8c89058708b065da9312a0ccd	jump_label: adjust inline asm to be consistent
+-	rust: adapt bindings and C helpers to 4.19 headers
+787983da77185d355564b0436f7b4eaa40b8904b	vsprintf: add new `%pA` format specifier
+901b3290bd4dc35e613d13abd03c129e754dd3dd	rust: fix signature of rust_fmt_argument
+bb0a55bb7148a49e549ee992200860e7a040d3a5	nfs: don't allow reexport reclaims
+-	rust: helpers: provide 4.19 equivalents of newer C interfaces
+-	rust: kernel: adapt the ACK 6.12 kernel crate to 4.19
+898490c010b5d2e499e03b7e815fc214209ac583	moduleparam: Save information about built-in modules in separate file
+-	defconfig: enable Rust support and the built-in rust_minimal sample
+-	qdf: rename the talloc __alloc_size() helper to __qdf_alloc_size()
+91989c707884ecc7cd537281ab1a4b8fb7219da3	task_work: cleanup notification modes
+-	fs: add file_close_fd()
+-	mm: shrinker: add shrinker_alloc()/shrinker_register()/shrinker_free()
+3634783be125381c6d390938d08cbcc47fed3b73	binder: use enum for binder ioctls
+-	arm64: vmlinux.lds: discard .modinfo
+73c94172e278197fbed9f6a7b7550edc5bc1fbad	netlink: specs: binder: replace underscores with dashes in names
+-	treewide: drop build artifacts committed by accident
+1344794a59db2bd44b4919d2d75300fd3b1c2cd7	Kbuild: add -Wno-shift-negative-value where -Wextra is used
+4d94f910e79a349b00a4f8aab6f3ae87129d8c5a	Kbuild: use -Wdeclaration-after-statement
+e8c07082a810fbb9db303a2b66b66b8d7e588b53	Kbuild: move to -std=gnu11
+1e24078113ae69c741cb1b03375a9f1490db7308	Kbuild: use -std=gnu11 for KBUILD_USERCFLAGS
+-	lib: drop the per-file -std=gnu11 for test_maple_tree
+54da6a0924311c7cf5015533991e44fb8eb12773	locking: Introduce __cleanup() based infrastructure
+85be6d842447067ce76047a14d4258c96fd33b7b	cleanup: Make no_free_ptr() __must_check
+e4ab322fbaaaf84b23d6cb0e3317a7f68baf36dc	cleanup: Add conditional guard support
+c80c4490c280a1678e47d34d2a335a58f1318615	cleanup: Standardize the header guard define's name
+c6269149cbf7053272d918101981869438ff7c1e	file: add take_fd() cleanup helper
+d5934e76316e84eced836b6b2bafae1837d1cd58	cleanup: Add usage and style documentation
+1da91ea87aefe2c25b68c9f96947a9271ba6325d	introduce fd_file(), convert all accessors to it.
+f730fd535fc51573f982fad629f2fc6b4a0cde2f	cleanup: Remove address space of returned pointer
+fcc22ac5baf06dd17193de44b60dbceea6461983	cleanup: Adjust scoped_guard() macros to avoid potential warning
+36c2cf88808d47e926d11b98734f154fe4a9f50f	cleanup: Add conditional guard helper
+38052c2dd71f5490f34bba21dc358e97fb205ee5	deal with the last remaing boolean uses of fd_file()
+b4d83c8323b0c4a899a996fed919cfe10720d289	headers/cleanup.h: Remove the if_not_guard() facility
+366fef794bd2b7c2e9df933f6828dd9739bfba84	<linux/cleanup.h>: Allow the passing of both iomem and non-iomem pointers to no_free_ptr()
+538d710ec74233f99dc0fd604d45a2b6143c8e2c	posix-timers: Make lock_timer() use guard()
+08549ff3e53b9c7bc55724d660ca733041a8bd5f	cleanup: Provide retain_ptr()
+112e43e9fd3b999513b1914e2bf523ae509f4c7d	Revert "Merge tag 'irq-msi-2025-03-23' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip"
+092d00ead733563f6d278295e0b5c5f97558b726	cleanup: Provide retain_and_null_ptr()
+5c21c5f22d0701ac6c1cafc0e8de4bf42e5c53e5	cleanup: add a scoped version of CLASS()
+857d18f23ab17284d1b6de6f61f4e74958596376	cleanup: Introduce ACQUIRE() and ACQUIRE_ERR() for conditional locks
+b2df55a98672f4be076ff69d0f0d0b1fc81f2044	cleanup: Fix documentation build error for ACQUIRE updates
+e9139f765ac7048cadc9981e962acdf8b08eabf3	sched: Employ sched_change guards
+323d93f0432edb5415c79bd35e15e5754a76e486	cleanup: Always inline everything
+4e97bae1b412cd6ed8053b3d8a242122952985cc	cleanup: fix scoped_class()
+b229baa374dbb1bb47dccad2cc8887d9438ca3e7	kernel.h: split out COUNT_ARGS() and CONCATENATE() to args.h
+ce251e0e3c0597ea8cab5787df579bd1f9c1aca1	include/linux/kernel.h: add typeof_member() macro
+b296a6d53339a79082c1d2c1761e948e8b3def69	kernel.h: split out min()/max() et al. helpers
+f747e6667ebb2ffb8133486c9cd19800d72b0d98	linux/bits.h: fix compilation error with GENMASK
+5efcecd9a3b18078d3398b359a84c83f549e22cf	minmax: sanity check constant bounds when clamping
+2122e2a4efc2cd139474079e11939b6e07adfacd	minmax: clamp more efficiently by avoiding extra comparison
+c952c748c7a983a8bda9112984e6f2c1f6e441a5	minmax: Introduce {min,max}_array()
+f9bff0e31881d03badf191d3b0005839391f5f2b	minmax: add in_range() macro
+5e57418a2031cd5e1863efdf3d7447a16a368172	minmax: deduplicate __unconst_integer_typeof()
+f6e9d38f8eb00ac8b52e6d15f6aa9bcecacb081b	minmax: fix header inclusions
+80fcac55385ccb710d33a20dc1caaef29bd5a921	minmax: add umin(a, b) and umax(a, b)
+d03eba99f5bf7cbc6e2fdde3b6fa36954ad58e09	minmax: allow min()/max()/clamp() if the arguments have the same signedness.
+f4b84b2ff851f01d0fac619eadef47eb41648534	minmax: fix indentation of __cmp_once() and __clamp_once()
+4ead534fba42fc4fd41163297528d2aa731cd121	minmax: allow comparisons of 'int' against 'unsigned char/short'
+867046cc7027703f60a46339ffde91a1970f2901	minmax: relax check to allow comparison between unsigned arguments and signed constants
+3a7e02c040b130b5545e4b115aada7bacd80a2b6	minmax: avoid overly complicated constant expressions in VM code
+017fa3e89187848fd056af757769c9e66ac3e93d	minmax: simplify and clarify min_t()/max_t() implementation
+1a251f52cfdc417c84411a056bc142cbd77baef4	minmax: make generic MIN() and MAX() macros available everywhere
+-	treewide: keep the local MIN()/MAX() of vendor and old-library files
+dc1c8034e31b14a2e5e212104ec508aec44ce1b9	minmax: simplify min()/max()/clamp() implementation
+92d23c6e94157739b997cacce151586a0d07bb8a	overflow, tracing: Define the is_signed_type() macro once
+4477b39c32fdc03363affef4b11d48391e6dc9ff	minmax: add a few more MIN_T/MAX_T users
+cb04e8b1d2f24c4c2c92f7b7529031fc35a16fed	minmax: don't use max() in situations that want a C constant expression
+22f5468731491e53356ba7c028f0fdea20b18e2c	minmax: improve macro expansion and type checking
+21b136cc63d2a9ddd60d4699552b69c214b32964	minmax: fix up min3() and max3() too
+71ee9b16251ea4bf7c1fe222517c82bdb3220acc	minmax.h: add whitespace around operators and after commas
+10666e99204818ef45c702469488353b5bb09ec7	minmax.h: update some comments
+b280bb27a9f7c91ddab730e1ad91a9c18a051f41	minmax.h: reduce the #define expansion of min(), max() and clamp()
+a5743f32baec4728711bbc01d6ac2b33d4c67040	minmax.h: use BUILD_BUG_ON_MSG() for the lo < hi test in clamp()
+c3939872ee4a6b8bdcd0e813c66823b31e6e26f7	minmax.h: move all the clamp() definitions after the min/max() ones
+495bba17cdf95e9703af1b8ef773c55ef0dfe703	minmax.h: simplify the variants of clamp()
+2b97aaf74ed534fb838d09867d09a3ca5d795208	minmax.h: remove some #defines that are only expanded once
+2fb6915fa22dc5524d704afba58a13305dd9f533	compiler_types.h: add "auto" as a macro for "__auto_type"
+b3b8767c290102a8d95b9d12585cc1e03381ce3f	include/linux: change "__auto_type" to "auto"
+09835b11e5b1c0b659e44959b639c6426d977827	minmax.h: update the stale 'x' versus 'ux' comment
+d51e783c17bab0c139bf78d6bd9d1f66673f7903	lsm: count the LSMs enabled at compile time
+e6b4d264c8c883d8451c7b5f20cd96ddf94af3ef	args: fix documentation to reflect the correct numbers
+-	netfilter, tipc: rename the local in_range() helpers
+-	staging: qca-wifi-host-cmn: rename the talloc __free() macro
+-	erofs: use MIN_T() for the on-stack page array bound
+96d389ca10110d7eefb46feb6af9a0c6832f78f5	arm64: Add workaround for Arm Cortex-A77 erratum 1508412
+171df58028bf4649460fb146a56a58dcb0c8f75a	arm64: errata: Add Cortex-A55 to the repeat tlbi list
+8c10cc104b73abdfd87a23ae50b1c90c2c917027	arm64: errata: Don't enable workarounds for "rare" errata by default
+9470451505efbcc9eef2d7e74251e6402f5ea385	vfs: split out access_override_creds()
+c8ffd8bcdd28296a198f237cc595148a8d4adfbe	vfs: add faccessat2 syscall
+09da082b07bbae1c11d9560c8502800039aebcea	fs: Add fchmodat2()
+78252deb023cf0879256fcfbafe37022c390762b	arch: Register fchmodat2, usually as syscall 452
+5daeb41a6fc9d0d81cb2291884b7410e062d8fa1	fchmodat2: add support for AT_EMPTY_PATH
+6da73d15258a1e5e86d03d4ffba8776d17a8a287	pidfd: support PIDFD_NONBLOCK in pidfd_open()
+bbc7e1bed1f5297581325e739f0e47f650a386fa	random: add back async readiness notifier
+b507808ebce23561d4ff8c2aa1fb949fe402bc61	mm: implement memory-deny-write-execute as a prctl
+0fb4a7ad270b3b209e510eb9dc5b07bf02b7edaf	mm: refactor map_deny_write_exec()
+0da668333fb07805c2836d5d50e26eda915b24a1	mm: make PR_MDWE_REFUSE_EXEC_GAIN an unsigned long
+24e41bf8a6b424c76c5902fb999e9eca61bdf83d	mm: add a NO_INHERIT flag to the PR_SET_MDWE prctl
+793838138c157d4c49f4fb744b170747e3dabf58	prctl: Disable prctl(PR_SET_MDWE) on parisc
+d5aad4c2ca057e760a92a9a7d65bd38d72963f27	prctl: generalize PR_SET_MDWE support check to be per-arch
+3d6d8da48d0b214d65ea0227d47228abc75d7c88	pidfd: check pid has attached task in fdinfo
+6ae930d9dbf2d093157be33428538c91966d8a9f	pid: add pidfd_prepare()
+5e2ff6704a275be009be8979af17c52361b79b89	scm: add SO_PASSPIDFD and SCM_PIDFD
+7b26952a91cf65ff1cc867a2382a8964d8c0ee7d	net: core: add getsockopt SO_PEERPIDFD
+3f5f118bb657f94641ea383c7c1b8c09a5d46ea2	af_unix: Call scm_recv() only after scm_set_cred().
+603fc57ab70c306fa483ca66152223e861455e09	af_unix: Skip SCM_PIDFD if scm->pid is NULL.
+a9c49cc2f5b578c4ffa0ee135aa552d06dec0e82	net: scm: introduce and use scm_recv_unix helper
+b6f79e826fbd26e91e2fb28070484634cacdeb26	net/unix: use consistent error code in SO_PEERPIDFD
+718e6b51298e0f254baca0d40ab52a00e004e014	af_unix: Fix msg_controllen test in scm_pidfd_recv() for MSG_CMSG_COMPAT.
+bf69bad38cf63d980e8a603f8d1bd1f85b5ed3d9	futex: Implement sys_futex_waitv()
+ea7c45fde5aa3e761aaddb7902a31a95cb120e7b	futex,arm: Wire up sys_futex_waitv()
+94cd8fa09f5f1ebdd4e90964b08b7f2cc4b36c43	futex: Fix futex_waitv() hrtimer debug object leak on kcalloc error
+ca7707f5430ad6b1c9cb7cee0a7f67d69328bb2d	fork: use pidfd_prepare()
+cdefbf2324ceda662e2667aa2f44e8b9de3d780f	pidfd: cleanup the usage of __pidfd_prepare's flags
+21e25205d7f9b6d7d3807546dd12ea93844b7c8e	pidfd: don't do_notify_pidfd() if !thread_group_empty()
+64bef697d33b75fc06c5789b3f8108680271529f	pidfd: implement PIDFD_THREAD flag for pidfd_open()
+43f0df54c96fa5abcab9df8649c1e52119bf0238	pidfd_poll: report POLLHUP when pid_task() == NULL
+1caf7d50f46bd0388e38e653b146aa81700e8eb8	pidfd: Add warning if exit_state is 0 during notification
+9ed52108f6478a6a805c0c15a3f70aabba07247e	pidfd: change do_notify_pidfd() to use __wake_up(poll_to_key(EPOLLIN))
+83b290c9e3b5d95891f43a4aeadf6071cbff25d3	pidfd: clone: allow CLONE_THREAD | CLONE_PIDFD together
+0c9bd6bc4bb2ecfe8ce12e9a77ccd762dabe18b4	pidfd: getfd should always report ESRCH if a task is exiting
+c044a9502649a66bf5c5e1a584cb82b2c538ae25	signal: fill in si_code in prepare_kill_siginfo()
+81b9d8ac0640b285a3c369cd41a85f6c240d3a60	pidfd: change pidfd_send_signal() to respect PIDFD_THREAD
+e1fb1dc08e73466830612bcf2f9f72180965c9ba	pidfd: allow to override signal scope in pidfd_send_signal()
+1b090949c9989a35c74aa2cd7fee6670b79019cd	pidfd: remove unneeded NULL check from pidfd_prepare()
+8cf4b738f6d84fdd8d7ff1e8d0e2298ded3e4153	pidfd: improve uapi when task isn't found
+35c9701ea717dc548f1fab5bfa286be98c1bade8	exit: move wake_up_all() pidfd waiters into __unhash_process()
+17f1b08acf50c0bfb02e21623e53e7e575612b67	pidfs: ensure consistent ENOENT/ESRCH reporting
+cd7eb8f83fcf258f71e293f7fc52a70be8ed0128	mm/slab: make __free(kfree) accept error pointers
+-	kconfig: move has_changed declaration to the top of conf_set_all_new_symbols()
+9d797ee2dce1e3e243bcc18dad7728df72fd11a4	Revert "af_unix: Call scm_recv() only after scm_set_cred()."
+-	rust_binder: import the Rust Binder driver from ACK android16-6.12
+-	ANDROID: kabi: add ANDROID_BACKPORT_RESERVE() and ANDROID_BACKPORT_USE()
+-	rust_binder: hook the driver into Kconfig and the build
+ad37bcd965fda43f34cf5cc051f5d310880bd1e7	rust: add tracepoint support
+-	rust_binder: drop the duplicate rust_binder_transaction typedef from the hook header
+-	ANDROID: kabi: include <linux/stringify.h>
+-	rust_binder: binderfs: use the 4.19 mount_nodev() mount path
+-	ANDROID: binder: add TF_DEFER_COMPLETE to the UAPI
+-	rust_binder: page_range: use the 4.19 two-argument list_lru_add()/del()
+-	rust_binder: move the trace events to a "rust_binder" system
+-	binder: select the C or Rust implementation at boot (binder.impl=)
+-	rust_binder: add the Samsung freecess and WALT hooks of the C driver
+-	binder: forward binders_in_transcation() to Rust Binder when it is active
+-	ARM64: configs: kona-perf: build Rust Binder next to C Binder
+-	mm: make the per-VMA lock sequence counters 64-bit so they cannot wrap
+606c812eb1d5b5fb0dd9e330ca94b52d7c227830	mm/mmap: Fix error path in do_vmi_align_munmap()
+6c26bd4384da24841bac4f067741bbca18b0fb74	mm/mmap: Fix error return in do_vmi_align_munmap()
+152f8d706d9355370061877662a48e92b540bf7c	Revert "media: v4l2-dev: fix error handling in __video_register_device()"
+98b34f3e8c3492cfc89ff943c9d92b4d52863d1d	net: Introduce skb tc depth field to track packet loops
+eda0b7f203bb166c98d1418b204135bd566ac83b	net/sched: Revert "net/sched: Restrict conditions for adding duplicating netems to qdisc tree"
+9552b11e3edabc97cfcd9f29103d5afbce7ae183	net/sched: fix packet loop on netem when duplicate is on
+f1248dee954c2ddb0ece47a13591e5d55d422d22	bpf: Allow bpf_get_netns_cookie in BPF_PROG_TYPE_CGROUP_SOCKOPT
+6cf1770d63dd2d0d0d4048e7b3ee360336c072d9	bpf: Allow bpf_get_netns_cookie in BPF_PROG_TYPE_SOCK_OPS
+-	bpf: read the atomic64 net_cookie in bpf_get_netns_cookie_sockopt()
+c7603cfa04e7c3a435b31d065f7cbdc829428f6e	bpf: Add ambient BPF runtime context stored in current
+fb7dd8bca0139fd73d3f4a6cd257b11731317ded	bpf: Refactor BPF_PROG_RUN into a function
+7d08c2c9117113fee118487425ed55efa50cbfa9	bpf: Refactor BPF_PROG_RUN_ARRAY family of macros into functions
+8cacfc85b615cc0bae01241593c4b25da6570efc	bpf: Remove redundant initialization of variable allow
+6fc88c354f3af83ffa2c285b86e76c759755693f	bpf: Migrate cgroup_bpf to internal cgroup_bpf_attach_type enum
+f10d059661968b01ef61a8b516775f95a18ab8ae	bpf: Make BPF_PROG_RUN_ARRAY return -err instead of allow boolean
+2566c3b24219c5b30e35205cba029ff34ff7c78b	bpf: Restore sysctl new-value from 1 to 0
+c4dcfdd406aa2167396ac215e351e5e4dfd7efe3	bpf: Move getsockopt retval to struct bpf_cg_run_ctx
+-	bpf: reserve upstream helper IDs 164-185 in the UAPI enum
+b44123b4a3dcad4664d3a0f72c011ffd4c9c4d93	bpf: Add cgroup helpers bpf_{get,set}_retval to get/set syscall return value
+055eb95533273bc334794dbc598400d10800528f	bpf: Move rcu lock management out of BPF_PROG_RUN routines
+d9d31cf88702ae071bec033e5c8714048aa71285	bpf: Use bpf_prog_run_array_cg_flags everywhere
+dea6a4e17013382b20717664ebf3d7cc405e0952	bpf: Introduce cgroup_{common,current}_func_proto
+bed89185af0de0d417e29ca1798df50f161b0231	bpf: Use cgroup_{common,current}_func_proto in more hooks
+b1f7f67b74c2e29e9c83f7952290a3c7f156bf9a	bpf: Add validation for bpf_set_retval argument
+a66e3b5bacf38d6ab29fa05a9754f7a114485605	bpf: NUL-terminate replaced sysctl value
+4c21b5927d4364bfe7365f2700da5fea0ed0d004	bpf: use kvfree() for replaced sysctl write buffer
+29ebbba7d46136cba324264e513a1e964ca16c0a	bpf: Don't EFAULT for {g,s}setsockopt with wrong optlen
+33f339a1ba54e56bba57ee9a77c71e385ab4825c	bpf, net: Fix a potential race in do_sock_getsockopt()
+6655c409707ec8ce9ce0850ffe4fe02331fd4d9c	bpf, cgroup: Fix invalid storage access after __cgroup_bpf_attach failed
+3f562c537e9ecf4bc5e206cfffc2cc047f1b7e94	bpf, cgroup: Fix storage null-ptr-deref after replacing prog
+1b5aacd5b2419b0790e955e466d389a61c79b4b1	bpf: Reject negative optlen in cgroup getsockopt hook
+2962329f7c86fc51c177d4049c0f15a95ebd270c	bpf: Require prog fd or capability for cgroup detach
+3f9780d62dd1112ca15b5ae73568d29d42ccc950	bpf, cgroup: Keep the skb network offset signed
+-	bpf, cgroup: Keep -EPERM for rejected getsockopt with a kernel error
+d4b217330d7e0320084ff04c8491964f1f68980a	arm64: insn: Add barrier encodings
+fa1114d9eba5087ba5e81aab4c56f546995e6cd3	arm64: insn: add encoders for atomic operations
+1902472b4fa97dba1fd10a204c6b231d6a560081	bpf, arm64: Support more atomic operations
+de5f4213dafa8f8b0b52cdaf06bb35ad4cab1681	tools: Move x86 syscall number fallbacks to .../uapi/
+-	tools: Import resolve_btfids and its host libraries from ACK android16-6.12
+33a57ce0a54d498275f432db04850001175dfdfa	bpf: Compile resolve_btfids tool at kernel compilation start
+017dab341ee75c0d3675b9b3d28be28d38e6defc	bpf: Check CONFIG_BPF option for resolve_btfids
+50d3a3f81689586697a38cd60070181ebe626ad9	kbuild: Add resolve_btfids clean to root clean target
+0e1aa629f1ce9e8cb89e0cefb9e3bfb3dfa94821	kbuild: Do not clean resolve_btfids if the output does not exist
+7d32e69310d67e6b04af04f26193f79dfc2f05c7	kbuild, btf: Fix dependencies for DEBUG_INFO_BTF
+d9847eb8be3d895b2b5f514fdf3885d47a0b92a2	bpf: Make CONFIG_DEBUG_INFO_BTF depend upon CONFIG_BPF_SYSCALL
+21a85bd601ee50f2796d52c542c46d04e21cedac	scripts: Require pahole v1.16 when generating BTF
+ff2e6efda0d5c51b33e2bcc0b0b981ac0a0ef214	kbuild: Quote OBJCOPY var to avoid a pahole call break the build
+a0b8200d06ad6450c179407baa5f0f52f8cfcc97	kbuild: skip per-CPU BTF generation for pahole v1.18-v1.21
+9741e07ece7c247dd65e1aa01e16b683f01c05a8	kbuild: Unify options for BTF generation for vmlinux and modules
+ecad3312111798d84dac1ce6a853e0ac9de8d505	kbuild: Add skip_encoding_btf_enum64 option to pahole
+613fe169237785a4bb1d06397b52606b2967da53	kbuild: Add CONFIG_PAHOLE_VERSION
+c1177979af9c616661a126a80dd486ad0543b836	btf, scripts: Exclude Rust CUs with pahole
+56de4e8f9146680bcd048a29888f7438d5e58c55	perf: Make struct ring_buffer less ambiguous
+76ea95534995adde1aa3cb1aa97ef33f50a617a9	bpf: Add dmabuf iterator
+234483565dbb2b264fdd165927c89fbf3ecf4733	bpf: Fix truncated dmabuf iterator reads
+-	bpf: Keep loading programs without BTF if the in-kernel BTF does not parse
+-	arm64: configs: kona-perf: Enable CONFIG_DEBUG_INFO_BTF
+-	ARM64: configs: kona-perf: make Rust Binder the default binder driver
+032a6b3565489a26d6841eefa1fc29d95fc80c66	bpf: Rename bpf_htab to bpf_shtab in sock_map
+d4496973f46def2691fd160e7306edd9b3863763	mm/mglru: preserve inactive placement when enabling MGLRU
+1ec76187b9e440b647d8ad095d784293729db73b	mm/mglru: fix ineffective memory protection for non-kswapd reclaim
+3e6dcdf8c83137d2b5e0f39f417cf62918ac0061	mm: mglru: clear the reference counter for rejected folios
+bce117d8667799ff388bf89ed08c588ac21eb91c	mm/vmscan: fix missing NR_ISOLATED counter update in MGLRU reclaim path
+fd231c423a49d09ddda6fdf168565c7fa7e10e80	ext4: stop retrying saturated xattr cache entries
+342d02cf8fcc7c04035e5c7aa984251742bc072d	ext4: clear error before retrying inode xattr space fallback
+36f183a53d5a5432c4e27a2bdfeeda835a15c627	packet: use consistent hard_header_len in non-ring send paths
+ab188e72c15bd21b74646edb20044943893f5753	packet: use consistent hard_header_len in TX_RING send path
+1d1eebc0ac282caf4375a88f3bfe0d82454704e0	ipv4: reject undersized MTUs in ip_do_fragment()
+c8f5a6f6cf76171c6a38ef4895a19c038557ee59	HID: magicmouse: Prevent out-of-bounds (OOB) read during DOUBLE_REPORT_ID
+11d01a006ba5362f86e7154f38501abca4edd180	HID: core: fix OOB read of field->usage in hid_set_field()
+5be8d7fc5ae19442f5d9420d238170b0a455b75f	xfrm: fix sk_dst_cache double-free in xfrm_user_policy()
+45814fdbec6804648d9a445f5c433b4cb83cdb25	HID: core: fix number/pointer type confusion on long items
+ce261e66c650ff9067af7c5cf3175c18a001a2ff	inet: frags: strip GSO state from fragments before reassembly
+20dd2b38e2f3f8c9fe1e4ba0c5410a44f45a7364	bpf: Remove tst_run from lwt_seg6local_prog_ops.
+ecea47b0f2d5a8fa5eedddf1218ea7ca1e469240	ipv4: igmp: Fix potential UAF in igmp_gq_start_timer()
+e6f811a2dd8a5f6ef337e4194ce6535496e22351	HID: magicmouse: do not keep a stale msc->input if no input is claimed
+3eadcc5a0926c08de4731b2ecfadfabcc0ceeebf	HID: input: read battery capacity from its actual report offset
+71153923f767d59f39f3d7e03d3b0fab4ae1d97a	xfrm: ah6: validate routing header segments_left
+5ed368a42abb2ec448655c512646863613bc01f2	xfrm: fix xfrm_state_construct() auth-trunc leak
+7793caf1a40ead01847883a53c1d761c00da19ec	usb: core: Add lock to usb_wakeup_notification()
+90b30a1ed7322dbc252e0d31e99072b6b1c4040c	usb: core: Strengthen error handling in hub_hub_status()
+f088b4a04b180878cea783713510574be06b997d	ALSA: usb-audio: fix OOB write in snd_usbmidi_novation_output()
+88dc440e7b43cff8383eb165aca4f271366199c9	usb: usbfs: fix use-after-free of usb_device in usbdev_release()
+c5b9f1c1c714032cd2b908117d2f54fccc32cccb	include/linux/list.h: mark list_add and __list_add as __always_inline
+6e972f14d825cd9fbbda95e77f2e38711c1c42fd	tracing: Fix crash passing ERR_PTR to kthread_stop()
+ea21c24a84cc64bf1c079c272f8898eaa5692a92	usb: gadget: f_fs: Prevent deadlock during ep0 read loop
+227c25f7f252dda44cc846e33778807ba3cc83af	of: fix out-of-bounds read in of_alias_scan() stem parser
+038e0ef99d2f3f91f87a1fbd4cd74de5e0374d1d	audit: avoid dropping live tree ref on fsnotify rule autoremove
+1cecf75ec310a5e990697d147901e81e425c79e5	HID: roccat: free buffered reports when destroying device
+556aec57751800b31346cb235930041b5aab9f50	fat: restore original value when fat_ent_write failed
+dbdf08d8b5c7a0f4d0de5c6cf6f2d96f229ef89f	Bluetooth: hci_event: clear HCI_LE_ADV only on a created connection
+31b666e65b969133649653b43e72d870c9e19abc	ip6_tunnel: use skb_cow_head() in ip6_tnl_xmit()
+b9dad2601e42b0bd33319d8a59d421f07c71b6b3	rpmsg: glink: smem: order FIFO read after availability check
+bc6eed72cf1093d82996268bbefc9f6b3e060e72	sctp: stop processing a packet once its association is deleted
+2a3cbd9e9e0fa011f2f4d527db884c1b49beda7f	sctp: drop a chunk if its transport was removed
+6a3a54f7bfd04d03a3d48dc46a009c1bdfe35b2f	sctp: fix NULL deref on untransmitted RECONF completion
+fa1de3062c44ab75ea07458bec3b897a03339921	sctp: distinguish sequence zero from wildcard in reconf lookup
+d10cdc7a1c5d42943bcf706d8fb6a2b934bb6f8a	PCI: Fix 32-bit config write in Intel PCH Root Port MPC ACS quirk
+405aaa32cee37e82e8c9eed56459ebad62e5e8b1	PCI/sysfs: Avoid spurious runtime PM wakeup on config space accesses
+abe860d29d750ce0700dce1c3e251fc943d73d2d	PCI/proc: Avoid spurious runtime PM wakeup on config space accesses
+2ebd4292ddd8b3244ef0ba5c6fdaed9d48d74815	PCI/proc: Use file_ns_capable() when checking config space read access
+f71d112955c37dab83acb33a65eaeb3e70998901	net: tun: bound receive headroom
+2193ec1b1d136ba3f2521c9853559bfa1631928f	dm-stats: fix a crash if allocation of per-cpu data fails
+91460141f5408b12f99f92b5a87ccc9bd2cf21db	timer: Keep debugobjects state consistent in migrate_timer_list()
+0cb7cac39f70b41d9a00db7441924e95c48f05d9	usb: gadget: u_audio: Fix use-after-free on sound card disconnect
+4f5ab709c85abee3858f588ca53472f6bc68d854	net: skbuff: don't touch shared zerocopy state in skb_tx_error()
+618e732c558066824e0203a4629d151853a8bf1c	net: skbuff: don't skb_tx_error() the source skb in skb_zerocopy()
+47d9722356b829ad98ac997150f8beeb17f04870	ALSA: usb-audio: fix OOB write in snd_usbmidi_us122l_output()
+d35ae3b7010c42641b6f446101f1ee03ef53b296	usb: f_mass_storage: Bump local buffer size in fsg_common_create_luns()
+fe432c0a863cf699d558dd3307c8409a24be44d9	dm: fix resume-vs-remove race
+45be16531562712cfbeedac48a5a695d6b2049c9	i2c: mux: Fix channel node leak on adapter add failure
+08d744ffba4abfd18295a771edf4530a460946db	ALSA: pcm: Fix race between non-atomic ops and trigger-start
+4ff0a91adf6b481887a0b42cb87769565b40da3a	net: af_key: zero aligned sockaddr tail in PF_KEY exports
+46c60a35a8b4a34fce52ec0510ab54a3d7930730	Input: aiptek - validate raw macro indices before updating state
+510dd60bccec0cd4322175afd1bfaa2ec7aba3eb	HID: core: quiesce input in hid_hw_stop() to prevent use-after-free
+da09e5d640c3f5bdc0b8f831060c4fe77fa20761	PM: sleep: Fix off-by-one in wakelocks number limit check
+47c21ba169bee061af79387bb1f548c7be513fd3	irqchip/gic-v3-its: Fix memleak in its_probe_one()
+fb480c2bed1926d2a47b3465ae2659be6369b879	clocksource: Unregister subsystem on device registration failure
+3a92de1bcfe2b94c987313f83a564a9f21ba8d43	timekeeping: Account for monotonicity adjustment in ntp_error
+2153283d4d3f8118ab1f10e4f2a7ccc68130497f	clk: qcom: gdsc: propagate gdsc_check_status() errors from gdsc_poll_status
+ee370e72e19b0ff1086774000d513dc7b1e46431	clk: qcom: gdsc: Release pm subdomains in reverse add order
+cf1a9e1a8e02e6d2350dcc1af20b1fdf3601f449	hwspinlock: propagate errno when registering single lock
+67b9f74a8ebacc3bd4fbaaacddbf2a23bf009af0	usb: gadget: configfs: fix out-of-bounds read of qw_sign
+4e50274b5dd1020ba1697f815e02059980af1c08	cpufreq: schedutil: Fix self-contradictory comment in sugov_iowait_apply()
+d991f363d7f72c8ab7eec201750c426ec2817ae9	uio: Fix stale info pointer in failed registration path
+2cda5c4b617b44dbcadf37c821f5c2f708eddbe4	driver core: soc: remove layering violation for the soc_bus
+753911d9d91eb0c7d105b94cef73da6bff0e9232	driver core: soc: Unregister bus on early device registration failure
+f31b920910ea25627ebd32725647bf440993b24b	irqchip/gic-v3-its: Prevent leak in its_vpe_irq_domain_alloc()
+908634951e4521fc5a0036ee3dcadf8fc0292260	ext4: skip extra isize expansion during mount to prevent deadlock
+d9834652fc8896022552af1534646bb47eed7d76	clk: qcom: Return expected ENOMEM error on dynamic allocation failure
+b583b458b7cb5ffdabc4acda25a26b3c4886d617	regulator: core: use system_freezable_wq for init complete work
+92aa16a69ecb95455232c71e6ff989649770d876	block/blk-stat: drain per-cpu callback stats over possible CPUs
+3f8e987d927a36e4f13ae839a801d548335f88bc	lib/string: fix memchr_inv() for large ranges
+e4dd2c61f2a71e72d1204eff9f13a5df7ab293d9	pps: don't try to wait for negative timeouts in PPS_FETCH
+d5e1a924aea6fc25a0d6bf5d0c43b17338995576	fat: release buffer head after rebuilding parent
+e9c4cc49081f100b54f7eaa789a7dfbd089fad8e	of: property: add missing kerneldoc for of_graph_get_endpoint_count()
+8008f438367554b10a708c882ef7e7416f24c934	of: property: use unsigned int return on of_graph_get_endpoint_count()
+239a4eb92216ce3d58ce69affe030154c816aba2	pppox: drain queued packets on channel handoff
+3c583e7c98bb7c43195e10b0458542b5d7ed1816	bonding: initialize err for empty target lists
+4d328e29f30647ba43368831404d5a7e9351feba	net: bridge: Reject descending VLAN tunnel ranges
+2afd0aaf8f28fa449abd98d6aadac49ebbd8563d	net_sched: export pfifo_fast prio2band[]
+ba45838d4cd1c956b0de99dc90f5ff92d0e86a1b	net/sched: fq_codel: clamp default quantum and mtu
+c49c8deb434efa9abefeb76407e301e362fde4c8	ASoC: dapm: Fix off-by-one check on the second enum channel
+1832436fcfd301b8caa15257c0ffa1510b50c221	netfilter: xt_HL: add pr_fmt and checkentry validation
+1a581d352944a3a8e54aab304758cb13f492225c	net/sched: bound qdisc_pkt_len to prevent qdisc soft lockup
+d8a97ab2b24817939a77575fd7a61e71eb255637	tcp: fix corruption of urgent data on multi-segment retransmit
+6b17f42dbd6a1d2bdaed3fb5789efd858083d884	bridge: Do not suppress ARP probes and DAD NS unconditionally
+84b3681c4ed50bf71ce6fe911d53ae32bd303a39	mailbox: Make mbox_send_message() return error code when tx fails
+cd161bd7a9e42b1256936d38e22391914d7c1b38	bitfield: wire __bf_shf to __builtin_ctzll
+f1abe9af5fa97d5bb858a3424150ead88e02a3d1	usb: core: hcd: fix possible deadlock in rh control transfers
+8b2941e061bf8350d4ddd77e651fcf6ae1e8e15d	irqchip/gic-v4: Don't advertise VLPIs if no ITS is probed
+f7928daff9df329efd1c51b7a62d014fa9710d4f	ipv6: addrconf: fix temp address generation after prefix deprecation
+9941b20159b7d17712da843dbff0e4d018653e46	scripts: modpost: detect and report truncated buf_printf() output
+4192edca5e1b28558aea235fd6ecd9ad002f2322	perf/ftrace: Fix WARNING in __unregister_ftrace_function
+731538ee95f50d0865ccd6122377ddc5ec198348	xhci: Prevent queuing new commands if xhci is inaccessible
+74cc7a6f9d5a2c843fc67ddfc0cad2ac5a132af2	netfilter: nf_conntrack: use get_unaligned_be32() in tcp_sack()
+3290d6f27711f9b569bc5b80e3876acab5230ab8	configfs_depend_prep(): pass configfs_dirent instead of dentry
+852c15a2ea9c41f98af7977fe746f43471b3284e	sctp: Unwind address notifier registration on failure
+bf8c5502361b5f3467a7073eac04fb2e40a3d7ce	PCI: Avoid SBR for Qualcomm WCN6855/WCN7850 WiFi, SDX62/SDX65 modems
+545fe1758eb6467f9c68478f9df63ab4b379dc8f	Bluetooth: L2CAP: validate connectionless PSM length
+0f149ffb627c09f42058d908624a7a76967a97b7	fuse: set ff->flock only on success
+25e522d7b300cd70c3d78bceb78344d33d80e644	PCI/sysfs: Use kstrtobool() to parse the ROM attribute input
+ded66ce46acc94106500d4e0a26363a274fd5bf4	netfilter: nf_conntrack_expect: zero at allocation time
+4537edec8001770ae789f1fe220b8f94d83d5932	arm64: fixmap: Allow 256K early_ioremap() at any offset
+2d76ae6a6aa50d24c4a15906953bc5e40ab6202b	EDAC/device_sysfs: Use kstrtouint() for poll_msec to prevent truncation
+82bafe7ac892225d4275fedeca48987a33a098e5	sctp: fix a TOCTOU race in SCTP_CMD_TIMER_START
+6cd82d1a7e17c43262489eaf972c772d2f425803	sctp: fix soft lockup from unpadded ASCONF-ACK parameter iteration
+86a4a9e2a4fdbd48050d4df8865169964e59f0db	OPP: of: Fix potential multiplication overflow when calculating freq
+b8e25a62037802877a9f415d209a245675deffa9	ipv6: sr: restore network header before routing and forwarding
+14e6636898e2aa72f990b1fc2170be1f04c81f83	af_packet: Don't cast tpacket_hdr.tp_len to int in tpacket_parse_header().
+d24c01a4ac62db532870c26ab75c840351431006	bonding: do not clear curr_active_slave prematurely when releasing all slaves
+78c3b6f159258a05ab1e080b240f423251f25511	net: cap tx_queue_len at S16_MAX to prevent oversized ring allocations
+bd00416c74f3acb04d12dfa3c0fb5290fab9751c	netfilter: nfnetlink_log: cope with concurrent instance destruction
+a9098c7f07e89a7d6315cb8bf1863e181710b8b1	netfilter: ip6_tables: set F_PROTO when proto value is nonzero
+7a6de7bfcd1a5a38200ee9c45fd5e0e39d35bd41	ipv6: fix fib6 walker UAF on seq stop
+c8a280cef3f961fdac6c3193a4e435a567222e66	ipv6: mcast: extend RCU protection in igmp6_send()
+b21e7eb6b63a7995f748fc72dfdbdc90c7149ec9	wifi: cfg80211: check IP header size in cfg80211_classify8021d()
+6a47ec282b8e1b217969a17b4d39f331dd1946a8	wifi: cfg80211: only group hidden BSSes with beacon entries
+c7afa1d7b88aa1d279e891ee3f11e4179adfdf94	keys: fix lost wakeup when reaping a dead key type
+2d0b34c90dbdaedced8c12cee5d5861c1440e928	ALSA: pcm: set timer->private_data before registering the PCM timer
+c1ac403a25a1621af9a7c97b1fb5f3d524cf60a6	tcp: Don't call skb_clone_and_charge_r() for close()d listener in tcp_v6_do_rcv().
+a6c44ac55ae0b3efd32f4fe068a75ee493733abf	Input: xpad - add support for Victrix Pro BFG Controller
+de567603ac2dacbb267b7373ce4311e893fc4a34	Input: xpad - fix PDP Marvel Xbox 360 controller
+5348ed461bd9cabc564b269de218ecc387ab28fa	tcp: exclude old ACKs from tcp fast path
+34a66b84d018732e14408b3e78239500361e7b15	ipv6: xfrm: use full sockets in local error paths
+a2661acf761e6c1b77e26019229e8679765f9674	net/packet: clear RX owner on VNET header error
+c22c94ded41bbefe1475130e63745e1ab987b5cd	net/packet: avoid truncating TPACKET_V3 private size
+7d8b6df4defe9aae6e02382080ef3061621532a3	mmc: core: Fix OF node reference leak on card add failure
+4ece39f1c939df64358c699aba1c70759a6feb9c	Input: atkbd - skip deactivate for Xiaomi Redmi Book Pro 16 2026
+dc2bd74eb5f0a7cca2aed876a4c9624a04514dfb	Input: evdev - zero absinfo before partial copy in EVIOCSABS
+f07174ed246ef7f06d62c94003c05f934efedb64	Input: zero ff_effect before compat copy in input_ff_effect_from_user
+f75f52fba6125512240c18afe422ec75840e3695	HID: logitech-hidpp: fix race condition when accessing stale stack pointer
+478daafe1dc68e6fc50a44eb432730ee34b29dba	bpf: Fix bpf_skb_change_tail wrt csum partial skbs
+d5ac27bdd15832d0510db027b328a210c4b31efd	bpf: Disallow bpf_skb_pull_data() for LWT_SEG6LOCAL
+c11907092f2c6d0775caae68aba6ed172dcbcce9	Bluetooth: SMP: reject Security Request over BR/EDR
+35cd9d2a471ba34b9f6005032af322d331d9de37	netfilter: nfnetlink_queue: nfqnl_instance GFP_ATOMIC -> GFP_KERNEL_ACCOUNT allocation
+4f20a14ba6e059d169f219ddc1e8f57f5f1c17ae	netfilter: nfnetlink_queue: hold nfnl mutex in event notifier
+920e86a39c0af271bb2af98cfc132d2f6bd64e50	sctp: avoid livelock while updating retransmit path
+efc0e3de20b1eb162589b1c3f25f5573429f054f	net: skbuff: fix pull-bound underflow in skb_checksum_setup_ipv6()
+4aae95fdd180326fcbf00b1e62e6a8c27e280dce	net: xps: reject an out of range traffic class
+8c70ae239684a4621b7929a6c5b25e545cd37435	bridge: check llc_mac_hdr_init() return value in br_send_bpdu()
+8bead16f7f74b40e85fd2b96a4e7b30743d94ff6	rculist: add list_splice_rcu() for private lists
+0daf8cad8541c73f782273cefd26d8c97d8426c1	sctp: discard the rest of the packet on a stale-cookie error
+23573974cfd5721c2afef49a06096cc3479e7f29	workqueue: Fix NULL current_pwq deref in flush dependency check
+4beddcf2c7d644e295e32c4041d6eb14ea59e360	HID: quirks: add ALWAYS_POLL quirk for SDINNOVATION gaming keyboard
+82f8a76a7b04251e9da2da3decb91c3a371b4929	HID: wacom: fix OOB read in wacom_wac_pen_serial_enforce()
+eb76207f280ac7646961233292f7a1e9ded1810f	netfilter: ip6t_rpfilter: reject routes without inet6_dev
+11659a5e072df1483f6a7a6b3b67e6b06fe45396	Bluetooth: hci_sock: validate event length before filtering
+891724656f0d44b707d5172c5771db3cc579cae1	Bluetooth: hci_sock: reject out-of-range OCF values
+5dd4b0953600a8a64e8d2d5175c1da744a97cfe7	Bluetooth: L2CAP: validate frame length before control and FCS access
+8676594af9f2bfd348ac77ca7c20ae664fb72617	lan78xx: Enable 125 MHz CLK configuration for LAN7801 if NO EEPROM is detected
+9f9a3c9e1389613be1cdc740a51d86776a494d12	lan78xx: Enable Auto Speed and Auto Duplex configuration for LAN7801 if NO EEPROM is detected
+1a167d62ddcd65441beee8e32a09d0d5812313c7	net/sched: reject overly deep qdisc hierarchies
+79e86c5c381be8d941416dcfdda40540076f07b7	packet: synchronize pressure clearing with ring reconfiguration
+83fda9e2498580d6922892e17d803fc43bc36b2b	inet: frags: publish queues before arming timer
+949fe5229f44b316173e88eee010d572893d2a44	ipv6: mcast: Fix use-after-free when processing MLD queries
+e341b8c000b1c8fddf3afc53163355924d54e7b6	selinux: switch two allocations to use kzalloc_objs()
+3608db5255aee7f31bddff72ed8cffce122793c6	mm/swap: reject swapon() on filesystem-level encrypted files
+d89b4c151371ccbaec6f9cd986a29d72cb35ad52	mmc: core: drop the conflict markers left in mmc_remove_card()
+e54e4250834a4e5a5d35da64d12d8d415ef10835	sctp: fix stream->outcnt underflow on duplicate RECONF responses
+4213f0e963f420580a71cc9b91c8766f79de3f16	net: cap advertised IP tunnel headroom
+2cdc34edcffafa72d8d10518d3d4c53096721d04	netfilter: nf_queue: pin bridge device while NFQUEUE holds fake dst
+aa410155d332f00eaae2404bfff3dcc7ab72895d	fsnotify: Fix stale object mask after concurrent mark updates
+d51185e1dae1bbb19806abcbbf5e29b2825932d1	tcp: fix potential race in tcp_v6_syn_recv_sock()
+5bfb0ddabb81cb5c8735010a78160059e64fff18	selinux: reject an unclaimed class value in security_get_classes()
+7904cca1bab7ffc7a6c64a6dafe6850f049ec052	scsi: core: Fill in DMA padding bytes in scsi_alloc_sgtables()
+9db8bff4163ce749ff3cdb525544338eb307ca7d	HID: wacom: validate report length in wacom_intuos_pro2_bt_irq
+f554721845fec2cd7fd6ea3163ce04fae5b76318	drm: Fix drm_crtc_commit leak if signaled when PAGE_FLIP_EVENT is used
+9989268de7fc4081414fa0c2f4b79d264dc37238	xhci: fix lost bounce buffers on TDs spanning several ring segments
+9d7adf7d7674c09b85ffa1c8e5b045ec06eb5251	tcp: clear sock_ops cb flags before force-closing a child socket
+95e9f3e4963ebc2f9292663e82a7115694412d88	HID: roccat: bound device-supplied profile index
+b80f0f033b561387c8409f7d0803c56fcf1fcafd	xfrm6: fix out-of-bounds write in xfrm6_input_addr() when secpath is full
+aca37fc7b0f4a37d833c7c983fe4d2173e3eb918	serial: amba-pl011: unprepare console clock on unregister
+b7c24a3563abd09cffad74fc61bda41d08ba8ee5	firmware_loader: do not queue completed sysfs fallback requests
+58c899e29066d5f7c8368fb859cbd7b2b7ec01c2	wifi: nl80211: Increase ie_len size to prevent truncated IEs in new peer notifications
+70b60e2511c818242192ce5b44ea63b24f551dd6	net/sched: act_api: budget all shared attributes in notify skbs
+84e006908465179e7699ff3f7fe040c2f17970d0	bonding: use skb_cow_head() in bond_do_alb_xmit() and rlb_arp_xmit()
+80eb76c5e03405e01cf32afdfdd885b3e4abfaab	net/sched: cls_api: Don't replay RTM_GETCHAIN in tc_ctl_chain().
+49d30beb7efd93ff9faac6ba6bad0782886036d0	cpufreq: zero-initialize policy cpumask before sysfs publication
+af656ac0ff85c14e623d85b40fd2fd40f8308cab	cpufreq: initialize policy rwsem before sysfs publication
+a7fad78afc519722fba755e59e4a4e3b08a34d44	ipv4: fib: bound automatic table ID allocation
+f116b7d2a9a891f61f53358a57c51f7132977caf	i2c: smbus: reject oversized block transfers in the common path
+eb9c34ce0a05c72397f6d5c916b33843e7d2c5b6	dma-coherent: report a failed reserved memory assignment
+627db6aefc90fbea9bbaf4651627da6b1e5a77df	drm: Fix drm_pending_vblank_event leak in error path for out_fence_ptr
+b92dc19c700223f6c7910c32b8c1442abe8941aa	tcp: do not let tcp_rmem be set below 4096
+cba5cf578c9ecd2cfe12944b9bb8f1d78b841e25	af_packet: fix integer overflow in prb_calc_retire_blk_tmo()
+1a7af1ce20e29e2548fad77ef2d11edb1eda1b4e	ipv6: sr: enforce exact attribute length for SEG6_ATTR_DST
+edbccf8c737e3e2f02809bd1bc79a5c0e9c4dc69	net/sched: reject IDR error pointers when deleting actions
+a3a695f801179d3e941bba6c496e3fcc4bfc5304	net: openvswitch: conntrack: avoid modifying shared unconfirmed ct entry
+e60648755c2815c1625d28f3166f82d5e1511861	net: lock the socket in sock_gettstamp()
+d420505105ed37fe70c94e96c65fdef8ea86ef4d	ipv6: do not let ipv6_find_hdr() return an offset past the packet end
+e227eba6155915f05d670817ffdaf673bf2ae4ea	ipv4: validate checksum_start before completing checksum
+d678e1e5d5ede1497319b7820ede74ded306a52f	tty: clear cdev pointer after cdev_add() failure
+edace4156bcd831fba46bbf5985a2f6ddbbcc0fe	ipv4: free inet_opt and ireq_opt after an RCU grace period
+cff845e52cb0c30a94c654817736cabe3694329c	PM: runtime: Add pm_runtime_resume_and_get to deal with usage counter
+4b0fe770826a838a19a41f3a09ad33016bd4cc3b	bpf: Fix out-of-bounds read of rtt_min in sock_ops
+1a69949382a5a860a4b31a2c08e7a5e107b15157	net: qualcomm: rmnet: restore skb->dev on deaggregated frames
+c0cc233c8499b75c77712610729fd5494cf1cffe	netfilter: x_tables: check target name before accessing verdict
+a9eb6a456c29780bfb2abff3c762e2bf0182fa55	fs/proc: fix the write length returned by proc_sys_call_handler()
+f116fb4f942bf68c1575ecdffc42a369f5b89bc9	tcp: bound snd_cwnd_clamp to TCP_MAX_SND_CWND
+c904f9c82587d101c13740f8873a8bca2fad6096	ANDROID: kona-perf: build IKHEADERS as a module
+7faffe03241d2d156aac1014ba28adb0d0ac1d43	Update localversion-st, tree is up-to-date with 5.10.271.
+8b3cabba7f9c588fd8d22e872a579b5c1cdef55b	CIP: Bump version suffix to -cip137 after merge from cip/linux-4.19.y-st tree
+-	rust: import the Rust support files from ACK android17-6.18
+-	kbuild: rust: update to the ACK android17-6.18 Rust Kbuild level
+719cf71cada1abc4f8727eac918b639a4a502a59	ACPI / glue: Split dev_is_platform() out of module for wide use
+c6af13d334759c33c14b6fad4c676c6d1dbf9564	timer: add fsleep for flexible sleeping
+ca37faf3d7005b5588f045edfac1d82799c408a7	iommu: add generic helper for mapping sgtable objects
+a76a37777f2c936b1f046bfc0c5982c958b16bfe	iommu/arm-smmu-v3: Ensure queue is read after updating prod pointer
+ed59dfd9509d172e4920994ed9cbebf93b0050cc	asm-generic: Add memory barrier dma_mb()
+ea96292838397682530ac77a429974f8ff5f2df3	asm-generic/io.h:  Add a non-posted variant of ioremap()
+91d5185187e97611e328d03ee5e00e54b5d6d2b0	srcu: expose srcu_readers_active()
+a47dea1baa3b445365ad0757e6dee4ef8fde49e6	srcu: make init_srcu_struct() consistently wrap __init_srcu_struct()
+e5ab9eff46b04c5a04778e40d7092fed3fda52ca	atomics: Provide atomic_add_negative() variants
+ee7dc86b6d3e3b86c2c487f713eda657850de238	wait: Return number of exclusive waiters awaken
+76738194be605c9fb279f87d8a6b0b95904bfb60	kfifo: introduce and use kfifo_skip_count()
+92d2873bedf33974b04530215692705185ec6572	print: use new #[export] macro for rust_fmt_argument
+4c5d3365882dbbc0784688784904f440d7a4c0f1	mm/vmalloc: allow to set node and align in vrealloc
+2cd8231796b5e7133b1c3d66ad7d2a3c42c97258	mm/slub: allow to set node and align in k[v]realloc
+-	rust: adapt the ACK 6.18 kernel crate, helpers and bindings to 4.19
+8e88d1f4e5e5ce5ef1dbe12552f745cec5ab58ca	kbuild: link the resolve_btfids-transformed BTF and patch .BTF_ids
+826230970a44a50227d4884835ea8a0f8825fe03	arm64/bug: Add ARCH_WARN_ASM macro for BUG/WARN asm code sharing with Rust
+-	rust: 4.19: tracepoint static key type and the Rust Binder lru helper
+-	rust_binder: update the Rust Binder driver to ACK android17-6.18
+82d1f01292d3f09bf063f829f8ab8de12b4280a1	vmalloc: fix buffer overflow in vrealloc_node_align()
+082a6d03a2d685a83a332666b500ad3966349588	slub: fix data loss and overflow in krealloc()
+931790a91378f6513ba82730eb5607479c3184a0	rust: bitmap: restrict bitmap length to at most i32::MAX
+59f237a0d17fb95f60de15386a6ab968af4bd4d4	rust: add EMSGSIZE error code
+0923198be4ae714b46350f742cb19ccd75bfeafa	rust: net: netlink: validate attribute length before casting to `c_int`
+-	samples: rust: update rust_minimal and rust_print to ACK android17-6.18
+41a46913bee76d8493681442907ccd989ced2633	net: fix skb_panic to output real address
+580e4273d7a883ececfefa692c1f96bdbacb99b5	net_sched: check error pointer in tcf_dump_walker()
+6f8f132cc7bac2ac76911e47d5baa378aafda4cb	netfilter: Use flowlabel flow key when re-routing mangled packets
+93cad1f6bd1e27c75c4a5ab000c2a2fc01181ccf	ipv6: release fib6_null_entry on subtree failure
+de5724ca38fd5e442bae9c1fab31942b6544012d	xfrm: fix a data-race in xfrm_lookup_with_ifid()
+4fe5a00ec70717a7f1002d8913ec6143582b3c8e	net: sched: fix TCF_LAYER_TRANSPORT handling in tcf_get_base_ptr()
+e6e3eb5ee89ac4c163d46429391c889a1bb5e404	net: sched: cls_api: fix tc_chain_fill_node to initialize tcm_info to zero to prevent an info-leak
+e9ca46ebc3262b498626c4095826b8fa034bbf21	net/sched: act_api: size the RTM_GETACTION reply from the actions
+d031465acc362866f27e4f8f79cfecf1037fe2e5	net/sched: fq_codel: match the no-drop threshold to the packet size
+2cf81fc9505b148b1b70068303ea6ea4b1212403	net/packet: prevent TX_RING byte count overflow
+1e860f42f41c6fbf3304f6a52be38245b9394982	ppp: fix stale pointer access after pskb_may_pull in ppp_ccp_peek
+2598619e012cee5273a2821441b9a051ad931249	sctp: add bpf_bypass_getsockopt proto callback
+0c83842df40f86e529db6842231154772c20edcc	netfilter: validate user input for expected length
+65acf6e0501ac8880a4f73980d01b5d27648b956	netfilter: complete validation of user input
+d02e382cef06cc73561dd32dfdc171c00dcc416d	timers: Silently ignore timers with a NULL function
+73737a5833ace25a8408b0d3b783637cb6bf29d1	clocksource/drivers/arm_arch_timer: Do not use timer namespace for timer_shutdown() function
+6e1fc2591f116dfb20b65cf27356475461d61bd8	clocksource/drivers/sp804: Do not use timer namespace for timer_shutdown() function
+-	clocksource/drivers/tegra20: Do not use timer namespace for timer_shutdown() function
+f571faf6e443b6011ccb585d57866177af1f643c	timers: Provide timer_shutdown[_sync]()
+2a00517db8de4be7df3d483b215c5544fb30a191	bridge: stp: Fix a potential use-after-free when deleting a bridge
+51e5ad549c43b557c7da1e4d1a1dcf061b4a5f6c	net: sctp: fix KMSAN uninit-value in sctp_inq_pop
+eec4844fae7c033a0c1fc1eb3b8517aeb8b6cc49	proc/sysctl: add shared variables for range check
+1a4e7bc6e3457ad95515a9d2c042452c3161bb2c	net: unix: reject negative max_dgram_qlen values
+a7d6027790acea24446ddd6632d394096c0f4667	arp: Prevent overflow in arp_req_get().
+79539f34743d3e14cc1fa6577d326a82cc64d62f	tcp: Fix data-races around sysctl_max_syn_backlog.
+0861615c28de668669d748ef4eb913ea9262d13b	sctp: validate cached peer INIT chunk length in COOKIE_ECHO processing
+6f4c80a2a7e6d06753b89a578b710a2499a5e62b	sctp: validate embedded INIT chunk and address list lengths in cookie
+9802123ceca818aa69284c615114ca55b9cc94a1	sctp: reject forged cookie peer_addr with unknown address family
+383c4613c67c26e90e8eebb72e3083457d02033f	mm: close theoretical race where stale TLB entries could linger
+ef694e2d210111cc08c52fd25da9ab130170bfa3	fork: take mmap_lock before copying mm_struct
+3ae91e3079b1504ef162b2884454d5f1421f4eb9	mm/mlock: use a long for the page count in mlock_fixup()
+aef96eead2860cbfa371e4471d4f04412213b958	net/sched: cls_u32: validate offshift to prevent shift-out-of-bounds
+729c4896ab829169f95915d65edd530325910b37	net/sched: sch_htb: limit htb_classify inner-class filter hops
+6bcd76c134c55c697148acb5c0194e9666abdf84	af_packet: Don't send zero-byte data in tpacket_snd().
+dc4dd12f80e499dc034710cd8195489abcf0b059	net/packet: check TX_RING fragments before memory accounting
+3546deaa0c30a14c7cdb5dc8f2432cb428f0cd36	ipv4: igmp: Fix potential memory leaks in igmp_mod_timer() and igmp_stop_timer()
+97148bcb751105cd7cf86a21344887028f329890	net: core: fix head-page leak in skb_zerocopy
+9f58a0a4d6c2ed5d341bba64f058f15d1b0c36f2	sctp: fix err_chunk memory leaks in INIT handling
+3cd740b985963f874a1a094f1969e998b9d05554	netfilter: allow ipv6 fragments to arrive on different devices
+414c5447fe6a200613dd46d7fdc8454622076cb1	sctp: add INIT verification after cookie unpacking
+f4bd73b5a950866f6c6fc98a7b684d307c5d586a	af_unix: Return errno instead of NULL in unix_create1().
+a93d37a09b863810653f93d371fb197457d59deb	selinux: require every boolean value to be defined
+d14b5d0e97fccd27974fedc03b903408872907fd	selinux: reject a permission value exceeding the class permission count
+51bcd09b9ffca7a2a3b66fb57182bb391364f612	KEYS: Protect the update method check against type removal
+5c13e2388bf3426fd69a89eb46e50469e9624e56	f2fs: avoid false alarm of circular locking
+cf7de6a53600ea554a8358e44fbcf47b449235f9	bpf: add missing percpu_counter_destroy() in htab_map_alloc()
+c31b38cb948ee7d3317139f005fa1f90de4a06b7	bpf: Check whether or not node is NULL before free it in free_bulk
+863f3ddd0b8ac65abfb50d3be0869268ac0e277b	bpf: Fix potential UAF when reading bpf link info
+20739af07383e6eb1ec59dcd70b72ebfa9ac362c	timers: Fix NULL function pointer race in timer_shutdown_sync()
+16697d003491c04f885630f95b42fe699578d599	rust: str: clean unused import for Rust >= 1.98
+5498da27acb7744eb596eb78c9785d17f58e6a19	rust: pin-init: use irrefutable pattern for `stack_pin_init`
+daec144c4185e55094a8960f0e30b845227fbd40	rust: Kbuild: set frame-pointer llvm module flag for CONFIG_FRAME_POINTER
+0547b201d8a5d12a38e29bf77cef5e24037ff848	rust: device: avoid trailing ; in printing macros
+3c06559d682665ea46d50d28d57ffeae003c6ee9	rust: allow `suspicious_runtime_symbol_definitions` lint for Rust >= 1.98
+7b7e7fc840c6c3b20608afd58f58fe583c2c223f	rust: pin_init: internal: use `loop {}` to produce never value
+ac5656d8a4cdd93cd2c74355ed12e5617817e0e7	fanotify, inotify, dnotify, security: add security hook for fs notifications
+2ca7be7d55ad84fb0f7c2a23fb700a28fd76b19a	exec: Only compute current once in flush_old_exec
+021691559245498dfa15454c9fc4351f367d0b7f	exec: Factor unshare_sighand out of de_thread and call it separately
+153ffb6ba49fd80dc607a9f230415af02b728d70	exec: Move cleanup of posix timers on exec out of de_thread
+ccf0fa6be02687868006fa0c85af32c40cae6fb6	exec: Move exec_mmap right after de_thread in flush_old_exec
+89826cce37542f7950e8f4b9258284805e98430c	exec: Make unlocking exec_update_mutex explict
+1507b7a30ad284a2a136ee79c214c0e86c62da64	exec: Rename the flag called_exec_mmap point_of_no_return
+96ecee29b0b560662ec082ee9b6f2049f2a79090	exec: Merge install_exec_creds into setup_new_exec
+7d503feba0c88586b4c9f1212e9cc582c9370fa7	exec: In setup_new_exec cache current in the local variable me
+df9e4d2c4a53503a97fc08eeebdc04e3c11b4618	exec: Move most of setup_new_exec into flush_old_exec
+2388777a0a5957a10b3d78677216530a9b3bd09f	exec: Rename flush_old_exec begin_new_exec
+7a60ef4803d5442804d75095627e81602ff23331	exec: Move the comment from above de_thread to above unshare_sighand
+13c432b51449dcdcfa0350fb87250b1dbd1fbd12	exec: Fix spelling of search_binary_handler in a comment
+8890b29341f30f4a364b2eb6046bb1ac1478f955	exec: Move handling of the point of no return to the top level
+6834e0bb41bbe144d42b8cd843f3ee30bfe2c825	exec: Set the point of no return sooner
+87b047d2be417b271d80f5e490a825c6fd53ecad	exec: Teach prepare_exec_creds how exec treats uids & gids
+b8bff599261c930630385ee21d3f98e7ce7d4843	exec: Factor security_bprm_creds_for_exec out of security_bprm_set_creds
+112b7147592e8f46bd1da4f961773e6d974f38a8	exec: Convert security_bprm_set_creds into security_bprm_repopulate_creds
+a16b3357b2b8e910bb614254d8a7e84d2bd59b4c	exec: Allow load_misc_binary to call prepare_binprm unconditionally
+8b72ca9004ed35104deb80b07990da5503bc5252	exec: Move the call of prepare_binprm into search_binary_handler
+ccbb18b67323b5c70b5f07177381d14cd002621f	exec/binfmt_script: Don't modify bprm->buf and then return -ENOEXEC
+b8a61c9e7b4a0fec493d191429e9653d66a79ccc	exec: Generic execfd support
+bc2bf338d54b7aadaed49bb45b9e10d4592b2a46	exec: Remove recursion from search_binary_handler
+011593480d2931392bc167f7a20c82a6c34114fd	binfmt_elf_fdpic: fix execfd build regression
+a7868323c2638a7c6c5b30b37831b73cbdf0dc15	exec: Add a per bprm->file version of per_clear
+56305aa9b6fab91a5555a45796b79c1b0a6353d1	exec: Compute file based creds only once
+84c39ec57d409e803a9bb6e4e85daf1243e0e80b	exec: Fix error handling in begin_new_exec()
+bbf5f639918dc011aaf60aab8480218758ee68c5	binfmt_misc: set have_execfd only once the interpreter is opened
+8f3fc4f3f8aa6e99266c69cc78bdaa58379e65fc	ima: Attach CREDS_CHECK IMA hook to bprm_creds_from_file LSM hook
+-	exec: do_close_on_exec() at the upstream spot now that the point of no return is early
+81c6e8bea2160da254d7b73c7f7492b22c265e73	arm64: configs: r8q: drop built-in drivers with no device on this board
+a97b6e4b2aefe60c6d5bb6b2a4e492219e32b5a5	arm64: configs: kona: drop SCTP and bonding
+b53064379ef762026a7a92b6591f4fe095c993cf	arm64: configs: kona: disable DEBUG_ALIGN_RODATA
+ef3e44844d6afc7d7b887574c1779679d12e2ce0	build.sh: put a gzip-compressed kernel into boot.img
+1e6cb72399fd58b38a1c11055ef18fe01f535cda	fsnotify: add super block object type
+60f7ed8c7c4d06aeda448c6da74621552ee739aa	fsnotify: send path type events to group with super block marks
+d54f4fba889b205e9cd8239182ca5d27d0ac3bc2	fanotify: add API to attach/detach super block mark
+-	selinux: restore the super block case of selinux_path_notify()
+96a71f21ef1fcc32bea07c612a332a89a213f054	fanotify: store fanotify_init() flags in group's fanotify_data
+-	Revert "fsnotify: Fix stale object mask after concurrent mark updates"
+a72fd224e37bf6a0630bce302deebbccbc236ba2	fanotify: simplify handling of FAN_ONDIR
+23c9deeb3285d34fd243abb3d6b9f07db60c3cf4	fanotify: deprecate uapi FAN_ALL_* constants
+a39f7ec41766118bf836d266224505741570ada6	fsnotify: convert runtime BUG_ON() to BUILD_BUG_ON()
+bdd5a46fe30653cb4d26c7c787a22159bf79eed9	fanotify: add BUILD_BUG_ON() to count the bits of fanotify constants
+d0a6a87e40da49cfc7954c491d3065a25a641b29	fanotify: support reporting thread id instead of process id
+b469e7e47c8a075cc08bcd1e85d4365134bdcdd5	fanotify: fix handling of events on child sub-directory
+2d10b23082a7eb8be508b3789f2e7250a88a5ddb	fanotify: return only user requested event types in event mask
+9b076f1c0f4869b838a1b7aa0edb5664d47ec8aa	fanotify: introduce new event mask FAN_OPEN_EXEC
+a704bba5e3ec3eedddad3c2baa9b7cfa0e2b3388	fsnotify: refactor fsnotify_parent()/fsnotify() paired calls when event is on path
+-	fsnotify: drop the 4.19-stable form of the "event on child" check
+66917a3130f218dcef9eeab4fd11a71cd00cd7c9	fanotify: introduce new event mask FAN_OPEN_EXEC_PERM
+d6f7aa9820f21a879af8ceda17b2ebd1cf4beb25	fsnotify/fdinfo: include fdinfo.h for inotify_show_fdinfo()
+5b03a472b4e39c4e107d29543fd968c8abc3c873	fanotify: Make sure to check event_len when copying
+ac9498d6864495c3e5e4439300111d7b61a35fea	fanotify: Use inode_is_open_for_write
+5f02a877638472e83cb5e335f9eec27052b1c7c2	fsnotify: annotate directory entry modification events
+e220140ff6241e180d0c2fc294e61ee6bbc6a18e	fsnotify: remove dirent events from FS_EVENTS_POSS_ON_CHILD mask
+45a9fb3725d8868a9b4192afd1a1f2bff1cc5ffb	fsnotify: send all event types to super block marks
+a0a92d261f2922f4b5d2c0a98d6c41a89c7f5edd	fsnotify: move mask out of struct fsnotify_event
+33913997d5c06781c162952c6e5017131fc5aa19	fanotify: rename struct fanotify_{,perm_}event_info
+bb2f7b4542c7a1d023d516af37dc70bb49db0438	fanotify: open code fill_event_metadata()
+e9e0c8903009477b630e37a8b6364b26a00720da	fanotify: encode file identifier for FAN_REPORT_FID
+5e469c830fdb5a1ebaa69b375b87f583326fd296	fanotify: copy event fid info to user
+a8b13aa20afb69161b5123b4f1acc7ea0a03d360	fanotify: enable FAN_REPORT_FID init flag
+77115225acc67d9ac4b15f04dd138006b9cd1ef2	fanotify: cache fsid in fsnotify_mark_connector
+73072283a249c798838e09813760db8bcdd9cd3a	fanotify: use vfs_get_fsid() helper instead of vfs_statfs()
+0a20df7ed3349dfa3260ddee2efa919df44d0ad5	fsnotify: report FS_ISDIR flag with MOVE_SELF and DELETE_SELF events
+0321e03cb4572fb3b56582bcb4927c1fe985b191	fanotify: check FS_ISDIR flag instead of d_is_dir()
+83b535d2897d1d4ce22c2f656a53bdd7865d1df3	fanotify: support events with data type FSNOTIFY_EVENT_INODE
+235328d1fa4251c6dcb32351219bb553a58838d2	fanotify: add support for create/attrib/move/delete events
+e7fce6d94cc1f7d7ccb6e79dbf7062baec45e142	fanotify: report FAN_ONDIR to listener with FAN_REPORT_FID
+53136b393c918cb14626419d6b626a7416b9cbf6	fanotify: Select EXPORTFS
+ec86ff5689ff9605e2d57e016098764ad9a2fee5	vfs: add vfs_get_fsid() helper
+af6a51130626bfd3e60041d80335b2c31590d56d	fanotify: Fold dequeue_event() into process_access_response()
+8c5544666c9d88046bfd60aa7d5fea5c6d3d59bd	fanotify: Move locking inside get_one_event()
+f7db89accc9c51d8f765d79b8e9557cc623ec20e	fsnotify: Create function to remove event from notification list
+ca6f86998d810d4a9fe172bf4cb6d3353636881f	fanotify: Simplify cleaning of access_list
+40873284d7106fc0f0f4d2deae74b38fb18342cc	fanotify: Track permission event state
+fabf7f29b3e2ce5ed9741bf06f3583cd7e82ed1c	fanotify: Use interruptible wait when waiting for permission events
+b51905798195eeb427c873643b3ada0d7bd991a7	fanotify: Make waits for fanotify events only killable
+b2d22b6bb33aac10c415e4ba13c8eade201c6f09	fanotify: Allow copying of file handle to userspace
+230c6402b1b305c21c91b56cd9de95a608898506	ovl_lookup_real_one(): don't bother with strlen()
+f4ec3a3d43bcdcf6295af9f3715a5a33f59bb6ce	switch fsnotify_move() to passing const struct qstr * for old_name
+25b229dff4ffffd0fad2dd409faf1e2ae4d94866	fsnotify(): switch to passing const struct qstr * for file_name
+e43e9c339a78a0978f4ce473f645cedc05e6a57c	fsnotify: switch send_to_group() and ->handle_event to const struct qstr *
+ce163918cd330158eb1a4c2a8fddec6b2e7d6d74	inotify_handle_event(): don't bother with strlen()
+b1da6a51871c6929dced1a7fad81990988b36ed6	fsnotify: Fix NULL ptr deref in fanotify_get_fsid()
+11a6f8e2db26519b6468686411deafab81c14741	fsnotify: Clarify connector assignment in fsnotify_add_mark_list()
+4d8e7055a4058ee191296699803c5090e14f0dff	fsnotify: fix unlink performance regression
+ec8f24b7faaf3d4799a7c3f4c1b87f6b02778ad1	treewide: Add SPDX license identifier - Makefile/Kconfig
+c82ee6d3beaa489058c1fe1ca710042a07df9d40	treewide: Replace GPLv2 boilerplate/reference with SPDX - rule 18
+3e0a4e85803345e31ae2d0009bedf252e43278cb	treewide: Replace GPLv2 boilerplate/reference with SPDX - rule 118
+0b3b094ac9a7bb1fcf5d694f3ec981e6864a63d3	fanotify: Disallow permission events for proc filesystem
+c285a2f01d692ef48d7243cf1072897bbd237407	fanotify: update connector fsid cache on add mark
+116b9731ad7614032a390bb9ad8998a14d6dc752	fsnotify: add empty fsnotify_{unlink,rmdir}() hooks
+49246466a98996e78b68a0041807dbd2628c53fe	fsnotify: move fsnotify_nameremove() hook out of d_delete()
+7377f5bec13332bc470856f337935be6cabbcf24	fsnotify: get rid of fsnotify_nameremove()
+b72679ee89a0a0ecd26f7b6fcae96cdaababff94	notify: export symbols for use by the knfsd file cache
+4a0b20be60bf387a1e4f989ff9953c0d1e0858aa	fsnotify: move declaration of fsnotify_mark_connector_cachep to fsnotify.h
+ddd06c36bdb3ceed09c5fee3c8cf5ef7d1d9f6c9	fsnotify/fdinfo: exportfs_encode_inode_fh() takes pointer as 4th argument
+1edc8eb2e93130e36ac74ac9c80913815a57d413	fs: call fsnotify_sb_delete after evict_inodes
+6473ea760ca1707ade74de5b57e74189d14f8e10	fsnotify: tidy up FS_ and FAN_ constants
+eae36a2b8324c9dd0a66b2ae32abd4a456e49c39	fsnotify: factor helpers fsnotify_dentry() and fsnotify_file()
+a1aae0570a2b806937120921db2c5d3100ca55fc	fsnotify: funnel all dirent events through fsnotify_name()
+aa93bdc5500cc93ba31afeda1a61610d117947ad	fsnotify: use helpers to access data by data_type
+017de65fe58f2b0ca428b5830609520ded5898b9	fsnotify: simplify arguments passing to fsnotify_parent()
+dfc2d2594e4a79204a3967585245f00644b8f838	fsnotify: replace inode pointer with an object id
+f367a62a7cad2447d835a9f14fc63997a9137246	fanotify: merge duplicate events on parent and child
+55bf882c7f13dda8bbe624040c6d5b4fbb812d16	fanotify: fix merging marks masks with FAN_ONDIR
+a741c2febeadc675aef84bcd6924b6522577d593	fanotify: Simplify create_fd()
+afc894c784c84cb3bb85a235feca2cb278f7b023	fanotify: Store fanotify handles differently
+7088f35720a55b99624ea36091538baec7ec611f	fanotify: divorce fanotify_path_event and fanotify_fid_event
+9e2ba2c34f1922ca1e0c7d31b30ace5842c2e7d1	fanotify: send FAN_DIR_MODIFY event flavor with dir inode and name
+d766b553615ce67f33848ec4f6672b3158198a5c	fanotify: prepare to report both parent and child fid's
+01affd5471dcab04c6cb0c2acaf132a20488f86f	fanotify: Drop fanotify_event_has_fid()
+cacfb956d46edc5d7a1165161bfc6ca3de9519d9	fanotify: record name info for FAN_DIR_MODIFY event
+44d705b0370b1d581f46ff23e5d33e8b5ff8ec58	fanotify: report name info for FAN_DIR_MODIFY event
+6def1a1d2d58eda5834fe2e2ace4560f9cdd7de1	fanotify: Fix the checks in fanotify_fsid_equal
+00e0afb658bf180a521ee693df204d9bccc6e58a	fsnotify: Add missing annotation for fsnotify_finish_user_wait() and for fsnotify_prepare_user_wait()
+0c1bc6b84525b96aa9fb8f6fbe8c5cb26a5c0ead	docs: filesystems: fix renamed references
+7b26aa243d3c4d9a564e87c17dc4317a67727335	inotify: Fix error return code assignment flow.
+374ad001f762e4e4c736c5e2455e9949555459ab	fanotify: Replace zero-length array with flexible-array
+ab3c4da0ad12fb8b4c80ab2d98ce214a58e00c04	fanotify: prefix should_merge()
+191e1656d18c47d8815f6618431a387d99944884	fsnotify: add mutex destroy
+c5e443cb7b6ce6c6a5f49640359f6e834d6a6ed4	fanotify: remove reference to fill_event_metadata()
+5a449099b9d5b0a1ac23c1cdbda4bfbaf4b27076	fsnotify: Remove proc_fs.h include
+5e23663b49e1e8ee6b805356259e3062edac5e2b	fanotify: don't write with size under sizeof(response)
+f17936993af054b16725d0c54baa58115f9e052a	fanotify: turn off support for FAN_DIR_MODIFY
+47aaabdedf366ac5894c7fddec388832f0d8193e	fanotify: Avoid softlockups when reading many events
+71d734103edfa2b4c6657578a3082ee0e51d767e	fsnotify: Rearrange fast path to minimise overhead when there is no watcher
+c738fbabb0ff62d0f9a9572e56e65d05a1b34c6a	fsnotify: fold fsnotify() call into fsnotify_parent()
+cbcf47adc8aadbcaa741391ccfd96f764b50be7e	fsnotify: return non const from fsnotify_data_inode()
+956235afd145e60094642fca83486c0f3ccaca16	inotify: do not use objectid when comparing events
+b8a6c3a2f0ae4d82732810e55ca8aa455e040bbf	fanotify: create overflow event type
+9c61f3b560f5dd82329322cd7c7131e6b27d3053	fanotify: break up fanotify_alloc_event()
+b54cecf5e2293d15620f7b3f8d1bf486243d5643	fsnotify: pass dir argument to handle_event() callback
+-	fsnotify: fix up 4.19-local code after the v5.7/v5.8 refactoring
+-	audit, incfs: adapt fsnotify callers outside fs/notify to the v5.1-v5.3 API
+-	ANDROID: eventpoll: follow struct name_snapshot becoming a qstr
+08b95c338e0c5a96e47f4ca314ea1e7580ecb5d7	fanotify: remove event FAN_DIR_MODIFY
+0badfa029e5fd6d5462adb767937319335637c83	fanotify: generalize the handling of extra event flags
+103ff6a554923e0da54e0a28a686c91facf5bffd	fanotify: generalize merge logic of events on dir
+6ad1aadd970460d81d5e803ac38c0f63f85c0a00	fanotify: distinguish between fid encode error and null fid
+d809daf1b6add51eec001bf60b17885d697a299d	fanotify: generalize test for FAN_REPORT_FID
+3ef866536645ce1b4f0516e8723d803d0fa6ca26	fanotify: mask out special event flags from ignored mask
+4ed6814a91cc71202e3de12cd1cb7cc59f3cee57	fanotify: prepare for implicit event flags in mark mask
+85af5d9258cc5862167c578c63c65ac700a3fa19	fanotify: use FAN_EVENT_ON_CHILD as implicit flag on sb/mount/non-dir marks
+6ba8d7107f27c1bde60a80bc5def027979af3e8e	fsnotify: add object type "child" to object type iterator
+f454fa610a69b93e7ed4de739e736f988d95c2d2	fanotify: use struct fanotify_info to parcel the variable size buffer
+f35c41567867e06bb0a1d6b74c5bf323be1026e5	fanotify: no external fh buffer in fanotify_name_event
+62cb0af4cea871e80015dd45b200033002f23a95	dnotify: report both events on parent and child with single callback
+c8f3446c66d810e21af61cf889e7b0e3bc921b9d	inotify: report both events on parent and child with single callback
+497b0c5a7c0688c1b100a9c2e267337f677c198e	fsnotify: send event to parent and child with single callback
+82ace1efb3cb1d49a1681cc6e31156047d5ae1f2	fsnotify: create helper fsnotify_inode()
+40a100d3adc1ad7f0a34875468c499fcecd20ba4	fsnotify: pass dir and inode arguments to fsnotify()
+957f7b472c6b6de4214bf5144b811ab83a9b9465	inotify: do not set FS_EVENT_ON_CHILD in non-dir mark mask
+9b93f33105f5f9bd3d016ff870eb6000c9d89eff	fsnotify: send event with parent/name info to sb/mount/non-dir marks
+79cb299c7e181fad683bf6191edb8224b2412512	fsnotify: remove check that source dentry is positive
+83b7a59896dd24015a34b7f00027f0ff3747972f	fanotify: add basic support for FAN_REPORT_DIR_FID
+5128063739d293b9faf8ffaa9a5dfd622bc954f5	fanotify: report events with parent dir fid to sb/mount/non-dir marks
+929943b38daf817f2e6d303ea04401651fc3bc05	fanotify: add support for FAN_REPORT_NAME
+7e8283af6edeb7dd9f8f18a429e6738c07f00ce4	fanotify: report parent fid + name + child fid
+691d976352c73f9b55486092625adbcedd5ca5c5	fanotify: report parent fid + child fid
+b9a1b9772509cbc6f6aa8bcd0b019f6347a2b631	fsnotify: create method handle_inode_event() in fsnotify_operations
+8aed8cebdd973e95d20743e00e35467c7b467d0d	fanotify: compare fsid when merging name event
+df561f6688fef775baa341a0f5d960becd248b11	treewide: Use fallthrough pseudo-keyword
+7372e79c9eb9d7034e498721eb2861ae4fdbc618	fanotify: fix logic of reporting name info with watched parent
+92890123749bafc317bbfacbe0a62ce08d78efb7	inotify: Increase default inotify.max_user_watches limit to 1048576
+950cc0d2bef078e1f6459900ca4d4b2a2e0e3c37	fsnotify: generalize handle_inode_event()
+1a2620a99803ad660edc5d22fd9c66cce91ceb1c	inotify: convert to handle_inode_event() interface
+460b4f812a9d473d4b39d87d37844f9fc30a9eb3	file: Rename fcheck lookup_fd_rcu
+fecc4559780d52d174ea05e3bf543669165389c3	fsnotify: fix events reported to watching parent and child
+2ca408d9c749c32288bc28725f9f12ba30299e8f	fanotify: Fix sys_fanotify_mark() on native x86-32
+ac7b79fd190b02e7151bc7d2b9da692f537657f3	inotify, memcg: account inotify instances to kmemcg
+02f92b3868a1b34ab98464e76b0e4e060474ba10	fs: add file and path permissions helpers
+6f73171e192366ff7c98af9fb50615ef9615f8a7	fsnotify: allow fsnotify_{peek,remove}_first_event with empty queue
+8988f11abb820bacfcc53d498370bfb30f792ec4	fanotify: reduce event objectid to 29-bit hash
+7e3e5c6943994943eb76cab2d3a1806bc10b9045	fanotify: mix event info and pid into merge key hash
+94e00d28a680dff18805ca472b191364347d2234	fsnotify: use hash table for faster events merge
+b8cd0ee8cda68a888a317991c1e918a8cba1a568	fanotify: limit number of event merge attempts
+5b8fea65d197f408bb00b251c70d842826d6b70b	fanotify: configurable limits via sysfs
+7cea2a3c505e87a9d6afc78be4a7f7be636a73a7	fanotify: support limited functionality for unprivileged users
+22d483b99863202e3631ff66fa0f3c2302c0f96f	fanotify_user: use upper_32_bits() to verify mask
+a8b98c808eab3ec8f1b5a64be967b0f4af4cae43	fanotify: fix permission model of unprivileged group
+f644bc449b37cc32d3ce7b36a88073873aa21bd5	fanotify: fix copy_event_to_user() fid error clean up
+d3424c9bac893bd06f38a20474cd622881d384ca	fanotify: minor cosmetic adjustments to fid labels
+0aca67bb7f0d8c997dfef8ff0bfeb0afb361f0e6	fanotify: introduce a generic info record copying helper
+af579beb666aefb17e9a335c12c788c92932baf1	fanotify: add pidfd support to the fanotify API
+09ddbe69c9925b42cb9529f60678c25b241d8b18	fsnotify: replace igrab() with ihold() on attach connector
+11fa333b58ba1518e7c69fafb6513a0117f8fe33	fsnotify: count s_fsnotify_inode_refs for attached connectors
+ec44610fe2b86daef70f3f53f47d2a2542d7094f	fsnotify: count all objects with attached connectors
+e43de7f0862b8598cd1ef440e3b4701cd107ea40	fsnotify: optimize the case of no marks of any type
+4396a73115fc8739083536162e2228c0c0c3ed1a	fsnotify: fix sb_connectors leak
+9baf93d68bcc3d0a6042283b82603c076e25e4f5	fsnotify: pass data_type to fsnotify_name()
+fd5a3ff49a19aa69e2bc1e26e98037c2d778e61a	fsnotify: pass dentry instead of inode data
+dabe729dddca550446e9cc118c96d1f91703345b	fsnotify: clarify contract for create event hooks
+cc53b55f697fe5aa98bdbfdfe67c6401da242155	fsnotify: Don't insert unmergeable events in hashtable
+b9928e80dda84b349ba8de01780b9bef2fc36ffa	fanotify: Fold event size calculation to its own function
+8299212cbdb01a5867e230e961f82e5c02a6de34	fanotify: Split fsid check from other fid mode checks
+e0462f91d24756916fded4313d508e0fc52f39c9	inotify: Don't force FS_IN_IGNORED
+808967a0a4d2f4ce6a2005c5692fffbecaf018c1	fsnotify: Add helper to detect overflow_event
+1ad03c3a326a86e259389592117252c851873395	fsnotify: Add wrapper around fsnotify_add_event
+29335033c574a15334015d8c4e36862cff3d3384	fsnotify: Retrieve super block from the data field
+24dca90590509a7a6cbe0650100c90c5b8a3468a	fsnotify: Protect fsnotify_handle_inode_event from no-inode events
+330ae77d2a5b0af32c0f29e139bf28ec8591de59	fsnotify: Pass group argument to free_event
+12f47bf0f0990933d95d021d13d31bda010648fd	fanotify: Support null inode event in fanotify_dfid_inode
+74fe4734897a2da2ae2a665a5e622cd490d36eaf	fanotify: Allow file handle encoding for unhashed events
+272531ac619b374ab474e989eb387162fded553f	fanotify: Encode empty file handle when no inode is provided
+4fe595cf1c80e7a5af4d00c4da29def64aff57a2	fanotify: Require fid_mode for any non-fd event
+9daa811073fa19c08e8aad3b90f9235fed161acf	fsnotify: Support FS_ERROR event type
+8d11a4f43ef4679be0908026907a7613b33d7127	fanotify: Reserve UAPI bits for FAN_FS_ERROR
+734a1a5eccc5f7473002b0669f788e135f1f64aa	fanotify: Pre-allocate pool of error events
+83e9acbe13dc1b767f91b5c1350f7a65689b26f6	fanotify: Support enqueueing of error events
+8a6ae64132fd27a944faed7bc38484827609eb76	fanotify: Support merging of error events
+2c5069433a3adc01ff9c5673567961bb7f138074	fanotify: Wrap object_fh inline space in a creator macro
+4bd5a5c8e6e5cd964e9738e6ef87f6c2cb453edf	fanotify: Add helpers to decide whether to report FID/DFID
+572c28f27a269f88e2d8d7b6b1507f114d637337	fanotify: WARN_ON against too large file handles
+936d6a38be39177495af38497bf8da1c6128fa1b	fanotify: Report fid info for file related file system errors
+130a3c742107acff985541c28360c8b40203559c	fanotify: Emit generic error info for error event
+9709bd548f11a092d124698118013f66e1740f9b	fanotify: Allow users to request FAN_FS_ERROR events
+ad69cd9972e79aba103ba5365de0acd35770c265	fsnotify: clarify object type argument
+1c9007d62bea6fd164285314f7553f73e5308863	fsnotify: separate mark iterator type from object type enum
+d61fd650e9d206a71fda789f02a1ced4b19944c4	fanotify: introduce group flag FAN_REPORT_TARGET_FID
+e54183fa7047c15819bc155f4c58501d9a9a3489	fsnotify: generate FS_RENAME event with rich information
+2d9374f095136206a02eb0b6cd9ef94632c1e9f7	fanotify: use macros to get the offset to fanotify_info buffer
+1a9515ac9e55e68d733bab81bd408463ab1e25b1	fanotify: use helpers to parcel fanotify_info buffer
+3cf984e950c1c3f41d407ed31db33beb996be132	fanotify: support secondary dir fh and name in fanotify_info
+3982534ba5ce45e890b2f5ef5e7372c1accd14c7	fanotify: record old and new parent and name in FAN_RENAME event
+2bfbcccde6e7a787feabad4645f628f963fe0663	fanotify: record either old name new name or both for FAN_RENAME
+7326e382c21e9c23c89c88369afdc90b82a14da8	fanotify: report old and/or new parent+name in FAN_RENAME event
+8cc3b1ccd930fe6971e1527f0c4f1bdc8cb56026	fanotify: wire up FAN_RENAME event
+217663f101a56ef77f82273818253fff082bf503	fanotify: remove variable set but not used
+49a4de75719b6c0f1f375df9908a95cef1e34945	dnotify: move dnotify sysctl to dnotify.c
+7b9ad122b52c9839e1f68f16c907990a6ad6f793	inotify: simplify subdirectory registration with register_sysctl()
+a37d9a17f099072fe4d3a9048b0321978707a918	fsnotify: invalidate dcache before IN_DELETE event
+ee12595147ac1fbfb5bcb23837e26dd58d94b15d	fanotify: Fix stale file descriptor in copy_event_to_user()
+4f0b903ded728c505850daf2914bfc08841f0ae6	fsnotify: fix merge with parent's ignored mask
+04e317ba72d07901b03399b3d1525e83424df5b3	fsnotify: optimize FS_MODIFY events with no ignored masks
+f92ca72b0263d601807bbd23ed25cbe6f4da89f4	fsnotify: remove redundant parameter judgment
+38035c04f5865c4ef9597d6beed6a7178f90f64a	inotify: move control flags from mask to mark flags
+867a448d587e7fa845bceaf4ee1c632448f2a9fa	fsnotify: pass flags argument to fsnotify_alloc_group()
+f3010343d9e119da35ee864b3a28993bb5c78ed7	fsnotify: make allow_dups a property of the group
+43b245a788e2d8f1bb742668a9bdace02fcb3e96	fsnotify: create helpers for group mark_mutex lock
+642054b87058019be36033f73c3e48ffff1915aa	inotify: use fsnotify group lock helpers
+aabb45fdcb31f00f1e7cae2bce83e83474a87c03	dnotify: use fsnotify group lock helpers
+c3638b5b13740fa31762d414bbce8b7a694e582a	fsnotify: allow adding an inode mark without pinning inode
+4adce25ccfff215939ee465b8c0aa70526d5c352	fanotify: create helper fanotify_mark_user_flags()
+8998d110835e3781ccd3f1ae061a590b4aaba911	fanotify: factor out helper fanotify_mark_update_flags()
+7d5e005d982527e4029b0139823d179986e34cdc	fanotify: implement "evictable" inode marks
+e79719a2ca5c61912c0493bc1367db52759cf6fd	fanotify: use fsnotify group lock helpers
+5f9d3bd520261fd7a850818c71809fd580e0f30c	fanotify: enable "evictable" inode marks
+ceaf69f8eadcafb323392be88e7a5248c415d423	fanotify: do not allow setting dirent events in mask of non-dir
+14362a2541797cf9df0e86fb12dcd7950baf566e	fsnotify: introduce mark type iterator
+e730558adffb88a52e562db089e969ee9510184a	fsnotify: consistent behavior for parent not watching children
+dccd855771b37820b6d976a99729c88259549f85	fanotify: fix incorrect fmode_t casts
+8698e3bab4dd7968666e84e111d0bfd17c040e77	fanotify: refine the validation checks on non-dir inode mask
+94dfc73e7cf4a31da66b8843f0b9283ddd6b8381	treewide: uapi: Replace zero-length arrays with flexible-array members
+c05787b4c2f80a3bebcb9cdbf255d4fa5c1e24e1	fs: inotify: Fix typo in inotify comment
+31a371e419c885e0f137ce70395356ba8639dc52	fanotify: prepare for setting event flags in ignore mask
+8afd7215aa97f8868d033f6e1d01a276ab2d29c0	fanotify: cleanups for fanotify_mark() input validations
+e252f2ed1c8c6c3884ab5dd34e003ed21f1fe6e0	fanotify: introduce FAN_MARK_IGNORE
+feee1ce45a5666bbdb08c5bb2f5f394047b1915b	fsnotify: Fix comment typo
+d5bf88895f24686641c39420ee6df716dc1d95d8	fs/notify: constify path
+f847c74d6e89f10926db58649a05b99237258691	fsnotify: remove unused declaration
+7a80bf902d2bc722b4477442ee772e8574603185	fanotify: Remove obsoleted fanotify_event_has_path()
+8760c909f54a82aaa6e76da19afe798a0c77c3c3	file: Rename __close_fd to close_fd and remove the files parameter
+c576e0fcd6188d0edb50b0fb83f853433ef4819b	kernel/pid.c: remove static qualifier from pidfd_create()
+-	file: add lookup_fd_rcu()
+818913feb814177384a15665f4001e1be33861a4	fs/notify: Remove "select SRCU"
+2e0a547164b1384a87fd3500a01297222b0971b0	fanotify: Ensure consistent variable type for response
+-	fsnotify: select SRCU again on 4.19
+70529a199574c15a40f46b14256633b02ba10ca2	fanotify: define struct members to hold response decision context
+032bffd494e3924cc8b854b696ef9b5b7396b883	fanotify,audit: Allow audit to use the full permission event response
+eee3a0e93924f2aab8ebaa7f2e26fd0f3b33f9e7	fanotify: use pidfd_prepare()
+c915d8f5918bea7c3962b09b8884ca128bfd9b0c	inotify: Avoid reporting event with invalid wd
+b52878275ce54b5d3a654ed24dfb169c1c501998	exportfs: change connectable argument to bit flags
+304e9c83e80d5cbe20ab64ffa1fac9fc51d30bc9	exportfs: add explicit flag to request non-decodeable file handles
+a95aef69a740f5a1c7d70f2b58552207edaef99a	fanotify: support reporting non-decodeable file handles
+7cdafe6cc4a6ee94c56a5c96d6edd80d066d5a3b	exportfs: check for error return value from exportfs_encode_*()
+69562eb0bd3e6bb8e522a7b254334e0fb30dff0c	fanotify: disallow mount/sb marks on kernel internal pseudo fs
+f4ae4081e5a871b4c4e2f802ccf73f8d69566073	dnotify: Pass argument of fcntl_dirnotify as int
+a488bc16225efa7e3d25977ac1472c3d4cf0e958	fanotify: Remove unused extern declaration fsnotify_get_conn_fsid()
+1758cd2e95d31b308f29ae3828ae92c8b8d20466	fanotify: delete useless parenthesis in FANOTIFY_INLINE_FH macro
+68279f9c9f592e75d30a9ba5154a15e0a0b42ae8	treewide: mark stuff as __ro_after_init
+0ede61d8589cc2d93aa78230d74ac58b5b8d0244	file: convert to SLAB_TYPESAFE_BY_RCU
+97ac489775f26acfd46a8a60c2f84ce7cc79fa4b	fanotify: limit reporting of event with non-decodeable file handles
+66c62769bcf6aa142e2309278980a2e52f4b08db	exportfs: add helpers to check if filesystem can encode/decode file handles
+-	dnotify: keep the RCU fd lookup on 4.19
+da549bdd15c295c24b2ee7ffe7ad0f3877fa8a87	dentry: switch the lists of children to hlist
+7232522e6cafdf466ed7649c14546fd07ccc1978	fanotify: store fsid in mark instead of in connector
+30ad1938326bf9303ca38090339d948975a626f5	fanotify: allow "weak" fsid when watching a single filesystem
+36e28c42187c95eb148873ffb059bfdcb8cdb75b	fsnotify: split fsnotify_perm() into two hooks
+cb383f06686734ef04daf63a4369566800717b7b	fsnotify: assert that file_start_write() is not held in permission hooks
+d9e5d31084b024734e64307521414ef0ae1d5333	fsnotify: optionally pass access range in file permission hooks
+d19c81378829e5d774c951219c5a973965b9202c	locking/lockdep: Provide lockdep_assert{,_once}() helpers
+8802e580ee643e3f63c6b39ff64e7c7baa4a55ba	fs: create __sb_write_started() helper
+21b32e6a0ab5b174fa1ca2fb4c212577cf405d83	fs: create {sb,file}_write_not_started() helpers
+-	fsnotify: walk 4.19's d_subdirs list for child dentry flags
+-	audit: keep 4.19 audit_tree's duplicate marks with the v5.19+ fsnotify API
+9d5b9475356635d018b4d22f7e58fce32e2e89a7	fs: Remove the now superfluous sentinel elements from ctl_table array
+7ea26f9460c6c76b1d6e36f39fce34b16cb88300	fsnotify: compile out fsnotify permission hooks if !FANOTIFY_ACCESS_PERMISSIONS
+082fd1ea1f98e6bb1189213a2404ddd774de3843	fsnotify: optimize the case of no parent watcher
+b7dbaace39713025f1fd33407c89651a0c09f667	fsnotify: Add fsnotify_sb_has_watchers() helper
+e225555028bd3671ad6f4ce72405a95d62e17371	inotify: Fix misspelling of "writable"
+9fe0c03f0bfc5f74dad6e818090ab967d8603095	fsnotify: Fix misspelling of "writable"
+8c2c2549fb32f2e6dd247cfed2e23cf8456dd458	fanotify: Fix misspelling of "writable"
+0045fb1bab4eaa8f415c2fd76020bf7b2a3be47a	fanotify: allow freeze when waiting response for permission events
+e6595224464b692ddae193d783402130d1625147	fanotify: remove unneeded sub-zero check for unsigned value
+4d69c58ef2e419550f02f988ee022fca564f7dd7	fsnotify: Avoid -Wflex-array-member-not-at-end warning
+d2f277e26f521ccf6fb438463b41dba6123caabe	fsnotify: rename fsnotify_{get,put}_sb_connectors()
+f115815d75332f9dabb0d7c29c8f67b0f26889c5	fsnotify: create helpers to get sb and connp from object
+230d97d39ee2eb9030309f04f98615aaeb420dac	fsnotify: create a wrapper fsnotify_find_inode_mark()
+-	fsnotify: keep the ctl_table sentinels on 4.19
+b5cae086cc2fde629495d988106d70e44c90cb20	fanotify: merge two checks regarding add of ignore mark
+687c217c6aa2c24e6ddf98cc7f86a5b986e5918d	fsnotify: pass object pointer and type to fsnotify mark helpers
+c9d4603b054f9a63c07c7012040af4c80adb2c60	fsnotify: create helper fsnotify_update_sb_watchers()
+07a3b8d0bf726a1e49b050bbc6bd72f031e505fe	fsnotify: lazy attach fsnotify_sb_info state to sb
+cb5d4f48c10445c97a22af0bd8b9cf0ed6cc8036	fsnotify: move s_fsnotify_connectors into fsnotify_sb_info
+477cf917dd02853ba78a73cdeb6548889e5f8cd7	fsnotify: use an enum for group priority constants
+a5e57b4d370c6d320e5bfb0c919fe00aee29e039	fsnotify: optimize the case of no permission event watchers
+795bb82d12a16a4cee42845b0e4c7e3276574e5d	fsnotify: fix UAF from FS_ERROR event on a shutting down filesystem
+d0e71e23ec5e71655e1a046c9be6f35f78b1d6bb	Revert "fanotify: remove unneeded sub-zero check for unsigned value"
+172e422ffea20a89bfdc672741c1aad6fbb5044e	fsnotify: clear PARENT_WATCHED flags lazily
+35ceae44742e1101f9d20adadbbbd92c05d7d659	fsnotify: Avoid data race between fsnotify_recalc_mask() and fsnotify_object_watched()
+cad3f4a22cfa4081cc2d465d1118cf31708fd82b	inotify: Fix possible deadlock in fsnotify_destroy_mark
+8fd3395ec9051a52828fcca2328cb50a69dea8ef	get rid of ...lookup...fdget_rcu() family
+be5498cac2ddb112c5bd7433d5e834a1a2493427	remove pointless includes of <linux/fdtable.h>
+1cda52f1b4611f4daa9d89e69d9428fb4137dc3f	fsnotify, lsm: Decouple fsnotify from lsm
+d67790ddf0219aa0ad3e13b53ae0a7619b3425a2	overflow: Add struct_size_t() helper
+26dd68d293fd1c5ac966fb5dd5f6d89de322a541	overflow: add DEFINE_FLEX() for on-stack allocs
+d8e45f2929b94099913eb66c3ebb18b5063e9421	overflow: Change DEFINE_FLEX to take __counted_by member
+-	fanotify, dnotify: build fixes for the v6.9-v6.13 backports on 4.19
+230f6fa2c1db6a3f3e668cfe95995ac8e6eee212	overflow: Provide constant expression struct_size
+522249f05c5551aec9ec0ba9b6438f1ec19c138d	fanotify: allow reporting errors on failure to open fd
+1da91ea87aefe2c25b68c9f96947a9271ba6325d	introduce fd_file(), convert all accessors to it.
+-	file: add fd_empty() and EMPTY_FD
+1da91ea87aefe2c25b68c9f96947a9271ba6325d	introduce fd_file(), convert all accessors to it.
+6348be02eead77bdd1562154ed6b3296ad3b3750	fdget(), trivial conversions
+8152f8201088350c76bb9685cd5990dd51d59aff	fdget(), more trivial conversions
+aa52c54da40d9eee3ba87c05cdcb0cd07c04fa13	fsnotify: fix sending inotify event with unexpected filename
+21d1b618b6b9da46c5116c640ac4b1cc8d40d63a	fsnotify: Fix ordering of iput() and watched_objects decrement
+b5ec6fd286dfa466f64cb0e56ed768092d0342ae	kbuild: Drop -Wdeclaration-after-statement
+b82c6f5930f65c510f5b6b4b0d7d1913a6dda3db	fanotify: don't skip extra event info if no info_mode is set
+4edcb9f7b7179ef87ca16440da50ff01f05f268c	fanotify: rename a misnamed constant
+0a076036b631f086a6bce93a45eaa216f234f121	fanotify: reserve event bit of deprecated FAN_DIR_MODIFY
+b4b2ff4f61ded819bfa22e50fdec7693f51cbbee	fanotify: allow to set errno in FAN_DENY permission response
+b8f2688258f886f0bc0c0cb3ebe51efaa12191ec	inotify: Use strscpy() for event->name copies
+b9b410cc1875120a0a2f84fd61c026cc994049e2	fanotify: Drop use of flex array in fanotify_fh
+90d1238047a6479674db4b35264e9519186af9e8	fanotify: remove redundant permission checks
+8631e01c2c5d1fe6705bcc0d733a0b7a17d3daac	fanotify: sanitize handle_type values when reporting fid
+37b27bd5d6217b75d315f28b4399aad0a336f299	fs: add an icount_read helper
+6746c36c94dd5e6f82801cd844a750a5c3b89979	fsnotify: fix "rewriten"->"rewritten"
+7a4f92d39f66f890cbb157dd4d7daf6a9298324a	fs: replace use of system_unbound_wq with system_dfl_wq
+b4dbfd8653b34b0ab6c024ceda32af488c9b5602	Coccinelle-based conversion to use ->i_state accessors
+635bc4def026a24e071436f4f356ea08c0eed6ff	fsnotify: do not generate ACCESS/MODIFY events on child for special files
+94bd01253c3d5b1cd8955bdadeed24af02088094	fsnotify: Track inode connectors for a superblock
+69050f8d6d075dc01af7a5f2f550a8067510366f	treewide: Replace kmalloc with kmalloc_obj for non-scalar types
+bf4afc53b77aeaa48b5409da5c8da6bb4eff7f43	Convert 'alloc_obj' family to use the new default GFP_KERNEL argument
+66052a768d4726a31e939b5ac902f2b0b452c8d5	fanotify: call fanotify_events_supported() before path_permission() and security_path_notify()
+4520b96b8136ba2465a3f4dc5c3fb8bdf3d92e4e	fsnotify: inotify: pass mark connector to fsnotify_recalc_mask()
+0b2600f81cefcdfcda58d50df7be8fd48ada8ce2	treewide: change inode->i_ino from unsigned long to u64
+0fdbe845534f4e0b7243b7a44562c4486ce25fb4	fanotify: replace deprecated strcpy in fanotify_info_copy_{name,name2}
+408d8af01f3a4d666620029a85e741906ff96f47	for_each_alias(): helper macro for iterating through dentries of given inode
+7746e3bd4cc19b5092e00d32d676e329bfcb6900	fanotify: fix false positive on permission events
+ae974ca6f0f3138a835d0ed38bedc87dec85b3b2	fanotify: Fix spelling mistake "enforecement" -> "enforcement"
+4aca914ac152f5d055ddcb36704d1e539ac08977	fsnotify: fix inode reference leak in fsnotify_recalc_mask()
+ad4489dcd08dcfbc32ea6e6a4f558cdd459bd80c	fsnotify: new tracepoint in fsnotify()
+12ffbb117b64d9f4b1b02521010a5f2953a1972a	fsnotify: add fsnotify_modify_mark_mask()
+f58617ff687ba2d58f37ac88c12d004e9f68ae3a	fanotify: simplify fanotify_error_event_equal
+a3aa899823dda059ab88a58254f9a605e03ec275	fanotify: initialize permission event watchdog state
+68615158c12de36220446dfea5cfdf9ba6c19690	fanotify: report full event length for FIONREAD
+3b79adcf0716a8d534c7719d0eeb7b84c6405d57	fsnotify: fix typo "anonynous" in comment
+ff05910cb1b77c2b229c5e6e260c6173a17b579b	fanotify: report names longer than NAME_MAX
+36ebddca56b9d8993d6dc984fdecc748ee1f5e06	fsnotify: prevent mark additions during connector teardown
+581230d2ec3c0380917d1255792508851e7c4627	inotify: do not coalesce rename events
+-	workqueue: Add system_percpu_wq and system_dfl_wq
+-	slab: Introduce kmalloc_obj() and family
+-	fs: add an icount_read helper
+-	fs: provide accessors for ->i_state
+-	for_each_alias(): helper macro for iterating through dentries of given inode
+-	fsnotify: adapt the fsnotify() tracepoint to 4.19
+-	Revert "fanotify: initialize permission event watchdog state"
+e422777fdd4746de1109575c51e65038d4c5c1be	fsnotify: Fix stale object mask after concurrent mark updates
+58f5fbeb367ff6f30a2448b2cad70f70b2de4b06	fanotify: support watching filesystems and mounts inside userns
+0d5ee3373426395478c355f3e93ba4b1118a04e9	fanotify: avoid/silence premature LSM capability checks
+-	fanotify: drop mount namespace leftovers from the userns backports
+a35d632c723cbbd0654efb7dfaa9947f258a16e5	rpc_pipefs: call fsnotify_{unlink,rmdir}() hooks
+4bf2377472c7ca8f9523f8ccce9ade212483dba4	tracefs: call fsnotify_{unlink,rmdir}() hooks
+fd0d506f2b8247b3defcca2723622e404fb55c64	devpts: call fsnotify_unlink() hook
+823e545c027795997f29ec5c255aff605cf39e85	debugfs: simplify __debugfs_remove_file()
+6679ea6dea15ec2fa7e2dd3c11cce639270c4386	debugfs: call fsnotify_{unlink,rmdir}() hooks
+6146e78c0364a881af9bec42eb40882b1e329327	configfs: call fsnotify_rmdir() hook
+29044dae2e746949ad4b9cbdbfb248994d1dcdb4	fsnotify: fix fsnotify hooks in pseudo filesystems
+c39e2ae3943d4ee278af4e1b1dcfd5946da1089b	fs: fix __sb_write_started() kerneldoc formatting
+47e36ed7840661a9f7fb53554a1b04a5f8daffea	overflow: Fix direct struct member initialization in _DEFINE_FLEX()
+5c78e793f78732b60276401f75cc1a101f9ad121	overflow: Introduce __DEFINE_FLEX for having no initializer
+99c228a994ec8b1580c43631866fd2c5440f5bfd	fs: group frequently accessed fields of struct super_block together
+-	arm64: configs: r8q: enable fanotify
+70cf3dc7313207816255b9acb0dffb19dae78144	net/sched: act_mirred: Pull mac prior redir to non mac_header_xmit device
+733fff67941dad64b8a630450b8372b1873edc41	USB: serial: ftdi_sio: fix break and sysrq handling
+ce2684254bd4818ca3995c0d021fb62c4cf10a19	mm: validate pmd after splitting
+2a6eca16f376f6b83aaf73c57f0b6547907a5ed3	ALSA: make snd_kcontrol_new name a normal string
+ced081a436d21a7d34d4d42acb85058f9cf423f2	binder: Return EFAULT if we fail BINDER_ENABLE_ONEWAY_SPAM_DETECTION
+7c80b038d23e1f4c7fcc311f43f83b8c60e7fb80	net: fix sk_wmem_schedule() and sk_rmem_schedule() errors
+1f1be04b4d48a2475ea1aab46a99221bfc5c0968	sysctl: Fix data races in proc_dointvec().
+c31bcc8fb89fc2812663900589c6325ba35d9a65	sysctl: Fix data races in proc_doulongvec_minmax().
+e877820877663fbae8cb9582ea597a7230b94df3	sysctl: Fix data races in proc_dointvec_jiffies().
+7d1025e559782b58824b36cb8ad547a69f2e4b31	sysctl: Fix data-races in proc_dointvec_ms_jiffies().
+7be1c1a3c7b13fb259bb5159662a7b83622013b8	mm: more vma cache removal
+b5172e62458f8e6ff359e5f096044a488db90ac5	ALSA: pcm: fix undefined behavior in bit shift for SNDRV_PCM_RATE_KNOT
+e5da06b27ff5a148e42265c8e306670a9d913969	drivers: base: transport_class: fix resource leak when transport_add_device() fails
+f942b0f0528d1198b94b8211c84d4f28a654c0ff	maple_tree: fix comment of mte_destroy_walk
+a66557c790208610bdc21c0c788e7b9524b1a356	net: bonding: remove kernel-doc comment marker
+201a08830d8c4698f97ce65329ba92e36b7f402a	net: llc: fix kernel-doc notation warnings
+2ede647a6fde3e54a6bfda7cf01c716649655900	mm,madvise,hugetlb: check for 0-length range after end address adjustment
+6070bd558aee1eb5114e1676165bf0ccaa08240a	scsi: core: Fix kernel doc for scsi_track_queue_full()
+2aaf33c6e1e82561d7dce2345298a985a2483266	Input: atkbd - skip deactivate for HONOR FMB-P's internal keyboard
+a79899ca38af4ce5518a59a22f0eb1f59f7e6089	ntfs: fix undefined behavior in mft/index record size calculation
+0e8baa78d872f2db440d8b9ded946ab8dceb89eb	usb: core: clear both ep_in and ep_out for non-ep0 control endpoints
+63c4b67ee163b2a67a7561314bf2106d6c79c53c	fat: fix fat_ent_write() for reverting the value
+b82ed0e3a1dafe41577b095318a3ea6c0eec6f46	init/main: fix off-by-one in argv_init cleanup
+6320736af7dcb90da6ee9fd651ecc11c564d45b7	Bluetooth: L2CAP: Reject signalling responses in invalid states
+0d604b1e4617d18dbb5573290ba447d7369251d1	irqchip/gic-v3-its: Clear vpt_page after freeing the pending table
+ed7f278812e540db507f683e5bf9b6d0a1f5bc1e	ipv6: initialize temporary ifaddr before publication
+7e3801d12ebabaa3db6e2685ccc80b6e6f6d1ff7	block: partitions: reject GPT entries with starting_lba > ending_lba
+0187c08058da3e7f11b356ac27e0c427d36f33f2	HID: hid-input: only ignore 0 battery events for digitizers
+7cc639dc45c5d3b69acb2a2fc834e9eec51e0214	bpf: Don't take an extension for an iterator program
+8ca59f7baee7c72cf7729950b4ab2e7f910c9549	serial: fix ioctl hangup race
+eb35b73e133686e5b999eb7130c4e3d22fe03089	serial: abort TIOCMIWAIT on hangup
+22d043c1da48d6c7274f9dd900714b6d58b7b9c6	mm/madvise: fix data loss from MADV_FREE on a KSM page
+11140c51df12e594d6bf2c8d2af5dec63b0219ac	tcp: Fix dup-ack detection on non-SACK bidirectional data transfer.
+42f67eea3ba36cef2dce2e853de6ddcb2e89eb39	net: use sk_is_tcp() in more places
+e42c7beee71d0d84a6193357e3525d0cf2a3e168	bpf: net: Consider has_current_bpf_ctx() when testing capable() in sk_setsockopt()
+5d39580f68e6ddeedd15e587282207489dfb3da2	tcp: restrict SO_ATTACH_FILTER to priv users
+74847177eca5638827ab74cdf77f0b10fc40ca6c	Bluetooth: hci_core: Fix inquiry cache timestamps on 64-bit systems
+869833f54e8306326b85ca3ed08979b7ad412a4a	f2fs: fix to update map->m_next_extent correctly in f2fs_map_blocks()
+04e906839a053f092ef53f4fb2d610983412b904	usbnet: fix cyclical race on disconnect with work queue
+b62f4c186c70aa235fef2da68d07325d85ca3ade	net: usb: usbnet: fix race in probe failure
+51de3600093429e3b712e5f091d767babc5dd6df	usbnet:fix NPE during rx_complete
+ec12bc2909f9759747ab5ad3709472353c43a750	lib/vsprintf: Hash legacy clock addresses
+431bca24308c5a82575571023a7128a881f716b2	lib/vsprintf: Hash printed address for netdev bits fallback
+aee83c204f80d56b4d55f53acdb8594308ddcd4a	ALSA: hwdep: Serialize DSP load requests
+0143d148d1e882fb1538dc9974c94d63961719b9	usb: usbfs: Enforce page requirements for mmap
+31fd8876a3447b62785976feb99b92ba5ea8b387	tmpfs: zero unused folio tail for long symlinks
+b1ee87802111156e27557e82acc31fa7dfc76e2a	mm/vma: don't leak the charge for stack growth
+00d873c17e29cc32d90ca852b82685f1673acaa5	ext4: avoid deadlock in fs reclaim with page writeback
+5bf2fedca8f59379025b0d52f917b9ddb9bfe17e	exec: Copy oldsighand->action under spin-lock
+51e766bcd35e706d8df29dd0fac98871fdced261	init/main: fix false-positive kernel panic on environment variable overwrite
+f613d86d014b6375a4085901de39406598121e35	sysctl: Fix data races in proc_dointvec_minmax().
+679ee5afd5b4764911656b4d4b83b9abee2b5572	ntfs: fix MFT bitmap scan 2^32 boundary check
+4a65eaf146f0d10ebaa88cfaef9c3b24f93766d9	KEYS: Expand key->{datalen,quotalen} to unsigned int
+de35994ecd2dd6148ab5a6c5050a1670a04dec77	workqueue: Do not warn when cancelling WQ_MEM_RECLAIM work from !WQ_MEM_RECLAIM worker
+b8ac29b40183a6038919768b5d189c9bd91ce9b4	timekeeping: contribute wall clock to rng on time change
+cbfcd13be5cb2a07868afe67520ed181956579a7	selinux: fix race condition when computing ocontext SIDs
+aa650d87a498844060eecb1d336f4d46f4d1b0b3	audit: fix exe mark UAF in kill_rules()
+b83bacf2161d0f8583e3f1e9c90402638992ad82	bpf: Don't take a program with a target program for an iterator
+e1f46a09df93650288babb23de6e34bff73e80e6	serial: core: fix TIOCSSERIAL and TIOCSERCONFIG on uninitialised ports
+444da518fd554eb1b9875dc97fac6ec249cee330	rcutorture: Force occasional reader waits
+e746b558572efbad250e35e582a32ecabc9e9316	rcutorture: Warn on bad torture type for built-in tests
+f0288064425ff9a5e05c8c0fdba6ec7681dd3330	rcuperf: Warn on bad perf type for built-in tests
+1b27291b1ea4f1f2090fb07c3425db474cdb99ba	rcutorture: Add forward-progress tests for RCU grace periods
+119248bec9d318ae41da8ab8f400f07e7a610cc3	rcutorture: Also use GP sequence to judge forward progress
+152f4afbfd58f8ada7591113129aa6ba7fe114c5	rcutorture: Avoid no-test complaint if too few forward-progress tries
+08a7a2ec68348ebc6d8bf5f20df23815fc0d332b	rcutorture: Vary forward-progress test interval
+9fdcb9afe082794c6dcf2b79b3070ef5dafc8a8f	rcutorture: Add self-propagating callback to forward-progress testing
+3cff54a830f760eafc9c20191ce1d4b8c356d002	rcutorture: Increase rcu_read_delay() longdelay_ms
+1e69676592edaf81eed88ba53f5239d84fae4e67	rcutorture: Limit reader duration if irq or bh disabled
+fecad5091f35425246316ab25c8a9f2aa44a7051	rcutorture: Reduce priority of forward-progress testing
+c04dd09bd38c0df1aa6318164a51eccbc3a9fa5e	rcutorture: Adjust number of reader kthreads per CPU-hotplug operations
+f4de46ed5bbc8ba9acebc8ac75809751b716e470	rcutorture: Print forward-progress test interval on error
+474e59b476b3390ef9f730515439f21640b61623	rcutorture: Check GP completion at stutter end
+7c590fcca66b58957f8e34acdb0587cd1eeed35b	rcutorture: Maintain self-propagating CB only during forward-progress test
+cf7614e13c8fcaf290c5ffaa04b2e1b4f704a52a	rcu: Refactor rcu_{nmi,irq}_{enter,exit}()
+c0335743c5d80233753d81a4c7d22b7437363a8f	rcutorture: Test extended "rcu" read-side critical sections
+27c744e32a9a4066daca0ee7496819bff78c1b37	rcu: Allow processing deferred QSes for exiting RCU-preempt readers
+fcc878e4dfb70128a73857c609d70570629b0d9e	rcu: Remove now-unused ->b.exp_need_qs field from the rcu_special union
+e11ec65cc8d63c41fc468363b65826a5ae4b8c66	rcu: Add warning to detect half-interrupts
+ba1c64c27239373be1b3d88cf0a9ac1b10fa871f	rcu: Report expedited grace periods at context-switch time
+65cfe3583b612a22e12fba9a7bbd2d37ca5ad941	rcu: Define RCU-bh update API in terms of RCU
+82fcecfa81855924cc69f3078113cf63dd6c2964	rcu: Update comments and help text for no more RCU-bh updaters
+2bbfc25b09dff6335acf4103c6c7c4591e62988b	rcu: Drop "wake" parameter from rcu_report_exp_rdp()
+4cf439a200fd621f838270c36c853407a934bcb5	rcu: Fix typo in rcu_get_gp_kthreads_prio() header comment
+45975c7d21a1c0aba97e3d8007e2a7c123145748	rcu: Define RCU-sched API in terms of RCU for Tree RCU PREEMPT builds
+709fdce7545c978e69f52eb19082ea3af44332f5	rcu: Express Tiny RCU updates in terms of RCU rather than RCU-sched
+358be2d3685cb0cca49c914e89824467ee0b589c	rcu: Remove RCU_STATE_INITIALIZER()
+ec5dd444b678b1305d9af34ebb4cca17e0ef88e6	rcu: Eliminate rcu_state structure's ->call field
+da1df50d16171f4c65da18093d5b5652423f5b99	rcu: Remove rcu_state structure's ->rda field
+16fc9c600b3caf97f42cdd1e35309b7529a55cfb	rcu: Remove rcu_state_p pointer to default rcu_state structure
+2280ee5a7d3efca0dbb2c241029b6c63bec50a6b	rcu: Remove rcu_data_p pointer to default rcu_data structure
+b50912d0b5e03f11004fec1e2b50244de9e2fa41	rcu: Remove rsp parameter from rcu_report_qs_rnp()
+aff4e9ede52badf550745c3d30ed5fcf86ed4351	rcu: Remove rsp parameter from rcu_report_qs_rsp()
+139ad4da5ab5d5600b46d930dbf4419577039d9c	rcu: Remove rsp parameter from rcu_report_unblock_qs_rnp()
+33085c469aeaef3e1f8a203128cf886490419205	rcu: Remove rsp parameter from rcu_report_qs_rdp()
+de8e87305a1ae878f7c518fd9cadcc9159cda493	rcu: Remove rsp parameter from rcu_gp_in_progress()
+336a4f6c451e488b5388a2593fa20f7192706c7b	rcu: Remove rsp parameter from rcu_get_root()
+ad3832e974eba3b6d253d60a28eac2f2da7ea7ff	rcu: Remove rsp parameter from record_gp_stall_check_time()
+8fd119b6522fea9ba5e68a3aa653f1490778fb25	rcu: Remove rsp parameter from rcu_check_gp_kthread_starvation()
+33dbdbf02538e8f088f83a89de68436da590ce76	rcu: Remove rsp parameter from rcu_dump_cpu_stacks()
+e1741c69d427596c67639b25f1309836e001c224	rcu: Remove rsp parameter from rcu_stall_kick_kthreads()
+a91e7e58b1016cd3ce043ab3dd5cde7a1b098215	rcu: Remove rsp parameter from print_other_cpu_stall()
+4e8b8e08f931c9378dec9f304f8a170bcf5e70bb	rcu: Remove rsp parameter from print_cpu_stall()
+ea12ff2b7d97607bb69b50ccc30d3819b44ffb2b	rcu: Remove rsp parameter from check_cpu_stall()
+3481f2eab09563456bbc7cb358ad5d151a509064	rcu: Remove rsp parameter from rcu_future_gp_cleanup()
+532c00c97f16a2a8576d453ae13ddc38162faed4	rcu: Remove rsp parameter from rcu_gp_kthread_wake()
+02f501423d0dde7a4b0dd138e0de6175bcf1926c	rcu: Remove rsp parameter from rcu_accelerate_cbs()
+c6e09b97b9338de2b829a4005dc437e689bf903e	rcu: Remove rsp parameter from rcu_accelerate_cbs_unlocked()
+834f56bf54e866e8db9d09b02fb1f3c0184ec927	rcu: Remove rsp parameter from rcu_advance_cbs()
+c7e48f7ba3820145d08015108ea763bd03c888e9	rcu: Remove rsp parameter from __note_gp_changes()
+15cabdffbbf629f2588612f092bdb37dfa16cc79	rcu: Remove rsp parameter from note_gp_changes()
+22212332c1f37da35e0d841b1e06421a4956e1ea	rcu: Remove rsp parameter from rcu_gp_slow()
+0854a05c9fa554930174f0fa7453c18f99108a4a	rcu: Remove rsp parameter from rcu_gp_kthread() and friends
+8087d3e3c453a7caad389dbd78a32bf19a536928	rcu: Remove rsp parameter from rcu_check_quiescent_state()
+780cd590836fe24bc2a81b8cd7c2f9cbe495421e	rcu: Remove rsp parameter from CPU hotplug functions
+5bb5d09cc4f868497dfec2f8101f580f2c571816	rcu: Remove rsp parameter from rcu_do_batch()
+e9ecb780fe7d881ebd290663d5cfb9dd7b5e58f4	rcu: Remove rsp parameter from force-quiescent-state functions
+b96f9dc4fb642b2fa604bc0b64464356ef2b54f5	rcu: Remove rsp parameter from rcu_check_gp_start_stall()
+b049fdf8e3b986c2695642fa2d2ceeec55245fb1	rcu: Remove rsp parameter from __rcu_process_callbacks()
+5c7d89676bc51966ea7882703d15795587e7108c	rcu: Remove rsp parameter from __call_rcu() and friend
+98ece508b545bdaa5575ab46c68f17981516f689	rcu: Remove rsp parameter from __rcu_pending()
+8344b871b1d575ba630ca57448ea4cbc84daba0f	rcu: Remove rsp parameter from _rcu_barrier() and friends
+53b46303da84d611cd281f74a6538d47709b06b5	rcu: Remove rsp parameter from rcu_boot_init_percpu_data() and friends
+b8bb1f63cf9ac43fc3015449843fe1f81c1b31a6	rcu: Remove rsp parameter from rcu_init_one() and friends
+a2887cd85f38cf2fdbf42bad97e5c412d99ff5ca	rcu: Remove rsp parameter from rcu_print_detail_task_stall()
+81ab59a3ad8656620d7106e855085bc12dc13a4c	rcu: Remove rsp parameter from dump_blkd_tasks() and friend
+6dbfdc1409cf07accf7c97475c3b58d46daa319b	rcu: Remove rsp parameter from rcu_spawn_one_boost_kthread()
+b21ebed951010acccbe9a55337d16cf4da4cce0a	rcu: Remove rsp parameter from print_cpu_stall_info()
+4580b0541beac895a9ba9a4b6f60aec94355bfdd	rcu: Remove rsp parameter from no-CBs CPU functions
+63d4c8c97948b0be8cb7ef3b7b943c25864eae4b	rcu: Remove rsp parameter from expedited grace-period functions
+aedf4ba984168ab5b96898a03bfdb51d07194776	rcu: Remove rsp parameter from rcu_node tree accessor macros
+88d1bead858d88cdda92ed8f3388eea8ee3a9675	rcu: Remove rcu_data structure's ->rsp field
+564a9ae6046c64d03df0c1c1264094b1a00dccc9	rcu: Remove last non-flavor-traversal rsp local variable from tree_plugin.h
+b97d23c51c9fee56b0c7598c323ab2846d873f2d	rcu: Remove for_each_rcu_flavor() flavor-traversal macro
+f7dd7d44fd2db80bfb2c5f81e67b5404b4735312	rcu: Simplify rcutorture_get_gp_data()
+7cba4775ba79d8da5775339f6a4769762626bcfd	rcu: Restructure rcu_check_gp_kthread_starvation()
+4c6ed43708bbd53112f3a455bf7fe0d224167943	rcu: Eliminate stall-warning use of rsp
+9cbc5b97029bff2db7fb413d6ce588d38373834c	rcu: Eliminate grace-period management code use of rsp
+3c779dfef2c45248c5916e5acb79570649374fd6	rcu: Eliminate callback-invocation/invocation use of rsp
+67a0edbf3c4dfcf3d20dafaff0d8c1c0ed44c292	rcu: Eliminate quiescent-state and grace-period-nonstart use of rsp
+ec9f5835f74cba5cc2285d3032bb2b16afc312c3	rcu: Eliminate RCU-barrier use of rsp
+eb7a6653887b540a81d1b91ee0fc68b604da9386	rcu: Eliminate initialization-time use of rsp
+8ff0b90780910821a53c70d5e68d28382f2a1a07	rcu: Fix typo in force_qs_rnp()'s parameter's parameter
+4e95020cdd34bbfc86f9c705f4d46ed63fa2e231	rcu: Inline increment_cpu_stall_ticks() into its sole caller
+c3854a055bc834806b481b34f5f552ac415b2000	rcu: Pull rcu_gp_kthread() FQS loop into separate function
+4c7e9c1434c6fc960774a5475f2fbccbf557fdeb	rcu: Consolidate RCU-bh update-side function definitions
+a8bb74acd8efe2eb934d524ae20859980975b602	rcu: Consolidate RCU-sched update-side function definitions
+2ceebc035082a42f1416d4b47270c0acb5354949	rcutorture: Add RCU-bh and RCU-sched support for extended readers
+72ce30dd1f9bdbd6913ba868d0d2ca55c268eff3	rcu: Stop testing RCU-bh and RCU-sched
+c770c82a238237d7e97b9101b9e44db14203de47	rcutorture: Remove the "rcu_bh" and "sched" torture types
+620d246065cdca4c4a8ad9ed28a191665cd3d457	rcuperf: Remove the "rcu_bh" and "sched" torture types
+de3875d3023310416d08eaab3c1a8527e9b452bf	rcu: Remove now-unused rcutorture APIs
+2bd8b1a2afc4463cc503665e98faa5909d1ac462	rcu: Clean up flavor-related definitions and comments in rcupdate.h
+aff5f0369e312b0ab0ca7a2a12dd64b7e39c7091	rcu: Clean up flavor-related definitions and comments in rculist.h
+df8561a0d7e4f5cb72d0aa6be43e154b2027bba6	rcu: Clean up flavor-related definitions and comments in rcupdate_wait.h
+8c1cf2da6f8af7f6b6e0e06d3a83115712cc04b8	rcu: Clean up flavor-related definitions and comments in Kconfig
+7f87c036fea3c17eb6a6e4f4164c67aeb98710ea	rcu: Clean up flavor-related definitions and comments in rcu.h
+62a1a945368ff8b4011dfc791f89152ef3da0ecf	rcu: Clean up flavor-related definitions and comments in rcutorture.c
+6eb95cc4507a765de06d30028390da1b4a9c8e5c	rcu: Clean up flavor-related definitions and comments in srcutree.h
+679d3f30923eb687ce3bcd3dfaf108a2809d5a57	rcu: Clean up flavor-related definitions and comments in tiny.c
+49918a54e63c99899aa3aa64d456c5bf14122e5a	rcu: Clean up flavor-related definitions and comments in tree.c
+8fa946d42855c2e3a481bf105aa2b25cefebe111	rcu: Clean up flavor-related definitions and comments in tree_exp.h
+0ae86a272656b34edfe90a637363d10f470c65d8	rcu: Clean up flavor-related definitions and comments in tree_plugin.h
+06462efc808c956f462ec5c3b5e10bbee0be2545	rcu: Clean up flavor-related definitions and comments in update.c
+4d232dfe1df35254298e7986c4de8c9f63f58c79	rcu: Remove !PREEMPT code from rcu_note_voluntary_context_switch()
+395a2f097ebdddf2bfa286b6119f1b231025c2f1	rcu: Define rcu_all_qs() only in !PREEMPT builds
+dd46a7882c2c2006201e053ebf5e9ad761860cc0	rcu: Inline _rcu_barrier() into its sole remaining caller
+c116dba68d19246639e4fdb8c75756c67d6d268f	rcutorture: Dump reader protection sequence if failures or close calls
+c5bacd94173ec49d7dce7ac7c64bbdde3a6e69ae	rcu: Motivate Tiny RCU forward progress
+7e28c5af4ef6b539334aa5de40feca0c041c94df	rcu: Eliminate ->rcu_qs_ctr from the rcu_dynticks structure
+74de6960c99d8df0d09fb29a7b014cb9c5571e2b	rcu: Provide functions for determining if call_rcu() has been invoked
+c06aed0e31008a248c1841f1b7fc80e9ee242a31	rcu: Compute jiffies_till_sched_qs from other kernel parameters
+d3052109c0bc9e536d17d627ae628ed8ceb6928c	rcu: More aggressively enlist scheduler aid for nohz_full CPUs
+fced9c8cfe6bc8a26dbbf785927aa673c83a7a35	rcu: Avoid resched_cpu() when rescheduling the current CPU
+df63fa5bc11aadf81126d4a1785080c800e2ece3	rcu: Convert "1UL << x" to "BIT(x)"
+31ab604bf3232374e6471a2df9a83c4e75538390	rcu: Remove unused rcu_dynticks_snap() from Tiny RCU
+cc72046cc3cce8438778f306d59442febf4b7683	rcu: Merge rcu_dynticks structure into rcu_data structure
+0fd79e7521bc944522c3c97f40f3d25619e329f4	rcu: Switch ->tick_nohz_enabled_snap to rcu_data structure
+5998a75adbf4f85e63b06fa7723633cc84d7129b	rcu: Switch last accelerate/advance to rcu_data structure
+c458a89e964dbf3c56b23eca2018bd0e2380969d	rcu: Switch lazy counts to rcu_data structure
+2dba13f0b6c2b26ff371b8927ac58d20a7d94713	rcu: Switch urgent quiescent-state requests to rcu_data structure
+4c5273bf2b5ed9b585e470dda19c09c875a9fbbd	rcu: Switch dyntick nesting counters to rcu_data structure
+dc5a4f2932f18568bb9d8cdbe2139a8ddbc28bb8	rcu: Switch ->dynticks to rcu_data structure, remove rcu_dynticks
+8d8a9d0e7eda9feeee4af7be31932e14b512d3ad	rcu: Remove obsolete ->dynticks_fqs and ->cond_resched_completed
+894d45bbf7e7569ec2aa845155801fd503b5f1bf	rcu: Convert rcu_state.ofl_lock to raw_spinlock_t
+e0fcba9ac02af5aeb1e1c3e842eab987f817c309	srcu: Make call_srcu() available during very early boot
+4e6ea4ef56f9425cd239ffdb6be45b3aeeb347fd	srcu: Make early-boot call_srcu() reuse workqueue lists
+5b748d8aa6833f2dec3f545311be69a2064bc6d1	rcutorture: Fix divide-by-zero with fwd_progress_div=1
