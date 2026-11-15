@@ -21,10 +21,10 @@ static enum power_supply_property sec_dual_battery_props[] = {
 static int sec_dual_check_eoc_status(struct sec_dual_battery_info *battery)
 {
 	union power_supply_propval value;
-	struct timespec ts = {0, };
+	struct timespec64 ts = {0, };
 	unsigned long force_full_time = 0;
 
-	get_monotonic_boottime(&ts);
+	ktime_get_boottime_ts64(&ts);
 
 	/* check out main battery's eoc status */
 	value.intval = SEC_BATTERY_VOLTAGE_MV;

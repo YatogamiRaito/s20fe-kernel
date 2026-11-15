@@ -619,7 +619,7 @@ void knox_collect_conntrack_data(struct nf_conn *ct, int startStop, int where) {
 	if ( check_ncm_flag() && (ncm_activated_type == startStop || ncm_activated_type == NCM_FLOW_TYPE_ALL) ) {
 		struct knox_socket_metadata *ksm = kzalloc(sizeof(struct knox_socket_metadata), GFP_ATOMIC);
 		struct nf_conntrack_tuple *tuple = NULL;
-		struct timespec close_timespec;
+		struct timespec64 close_timespec;
 
 		if (ksm == NULL) {
 			printk("kzalloc atomic memory allocation failed\n");
@@ -658,10 +658,10 @@ void knox_collect_conntrack_data(struct nf_conn *ct, int startStop, int where) {
 		if (startStop == NCM_FLOW_TYPE_OPEN) {
 			ksm->close_time = 0;
 		} else if (startStop == NCM_FLOW_TYPE_CLOSE) {
-			close_timespec = current_kernel_time();
+			ktime_get_coarse_real_ts64(&close_timespec);
 			ksm->close_time = close_timespec.tv_sec;
 		} else if (startStop == NCM_FLOW_TYPE_INTERMEDIATE) {
-			close_timespec = current_kernel_time();
+			ktime_get_coarse_real_ts64(&close_timespec);
 			ksm->close_time = close_timespec.tv_sec;
 		}
 		ksm->knox_puid = ct->knox_puid;

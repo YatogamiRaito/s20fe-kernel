@@ -801,7 +801,7 @@ static void gator_summary(void)
             m2b(&ts);
     }
 #else
-    get_monotonic_boottime(&ts);
+    ts = ktime_to_timespec(ktime_get_boottime());
 #endif
     uptime = timespec_to_ns(&ts);
 

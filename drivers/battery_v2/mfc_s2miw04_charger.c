@@ -2619,10 +2619,10 @@ static void mfc_tx_min_op_freq_work(struct work_struct *work)
 
 static void mfc_check_tx_gear_time(struct mfc_charger_data *charger)
 {
-	struct timespec ts = {0, };
+	struct timespec64 ts = {0, };
 	unsigned long gear_charging_time;
 
-	get_monotonic_boottime(&ts);
+	ktime_get_boottime_ts64(&ts);
 
 	if (ts.tv_sec >= charger->gear_start_time) {
 		gear_charging_time = ts.tv_sec - charger->gear_start_time;

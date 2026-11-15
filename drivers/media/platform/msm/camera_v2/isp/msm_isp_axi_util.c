@@ -1316,12 +1316,12 @@ void msm_isp_start_avtimer(void)
 void msm_isp_get_avtimer_ts(
 		struct msm_isp_timestamp *time_stamp)
 {
-	struct timespec ts;
+	struct timespec64 ts;
 
 	pr_debug("%s: AVTimer driver not available using system time\n",
 		__func__);
 
-	get_monotonic_boottime(&ts);
+	ktime_get_boottime_ts64(&ts);
 	time_stamp->vt_time.tv_sec    = ts.tv_sec;
 	time_stamp->vt_time.tv_usec   = ts.tv_nsec/1000;
 }

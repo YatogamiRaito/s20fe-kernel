@@ -1724,7 +1724,7 @@ EXPORT_SYMBOL(wcnss_wlan_get_device);
 
 void wcnss_get_monotonic_boottime(struct timespec *ts)
 {
-	get_monotonic_boottime(ts);
+	*ts = ktime_to_timespec(ktime_get_boottime());
 }
 EXPORT_SYMBOL(wcnss_get_monotonic_boottime);
 

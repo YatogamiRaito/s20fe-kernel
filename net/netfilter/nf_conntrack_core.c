@@ -1331,7 +1331,7 @@ __nf_conntrack_alloc(struct net *net,
 	struct nf_conn *ct;
 	#ifdef CONFIG_KNOX_NCM
 	// SEC_PRODUCT_FEATURE_KNOX_SUPPORT_NPA {
-	struct timespec open_timespec;
+	struct timespec64 open_timespec;
 	// SEC_PRODUCT_FEATURE_KNOX_SUPPORT_NPA }
 	#endif
 
@@ -1363,7 +1363,7 @@ __nf_conntrack_alloc(struct net *net,
 	// SEC_PRODUCT_FEATURE_KNOX_SUPPORT_NPA {
 	/* initialize the conntrack structure members when memory is allocated */
 	if (ct != NULL) {
-		open_timespec = current_kernel_time();
+		ktime_get_coarse_real_ts64(&open_timespec);
 		ct->open_time = open_timespec.tv_sec;
 		ct->knox_uid = 0;
 		ct->knox_pid = 0;
