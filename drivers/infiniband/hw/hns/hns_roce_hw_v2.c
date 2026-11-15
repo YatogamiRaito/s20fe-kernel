@@ -1548,7 +1548,6 @@ static int hns_roce_v2_post_mbox(struct hns_roce_dev *hr_dev, u64 in_param,
 	writel(val0, hcr + 4);
 	writel(val1, hcr + 5);
 
-	mmiowb();
 
 	return 0;
 }
