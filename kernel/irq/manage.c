@@ -2517,6 +2517,7 @@ int __request_percpu_irq(unsigned int irq, irq_handler_t handler,
 }
 EXPORT_SYMBOL_GPL(__request_percpu_irq);
 
+/**
  *	request_percpu_nmi - allocate a percpu interrupt line for NMI delivery
  *	@irq: Interrupt line to allocate
  *	@handler: Function to be called when the IRQ occurs.
