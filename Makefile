@@ -1424,6 +1424,16 @@ prepare1: prepare2 $(version_h) $(autoksyms_h) include/generated/utsrelease.h \
 
 archprepare: archheaders archscripts prepare1 scripts_basic
 
+# scripts/Makefile.gcc-plugins is only included with CONFIG_GCC_PLUGINS
+# (e0fe0bbe57b8), but here the plugins are still built through this target
+# (ce2fd53a10c7d is not backported), so it lives in the top Makefile.
+PHONY += gcc-plugins
+gcc-plugins: scripts_basic
+ifdef CONFIG_GCC_PLUGINS
+	$(Q)$(MAKE) $(build)=scripts/gcc-plugins
+endif
+	@:
+
 prepare0: archprepare gcc-plugins
 	$(Q)$(MAKE) $(build)=.
 
