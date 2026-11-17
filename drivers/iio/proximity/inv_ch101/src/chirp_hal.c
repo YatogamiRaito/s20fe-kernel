@@ -252,10 +252,10 @@ void os_delay_ms(const uint16_t ms)
 
 u64 os_timestamp_ns(void)
 {
-	struct timespec ts;
+	struct timespec64 ts;
 
-	get_monotonic_boottime(&ts);
-	return timespec_to_ns(&ts);
+	ktime_get_boottime_ts64(&ts);
+	return timespec64_to_ns(&ts);
 }
 
 u64 os_timestamp_ms(void)

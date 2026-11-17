@@ -4006,7 +4006,7 @@ void fts_set_utc_sponge(struct fts_ts_info *info)
 	struct timeval current_time;
 	u8 data[4];
 
-	do_gettimeofday(&current_time);
+	current_time = ns_to_timeval(ktime_get_real_ns());
 	data[0] = (u8)(current_time.tv_sec >> 0 & 0xFF);
 	data[1] = (u8)(current_time.tv_sec >> 8 & 0xFF);
 	data[2] = (u8)(current_time.tv_sec >> 16 & 0xFF);

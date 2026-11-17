@@ -45,7 +45,7 @@ void dp_logger_print_date_time(void)
 	time = local_clock();
 	nsec = do_div(time, 1000000000);
 	sec = get_seconds() - (sys_tz.tz_minuteswest * 60);
-	time_to_tm(sec, 0, &tm);
+	time64_to_tm(sec, 0, &tm);
 	snprintf(tmp, sizeof(tmp), "!@[%02d-%02d %02d:%02d:%02d.%03lu]",
 		tm.tm_mon + 1, tm.tm_mday, tm.tm_hour, tm.tm_min, tm.tm_sec,
 		nsec / 1000000);

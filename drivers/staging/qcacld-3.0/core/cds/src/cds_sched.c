@@ -37,7 +37,7 @@
 #include <linux/kthread.h>
 #include <linux/cpu.h>
 #ifdef RX_PERFORMANCE
-#include <linux/sched/types.h>
+#include <uapi/linux/sched/types.h>
 #endif
 
 static spinlock_t ssr_protect_lock;

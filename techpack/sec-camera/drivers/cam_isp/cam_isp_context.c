@@ -43,7 +43,7 @@ static void __cam_isp_ctx_update_state_monitor_array(
 
 	INC_STATE_MONITOR_HEAD(&ctx_isp->state_monitor_head, &iterator);
 
-	getnstimeofday64(&ctx_isp->cam_isp_ctx_state_monitor[iterator].ts);
+	ktime_get_real_ts64(&ctx_isp->cam_isp_ctx_state_monitor[iterator].ts);
 
 	ctx_isp->cam_isp_ctx_state_monitor[iterator].curr_state =
 		ctx_isp->substate_activated;
@@ -751,7 +751,7 @@ static int __cam_isp_ctx_handle_buf_done_for_request(
 		req_isp->reapply = false;
 
 		ctx_isp->info = req->pf_data.info;
-		getnstimeofday64(&ctx_isp->info.ts);
+		ktime_get_real_ts64(&ctx_isp->info.ts);
 		memset(&req->pf_data, 0, sizeof(req->pf_data));
 
 		CAM_DBG(CAM_REQ,

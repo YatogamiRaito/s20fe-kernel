@@ -147,7 +147,7 @@ static inline void dd_req_state(struct dd_req *req, dd_req_state_t state) {
 		if (state == DD_REQ_INIT)
 			memset((void *)&req->bm, 0, sizeof(struct dd_benchmark));
 
-		do_gettimeofday(&req->bm.stage[state]);
+		req->bm.stage[state] = ns_to_timeval(ktime_get_real_ns());
 	}
 
 	req->state = state;

@@ -2832,7 +2832,7 @@ static void fts_enter_pointer_event_handler(struct fts_ts_info *info,
 		touch->y = y;
 		touch->fid = touchId;
 		touch->type = 'M';
-		do_gettimeofday(&touch->time);
+		touch->time = ns_to_timeval(ktime_get_real_ns());
 
 		if (!test_bit(touchId, &info->finger_pressed)) {
 			touch->type = 'D';
@@ -2847,7 +2847,7 @@ static void fts_enter_pointer_event_handler(struct fts_ts_info *info,
 			touch->y = 0;
 			touch->fid = touchId;
 			touch->type = 'U';
-			do_gettimeofday(&touch->time);
+			touch->time = ns_to_timeval(ktime_get_real_ns());
 
 			__clear_bit(touchId, &info->finger_pressed);
 			__set_bit(touchId, &info->event_mask);
@@ -2898,7 +2898,7 @@ static void fts_leave_pointer_event_handler(struct fts_ts_info *info,
 		touch->y = 0;
 		touch->fid = touchId;
 		touch->type = 'U';
-		do_gettimeofday(&touch->time);
+		touch->time = ns_to_timeval(ktime_get_real_ns());
 
 		__clear_bit(touchId, &info->finger_pressed);
 		__set_bit(touchId, &info->event_mask);

@@ -405,7 +405,7 @@ u16 calc_chksum_2byte(void *data, s32 len, u16 chksum, s32 type)
 struct timeval __t1, __t2;
 u32 sdfat_time_current_usec(struct timeval *tv)
 {
-	do_gettimeofday(tv);
+	*(tv) = ns_to_timeval(ktime_get_real_ns());
 	return (u32)(tv->tv_sec*1000000 + tv->tv_usec);
 }
 #endif /* CONFIG_SDFAT_TRACE_ELAPSED_TIME */

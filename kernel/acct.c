@@ -441,6 +441,7 @@ static void fill_ac(struct bsd_acct_struct *acct)
 	struct file *file = acct->file;
 	acct_t *ac = &acct->ac;
 	u64 elapsed, run_time;
+	time64_t btime;
 	struct tty_struct *tty;
 
 	lockdep_assert_held(&acct->lock);
@@ -485,7 +486,8 @@ static void fill_ac(struct bsd_acct_struct *acct)
 	}
 #endif
 	do_div(elapsed, AHZ);
-	ac->ac_btime = get_seconds() - elapsed;
+	btime = ktime_get_real_seconds() - elapsed;
+	ac->ac_btime = clamp_t(time64_t, btime, 0, U32_MAX);
 #if ACCT_VERSION==2
 	ac->ac_ahz = AHZ;
 #endif

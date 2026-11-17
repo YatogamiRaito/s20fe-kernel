@@ -285,7 +285,7 @@ unsigned long get_waterdet_duration(void)
 	struct timeval time;
 
 	if (typec_manager.water_det) {
-		do_gettimeofday(&time);
+		time = ns_to_timeval(ktime_get_real_ns());
 		calc_duration_time(typec_manager.waterDet_time,
 			time.tv_sec, &typec_manager.waterDet_duration);
 		typec_manager.waterDet_time = time.tv_sec;
@@ -302,7 +302,7 @@ unsigned long get_wvbus_duration(void)
 	struct timeval time;
 
 	if (typec_manager.wVbus_det) {
-		do_gettimeofday(&time);	/* time.tv_sec */
+		time = ns_to_timeval(ktime_get_real_ns());	/* time.tv_sec */
 		calc_duration_time(typec_manager.wVbusHigh_time,
 			time.tv_sec, &typec_manager.wVbus_duration);
 		typec_manager.wVbusHigh_time = time.tv_sec;
@@ -385,7 +385,7 @@ void water_dry_time_update(int mode)
 	struct rtc_time det_time;
 	static int rtc_update_check = 1;
 
-	do_gettimeofday(&time);
+	time = ns_to_timeval(ktime_get_real_ns());
 	if (rtc_update_check) {
 		rtc_update_check = 0;
 		rtc_time_to_tm(time.tv_sec, &det_time);
@@ -412,7 +412,7 @@ static void water_det_rtc_time_update(struct work_struct *work)
 	struct rtc_time rtctime;
 	static int max_retry = 1;
 
-	do_gettimeofday(&time);
+	time = ns_to_timeval(ktime_get_real_ns());
 	rtc_time_to_tm(time.tv_sec, &rtctime);
 	if ((rtctime.tm_year == 70) && (max_retry<5)) {
 		/* (1970-01-01 00:00:00) */
@@ -439,7 +439,7 @@ void wVbus_time_update(int mode)
 {
 	struct timeval time;
 
-	do_gettimeofday(&time);
+	time = ns_to_timeval(ktime_get_real_ns());
 
 	if (mode) {
 		/* WVBUS HIGH */

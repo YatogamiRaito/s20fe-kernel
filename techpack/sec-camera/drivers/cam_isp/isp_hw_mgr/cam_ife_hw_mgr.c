@@ -2799,7 +2799,7 @@ static int cam_ife_mgr_acquire_hw(void *hw_mgr_priv, void *acquire_hw_args)
 	acquire_args->valid_acquired_hw =
 		acquire_hw_info->num_inputs;
 
-	getnstimeofday64(&ife_ctx->ts);
+	ktime_get_real_ts64(&ife_ctx->ts);
 	CAM_INFO(CAM_ISP,
 		"Acquire HW success with total_pix: %u total_rdi: %u is_dual: %u in ctx: %u",
 		total_pix_port, total_rdi_port,
@@ -6562,7 +6562,7 @@ static int cam_ife_hw_mgr_handle_hw_sof(
 			CAM_ISP_HW_EVENT_SOF);
 		if (!rc) {
 			if (ife_hw_mgr_ctx->custom_enabled) {
-				get_monotonic_boottime64(&ts);
+				ktime_get_boottime_ts64(&ts);
 				sof_done_event_data.boot_time =
 					(uint64_t)((ts.tv_sec * 1000000000) +
 					ts.tv_nsec);

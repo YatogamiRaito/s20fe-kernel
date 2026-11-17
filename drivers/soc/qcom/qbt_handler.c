@@ -753,6 +753,7 @@ end:
 static void qbt_fd_report_event(struct qbt_drvdata *drvdata, int state)
 {
 	struct fd_event event;
+	struct timespec64 timestamp;
 
 	memset(&event, 0, sizeof(event));
 
@@ -774,7 +775,9 @@ static void qbt_fd_report_event(struct qbt_drvdata *drvdata, int state)
 
 	event.state = state;
 	event.touch_valid = false;
-	do_gettimeofday(&event.timestamp);
+	ktime_get_real_ts64(&timestamp);
+	event.timestamp.tv_sec = timestamp.tv_sec;
+	event.timestamp.tv_usec = timestamp.tv_nsec / 1000;
 
 	mutex_lock(&drvdata->fd_events_mutex);
 

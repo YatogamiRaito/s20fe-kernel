@@ -603,12 +603,12 @@ static void sec_nfc_set_mode(struct sec_nfc_info *info,
 		int PW_OFF_DURATION = 20;
 		struct timeval t0, t1;
 
-		do_gettimeofday(&t0);
+		t0 = ns_to_timeval(ktime_get_real_ns());
 		msleep(PW_OFF_DURATION);
 
 		gpio_set_value(pdata->ven, SEC_NFC_PW_ON);
 
-		do_gettimeofday(&t1);
+		t1 = ns_to_timeval(ktime_get_real_ns());
 		NFC_LOG_INFO("DeepStby: PW_OFF duration (%d)ms, real PW_OFF duration is (%ld-%ld)ms\n", PW_OFF_DURATION, t0.tv_usec, t1.tv_usec);
 		NFC_LOG_INFO("DeepStby: enter DeepStby(PW_ON)\n");
 #endif
@@ -649,7 +649,7 @@ int trig_cold_reset_id(int id)
 		mutex_lock(&coldreset_mutex);
 
 	NFC_LOG_INFO("caller id:(%d) coldreset triggered. [wakeup_delay(%d), duration(%d))]\n", id, wakeup_delay, duration);
-	do_gettimeofday(&t0);
+	t0 = ns_to_timeval(ktime_get_real_ns());
 	if (gpio_get_value(cold_reset_gpio_data.firm_gpio) == 1) {
 		isFirmHigh = 1;
 	} else {
@@ -657,11 +657,11 @@ int trig_cold_reset_id(int id)
 		msleep(wakeup_delay);
 	}
 
-	do_gettimeofday(&t1);
+	t1 = ns_to_timeval(ktime_get_real_ns());
 	gpio_set_value(cold_reset_gpio_data.coldreset_gpio, SEC_NFC_COLDRESET_ON);
 	usleep_range(duration, duration);
 	gpio_set_value(cold_reset_gpio_data.coldreset_gpio, SEC_NFC_COLDRESET_OFF);
-	do_gettimeofday(&t2);
+	t2 = ns_to_timeval(ktime_get_real_ns());
 
 	if (isFirmHigh == 1)
 		NFC_LOG_INFO("COLDRESET: FW_PIN already high, do not FW_OFF\n");
