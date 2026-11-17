@@ -13,14 +13,10 @@ init_task_work(struct callback_head *twork, task_work_func_t func)
 	twork->func = func;
 }
 
-/*
- * 4.19: TWA_SIGNAL (e91b48162332, signal_wake_up() + JOBCTL_TASK_WORK in
- * get_signal()) is not backported; only the "no notification" and
- * "notify on return to user mode" modes exist, i.e. the old false/true.
- */
 enum task_work_notify_mode {
 	TWA_NONE,
 	TWA_RESUME,
+	TWA_SIGNAL,
 };
 
 int task_work_add(struct task_struct *task, struct callback_head *twork,

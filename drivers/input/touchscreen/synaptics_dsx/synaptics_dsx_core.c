@@ -692,7 +692,7 @@ static struct synaptics_dsx_button_map *vir_button_map;
 #ifdef USE_DATA_SERVER
 static pid_t synad_pid;
 static struct task_struct *synad_task;
-static struct siginfo interrupt_signal;
+static struct kernel_siginfo interrupt_signal;
 #endif
 
 static struct device_attribute attrs[] = {
