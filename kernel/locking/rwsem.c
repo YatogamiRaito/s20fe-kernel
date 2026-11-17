@@ -30,6 +30,7 @@
 
 #include <trace/events/lock.h>
 
+#include "lock_events.h"
 #include "rwsem-compat.h"
 
 /*
@@ -315,7 +316,7 @@ void __init_rwsem(struct rw_semaphore *sem, const char *name,
 	 * Make sure we are not reinitializing a held semaphore:
 	 */
 	debug_check_no_locks_freed((void *)sem, sizeof(*sem));
-	lockdep_init_map(&sem->dep_map, name, key, 0);
+	lockdep_init_map_wait(&sem->dep_map, name, key, 0, LD_WAIT_SLEEP);
 #endif
 #ifdef CONFIG_DEBUG_RWSEMS
 	sem->magic = sem;
@@ -623,8 +624,7 @@ static void rwsem_mark_wake(struct rw_semaphore *sem,
 		 * Ensure issuing the wakeup (either by us or someone else)
 		 * after setting the reader waiter to nil.
 		 */
-		wake_q_add(wake_q, tsk);
-		put_task_struct(tsk);
+		wake_q_add_safe(wake_q, tsk);
 	}
 }
 
@@ -1463,20 +1463,6 @@ static inline void __downgrade_write(struct rw_semaphore *sem)
 }
 
 
-
-/*
- * Raw entry points for the percpu-rwsem slow path, which keeps its own
- * lockdep annotations.
- */
-void rwsem_raw_down_read(struct rw_semaphore *sem)
-{
-	__down_read(sem);
-}
-
-void rwsem_raw_up_read(struct rw_semaphore *sem)
-{
-	__up_read(sem);
-}
 
 /*
  * lock for reading

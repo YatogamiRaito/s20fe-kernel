@@ -2930,6 +2930,16 @@ void adreno_dispatcher_unhalt(struct kgsl_device *device)
 }
 
 /*
+ * __mutex_owner() is private to kernel/locking/mutex.c since upstream
+ * 5f35d5a66b3e; read the owner the same way here (low bits are the
+ * MUTEX_FLAGS of mutex.c).
+ */
+static inline struct task_struct *kgsl_mutex_owner(struct mutex *lock)
+{
+	return (struct task_struct *)(atomic_long_read(&lock->owner) & ~0x07UL);
+}
+
+/*
  * adreno_dispatcher_idle() - Wait for dispatcher to idle
  * @adreno_dev: Adreno device whose dispatcher needs to idle
  *
@@ -2952,7 +2962,7 @@ int adreno_dispatcher_idle(struct adreno_device *adreno_dev)
 	 * mutex is held and device is started
 	 */
 	if (mutex_is_locked(&dispatcher->mutex) &&
-		(__mutex_owner(&dispatcher->mutex) == current))
+		(kgsl_mutex_owner(&dispatcher->mutex) == current))
 		return -EDEADLK;
 
 	adreno_get_gpu_halt(adreno_dev);

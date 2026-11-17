@@ -54,6 +54,7 @@
 #include <asm/init.h>
 
 #include "mm_internal.h"
+#include <asm/numa.h>
 
 unsigned long highstart_pfn, highend_pfn;
 

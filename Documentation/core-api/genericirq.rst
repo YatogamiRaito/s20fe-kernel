@@ -127,6 +127,8 @@ The high-level Driver API consists of following functions:
 
 -  :c:func:`request_irq`
 
+-  :c:func:`request_threaded_irq`
+
 -  :c:func:`free_irq`
 
 -  :c:func:`disable_irq`
