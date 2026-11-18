@@ -203,7 +203,7 @@ static int alarmtimer_rtc_add_device(struct device *dev,
 		return -1;
 
 	pdev = platform_device_register_data(dev, "alarmtimer",
-					     PLATFORM_DEVID_AUTO, NULL, 0);
+					     PLATFORM_DEVID_NONE, NULL, 0);
 	if (!IS_ERR(pdev))
 		device_init_wakeup(&pdev->dev, true);
 
