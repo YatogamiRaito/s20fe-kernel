@@ -1254,6 +1254,80 @@ unlock:
 	spin_unlock(vmf->ptl);
 }
 
+#ifdef CONFIG_HUGEPAGE_POOL
+/*
+ * 4.19-local: a write fault on the huge zero page takes a pre-zeroed THP
+ * from the Samsung hugepage pool (kzerod) and maps it in place of the
+ * zero page, as the stock 4.19 copy path did before 3917c80280c9 removed
+ * it. Modelled on do_huge_zero_wp_pmd() from upstream v6.13
+ * (1ced09e0331f6). Returns VM_FAULT_FALLBACK when the pool is empty or
+ * the charge fails; the caller then splits the PMD as upstream v5.10 does.
+ */
+static vm_fault_t do_huge_zero_wp_pmd(struct vm_fault *vmf, pmd_t orig_pmd)
+{
+	unsigned long haddr = vmf->address & HPAGE_PMD_MASK;
+	struct vm_area_struct *vma = vmf->vma;
+	struct mmu_notifier_range range;
+	struct page *page;
+	vm_fault_t ret = 0;
+	pmd_t entry;
+	gfp_t gfp;
+
+	if (!__transparent_hugepage_enabled(vma) ||
+	    transparent_hugepage_debug_cow())
+		return VM_FAULT_FALLBACK;
+
+	gfp = alloc_hugepage_direct_gfpmask(vma);
+	page = alloc_from_hugepage_pool(gfp, vma, haddr, HPAGE_PMD_ORDER);
+	if (unlikely(!page)) {
+		count_vm_event(THP_FAULT_FALLBACK);
+		return VM_FAULT_FALLBACK;
+	}
+	prep_transhuge_page(page);
+
+	if (mem_cgroup_charge(page, vma->vm_mm, gfp)) {
+		put_page(page);
+		count_vm_event(THP_FAULT_FALLBACK);
+		count_vm_event(THP_FAULT_FALLBACK_CHARGE);
+		return VM_FAULT_FALLBACK;
+	}
+	cgroup_throttle_swaprate(page, gfp);
+
+	/* The hugepage pool always returns pre-zeroed pages: no clearing. */
+	__SetPageUptodate(page);
+
+	mmu_notifier_range_init(&range, MMU_NOTIFY_CLEAR, 0, vma, vma->vm_mm,
+				haddr, haddr + HPAGE_PMD_SIZE);
+	mmu_notifier_invalidate_range_start(&range);
+	vmf->ptl = pmd_lock(vma->vm_mm, vmf->pmd);
+	if (unlikely(!pmd_same(*vmf->pmd, orig_pmd)))
+		goto release;
+	ret = check_stable_address_space(vma->vm_mm);
+	if (ret)
+		goto release;
+
+	/* The page table deposited for the zero page stays deposited. */
+	entry = mk_huge_pmd(page, vma->vm_page_prot);
+	entry = maybe_pmd_mkwrite(pmd_mkdirty(entry), vma);
+	(void)pmdp_huge_clear_flush(vma, haddr, vmf->pmd);
+	page_add_new_anon_rmap(page, vma, haddr, true);
+	lru_cache_add_active_or_unevictable(page, vma);
+	set_pmd_at(vma->vm_mm, haddr, vmf->pmd, entry);
+	update_mmu_cache_pmd(vma, vmf->address, vmf->pmd);
+	add_mm_counter(vma->vm_mm, MM_ANONPAGES, HPAGE_PMD_NR);
+	count_vm_event(THP_FAULT_ALLOC);
+	count_memcg_event_mm(vma->vm_mm, THP_FAULT_ALLOC);
+	ret = VM_FAULT_WRITE;
+	goto unlock;
+release:
+	put_page(page);
+unlock:
+	spin_unlock(vmf->ptl);
+	mmu_notifier_invalidate_range_end(&range);
+	return ret;
+}
+#endif /* CONFIG_HUGEPAGE_POOL */
+
 vm_fault_t do_huge_pmd_wp_page(struct vm_fault *vmf, pmd_t orig_pmd)
 {
 	struct vm_area_struct *vma = vmf->vma;
@@ -1263,8 +1337,17 @@ vm_fault_t do_huge_pmd_wp_page(struct vm_fault *vmf, pmd_t orig_pmd)
 	vmf->ptl = pmd_lockptr(vma->vm_mm, vmf->pmd);
 	VM_BUG_ON_VMA(!vma->anon_vma, vma);
 
-	if (is_huge_zero_pmd(orig_pmd))
+	if (is_huge_zero_pmd(orig_pmd)) {
+#ifdef CONFIG_HUGEPAGE_POOL
+		vm_fault_t ret = do_huge_zero_wp_pmd(vmf, orig_pmd);
+
+		if (!(ret & VM_FAULT_FALLBACK))
+			return ret;
+
+		/* Fallback to splitting PMD if THP cannot be allocated */
+#endif
 		goto fallback;
+	}
 
 	spin_lock(vmf->ptl);
 
