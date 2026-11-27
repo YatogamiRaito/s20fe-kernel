@@ -2668,8 +2668,11 @@ out:
 #endif
 	/* The access time kept in the upper bits dies with the slot. */
 	zram->table[index].flags &= BIT(ZRAM_ACTIME_SHIFT) - 1;
-	WARN_ON_ONCE(zram->table[index].flags &
-		~(1UL << ZRAM_LOCK | 1UL << ZRAM_UNDER_WB));
+	if (WARN_ON_ONCE(zram->table[index].flags &
+		~(1UL << ZRAM_LOCK | 1UL << ZRAM_UNDER_WB)))
+		pr_warn("zram: stale flags after free: index=%u flags=%#lx (LOCK=%d UNDER_WB=%d SAME=%d WB=%d)\n",
+			index, zram->table[index].flags, ZRAM_LOCK,
+			ZRAM_UNDER_WB, ZRAM_SAME, ZRAM_WB);
 }
 
 static int __zram_bvec_read(struct zram *zram, struct page *page, u32 index,
