@@ -80,7 +80,7 @@ void __dump_page(struct page *page, const char *reason)
 	 */
 	mapcount = PageSlab(head) ? 0 : page_mapcount(page);
 
-	pr_emerg("page:%px count:%d mapcount:%d mapping:%px index:%#lx",
+	pr_emerg("page:%px refcount:%d mapcount:%d mapping:%px index:%#lx",
 		  page, page_ref_count(head), mapcount,
 		  page->mapping, page_to_pgoff(page));
 	if (compound) {
