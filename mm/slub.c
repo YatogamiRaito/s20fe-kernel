@@ -3848,7 +3848,7 @@ static void list_slab_objects(struct kmem_cache *s, struct page *page,
 		}
 	}
 	slab_unlock(page);
-#endif
+#endif	/* CONFIG_SLUB_DEBUG */
 }
 
 /*
@@ -3864,7 +3864,7 @@ static void free_partial(struct kmem_cache *s, struct kmem_cache_node *n)
 
 #ifdef CONFIG_SLUB_DEBUG
 	map = bitmap_alloc(oo_objects(s->max), GFP_KERNEL);
-#endif
+#endif	/* CONFIG_SLUB_DEBUG */
 
 	BUG_ON(irqs_disabled());
 	spin_lock_irq(&n->list_lock);
@@ -3882,7 +3882,7 @@ static void free_partial(struct kmem_cache *s, struct kmem_cache_node *n)
 
 #ifdef CONFIG_SLUB_DEBUG
 	bitmap_free(map);
-#endif
+#endif	/* CONFIG_SLUB_DEBUG */
 
 	list_for_each_entry_safe(page, h, &discard, lru)
 
@@ -4020,7 +4020,7 @@ void *__kmalloc_node(size_t size, gfp_t flags, int node)
 	return ret;
 }
 EXPORT_SYMBOL(__kmalloc_node);
-#endif
+#endif	/* CONFIG_NUMA */
 
 #ifdef CONFIG_HARDENED_USERCOPY
 /*
@@ -4823,7 +4823,7 @@ static int list_locations(struct kmem_cache *s, char *buf,
 		len += sprintf(buf, "No data\n");
 	return len;
 }
-#endif
+#endif	/* CONFIG_SLUB_DEBUG */
 
 #ifdef SLUB_RESILIENCY_TEST
 static void __init resiliency_test(void)
@@ -4883,7 +4883,7 @@ static void __init resiliency_test(void)
 #ifdef CONFIG_SYSFS
 static void resiliency_test(void) {};
 #endif
-#endif
+#endif	/* SLUB_RESILIENCY_TEST */
 
 #ifdef CONFIG_SYSFS
 enum slab_stat_type {
@@ -5427,7 +5427,7 @@ STAT_ATTR(CPU_PARTIAL_ALLOC, cpu_partial_alloc);
 STAT_ATTR(CPU_PARTIAL_FREE, cpu_partial_free);
 STAT_ATTR(CPU_PARTIAL_NODE, cpu_partial_node);
 STAT_ATTR(CPU_PARTIAL_DRAIN, cpu_partial_drain);
-#endif
+#endif	/* CONFIG_SLUB_STATS */
 
 static struct attribute *slab_attrs[] = {
 	&slab_size_attr.attr,
