@@ -34,13 +34,16 @@ EXPORT_SYMBOL(empty_zero_page);
 
 static void __init zone_sizes_init(void)
 {
-	unsigned long max_zone_pfn[MAX_NR_ZONES] = { 0 };
+	unsigned long zones_size[MAX_NR_ZONES];
 
-	max_zone_pfn[ZONE_NORMAL] = max_low_pfn;
+	/* Clear the zone sizes */
+	memset(zones_size, 0, sizeof(zones_size));
+
+	zones_size[ZONE_NORMAL] = max_low_pfn;
 #ifdef CONFIG_HIGHMEM
-	max_zone_pfn[ZONE_HIGHMEM] = max_pfn;
+	zones_size[ZONE_HIGHMEM] = max_pfn;
 #endif
-	free_area_init(max_zone_pfn);
+	free_area_init(zones_size);
 
 }
 
