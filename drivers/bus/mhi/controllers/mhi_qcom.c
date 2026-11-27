@@ -838,8 +838,10 @@ int mhi_pci_probe(struct pci_dev *pci_dev,
 	mhi_dev->powered_on = true;
 
 	ret = mhi_arch_pcie_init(mhi_cntrl);
-	if (ret)
+	if (ret) {
+		mhi_dev->powered_on = false;
 		return ret;
+	}
 
 	mhi_cntrl->dev = &mhi_dev->pci_dev->dev;
 
@@ -868,6 +870,14 @@ error_power_up:
 	mhi_deinit_pci_dev(mhi_cntrl);
 
 error_pci_probe:
+	/*
+	 * The probe failed (e.g. PCIe link is down after a modem crash), so
+	 * the MHI resources (irq array, regs) are gone. Without clearing this
+	 * flag the next esoc power_off sees "powered on" and calls
+	 * mhi_power_down() -> mhi_deinit_free_irq() with mhi_cntrl->irq ==
+	 * NULL and the kernel panics.
+	 */
+	mhi_dev->powered_on = false;
 	mhi_arch_pcie_deinit(mhi_cntrl);
 
 	return ret;
