@@ -1931,8 +1931,15 @@ static void zram_handle_remain(struct zram *zram, struct page *page,
 		index = zhdr->index;
 		size = zhdr->size;
 
-		/* invalid index */
-		if (index >= (zram->disksize >> PAGE_SHIFT))
+		/*
+		 * Invalid index or size: this is the end of the packed objects
+		 * or a corrupted page.  Objects never span a page here (see
+		 * zram_writeback_fill_page()), so a size that does not fit in
+		 * the rest of the page is bogus and must not be used to step
+		 * the u32 offset, which could wrap and loop forever.
+		 */
+		if (index >= (zram->disksize >> PAGE_SHIFT) ||
+		    size > PAGE_SIZE - sizeof(struct zram_wb_header) - offset)
 			break;
 
 		if (!zram_slot_trylock(zram, index))
