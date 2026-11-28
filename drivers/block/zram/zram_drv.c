@@ -2032,8 +2032,16 @@ static void zram_handle_comp_page(struct work_struct *work)
 		zram->wb_table[blk_idx]++;
 	spin_unlock_irqrestore(&zram->wb_table_lock, flags);
 
-	page_endio(dst_page, op_is_write(bio_op(bio)),
-			blk_status_to_errno(bio->bi_status));
+	if (zw->bio_chain) {
+		/* bio path: finish the parent only now, after decompression */
+		if (bio->bi_status)
+			zw->bio_chain->bi_status = bio->bi_status;
+		bio_endio(zw->bio_chain);
+	} else {
+		/* ->rw_page() path: no parent bio, unlock the page directly */
+		page_endio(dst_page, op_is_write(bio_op(bio)),
+				blk_status_to_errno(bio->bi_status));
+	}
 	bio_put(bio);
 
 	zram_handle_remain(zram, src_page, blk_idx);
@@ -2093,12 +2101,27 @@ static int read_comp_from_bdev(struct zram *zram, struct bio_vec *bvec,
 		return -EIO;
 	}
 
-	if (!parent) {
-		bio->bi_opf = REQ_OP_READ;
-		bio->bi_end_io = zram_comp_page_end_io;
-	} else {
-		bio->bi_opf = parent->bi_opf;
-		bio_chain(bio, parent);
+	/*
+	 * Always keep our own completion: the data has to be decompressed
+	 * before anybody is told the read is done.  Chaining the read bio
+	 * itself to the parent would replace bi_end_io with bio_chain_endio()
+	 * and the parent (swap-in) would complete with undecompressed data.
+	 * Chain a separate empty bio instead and end it from
+	 * zram_handle_comp_page() (same scheme as Samsung's SM-S911B/S948B).
+	 */
+	bio->bi_opf = REQ_OP_READ;
+	bio->bi_end_io = zram_comp_page_end_io;
+
+	if (parent) {
+		zw->bio_chain = bio_alloc(GFP_ATOMIC, 1);
+		if (!zw->bio_chain) {
+			kfree(zw);
+			__free_page(page);
+			bio_put(bio);
+			return -ENOMEM;
+		}
+		zw->bio_chain->bi_opf = parent->bi_opf;
+		bio_chain(zw->bio_chain, parent);
 	}
 
 	submit_bio(bio);

@@ -156,6 +156,12 @@ struct zram_wb_work {
 	struct page *src_page;
 	struct page *dst_page;
 	struct bio *bio;
+	/*
+	 * Empty bio chained to the parent bio when the read came from the bio
+	 * path.  The parent must not complete before the compressed data is
+	 * decompressed into dst_page, so it is ended from zram_handle_comp_page().
+	 */
+	struct bio *bio_chain;
 	struct zram *zram;
 	unsigned long handle;
 };
