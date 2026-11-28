@@ -2336,6 +2336,21 @@ static ssize_t use_dedup_store(struct device *dev,
 	if (kstrtoint(buf, 10, &val) || (val != 0 && val != 1))
 		return -EINVAL;
 
+#ifdef CONFIG_ZRAM_WRITEBACK
+	/*
+	 * Deduplication stores a struct zram_entry pointer in the slot
+	 * element, while the writeback paths treat the element as a raw
+	 * zsmalloc handle and map it directly.  With both enabled the
+	 * writeback thread spins on a bogus handle and the system hangs.
+	 * Refuse to turn dedup on; writing 0 is still accepted.
+	 */
+	if (val) {
+		pr_warn_once("%s: dedup is not supported with writeback, refusing use_dedup=1\n",
+			     zram->disk->disk_name);
+		return -EOPNOTSUPP;
+	}
+#endif
+
 	down_write(&zram->init_lock);
 	if (init_done(zram)) {
 		up_write(&zram->init_lock);
