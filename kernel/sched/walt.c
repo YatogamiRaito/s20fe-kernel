@@ -301,6 +301,7 @@ update_window_start(struct rq *rq, u64 wallclock, int event)
 		printk_deferred("WALT-BUG CPU%d; wallclock=%llu is lesser than window_start=%llu",
 			rq->cpu, wallclock, rq->window_start);
 		SCHED_BUG_ON(1);
+		delta = 0;
 	}
 	if (delta < sched_ravg_window)
 		return old_window_start;
@@ -656,10 +657,30 @@ static inline void account_load_subtractions(struct rq *rq)
 		ls[i].new_subs = 0;
 	}
 
-	SCHED_BUG_ON((s64)rq->prev_runnable_sum < 0);
-	SCHED_BUG_ON((s64)rq->curr_runnable_sum < 0);
-	SCHED_BUG_ON((s64)rq->nt_prev_runnable_sum < 0);
-	SCHED_BUG_ON((s64)rq->nt_curr_runnable_sum < 0);
+	if ((s64)rq->prev_runnable_sum < 0) {
+		printk_deferred("WALT-BUG CPU%d prev_runnable_sum=%lld < 0",
+			rq->cpu, (s64)rq->prev_runnable_sum);
+		SCHED_BUG_ON(1);
+		rq->prev_runnable_sum = 0;
+	}
+	if ((s64)rq->curr_runnable_sum < 0) {
+		printk_deferred("WALT-BUG CPU%d curr_runnable_sum=%lld < 0",
+			rq->cpu, (s64)rq->curr_runnable_sum);
+		SCHED_BUG_ON(1);
+		rq->curr_runnable_sum = 0;
+	}
+	if ((s64)rq->nt_prev_runnable_sum < 0) {
+		printk_deferred("WALT-BUG CPU%d nt_prev_runnable_sum=%lld < 0",
+			rq->cpu, (s64)rq->nt_prev_runnable_sum);
+		SCHED_BUG_ON(1);
+		rq->nt_prev_runnable_sum = 0;
+	}
+	if ((s64)rq->nt_curr_runnable_sum < 0) {
+		printk_deferred("WALT-BUG CPU%d nt_curr_runnable_sum=%lld < 0",
+			rq->cpu, (s64)rq->nt_curr_runnable_sum);
+		SCHED_BUG_ON(1);
+		rq->nt_curr_runnable_sum = 0;
+	}
 }
 
 static inline void create_subtraction_entry(struct rq *rq, u64 ws, int index)
@@ -764,6 +785,7 @@ static inline void inter_cluster_migration_fixup
 			p->ravg.curr_window_cpu[task_cpu]);
 		walt_task_dump(p);
 		SCHED_BUG_ON(1);
+		src_rq->curr_runnable_sum = p->ravg.curr_window_cpu[task_cpu];
 	}
 	src_rq->curr_runnable_sum -= p->ravg.curr_window_cpu[task_cpu];
 
@@ -774,6 +796,7 @@ static inline void inter_cluster_migration_fixup
 			p->ravg.prev_window_cpu[task_cpu]);
 		walt_task_dump(p);
 		SCHED_BUG_ON(1);
+		src_rq->prev_runnable_sum = p->ravg.prev_window_cpu[task_cpu];
 	}
 	src_rq->prev_runnable_sum -= p->ravg.prev_window_cpu[task_cpu];
 
@@ -789,6 +812,7 @@ static inline void inter_cluster_migration_fixup
 				p->ravg.curr_window_cpu[task_cpu]);
 			walt_task_dump(p);
 			SCHED_BUG_ON(1);
+			src_rq->nt_curr_runnable_sum = p->ravg.curr_window_cpu[task_cpu];
 		}
 		src_rq->nt_curr_runnable_sum -=
 				p->ravg.curr_window_cpu[task_cpu];
@@ -800,6 +824,7 @@ static inline void inter_cluster_migration_fixup
 				p->ravg.prev_window_cpu[task_cpu]);
 			walt_task_dump(p);
 			SCHED_BUG_ON(1);
+			src_rq->nt_prev_runnable_sum = p->ravg.prev_window_cpu[task_cpu];
 		}
 		src_rq->nt_prev_runnable_sum -=
 				p->ravg.prev_window_cpu[task_cpu];
@@ -2055,7 +2080,13 @@ update_task_rq_cpu_cycles(struct task_struct *p, struct rq *rq, int event,
 			time_delta = irqtime;
 		else
 			time_delta = wallclock - p->ravg.mark_start;
-		SCHED_BUG_ON((s64)time_delta < 0);
+		if ((s64)time_delta < 0) {
+			printk_deferred("WALT-BUG pid=%u CPU%d wallclock=%llu < mark_start=%llu event=%d irqtime=%llu",
+				p->pid, rq->cpu, wallclock, p->ravg.mark_start,
+				event, irqtime);
+			SCHED_BUG_ON(1);
+			time_delta = 1;
+		}
 
 		rq->task_exec_scale = DIV64_U64_ROUNDUP(cycles_delta *
 				topology_get_cpu_scale(NULL, cpu),
@@ -3200,6 +3231,7 @@ static void transfer_busy_time(struct rq *rq, struct related_thread_group *grp,
 				p->ravg.curr_window_cpu[cpu]);
 			walt_task_dump(p);
 			SCHED_BUG_ON(1);
+			*src_curr_runnable_sum = p->ravg.curr_window_cpu[cpu];
 		}
 		*src_curr_runnable_sum -= p->ravg.curr_window_cpu[cpu];
 
@@ -3209,6 +3241,7 @@ static void transfer_busy_time(struct rq *rq, struct related_thread_group *grp,
 				p->ravg.prev_window_cpu[cpu]);
 			walt_task_dump(p);
 			SCHED_BUG_ON(1);
+			*src_prev_runnable_sum = p->ravg.prev_window_cpu[cpu];
 		}
 		*src_prev_runnable_sum -= p->ravg.prev_window_cpu[cpu];
 
@@ -3221,6 +3254,7 @@ static void transfer_busy_time(struct rq *rq, struct related_thread_group *grp,
 					p->ravg.curr_window_cpu[cpu]);
 				walt_task_dump(p);
 				SCHED_BUG_ON(1);
+				*src_nt_curr_runnable_sum = p->ravg.curr_window_cpu[cpu];
 			}
 			*src_nt_curr_runnable_sum -=
 					p->ravg.curr_window_cpu[cpu];
@@ -3233,6 +3267,7 @@ static void transfer_busy_time(struct rq *rq, struct related_thread_group *grp,
 					p->ravg.prev_window_cpu[cpu]);
 				walt_task_dump(p);
 				SCHED_BUG_ON(1);
+				*src_nt_prev_runnable_sum = p->ravg.prev_window_cpu[cpu];
 			}
 			*src_nt_prev_runnable_sum -=
 					p->ravg.prev_window_cpu[cpu];
@@ -3260,6 +3295,7 @@ static void transfer_busy_time(struct rq *rq, struct related_thread_group *grp,
 				p->ravg.curr_window);
 			walt_task_dump(p);
 			SCHED_BUG_ON(1);
+			*src_curr_runnable_sum = p->ravg.curr_window;
 		}
 		*src_curr_runnable_sum -= p->ravg.curr_window;
 
@@ -3269,6 +3305,7 @@ static void transfer_busy_time(struct rq *rq, struct related_thread_group *grp,
 				p->ravg.prev_window);
 			walt_task_dump(p);
 			SCHED_BUG_ON(1);
+			*src_prev_runnable_sum = p->ravg.prev_window;
 		}
 		*src_prev_runnable_sum -= p->ravg.prev_window;
 
@@ -3280,6 +3317,7 @@ static void transfer_busy_time(struct rq *rq, struct related_thread_group *grp,
 					p->ravg.curr_window);
 				walt_task_dump(p);
 				SCHED_BUG_ON(1);
+				*src_nt_curr_runnable_sum = p->ravg.curr_window;
 			}
 			*src_nt_curr_runnable_sum -= p->ravg.curr_window;
 
@@ -3290,6 +3328,7 @@ static void transfer_busy_time(struct rq *rq, struct related_thread_group *grp,
 					p->ravg.prev_window);
 				walt_task_dump(p);
 				SCHED_BUG_ON(1);
+				*src_nt_prev_runnable_sum = p->ravg.prev_window;
 			}
 			*src_nt_prev_runnable_sum -= p->ravg.prev_window;
 		}

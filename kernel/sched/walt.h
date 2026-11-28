@@ -461,13 +461,18 @@ static inline void walt_dump(void)
 	printk_deferred("============ WALT RQ DUMP END ==============\n");
 }
 
+/*
+ * WALT accounting inconsistencies are not fatal: dump the WALT state and
+ * warn once, then let the caller clamp the value and carry on (the
+ * newer QC/Samsung WALT only panics when explicitly configured to).
+ */
 static int in_sched_bug;
 #define SCHED_BUG_ON(condition)				\
 ({							\
 	if (unlikely(!!(condition)) && !in_sched_bug) {	\
 		in_sched_bug = 1;			\
 		walt_dump();				\
-		BUG_ON(condition);			\
+		WARN_ON_ONCE(1);			\
 	}						\
 })
 
