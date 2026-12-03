@@ -791,7 +791,7 @@ static struct elv_fs_entry ssg_attrs[] = {
 };
 
 static struct elevator_type ssg_iosched = {
-	.ops.mq = {
+	.ops = {
 		.insert_requests = ssg_insert_requests,
 		.dispatch_request = ssg_dispatch_request,
 		.completed_request = ssg_completed_request,
