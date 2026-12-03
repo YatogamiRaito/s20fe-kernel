@@ -258,7 +258,7 @@ void blk_queue_reset_io_vol(struct request_queue *q)
 	struct block_io_volume *vol;
 	int idx;
 
-	spin_lock_irq(q->queue_lock);
+	spin_lock_irq(&q->queue_lock);
 	for (idx = 0; idx < BLK_MAX_IO_VOLS; idx++) {
 		vol = &(q->blk_io_vol[idx]);
 
@@ -278,7 +278,7 @@ void blk_queue_reset_io_vol(struct request_queue *q)
 		vol->peak_bytes_cnt[2] = 0;
 		vol->peak_bytes_cnt[3] = 0;
 	}
-	spin_unlock_irq(q->queue_lock);
+	spin_unlock_irq(&q->queue_lock);
 }
 
 /* should be called with queue_lock held */
@@ -290,7 +290,7 @@ void blk_queue_io_vol_add(struct request_queue *q, int opf, long long bytes)
 	if (q->mq_ops)
 		return;
 
-	lockdep_assert_held(q->queue_lock);
+	lockdep_assert_held(&q->queue_lock);
 
 	if ((bytes > 0) && ((op == REQ_OP_READ) || (op == REQ_OP_WRITE))) {
 		vol = &(q->blk_io_vol[op]);
@@ -315,7 +315,7 @@ void blk_queue_io_vol_del(struct request_queue *q, int opf, long long bytes)
 	if (q->mq_ops)
 		return;
 
-	lockdep_assert_held(q->queue_lock);
+	lockdep_assert_held(&q->queue_lock);
 
 	if ((bytes > 0) && ((op == REQ_OP_READ) || (op == REQ_OP_WRITE))) {
 		vol = &(q->blk_io_vol[op]);
@@ -365,7 +365,7 @@ void blk_queue_io_vol_merge(struct request_queue *q, int opf, int rqs, long long
 	if (q->mq_ops)
 		return;
 
-	lockdep_assert_held(q->queue_lock);
+	lockdep_assert_held(&q->queue_lock);
 
 	if ((op == REQ_OP_READ) || (op == REQ_OP_WRITE)) {
 		vol = &(q->blk_io_vol[op]);
@@ -420,56 +420,56 @@ int blk_alloc_turbo_write(struct request_queue *q)
 	new->issued_size_cnt[2] = 0;
 	new->issued_size_cnt[3] = 0;
 
-	spin_lock_irq(q->queue_lock);
+	spin_lock_irq(&q->queue_lock);
 	if (q->tw) {
-		spin_unlock_irq(q->queue_lock);
+		spin_unlock_irq(&q->queue_lock);
 		kfree(new);
 		return -EEXIST;
 	} else {
 		q->tw = new;
 	}
-	spin_unlock_irq(q->queue_lock);
+	spin_unlock_irq(&q->queue_lock);
 
 	return 0;
 }
 
 void blk_free_turbo_write(struct request_queue *q)
 {
-	spin_lock_irq(q->queue_lock);
+	spin_lock_irq(&q->queue_lock);
 	if (!q->tw) {
-		spin_unlock_irq(q->queue_lock);
+		spin_unlock_irq(&q->queue_lock);
 		return;
 	}
 
 	kfree(q->tw);
 	q->tw = NULL;
-	spin_unlock_irq(q->queue_lock);
+	spin_unlock_irq(&q->queue_lock);
 }
 
 int blk_register_tw_try_on_fn(struct request_queue *q, blk_tw_try_on_fn *fn)
 {
-	spin_lock_irq(q->queue_lock);
+	spin_lock_irq(&q->queue_lock);
 	if (!q->tw) {
-		spin_unlock_irq(q->queue_lock);
+		spin_unlock_irq(&q->queue_lock);
 		return -ENODEV;
 	}
 
 	q->tw->try_on = fn;
-	spin_unlock_irq(q->queue_lock);
+	spin_unlock_irq(&q->queue_lock);
 
 	return 0;
 }
 
 int blk_register_tw_try_off_fn(struct request_queue *q, blk_tw_try_off_fn *fn)
 {
-	spin_lock_irq(q->queue_lock);
+	spin_lock_irq(&q->queue_lock);
 	if (!q->tw) {
-		spin_unlock_irq(q->queue_lock);
+		spin_unlock_irq(&q->queue_lock);
 		return -ENODEV;
 	}
 
 	q->tw->try_off = fn;
-	spin_unlock_irq(q->queue_lock);
+	spin_unlock_irq(&q->queue_lock);
 
 	return 0;
 }
@@ -479,14 +479,14 @@ int blk_reset_tw_state(struct request_queue *q)
 	/* blk-mq queues are driven by blk_sec_wb (ssg-wb), not by q->tw */
 	blk_sec_wb_reset_notify();
 
-	spin_lock_irq(q->queue_lock);
+	spin_lock_irq(&q->queue_lock);
 	if (!q->tw) {
-		spin_unlock_irq(q->queue_lock);
+		spin_unlock_irq(&q->queue_lock);
 		return -ENODEV;
 	}
 
 	set_tw_state(q->tw, TW_OFF);
-	spin_unlock_irq(q->queue_lock);
+	spin_unlock_irq(&q->queue_lock);
 
 	return 0;
 }
@@ -517,7 +517,7 @@ void blk_update_tw_state(struct request_queue *q, int write_rqs, long long write
 {
 	struct blk_turbo_write	*tw = q->tw;
 
-	lockdep_assert_held(q->queue_lock);
+	lockdep_assert_held(&q->queue_lock);
 
 	if (!tw)
 		return;
@@ -538,9 +538,9 @@ void blk_update_tw_state(struct request_queue *q, int write_rqs, long long write
 			tw->prev_on_ready_ts = tw->state_ts;
 			set_tw_state(tw, TW_ON);
 			if (tw->try_on) {
-				spin_unlock_irq(q->queue_lock);
+				spin_unlock_irq(&q->queue_lock);
 				tw->try_on(q);
-				spin_lock_irq(q->queue_lock);
+				spin_lock_irq(&q->queue_lock);
 			}
 		}
 		break;
@@ -551,9 +551,9 @@ void blk_update_tw_state(struct request_queue *q, int write_rqs, long long write
 		} else if (time_after_eq(jiffies, tw->state_ts + tw->off_delay)) {
 			set_tw_state(tw, TW_OFF);
 			if (tw->try_off) {
-				spin_unlock_irq(q->queue_lock);
+				spin_unlock_irq(&q->queue_lock);
 				tw->try_off(q);
-				spin_lock_irq(q->queue_lock);
+				spin_lock_irq(&q->queue_lock);
 			}
 			blk_update_tw_stats(tw);
 		}
@@ -576,7 +576,7 @@ void blk_account_tw_io(struct request_queue *q, int opf, int bytes)
 {
 	struct blk_turbo_write	*tw = q->tw;
 
-	lockdep_assert_held(q->queue_lock);
+	lockdep_assert_held(&q->queue_lock);
 
 	if (!tw)
 		return;

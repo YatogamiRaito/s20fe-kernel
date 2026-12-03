@@ -84,10 +84,10 @@ static inline void rq_qos_add(struct request_queue *q, struct rq_qos *rqos)
 	 */
 	blk_mq_freeze_queue(q);
 
-	spin_lock_irq(q->queue_lock);
+	spin_lock_irq(&q->queue_lock);
 	rqos->next = q->rq_qos;
 	q->rq_qos = rqos;
-	spin_unlock_irq(q->queue_lock);
+	spin_unlock_irq(&q->queue_lock);
 
 	blk_mq_unfreeze_queue(q);
 }
@@ -102,14 +102,14 @@ static inline void rq_qos_del(struct request_queue *q, struct rq_qos *rqos)
 	 */
 	blk_mq_freeze_queue(q);
 
-	spin_lock_irq(q->queue_lock);
+	spin_lock_irq(&q->queue_lock);
 	for (cur = &q->rq_qos; *cur; cur = &(*cur)->next) {
 		if (*cur == rqos) {
 			*cur = rqos->next;
 			break;
 		}
 	}
-	spin_unlock_irq(q->queue_lock);
+	spin_unlock_irq(&q->queue_lock);
 
 	blk_mq_unfreeze_queue(q);
 }

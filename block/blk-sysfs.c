@@ -760,15 +760,15 @@ static ssize_t queue_tw_state_show(struct request_queue *q, char *page)
 	struct blk_turbo_write tw;
 	ssize_t ret;
 
-	spin_lock_irq(q->queue_lock);
+	spin_lock_irq(&q->queue_lock);
 	if (!q->tw) {
-		spin_unlock_irq(q->queue_lock);
+		spin_unlock_irq(&q->queue_lock);
 		return -ENODEV;
 	}
 
 	tw.state = q->tw->state;
 	tw.state_ts = q->tw->state_ts;
-	spin_unlock_irq(q->queue_lock);
+	spin_unlock_irq(&q->queue_lock);
 
 	ret = sprintf(page, "%d,%u\n",
 			tw.state, jiffies_to_msecs(jiffies - tw.state_ts));
@@ -786,14 +786,14 @@ static ssize_t queue_tw_up_threshold_bytes_show(struct request_queue *q, char *p
 	struct blk_turbo_write tw;
 	ssize_t ret;
 
-	spin_lock_irq(q->queue_lock);
+	spin_lock_irq(&q->queue_lock);
 	if (!q->tw) {
-		spin_unlock_irq(q->queue_lock);
+		spin_unlock_irq(&q->queue_lock);
 		return -ENODEV;
 	}
 
 	tw.up_threshold_bytes = q->tw->up_threshold_bytes;
-	spin_unlock_irq(q->queue_lock);
+	spin_unlock_irq(&q->queue_lock);
 
 	ret = sprintf(page, "%lld\n", tw.up_threshold_bytes);
 
@@ -809,15 +809,15 @@ static ssize_t queue_tw_up_threshold_bytes_store(struct request_queue *q, const 
 	if (ret < 0)
 		return ret;
 
-	spin_lock_irq(q->queue_lock);
+	spin_lock_irq(&q->queue_lock);
 	if (!q->tw) {
-		spin_unlock_irq(q->queue_lock);
+		spin_unlock_irq(&q->queue_lock);
 		return -ENODEV;
 	}
 
 	if (val >= q->tw->down_threshold_bytes)
 		q->tw->up_threshold_bytes = val;
-	spin_unlock_irq(q->queue_lock);
+	spin_unlock_irq(&q->queue_lock);
 
 	return ret;
 }
@@ -833,14 +833,14 @@ static ssize_t queue_tw_up_threshold_rqs_show(struct request_queue *q, char *pag
 	struct blk_turbo_write tw;
 	ssize_t ret;
 
-	spin_lock_irq(q->queue_lock);
+	spin_lock_irq(&q->queue_lock);
 	if (!q->tw) {
-		spin_unlock_irq(q->queue_lock);
+		spin_unlock_irq(&q->queue_lock);
 		return -ENODEV;
 	}
 
 	tw.up_threshold_rqs = q->tw->up_threshold_rqs;
-	spin_unlock_irq(q->queue_lock);
+	spin_unlock_irq(&q->queue_lock);
 
 	ret = sprintf(page, "%d\n", tw.up_threshold_rqs);
 
@@ -856,15 +856,15 @@ static ssize_t queue_tw_up_threshold_rqs_store(struct request_queue *q, const ch
 	if (ret < 0)
 		return ret;
 
-	spin_lock_irq(q->queue_lock);
+	spin_lock_irq(&q->queue_lock);
 	if (!q->tw) {
-		spin_unlock_irq(q->queue_lock);
+		spin_unlock_irq(&q->queue_lock);
 		return -ENODEV;
 	}
 
 	if (val >= q->tw->down_threshold_rqs)
 		q->tw->up_threshold_rqs = val;
-	spin_unlock_irq(q->queue_lock);
+	spin_unlock_irq(&q->queue_lock);
 
 	return ret;
 }
@@ -880,14 +880,14 @@ static ssize_t queue_tw_down_threshold_bytes_show(struct request_queue *q, char 
 	struct blk_turbo_write tw;
 	ssize_t ret;
 
-	spin_lock_irq(q->queue_lock);
+	spin_lock_irq(&q->queue_lock);
 	if (!q->tw) {
-		spin_unlock_irq(q->queue_lock);
+		spin_unlock_irq(&q->queue_lock);
 		return -ENODEV;
 	}
 
 	tw.down_threshold_bytes = q->tw->down_threshold_bytes;
-	spin_unlock_irq(q->queue_lock);
+	spin_unlock_irq(&q->queue_lock);
 
 	ret = sprintf(page, "%lld\n", tw.down_threshold_bytes);
 
@@ -903,15 +903,15 @@ static ssize_t queue_tw_down_threshold_bytes_store(struct request_queue *q, cons
 	if (ret < 0)
 		return ret;
 
-	spin_lock_irq(q->queue_lock);
+	spin_lock_irq(&q->queue_lock);
 	if (!q->tw) {
-		spin_unlock_irq(q->queue_lock);
+		spin_unlock_irq(&q->queue_lock);
 		return -ENODEV;
 	}
 
 	if (val <= q->tw->up_threshold_bytes)
 		q->tw->down_threshold_bytes = val;
-	spin_unlock_irq(q->queue_lock);
+	spin_unlock_irq(&q->queue_lock);
 
 	return ret;
 }
@@ -927,14 +927,14 @@ static ssize_t queue_tw_down_threshold_rqs_show(struct request_queue *q, char *p
 	struct blk_turbo_write tw;
 	ssize_t ret;
 
-	spin_lock_irq(q->queue_lock);
+	spin_lock_irq(&q->queue_lock);
 	if (!q->tw) {
-		spin_unlock_irq(q->queue_lock);
+		spin_unlock_irq(&q->queue_lock);
 		return -ENODEV;
 	}
 
 	tw.down_threshold_rqs = q->tw->down_threshold_rqs;
-	spin_unlock_irq(q->queue_lock);
+	spin_unlock_irq(&q->queue_lock);
 
 	ret = sprintf(page, "%d\n", tw.down_threshold_rqs);
 
@@ -950,15 +950,15 @@ static ssize_t queue_tw_down_threshold_rqs_store(struct request_queue *q, const 
 	if (ret < 0)
 		return ret;
 
-	spin_lock_irq(q->queue_lock);
+	spin_lock_irq(&q->queue_lock);
 	if (!q->tw) {
-		spin_unlock_irq(q->queue_lock);
+		spin_unlock_irq(&q->queue_lock);
 		return -ENODEV;
 	}
 
 	if (val <= q->tw->up_threshold_rqs)
 		q->tw->down_threshold_rqs = val;
-	spin_unlock_irq(q->queue_lock);
+	spin_unlock_irq(&q->queue_lock);
 
 	return ret;
 }
@@ -974,14 +974,14 @@ static ssize_t queue_tw_on_delay_ms_show(struct request_queue *q, char *page)
 	struct blk_turbo_write tw;
 	ssize_t ret;
 
-	spin_lock_irq(q->queue_lock);
+	spin_lock_irq(&q->queue_lock);
 	if (!q->tw) {
-		spin_unlock_irq(q->queue_lock);
+		spin_unlock_irq(&q->queue_lock);
 		return -ENODEV;
 	}
 
 	tw.on_delay = q->tw->on_delay;
-	spin_unlock_irq(q->queue_lock);
+	spin_unlock_irq(&q->queue_lock);
 
 	ret = sprintf(page, "%d\n", jiffies_to_msecs(tw.on_delay));
 
@@ -997,14 +997,14 @@ static ssize_t queue_tw_on_delay_ms_store(struct request_queue *q, const char *p
 	if (ret < 0)
 		return ret;
 
-	spin_lock_irq(q->queue_lock);
+	spin_lock_irq(&q->queue_lock);
 	if (!q->tw) {
-		spin_unlock_irq(q->queue_lock);
+		spin_unlock_irq(&q->queue_lock);
 		return -ENODEV;
 	}
 
 	q->tw->on_delay = msecs_to_jiffies(val);
-	spin_unlock_irq(q->queue_lock);
+	spin_unlock_irq(&q->queue_lock);
 
 	return ret;
 }
@@ -1020,14 +1020,14 @@ static ssize_t queue_tw_on_interval_ms_show(struct request_queue *q, char *page)
 	struct blk_turbo_write tw;
 	ssize_t ret;
 
-	spin_lock_irq(q->queue_lock);
+	spin_lock_irq(&q->queue_lock);
 	if (!q->tw) {
-		spin_unlock_irq(q->queue_lock);
+		spin_unlock_irq(&q->queue_lock);
 		return -ENODEV;
 	}
 
 	tw.on_interval = q->tw->on_interval;
-	spin_unlock_irq(q->queue_lock);
+	spin_unlock_irq(&q->queue_lock);
 
 	ret = sprintf(page, "%d\n", jiffies_to_msecs(tw.on_interval));
 
@@ -1043,14 +1043,14 @@ static ssize_t queue_tw_on_interval_ms_store(struct request_queue *q, const char
 	if (ret < 0)
 		return ret;
 
-	spin_lock_irq(q->queue_lock);
+	spin_lock_irq(&q->queue_lock);
 	if (!q->tw) {
-		spin_unlock_irq(q->queue_lock);
+		spin_unlock_irq(&q->queue_lock);
 		return -ENODEV;
 	}
 
 	q->tw->on_interval = msecs_to_jiffies(val);
-	spin_unlock_irq(q->queue_lock);
+	spin_unlock_irq(&q->queue_lock);
 
 	return ret;
 }
@@ -1066,14 +1066,14 @@ static ssize_t queue_tw_off_delay_ms_show(struct request_queue *q, char *page)
 	struct blk_turbo_write tw;
 	ssize_t ret;
 
-	spin_lock_irq(q->queue_lock);
+	spin_lock_irq(&q->queue_lock);
 	if (!q->tw) {
-		spin_unlock_irq(q->queue_lock);
+		spin_unlock_irq(&q->queue_lock);
 		return -ENODEV;
 	}
 
 	tw.off_delay = q->tw->off_delay;
-	spin_unlock_irq(q->queue_lock);
+	spin_unlock_irq(&q->queue_lock);
 
 	ret = sprintf(page, "%d\n", jiffies_to_msecs(tw.off_delay));
 
@@ -1089,14 +1089,14 @@ static ssize_t queue_tw_off_delay_ms_store(struct request_queue *q, const char *
 	if (ret < 0)
 		return ret;
 
-	spin_lock_irq(q->queue_lock);
+	spin_lock_irq(&q->queue_lock);
 	if (!q->tw) {
-		spin_unlock_irq(q->queue_lock);
+		spin_unlock_irq(&q->queue_lock);
 		return -ENODEV;
 	}
 
 	q->tw->off_delay = msecs_to_jiffies(val);
-	spin_unlock_irq(q->queue_lock);
+	spin_unlock_irq(&q->queue_lock);
 
 	return ret;
 }
