@@ -1496,7 +1496,6 @@ static int ufshpb_execute_map_req(struct ufshpb_lu *hpb,
 	struct request_queue *q = sdev->request_queue;
 	struct request *req;
 	struct scsi_request *rq;
-	struct scsi_cmnd *scmd;
 	struct bio *bio = map_req->bio;
 	struct ufshpb_region *rgn = hpb->rgn_tbl + map_req->rgn_idx;
 	int ret;
@@ -1507,28 +1506,8 @@ static int ufshpb_execute_map_req(struct ufshpb_lu *hpb,
 
 	req = map_req->req;
 
-	if (!ufshpb_mq(hpb)) {
-		/*
-		 * blk_init_rl() -> alloc_request_size().
-		 * q->init_rq_fn = scsi_old_init_rq behavior.
-		 */
-		scmd = (struct scsi_cmnd *)(req + 1);
-		memset(scmd, 0, sizeof(*scmd));
-		scmd->sense_buffer = map_req->sense;
-		scmd->req.sense = scmd->sense_buffer;
-
-		/* blk_get_request behavior */
-		blk_rq_init(q, req);
-		q->initialize_rq_fn(req);
-	}
-
 	/* 1. request setup */
 	blk_rq_append_bio(req, &bio); /* req->__data_len is setted */
-	if (!ufshpb_mq(hpb)) {
-		req->cmd_flags = REQ_OP_READ | REQ_OP_SCSI_IN;
-		req->rq_flags = RQF_QUIET | RQF_PREEMPT;
-		req->timeout = msecs_to_jiffies(30000);
-	}
 	req->end_io_data = (void *)map_req;
 
 	/* 2. scsi_request setup */
@@ -1850,29 +1829,8 @@ static int ufshpb_execute_unset_rt_req(struct ufshpb_lu *hpb,
 	struct request_queue *q = sdev->request_queue;
 	struct request *req;
 	struct scsi_request *rq;
-	struct scsi_cmnd *scmd;
 
 	req = pre_req->req;
-
-	if (!ufshpb_mq(hpb)) {
-		/*
-		 * blk_init_rl() -> alloc_request_size().
-		 * q->init_rq_fn = scsi_old_init_rq behavior.
-		 */
-		scmd = (struct scsi_cmnd *)(req + 1);
-		memset(scmd, 0, sizeof(*scmd));
-		scmd->sense_buffer = pre_req->sense;
-		scmd->req.sense = scmd->sense_buffer;
-
-		/* blk_get_request behavior */
-		blk_rq_init(q, req);
-		q->initialize_rq_fn(req);
-
-		/* 1. request setup */
-		req->cmd_flags = REQ_OP_WRITE | REQ_OP_SCSI_OUT;
-		req->rq_flags = RQF_QUIET | RQF_PREEMPT;
-		req->timeout = msecs_to_jiffies(30000);
-	}
 	req->end_io_data = (void *)pre_req;
 
 	/* 2. scsi_request setup */

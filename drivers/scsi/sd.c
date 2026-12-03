@@ -3884,7 +3884,6 @@ static void sd_shutdown(struct device *dev)
 	struct scsi_disk *sdkp = dev_get_drvdata(dev);
 	struct scsi_device *sdp = to_scsi_device(dev);
 	struct request_queue *q = sdp->request_queue;
-	unsigned long flags;
 
 	if (!sdkp)
 		return;         /* this can happen */
@@ -3903,22 +3902,12 @@ static void sd_shutdown(struct device *dev)
 	}
 
 	if (sdp->host->by_ufs) {
-		if (q->mq_ops) {
-			/*
-			 * __blk_drain_queue() is legacy-only: on blk-mq it
-			 * dereferences a NULL ctx in blk_get_flush_queue().
-			 * Mark the queue dying (starts a freeze, so new I/O is
-			 * refused) without waiting: after Stop Unit in-flight
-			 * requests may never complete.
-			 */
-			blk_set_queue_dying(q);
-			return;
-		}
-		spin_lock_irqsave(q->queue_lock, flags);
-		queue_flag_set(QUEUE_FLAG_DYING, q);
-		__blk_drain_queue(q, true);
-		queue_flag_set(QUEUE_FLAG_DEAD, q);
-		spin_unlock_irqrestore(q->queue_lock, flags);
+		/*
+		 * Mark the queue dying (starts a freeze, so new I/O is
+		 * refused) without waiting: after Stop Unit in-flight
+		 * requests may never complete.
+		 */
+		blk_set_queue_dying(q);
 	}
 }
 
