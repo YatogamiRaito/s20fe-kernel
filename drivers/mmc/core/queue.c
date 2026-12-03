@@ -427,7 +427,7 @@ static void mmc_setup_queue(struct mmc_queue *mq, struct mmc_card *card)
 }
 
 static int mmc_mq_init_queue(struct mmc_queue *mq, int q_depth,
-			     const struct blk_mq_ops *mq_ops, spinlock_t *lock)
+			     const struct blk_mq_ops *mq_ops)
 {
 	int ret;
 
@@ -451,7 +451,6 @@ static int mmc_mq_init_queue(struct mmc_queue *mq, int q_depth,
 		goto free_tag_set;
 	}
 
-	mq->queue->queue_lock = lock;
 	mq->queue->queuedata = mq;
 
 	return 0;
@@ -465,8 +464,7 @@ free_tag_set:
 /* Set queue depth to get a reasonable value for q->nr_requests */
 #define MMC_QUEUE_DEPTH 64
 
-static int mmc_mq_init(struct mmc_queue *mq, struct mmc_card *card,
-			 spinlock_t *lock)
+static int mmc_mq_init(struct mmc_queue *mq, struct mmc_card *card)
 {
 	struct mmc_host *host = card->host;
 	int q_depth;
@@ -481,7 +479,7 @@ static int mmc_mq_init(struct mmc_queue *mq, struct mmc_card *card,
 	else
 		q_depth = MMC_QUEUE_DEPTH;
 
-	ret = mmc_mq_init_queue(mq, q_depth, &mmc_mq_ops, lock);
+	ret = mmc_mq_init_queue(mq, q_depth, &mmc_mq_ops);
 	if (ret)
 		return ret;
 
@@ -512,7 +510,7 @@ int mmc_init_queue(struct mmc_queue *mq, struct mmc_card *card,
 
 	mq->use_cqe = host->cqe_enabled;
 
-	return mmc_mq_init(mq, card, lock);
+	return mmc_mq_init(mq, card);
 }
 
 void mmc_queue_suspend(struct mmc_queue *mq)
