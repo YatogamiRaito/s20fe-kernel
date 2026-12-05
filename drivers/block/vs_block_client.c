@@ -467,7 +467,8 @@ static int vs_block_client_disk_add(struct block_client *client)
 		goto fail_remove_ida;
 	}
 
-	blkdev->queue = blk_alloc_queue(GFP_KERNEL);
+	blkdev->queue = blk_alloc_queue(vs_block_client_make_request,
+					 NUMA_NO_NODE);
 	if (!blkdev->queue) {
 		dev_err(&client->service->dev,
 				"Error initializing blk queue\n");
@@ -475,7 +476,6 @@ static int vs_block_client_disk_add(struct block_client *client)
 		goto fail_remove_ida;
 	}
 
-	blk_queue_make_request(blkdev->queue, vs_block_client_make_request);
 	blk_queue_bounce_limit(blkdev->queue, BLK_BOUNCE_ANY);
 	blk_queue_dma_alignment(blkdev->queue, 0);
 
