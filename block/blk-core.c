@@ -1481,7 +1481,7 @@ static blk_qc_t __submit_bio_noacct_mq(struct bio *bio)
 		if (unlikely(bio_queue_enter(bio) != 0))
 			continue;
 
-		if (!blk_crypto_bio_prep(&bio)) {
+		if (blk_crypto_submit_bio(&bio)) {
 			blk_queue_exit(disk->queue);
 			ret = BLK_QC_T_NONE;
 			continue;
