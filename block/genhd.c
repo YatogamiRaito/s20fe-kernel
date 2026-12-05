@@ -1981,7 +1981,7 @@ static int iostats_show(struct seq_file *seqf, void *v)
 
 	disk_part_iter_init(&piter, gp, DISK_PITER_INCL_EMPTY_PART0);
 	while ((hd = disk_part_iter_next(&piter))) {
-		part_in_flight_rw(gp->queue, hd, inflight);
+		part_in_flight_rw(hd, inflight);
 		uptime = ktime_to_ns(ktime_get());
 		uptime /= 1000000; /* in ms */
 		bdi = gp->queue->backing_dev_info;
