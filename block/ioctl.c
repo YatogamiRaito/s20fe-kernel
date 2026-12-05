@@ -609,6 +609,14 @@ int blkdev_ioctl(struct block_device *bdev, fmode_t mode, unsigned cmd,
 EXPORT_SYMBOL_GPL(blkdev_ioctl); /* for /dev/raw */
 
 #ifdef CONFIG_COMPAT
+static int blkdev_call_driver_ioctl(struct block_device *bdev, fmode_t mode,
+		unsigned int cmd, unsigned long arg)
+{
+	if (!bdev->bd_disk->fops->ioctl)
+		return -ENOTTY;
+	return bdev->bd_disk->fops->ioctl(bdev, mode, cmd, arg);
+}
+
 static int compat_hdio_ioctl(struct block_device *bdev, fmode_t mode,
 		unsigned int cmd, unsigned long arg)
 {
@@ -616,7 +624,7 @@ static int compat_hdio_ioctl(struct block_device *bdev, fmode_t mode,
 	int error;
 
 	p = compat_alloc_user_space(sizeof(unsigned long));
-	error = __blkdev_driver_ioctl(bdev, mode,
+	error = blkdev_call_driver_ioctl(bdev, mode,
 				cmd, (unsigned long)p);
 	if (error == 0) {
 		unsigned int __user *uvp = compat_ptr(arg);
@@ -668,7 +676,7 @@ static int compat_cdrom_generic_command(struct block_device *bdev, fmode_t mode,
 	    put_user(compat_ptr(data), &cgc->unused))
 		return -EFAULT;
 
-	return __blkdev_driver_ioctl(bdev, mode, cmd, (unsigned long)cgc);
+	return blkdev_call_driver_ioctl(bdev, mode, cmd, (unsigned long)cgc);
 }
 
 #define BLKBSZGET_32		_IOR(0x12, 112, int)
@@ -773,7 +781,7 @@ static int compat_blkdev_driver_ioctl(struct block_device *bdev, fmode_t mode,
 		return -ENOIOCTLCMD;
 	}
 
-	return __blkdev_driver_ioctl(bdev, mode, cmd, arg);
+	return blkdev_call_driver_ioctl(bdev, mode, cmd, arg);
 }
 
 /* Most of the generic ioctls are handled in the normal fallback path.
