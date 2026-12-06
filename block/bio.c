@@ -260,12 +260,16 @@ void bio_init(struct bio *bio, struct bio_vec *table,
 	      unsigned short max_vecs)
 {
 	bio->bi_next = NULL;
-	bio->bi_bdev = NULL;
+	bio->bi_disk = NULL;
 	bio->bi_opf = 0;
 	bio->bi_flags = 0;
 	bio->bi_ioprio = 0;
 	bio->bi_write_hint = 0;
 	bio->bi_status = 0;
+	bio->bi_partno = 0;
+	bio->bi_phys_segments = 0;
+	bio->bi_seg_front_size = 0;
+	bio->bi_seg_back_size = 0;
 	bio->bi_iter.bi_sector = 0;
 	bio->bi_iter.bi_size = 0;
 	bio->bi_iter.bi_idx = 0;
@@ -281,6 +285,9 @@ void bio_init(struct bio *bio, struct bio_vec *table,
 #endif
 #ifdef CONFIG_BLK_INLINE_ENCRYPTION
 	bio->bi_crypt_context = NULL;
+#if IS_ENABLED(CONFIG_DM_DEFAULT_KEY)
+	bio->bi_skip_dm_default_key = false;
+#endif
 #endif
 #ifdef CONFIG_BLK_DEV_INTEGRITY
 	bio->bi_integrity = NULL;
@@ -293,6 +300,7 @@ void bio_init(struct bio *bio, struct bio_vec *table,
 	bio->bi_max_vecs = max_vecs;
 	bio->bi_io_vec = table;
 	bio->bi_pool = NULL;
+	bio->bi_alloc_ts = 0;
 }
 EXPORT_SYMBOL(bio_init);
 
