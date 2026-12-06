@@ -2665,12 +2665,14 @@ static void blk_mq_remove_cpuhp(struct blk_mq_hw_ctx *hctx)
 static void blk_mq_clear_flush_rq_mapping(struct blk_mq_tags *tags,
 		unsigned int queue_depth, struct request *flush_rq)
 {
+	struct ext_blk_mq_tags *etags;
 	int i;
 	unsigned long flags;
 
 	/* The hw queue may not be mapped yet */
 	if (!tags)
 		return;
+	etags = container_of(tags, struct ext_blk_mq_tags, tags);
 
 	WARN_ON_ONCE(refcount_read(&flush_rq->ref) != 0);
 
@@ -2683,8 +2685,8 @@ static void blk_mq_clear_flush_rq_mapping(struct blk_mq_tags *tags,
 	 * Request reference is cleared and it is guaranteed to be observed
 	 * after the ->lock is released.
 	 */
-	spin_lock_irqsave(&tags->lock, flags);
-	spin_unlock_irqrestore(&tags->lock, flags);
+	spin_lock_irqsave(&etags->lock, flags);
+	spin_unlock_irqrestore(&etags->lock, flags);
 }
 
 /* hctx->ctxs will be freed in queue's release handler */
