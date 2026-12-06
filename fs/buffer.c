@@ -3076,13 +3076,13 @@ void guard_bio_eod(int op, struct bio *bio)
 	unsigned truncated_bytes;
 	struct hd_struct *part;
 
-	rcu_read_lock();
-	part = __disk_get_part(bio->bi_disk, bio->bi_partno);
-	if (part)
+	part = disk_get_part(bio->bi_disk, bio->bi_partno);
+	if (part) {
 		maxsector = part_nr_sects_read(part);
-	else
+		disk_put_part(part);
+	} else {
 		maxsector = get_capacity(bio->bi_disk);
-	rcu_read_unlock();
+	}
 
 	if (!maxsector)
 		return;
