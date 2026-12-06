@@ -352,6 +352,15 @@ static inline sector_t get_start_sect(struct block_device *bdev)
 {
 	return bdev->bd_part->start_sect;
 }
+/*
+ * The disk is live between device_add_disk() setting GENHD_FL_UP and
+ * del_gendisk() clearing it.
+ */
+static inline bool disk_live(struct gendisk *disk)
+{
+	return disk->flags & GENHD_FL_UP;
+}
+
 static inline sector_t get_capacity(struct gendisk *disk)
 {
 	return disk->part0.nr_sects;
