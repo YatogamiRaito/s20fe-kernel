@@ -655,6 +655,17 @@ static void mhi_pm_disable_transition(struct mhi_controller *mhi_cntrl,
 		}
 
 		/*
+		 * The device did not acknowledge the reset and may still be
+		 * accessing host memory. Cut it off before the channels are
+		 * torn down and their buffers are unmapped.
+		 */
+		if (!ret) {
+			MHI_CRITICAL("Device failed to exit RESET state, stopping its DMA\n");
+			if (mhi_cntrl->stop_dma)
+				mhi_cntrl->stop_dma(mhi_cntrl);
+		}
+
+		/*
 		 * device cleares INTVEC as part of RESET processing,
 		 * re-program it
 		 */

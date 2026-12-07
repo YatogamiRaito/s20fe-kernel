@@ -362,6 +362,8 @@ struct mhi_controller {
 	wait_queue_head_t state_event;
 
 	/* shadow functions */
+	/* optional: keep the device from accessing host memory */
+	void (*stop_dma)(struct mhi_controller *mhi_cntrl);
 	void (*status_cb)(struct mhi_controller *mhi_cntrl, void *priv,
 			  enum MHI_CB reason);
 	int (*link_status)(struct mhi_controller *mhi_cntrl, void *priv);

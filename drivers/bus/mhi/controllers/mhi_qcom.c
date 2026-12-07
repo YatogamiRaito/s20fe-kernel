@@ -683,6 +683,18 @@ static const struct attribute_group mhi_qcom_group = {
 	.attrs = mhi_qcom_attrs,
 };
 
+/* device ignored an MHI reset: block its bus mastering and let writes drain */
+static void mhi_stop_dma(struct mhi_controller *mhi_cntrl)
+{
+	struct mhi_dev *mhi_dev = mhi_controller_get_devdata(mhi_cntrl);
+	struct pci_dev *pci_dev = mhi_dev->pci_dev;
+	u16 cmd;
+
+	pci_clear_master(pci_dev);
+	pci_read_config_word(pci_dev, PCI_COMMAND, &cmd);
+	usleep_range(10000, 11000);
+}
+
 static struct mhi_controller *mhi_register_controller(struct pci_dev *pci_dev)
 {
 	struct mhi_controller *mhi_cntrl;
@@ -755,6 +767,7 @@ static struct mhi_controller *mhi_register_controller(struct pci_dev *pci_dev)
 
 	/* setup power management apis */
 	mhi_cntrl->status_cb = mhi_status_cb;
+	mhi_cntrl->stop_dma = mhi_stop_dma;
 	mhi_cntrl->runtime_get = mhi_runtime_get;
 	mhi_cntrl->runtime_put = mhi_runtime_put;
 	mhi_cntrl->link_status = mhi_link_status;
