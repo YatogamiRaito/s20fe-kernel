@@ -274,8 +274,6 @@ void bio_init(struct bio *bio, struct bio_vec *table,
 	bio->bi_status = 0;
 	bio->bi_partno = 0;
 	bio->bi_phys_segments = 0;
-	bio->bi_seg_front_size = 0;
-	bio->bi_seg_back_size = 0;
 	bio->bi_iter.bi_sector = 0;
 	bio->bi_iter.bi_size = 0;
 	bio->bi_iter.bi_idx = 0;
@@ -1003,6 +1001,7 @@ static int __bio_iov_iter_get_pages(struct bio *bio, struct iov_iter *iter)
 	struct bio_vec *bv = bio->bi_io_vec + bio->bi_vcnt;
 	struct page **pages = (struct page **)bv;
 	ssize_t size, left;
+	bool same_page = false;
 	unsigned len, i;
 	size_t offset;
 
@@ -1023,9 +1022,9 @@ static int __bio_iov_iter_get_pages(struct bio *bio, struct iov_iter *iter)
 
 		len = min_t(size_t, PAGE_SIZE - offset, left);
 
-		if (__bio_try_merge_page(bio, page, len, offset, true)) {
-			/* only merges into the last bvec of the same page */
-			put_page(page);
+		if (__bio_try_merge_page(bio, page, len, offset, &same_page)) {
+			if (same_page)
+				put_page(page);
 		} else {
 			if (WARN_ON_ONCE(bio_full(bio))) {
 				bio_put_pages(pages + i, left, offset);
