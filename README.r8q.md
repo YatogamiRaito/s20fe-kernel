@@ -3,10 +3,14 @@
 Kernel source of the One UI 9 / Android 17 build for the S20 FE: <https://github.com/YatogamiRaito/s20fe-oneui9>.
 
 Base: Linux **4.19.325-cip137** ([UN1CA](https://github.com/salvogiangri/UN1CA) S20 FE kernel, Samsung SM8250 sources) with many
-subsystems brought forward from newer upstream Linux and the Android Common Kernel: Multi-Gen LRU, maple tree and per-VMA locking,
-Rust support and the Rust binder driver, fanotify/inotify, BPF/BTF, UFS blk-mq with the SSG scheduler, RCU at upstream 4.20 and more.
+subsystems brought forward from newer upstream Linux and the Android Common Kernel:
+- memory management largely at upstream v5.10, with Multi-Gen LRU, maple tree and per-VMA locking;
+- RCU, locking (lockdep, seqlock, percpu-rwsem), timekeeping/timers/vDSO and signal handling at upstream v5.10,
+  with the compiler/atomic/KCSAN headers they depend on;
+- Rust support and the Rust binder driver, fanotify/inotify, BPF/BTF, UFS blk-mq with the SSG scheduler, and more.
+
 [`BACKPORTS.tsv`](BACKPORTS.tsv) lists every change on top of the UN1CA kernel base (`596368289cc3`, 4.19.325-cip136) in order:
-1171 upstream commits with their upstream commit id, and 385 local changes (`-`), such as adaptations, vendor-driver conversions
+4118 upstream commits with their upstream commit id, and 440 local changes (`-`), such as adaptations, vendor-driver conversions
 and configuration.
 
 ## Build
