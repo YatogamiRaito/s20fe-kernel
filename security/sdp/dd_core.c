@@ -1121,9 +1121,8 @@ static dd_transaction_result __process_bio_request_locked(
 	 * We don't support splitting single bio into multiple user space request to avoid
 	 * extra memory copy and keep code straight-forward.
 	 */
-	require_ctr_pages = (orig->bi_vcnt / MAX_NUM_REQUEST_PER_CONTROL);
-	if(orig->bi_vcnt % MAX_NUM_REQUEST_PER_CONTROL > 0)
-		require_ctr_pages++;
+	require_ctr_pages = DIV_ROUND_UP(bio_segments(orig),
+					 MAX_NUM_REQUEST_PER_CONTROL);
 
 	if(require_ctr_pages > (MAX_NUM_CONTROL_PAGE - t->num_ctr_pg)) {
 		dd_verbose("cannot accommodate %d control pages (%d available), continue\n",
