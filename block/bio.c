@@ -1005,7 +1005,7 @@ static int __bio_iov_iter_get_pages(struct bio *bio, struct iov_iter *iter)
 
 		len = min_t(size_t, PAGE_SIZE - offset, left);
 
-		if (__bio_try_merge_page(bio, page, len, offset)) {
+		if (__bio_try_merge_page(bio, page, len, offset, true)) {
 			/* only merges into the last bvec of the same page */
 			put_page(page);
 		} else {
