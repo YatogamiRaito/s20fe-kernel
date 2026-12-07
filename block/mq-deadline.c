@@ -779,6 +779,14 @@ static void dd_finish_request(struct request *rq)
 	struct dd_per_prio *per_prio = &dd->per_prio[prio];
 
 	/*
+	 * async_write_cnt is raised in dd_prepare_request(), so it has to be
+	 * dropped for requests that bypassed dd_insert_requests() too.
+	 */
+	if (likely(rq->rq_flags & RQF_ELVPRIV) &&
+	    dd_op_is_async_write(rq->cmd_flags))
+		atomic_dec(&dd->async_write_cnt);
+
+	/*
 	 * The block layer core may call dd_finish_request() without having
 	 * called dd_insert_requests(). Skip requests that bypassed I/O
 	 * scheduling. See also blk_mq_request_bypass_insert().
@@ -801,12 +809,6 @@ static void dd_finish_request(struct request *rq)
 		}
 		spin_unlock_irqrestore(&dd->zone_lock, flags);
 	}
-
-	if (unlikely(!(rq->rq_flags & RQF_ELVPRIV)))
-		return;
-
-	if (dd_op_is_async_write(rq->cmd_flags))
-		atomic_dec(&dd->async_write_cnt);
 }
 
 static bool dd_has_work_for_prio(struct dd_per_prio *per_prio)
