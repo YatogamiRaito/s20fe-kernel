@@ -472,7 +472,6 @@ static int blkcg_reset_stats(struct cgroup_subsys_state *css,
 
 			/* Re-initialize the cleared blkg_iostat_set */
 			u64_stats_init(&bis->sync);
-			bis->blkg = blkg;
 		}
 		memset(&blkg->iostat, 0, sizeof(blkg->iostat));
 		u64_stats_init(&blkg->iostat.sync);
