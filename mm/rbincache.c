@@ -47,7 +47,12 @@
  * The implementation borrows pretty much concepts from Zcache.
  */
 
-static bool rbincache_enabled __read_mostly;
+/*
+ * rbincache.enabled=0 on the kernel command line keeps the RBIN region for the ION RBIN heap
+ * but does not register it as a cleancache backend, so no file page is stored in or read
+ * back from RBIN. The parameter used to be declared but never read.
+ */
+static bool rbincache_enabled __read_mostly = true;
 module_param_named(enabled, rbincache_enabled, bool, 0444);
 
 /* statistics */
@@ -664,6 +669,11 @@ int init_rbincache(unsigned long pfn, unsigned long nr_pages)
 	}
 
 	spin_lock_init(&rbincache.pool_lock);
+
+	if (!rbincache_enabled) {
+		pr_info("rbincache disabled, not registering cleancache_ops\n");
+		return 0;
+	}
 
 	err = cleancache_register_ops(&rbincache_ops);
 	if (err) {
