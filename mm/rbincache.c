@@ -348,6 +348,9 @@ out:
 /* rbincache rb_tree & ra_tree helper functions */
 
 /* Cleancache API implementation start */
+static void rc_flush_page(int pool_id, struct cleancache_filekey key,
+			  pgoff_t index);
+
 static bool is_zero_page(struct page *page)
 {
 	unsigned long *ptr = kmap_atomic(page);
@@ -368,6 +371,13 @@ out:
  * function for cleancache_ops->put_page
  * Though it might fail, it does not matter since Cleancache does not
  * guarantee the stored pages to be preserved.
+ *
+ * It does matter that an older copy of the same page does not survive a
+ * failed or skipped put: the page cache copy is going away, so a later
+ * get would hand back stale data (a page that was rewritten while it was
+ * in the page cache, e.g. by a full-page write that never read it, still
+ * has its previous copy here). Every path that does not store the new
+ * copy drops the old one.
  */
 static void rc_store_page(int pool_id, struct cleancache_filekey key,
 				     pgoff_t index, struct page *src)
@@ -376,8 +386,10 @@ static void rc_store_page(int pool_id, struct cleancache_filekey key,
 	int ret;
 	bool zero;
 
-	if (!current_is_kswapd())
+	if (!current_is_kswapd()) {
+		rc_flush_page(pool_id, key, index);
 		return;
+	}
 
 	atomic_inc(&rc_num_puts);
 	zero = is_zero_page(src);
@@ -386,13 +398,16 @@ static void rc_store_page(int pool_id, struct cleancache_filekey key,
 		goto out_zero;
 	}
 	handle = region_store_cache(src, pool_id, key.u.ino, index);
-	if (!handle)
+	if (!handle) {
+		rc_flush_page(pool_id, key, index);
 		return;
+	}
 out_zero:
 	ret = rc_store_handle(pool_id, key.u.ino, index, handle);
 	if (ret) { // failed
 		if (!zero)
 			region_flush_cache(handle);
+		rc_flush_page(pool_id, key, index);
 		return;
 	}
 
