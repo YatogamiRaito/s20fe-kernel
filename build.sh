@@ -44,7 +44,15 @@ build_boot() {
     BOARD="SRPUB26A012"
     PAGESZ="4096"
     RAMDISK="$(pwd)/boot/ramdisk"
-    MONTH="$(date +%Y-%m)"
+    # Security patch level written into the boot image header. It must equal the level of the ROM
+    # installed on the phone: keymaster refuses a lower level after it has seen a higher one, and
+    # then the data partition cannot be decrypted. Do not use the build date. Override with
+    # OS_PATCH_LEVEL=YYYY-MM only if the ROM you flash uses a different level.
+    MONTH="${OS_PATCH_LEVEL:-2026-09}"
+    case "$MONTH" in
+        [0-9][0-9][0-9][0-9]-[0-9][0-9]) ;;
+        *) echo "OS_PATCH_LEVEL must look like YYYY-MM, got '$MONTH'" >&2; exit 1 ;;
+    esac
 
     $MKBOOTIMG \
         --header_version 2 \
