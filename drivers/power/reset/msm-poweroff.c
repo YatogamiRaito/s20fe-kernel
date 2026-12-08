@@ -83,6 +83,36 @@ static int download_mode = 1;
 static struct kobject dload_kobj;
 
 static int in_panic;
+
+/*
+ * Boot-time panic safety net for kernel updates.
+ *
+ * A kernel that panics while the system is still starting restarts into the
+ * same kernel again and again. While the current boot has not been confirmed
+ * as healthy, a panic within the first kupdate.window seconds restarts into
+ * recovery instead, exactly like "adb reboot recovery", so the previous kernel
+ * can be flashed back. Later panics are not affected.
+ *
+ * kupdate.window=0 disables it. The system writes 1 to
+ * /sys/module/kupdate/parameters/confirmed once the boot is healthy, which
+ * closes the window early.
+ */
+#undef MODULE_PARAM_PREFIX
+#define MODULE_PARAM_PREFIX "kupdate."
+static unsigned int kupdate_window = 180;
+module_param_named(window, kupdate_window, uint, 0644);
+static bool kupdate_confirmed;
+module_param_named(confirmed, kupdate_confirmed, bool, 0644);
+#undef MODULE_PARAM_PREFIX
+#define MODULE_PARAM_PREFIX KBUILD_MODNAME "."
+
+static bool kupdate_panic_to_recovery(void)
+{
+	unsigned long up = jiffies_to_msecs(jiffies - INITIAL_JIFFIES) / 1000;
+
+	return in_panic && kupdate_window && !READ_ONCE(kupdate_confirmed) &&
+	       up < kupdate_window;
+}
 static int dload_type = SCM_DLOAD_FULLDUMP;
 static void *dload_mode_addr;
 static bool dload_mode_enabled;
@@ -591,6 +621,17 @@ static void msm_restart_prepare(const char *cmd)
 	}
 
 	sec_debug_update_restart_reason(cmd, in_panic, restart_mode);
+
+	if (kupdate_panic_to_recovery()) {
+		pr_emerg("kupdate: panic %us after boot, before the boot was confirmed: restarting into recovery\n",
+			 jiffies_to_msecs(jiffies - INITIAL_JIFFIES) / 1000);
+		/* same trail as "adb reboot recovery": Samsung reason REBOOT, PON RECOVERY, IMEM 0x77665502 */
+		sec_debug_update_restart_reason("recovery", 0, restart_mode);
+		if (sec_nvmem_pon_write)
+			sec_nvmem_pon_write(PON_RESTART_REASON_RECOVERY);
+		qpnp_pon_set_restart_reason(PON_RESTART_REASON_RECOVERY);
+		__raw_writel(0x77665502, restart_reason);
+	}
 	flush_cache_all();
 
 	/*outer_flush_all is not supported by 64bit kernel*/
