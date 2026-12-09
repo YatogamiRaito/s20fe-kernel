@@ -5798,3 +5798,5 @@ db902986dee453bfb5835cbc8efa67154ab34caf	erofs: fix potential return value overf
 -	mm: rbincache: drop the old copy when a put does not store the new one
 -	power: reset: msm: restart into recovery on an unconfirmed boot-time panic
 -	build.sh: use a fixed security patch level instead of the build date
+5b3b408bd7bcbc3a4303bce90bfb16c3ee92cb4f	kgsl: adreno: Correctly check the ioctl data size
+402f346699b2c95e36ef70e221c98cbe39a83e16	msm:adsprpc: Separate overlap handling for ION and non-ION buffers
