@@ -4557,3 +4557,1244 @@ fe6f86f4b40855a130a19aa589f9ba7f650423f4	mm/huge_memory: don't unpoison huge_zer
 6f1637795f2827d36aec9e0246487f5852e8abf7	zram: fix race between zram_reset_device() and disksize_store()
 -	zram: validate object size when walking a written-back page
 -	sched/walt: warn and clamp on accounting inconsistencies instead of panicking
+a1e1cb72d96491277ede8d257ce6b48a381dd336	dm: fix redundant IO accounting for bios that need splitting
+-	dm: use the 4.19 per-cpu part_stat API in the split accounting fix
+24113d4878439baf1f23c1a33dfcc340fba66e97	dm: avoid indirect call in __dm_make_request
+6548c7c538e5658cbce686c2dd1a9b4f5398bf34	dm: fix dm_wq_work() to only use __split_and_process_bio() if appropriate
+afd055809b3829bd292ee6ef9b98693d34fcd0f0	scsi: doc: remove reference to tmscsim.txt file
+7996a8b5511a72465b0b286763c2d8f412b8874a	blk-mq: fix hang caused by freeze/unfreeze sequence
+41de54c64811bf087c8464fdeb43c6ad8be2686b	blk-mq: Fix memory leak in error handling
+ef025d7ec2fc433e7db76afd74493aaa9a59d921	blk-mq: Fix spelling in a source code comment
+ac88c1f6730e73771dc36b9fd83804e7aa15941a	scsi: Restrict user space SCSI device state changes to "running" and "offline"
+69840466086d2248898020a08dda52732686c4e6	block: fix the DISCARD request merge
+2a5cf35cd6c56b2924bce103413ad3381bdc31fa	block: fix single range discard merge
+73d9c8d4c0017e21e1ff519474ceb1450484dc9a	blk-mq: Fix memory leak in blk_mq_init_allocated_queue error handling
+3d24430694077313c75c6b89f618db09943621e4	block: make rq sector size accessible for block stats
+838c1efc6a0adbf44d16e4714f43443db598cdb5	scsi: ufs: change msleep to usleep_range
+ece841abbed2da71fa10710c687c9ce9efb6bf69	block: fix memleak of bio integrity data
+974f51e8633f0f3f33e8f86bbb5ae66758aa63c7	dm: fix congested_fn for request-based device
+d5528d5e91041e68e8eab9792ce627705a0ed273	partitions/efi: Fix partition name parsing in GUID partition entry
+3cef59481a1f57762eee15b0ebcd344278353c65	scsi: scsi_trace: Use get_unaligned_be24()
+ba0320fbb809de541a9b396e153171151607bac8	scsi: ufs: fix uninitialized tx_lanes in ufshcd_disable_tx_lcc()
+a7afff31d56db22647251d76d6af030cd47bd97e	scsi: treewide: Consolidate {get,put}_unaligned_[bl]e24() definitions
+-	block: set stats_sectors in the legacy blk_start_request()
+b7d6c30333239f77f8e51423064a623acc7fd127	block: fix use-after-free on cached last_lookup partition
+08c875cbf481d74db82d6bba2fbcf580087dee24	block: Use non _rcu version of list functions for tag_set_list
+b35fd7422c2f8e04496f5a770bd4e1a205414b3f	block: check queue's limits.discard_granularity in __blkdev_issue_discard()
+943b40c832beb71115e38a1c4d99b640b5342738	block: respect queue limit of max discard segment
+db03f88fae8a2c8007caafa70287798817df2875	blk-mq: insert request not through ->queue_rq into sw/scheduler queue
+27029b4b18aa5d3b060f0bf2c26dae254132cfce	blkcg: fix memleak for iolatency
+cafe01ef8fcb248583038e1be071383530fe355a	block: release disk reference in hd_struct_free_work
+b690bd546b227c32b860dae985a18bed8aa946fe	dm zoned: select CONFIG_CRC32
+5e6ddadf7637d336acaad1df1f3bcbb07f7d104d	scsi: ufs: ufshcd-pltfrm depends on HAS_IOMEM
+aaf15f8c6de932861f1fce6aeec6a89ac0e354b6	scsi: sd: Fix Opal support
+2d669ceb69c276f7637cf760287ca4187add082e	dm table: Fix zoned model check and zone sectors check
+a958937ff166fc60d1c3a721036f6ff41bfa2821	block: recalculate segment count for multi-segment discards correctly
+-	block: adapt the multi-segment discard recount to the 4.19 helper
+2705dfb2094777e405e065105e307074af8965c1	block: fix discard request merge
+339c9b63cc7ce779ce45c675bf709cb58b807fc3	scsi: ufs: ufshcd-pltfrm: Fix deferred probing
+efed9a3337e341bd0989161b97453b52567bc59d	kyber: fix out of bounds access when preempted
+60b6a7e6a0f4382cd689f9afdac816964fec2921	block: fix trace completion for chained bio
+b93af3055d6f32d3b0361cfdb110c9399c1241ba	blk-mq-sched: Fix blk_mq_sched_alloc_tags() error handling
+e9076e7f23aa087f8b7257f3be9e9586f341e3b1	scsi: core: Fix spelling in a source code comment
+14dc7a18abbe4176f5626c13c333670da8e06aa1	block: Fix handling of offline queues in blk_mq_alloc_request_hctx()
+d9a434fa0c12ed5f7afe1e9dd30003ab5d059b85	scsi: core: Fix warning in scsi_alloc_sgtables()
+040b83fcecfb86f3225d3a5de7fd9b3fbccf83b4	sbitmap: fix possible io hung due to lost wakeup
+48c033314f372478548203c583529f53080fd078	sbitmap: Avoid leaving waitqueue in invalid state in __sbq_wake_up()
+e3c5a78cdb6237bfb9641b63cccf366325229eec	blk-mq: Properly init requests from blk_mq_alloc_request_hctx()
+98b99e9412d0cde8c7b442bf5efb09528a2ede8b	blk-mq: wait on correct sbitmap_queue in blk_mq_mark_tag_wait
+3ce6a115980c019928fcd06e01f64003886af79c	block: sync mixed merged request's failfast with 1st bio's
+f4407e6033a69ff633ee9d6acf6d241223c7c9fb	scsi: core: Fix a source code comment
+be03df3d4bfe7e8866d4aa43d62e648ffe884f5f	scsi: core: Fix a procfs host directory removal regression
+45b46b6f157169b452772430566772506e25687a	block: mq-deadline: Add a word in a source code comment
+f23a4d6e07570826fe95023ca1aa96a011fa9f84	scsi: core: Fix unremoved procfs host directory regression
+a862fafa263aea0f427d51aca6ff7fd9eeaaa8bd	scsi: ufs: qcom: Perform read back after writing REG_UFS_SYS1CLK_1US
+95d26dda90df29ceb0dd23a3158cb7f0bd1a5efb	scsi: ufs: qcom: Remove unnecessary mb() after writing testbus config
+823150ecf04f958213cf3bf162187cd1a91c885c	scsi: ufs: qcom: Perform read back after writing unipro mode
+d9488511b3ac7eb48a91bc5eded7027525525e03	scsi: ufs: qcom: Perform read back after writing CGC enable
+d3fb9a24a6023c744d498f5b4d575517726a42b4	scsi: ufs: core: Remove unnecessary wmb() after ringing doorbell
+356a8ce7cd5037fa0863c2ac83a35c8ebf6e0e02	scsi: ufs: core: Remove unnecessary wmb() prior to writing run/stop regs
+2003ee8a9aa14d766b06088156978d53c2e9be3d	block: fix missing dispatching request when queue is started or unquiesced
+6df90c02bae468a3a6110bafbc659884d0c4966c	dm-verity FEC: Fix RS FEC repair for roots unaligned to block size (take 2)
+9fdbbdbbc92b1474a87b89f8b964892a63734492	dm-crypt: don't update io->sector after kcryptd_crypt_write_io_submit()
+9ff7c383b8ac0c482a1da7989f703406d78445c6	scsi: core: Do not retry I/Os during depopulation
+6fe4c679dde3075cb481beb3945269bb2ef8b19a	scsi: ufs: core: Initialize value of an attribute returned by uic cmd
+a7fca324d7d90f7b139d4d32747c83a629fdb446	dm-verity-fec: fix the size of dm_verity_fec_io::erasures
+430a05cb926f6bdf53e81460a2c3a553257f3f61	dm-verity-fec: fix reading parity bytes split across blocks (take 3)
+f73aa66dffcb8e61e78f01b56163ec16a15d06d2	block: Avoid mounting the bdev pseudo-filesystem in userspace
+31d6e6c0ba8d5a7bd59660035a089307100c5e8e	dm-verity: fix buffer overflow in FEC calculation
+bd2df8dc72201f626d66ca97f2afc8b7f2740713	block: free copied pages when blk_rq_map_kern() fails
+9b3fcf519d370df94a56f3b272d9eddffffa5be8	dm ioctl: don't let data_start run past the buffer
+e4a9b7640914b248eb7537d4507aa42db080586a	scsi: ufs: core: Clear stale UIC result byte before peer DME retries
+9a6cb1da4f3bc4633bf6669faed25a361834b1b9	scsi: handle out-of-range SG_SET_TIMEOUT values
+a52f2ad45726d788755b525adcf51f65a6b836ff	scsi: bsg: Report synchronous data copyback failures
+bb31844d88b77138b67aa20c3600203baff40140	scsi: sd: Fix special_vec mempool leak when scsi_alloc_sgtables() fails
+148845aa1921d95ef5dc851c76e6a284f6657df6	dm-crypt: fix a tiny race condition in crypt_dec_pending
+620cfc7a664278a55d068ed88fff1242fddc4ef2	blk-mq: keep sharing tags fairly after a queue update
+a640d4546b11be5709a82bdc63d7dafd8ddc6c9e	scsi: sd: Fix sd_done() sense handling condition
+3195e0daf590683992edb4eed32269e569e04924	dm-crypt: reject the lmk IV mode with AEAD ciphers
+0db9f8968a8941d4fc9fddf220d4983d9b68deaf	blk-mq: don't forget a timer the driver has restarted
+89a2381482d8ff8e4fe0b7d32797bb4f77503b89	blk-mq: exit the hctxs of a queue under tag_list_lock
+4fcc499ea9bc31b02393904a1903e794d146f5f7	blk-mq: set up a queue under tag_list_lock
+7759eb23fd9808a2e4498cf36a798ed65cde78ae	block: remove bio_rewind_iter()
+0e253391a970300fe4ae69d0c1d1ab494eb07508	block: add a missing BIOVEC_SEG_BOUNDARY check in bio_add_pc_page
+fa2a1f609e6491383ab63ff6329e0aaa2db2b9f7	kyber: don't make domain token sbitmap larger than necessary
+5e27891e88555fecd8262e110e1a29feca4b0166	block: remove bogus check for queue_lock assignment
+6f1d8a5327c52570720de9c251bbbe0301903882	scsi: core: remove unnecessary unlikely()
+a33e5bfb29721015349a3864c91abe11f6195d5c	scsi: core: Allow state transitions from OFFLINE to BLOCKED
+abaf75dd610ccfe1d085cb17061ac8862aabd2ea	scsi: sg: remove bad blk_end_request_all() call
+37208bee6a75574f66b28ae6bb536d9f9b6f22bf	scsi: core: Remove scsi_block_when_processing_errors: message
+d6f1dda27251909a27b8d8aacb498628a1047978	blk-mq: place trace_block_getrq() in correct place
+bab5d988841e58fec6ae22f486905ddde2d715f4	dm: remove unnecessary unlikely() around WARN_ON_ONCE()
+f349b0a3e1f0d184374936f1b2a49352f8a4b1c8	dm: add dm_table_device_name()
+ed0302e83098db9b3a8c27f36c93deeafd6963d8	dm crypt: make workqueue names device-specific
+16c15eb16a793f2d81ae52f41f43fb6831b34212	blk-mq: Return true if request was completed
+65cd1d13b880920054d6c750679baa80b7f9c072	block: add io timeout to sysfs
+4e6db0f21c99c25980c8d183f95cdb6ad64cebd2	blk-mq: Add a NULL check in blk_mq_free_map_and_requests()
+27fae429acee1e9418059e7fa545438075af5256	sbitmap: don't loop for find_next_zero_bit() for !round_robin
+2149da0748fc236b9916c53e26b3b0c9ab20a5dd	block: add cmd_flags to print_req_error
+53b471687012c80a8c03250cecf7121ffa8781f8	dm: remove indirect calls from __send_changing_extent_only()
+2e5b2d7c408ed5fbe918b7409496b1acc84ff7bc	bsg: deprecate BIDI support in bsg
+57c36519e4b949f89381053f7283f5d605595b42	dm: fix clone_bio() to trigger blk_recount_segments()
+e5fa81408fb43ebabde65938ef8b20ae879017e7	block: avoid setting nr_requests to current value
+082c2cd2030e5e9322c835f577fdc9acff41ee5b	scsi: sd: Make protection lookup tables static and relocate functions
+684b73245cd4d2608f4f2214f6bff02ba6ceca5f	blk-mq: use blk_mq_sched_mark_restart_hctx to set RESTART
+9496c015ed39ddfce971d63a1442e6d258504a7d	blk-mq: remove unused 'nr_expired' from blk_mq_hw_ctx
+70fc085c5015c54a7b8742a45fc9ab05d6da90da	scsi: core: Run queue when state is set to running after being blocked
+5a8ce240d4d302d27a58fd34499b2404b3a8df4f	block: cleanup bio_add_pc_page
+cae6c2e54cc10514fec26e333f63c5cded9d2383	block: remove argument of 'request_queue' from __blk_bvec_map_sg
+e0347d894ae879a3cb8977ebca43eb04a5fae1c1	scsi: ufs: Print real incorrect request response code
+c13b5487d9dec7189390c76c11358584e327870a	dm crypt: fix endianness annotations around org_sector_of_dmreq
+65fc7c37047797a0a7b80d0ad2c063deda569337	dm snapshot: Don't sleep holding the snapshot lock
+f710126cfc89c8df477002a26dee8407eb0b4acd	dm crypt: print device name in integrity error message
+61939b12dc24d0ac958020f261046c35a16e0c48	block: print offending values when cloned rq limits are exceeded
+78b90a2ce8424eb4be4a6a1623dc7c07af8303aa	block: genhd: Use struct_size() helper
+f1f8f292cd12292289cae87aac3a5c035186ec54	block: bio: Use struct_size() in kmalloc()
+e47bc4eda953928644109101d07c9c95dc29a458	block: add centralize REQ_OP_XXX to string helper
+bbe9fb0d04b96dda1fd7bd973e094004978b2166	scsi: Avoid that .queuecommand() gets called for a blocked SCSI device
+9c81c99b242f1241e18573d1ce29f7479c168e38	dm crypt: use struct_size() when allocating encryption context
+4a52ffc7ca6f03005ce10c67412752dd068f79a3	dm crypt: wipe private IV struct after key invalid flag is set
+c663e04097f4e286fc146f79eb5ef6a47c01d337	dm kcopyd: Increase default sub-job size to 512KB
+733232f8c852bcc2ad6fc1db7f4c43eb01c7c217	dm: use printk ratelimiting functions
+4bc022145c939dd3938771535a8074a884aec0f9	scsi: devinfo: BLIST_TRY_VPD_PAGES for SanDisk Cruzer Blade
+aa306ab703e9452b1e25cc8e8f04b8df523d0bb8	blk-mq: introduce blk_mq_request_completed()
+fb16c799b8dca78b847ab183e8aa70e34cbf21bc	dm stats: use struct_size() helper
+09addb1d169ed2e67a0314e6275b42e7b8605d79	scsi: core: Make scsi_internal_device_unblock_nowait() reject invalid new_state
+94ef80a5f0d72376a0dd2cfed0bd123123b405e2	scsi: core: Complain if scsi_target_block() fails
+b557217c8475f40bc765ee20ff6b3b9124c8a4fe	scsi: ufs: fix broken hba->outstanding_tasks
+670d8be28e72f984a61ccad3e9e98247c0d31e1c	scsi: sd: Improve unaligned completion resid message
+0b27555166241cb54e203f82bb98ebea2286fe9e	scsi: ufshcd: use devm_platform_ioremap_resource() to simplify code
+8148f0b5647a831c5d94b59da240c8e76dbacae9	blk-stat: Optimise blk_stat_add()
+48d9b0d43105e0da2b7c135eedd24e51234fb5e4	block: account statistics for passthrough requests
+a9a808084d6ac015ac68b4223ac5f6ef31f8076e	block: Remove the synchronize_rcu() call from __blk_mq_update_nr_hw_queues()
+1fead7182f381ab0ebab5eaf1a060a15550da994	blk-mq: remove needless goto from blk_mq_get_driver_tag
+de678bc63cc659d056a5ff3a3b11866d3eb4c1a9	block: Don't disable interrupts in trigger_softirq()
+8adeac3be03d400f9c2391d52f85cd27bd188800	dm stripe: use struct_size() in kmalloc()
+f612b2132db529feac4f965f28a1b9258ea7c22b	Revert "dm crypt: use WQ_HIGHPRI for the IO and crypt workqueues"
+8ee132b3cb699530a74faba44f6227ad4ead0ea1	scsi: core: Log SCSI command age with errors
+a16a47416d3f4f78dd8766e3278459ead45d6193	scsi: sg: sg_ioctl(): fix copyout handling
+062c9d4527ccbdbf49139607efd44c9c3f82a2fd	scsi: sg: sg_write(): __get_user() can fail...
+c35a5cfb41509c2214228aa321509ffd91cbf063	scsi: sg: sg_read(): simplify reading ->pack_id of userland sg_io_hdr_t
+0ec96913344de9efdb388720247ea9f207bdc3aa	scsi: core: Adjust DBD setting in MODE SENSE for caching mode page per LLD
+a3a763917216992b8b1b2cc1b4fadb27c660fe70	scsi: ufs: Use DBD setting in mode sense
+dc30c9e6d67f9edb02d543e1f213f3250bfa3a78	scsi: ufs: Simplify a condition
+43d23b94e5e863909b397c8b962f268ea2656ee4	scsi: core: Fix a compiler warning triggered by the SCSI logging code
+fe0da4e5e8c661663297315da0fa47532ca5f362	compat_ioctl: bsg: add handler
+645728a6448fece4817acdb7efba7c19e5c3e311	scsi: ufs: fix empty check of error history
+e959e5405f34aa92d71d0dd162b969c21742061d	block: Remove used kblockd_schedule_work_on()
+e63105df8fa1c87bdec4fb82ca7b121f139da221	scsi: simplify scsi_bios_ptable
+9e7bd945b9a95267872099c03a00e134951062c0	scsi: core: use kobj_to_dev
+81546b3273a13a23db86e099a66500824f876c12	scsi: core: Use scnprintf() for avoiding potential buffer overflow
+2e194422f1eb4cdf5d6697bcfe0bbaf3059bbb5e	block: free both rq_map and request
+79fab5287922900725df1394034de2e04b058907	block: rename blk_mq_alloc_rq_maps
+abb30460bda232f304f642510adc8c6576ea51ea	block: mark bio_wouldblock_error() bio with BIO_QUIET
+4dea170f4fb225984b4f2f1cf0a41d485177b905	scsi: core: Fix incorrect usage of shost_for_each_device
+ac75b09fc62df441eee90fecfe9b2a6ca24976f2	dm: use DMDEBUG macros now that they use pr_debug variants
+88f878e58879acfdad03e08776c9802f9cd6f26a	dm bufio: clean up rbtree block ordering
+da8996250a7cb9fd6a262dc899258ad0f4021b68	dm ioctl: use struct_size() helper in retrieve_deps()
+1f4fe21cf45c799a2fef41ae23dd2a8a8dbb93b7	block: bio: Use struct_size() in kmalloc()
+bbdb3c5d94d079ab4c6eaf9ac0d4f6813f1c0327	blk-mq: remove dead check from blk_mq_dispatch_rq_list
+9b15d109a6b2c0c604c588d49a5a927dac6dd616	block: improve discard bio alignment in __blkdev_issue_discard()
+cbe193f6f093b79fd1ab998dd95f73f874fb4733	scsi: ufs: Fix potential NULL pointer access during memcpy
+7a7df52dbc71d2aa4272664ebc9ad44ab317ae53	scsi: ufs: Remove unused field in struct uic_command
+6292130093c5d102194bfe1eb6edc5563401eeb8	scsi: core: Register sysfs for SCSI workqueue
+1aeb6e7cd118b90f1a227c79b26100af6a15960e	dm ioctl: Fix compilation warning
+7d837c0dd95c4ab34ffec9f61000bb3b384da1a9	dm snap persistent: simplify area_io()
+342c81eeaaf06ae59e043427bd9d71da42eda163	scsi: core: Clean up scsi_noretry_cmd()
+46c9d608f989997913740f20c9be2c3afa79c370	scsi: core: Update additional sense codes list
+63653368c25ff0b1b1aaf045c97ea87bd8c16123	block: remove unused BIO_SPLIT_ENTRIES
+0eff1f1a38a95b20fec83d0b69409c8da967fe1e	sbitmap: simplify wrap check
+817046ecddbc5f3cdd93fb84dd58c58ced987dee	block: Align max_hw_sectors to logical blocksize
+0d88232010d5f40a8a31ff7b454e3f2594fd047f	scsi: core: Return BLK_STS_AGAIN for ALUA transitioning
+16d6317ea438b10c5747f5d4a972ea0e68d1a6ae	scsi: core: Replace while-loop by for-loop in scsi_vpd_lun_id()
+c495a17679523c95f77f13697a71921dd5c224cd	block: don't pass BIOSET_NEED_BVECS for q->bio_split
+baa2c7c97153b8064dbeeb99f2f72de3a75c90a7	block: set .bi_max_vecs as actual allocated vector number
+9f377622a484de0818c49ee01e0ab4eedf6acd81	erofs: fix bio->bi_max_vecs behavior change
+f2c3eb9bb0ef77517976f8be926a77a574da8fe3	block: factor out a bvec_alloc_gfp helper
+6b09b4d33bd964f49d07d3cabfb4204d58cf9811	block: fix potential IO hang when turning off io_poll
+40c7fd3fdfba97a18724a0b96d132335fd419e98	block: Fix sys_ioprio_set(.which=IOPRIO_WHO_PGRP) task iteration
+7a0c0e6ce130f506449549c5c5fe7902cf83a200	scsi: ufs: core: Correct status type in ufshcd_vops_pwr_change_notify()
+790f9a48abd0e4cd1b202b6093055c295d4b8e3d	scsi: ufs: ufs-qcom: Remove redundant dev_err() call in ufs_qcom_init()
+3719f4ff047e20062b8314c23ec3cab84d74c908	scsi: core: Fix failure handling of scsi_add_host_with_dma()
+2cafe29a8d03f02a3d16193bdaae2f3e82a423f9	block: fix race between adding/removing rq qos and normal IO
+d80c228d44640f0b47b57a2ca4afa26ef87e16b0	block: fix the problem of io_ticks becoming smaller
+f0f82e2476f6adb9c7a0135cfab8091456990c99	scsi: core: Fix capacity set to zero after offlinining device
+858560b27645e7e97aca37ee8f232cccd658fbd2	blk-cgroup: fix UAF by grabbing blkcg lock before destroying blkg pd
+3bd473f41ae990815d6f75d285b161eebf361278	block/mq-deadline: Add two lockdep_assert_held() statements
+6bcd658f2a2a13fb63c38fc018e1ab210396aefc	dm kcopyd: avoid spin_lock_irqsave from process context
+b4459b11e84092658fa195a2587aff3b9637f0e7	dm rq: don't queue request to blk-mq during DM suspend
+d3d9c4570285090b533b00946b72647361f0345b	scsi: ufs: Fix memory corruption by ufshcd_read_desc_param()
+02c6dcd543f8f051973ee18bfbc4dc3bd595c558	scsi: core: Fix hang of freezing queue between blocking and running device
+4edd8cd4e86dd3047e5294bbefcc0a08f66a430f	scsi: core: sysfs: Fix hang when device state is set via sysfs
+eb97545d6264b341b06ba7603f52ff6c0b2af6ea	scsi: core: sysfs: Fix setting device state to SDEV_RUNNING
+fa8db4948f5224dae33a0e783e7dec682e145f88	dm: don't use bio_trim() afterall
+ecb6186cf78803663cbd7c70241bfe1af439ca03	block: fix NULL pointer dereference in account statistics with IDE
+bf1b4659dc278b68f22b11b2c5fe7e3eb96e75a7	scsi: sd: Warn if unsupported ZBC device is probed
+576ed9135489c723fb39b97c4e2c73428d06dd78	block: use bio_add_page in bio_iov_iter_get_pages
+07b05bcc3213ac9f8c28c9d835b4bf3d5798cc60	blkcg: convert blkg_lookup_create to find closest blkg
+43b729bfe9cf30ad11499a66e3b7bd300c716d44	block: move integrity_req_gap_{back,front}_merge to blk.h
+e9907009cbfc0c93d987d5a8fdf3d6c3c7b89717	block: move req_gap_{back,front}_merge to blk-merge.c
+27ca1d4ed04ea29dc77b47190a3cc82697023e76	block: move req_gap_back_merge to blk.h
+6a9f5f240adfdced863a098d34f8f05ca6ab9d5f	block: simplify BIOVEC_PHYS_MERGEABLE
+3dccdae54fe836a22cee9dc6df9fd1708ae075ce	block: merge BIOVEC_SEG_BOUNDARY into biovec_phys_mergeable
+6e768461c215eaf8912e6c23e40fdff1cd962aca	block: remove bvec_to_phys
+bceacbfa48bf132d8d88058904cf5859eeb4f3e6	block: don't include io.h from bio.h
+65969e5cb249b765cee261c8f0458ec778b0c22f	block: don't include bug.h from bio.h
+20e3267601f95ff62d7a3116a17a680e9f5cbcc9	xen: provide a prototype for xen_biovec_phys_mergeable in xen.h
+c39ae60dfbda66922f644193b91850abcd4d588c	block: remove ARCH_BIOVEC_PHYS_MERGEABLE
+ed88660a5372faa67c168c3db5201e33e488c9fd	block: move call of scheduler's ->completed_request() hook
+f8232f29ca268b0ba9e98638c9ed71e337e7f0a4	block: export blk_stat_enable_accounting()
+6e25cb01ea206362616a2be469d4f3635f58ca63	kyber: implement improved heuristics
+6c3b7af1c975b87b86dcb2af233d1ae21eb05107	kyber: add tracepoints
+36e765392e48e0322222347c4d21078c0b94758c	blk-mq: complete req in softirq context in case of single queue
+-	block: ssg-iosched: adapt completed_request signature to take u64 now
+1306ad4e60de57022a90b1904870763a39adcb42	block: remove redundant 'default n' from Kconfig-s
+a2fa8a19b75b5a649db2a6bec892ff5e03a23e76	cfq: clear queue pointers from cfqg after unpinning them in cfq_pd_offline
+477e19dedc9d3e1f4443a1d4ae00572a988120ea	blk-mq: adjust debugfs and sysfs register when updating nr_hw_queues
+34d11ffac1f56c3895dad32153abd6814452dc77	blk-mq: realloc hctx when hw queue is mapped to another node
+e01ad46d53b59720c6ae69963ee1756506954c85	blk-mq: fallback to previous nr_hw_queues when updating fails
+9316a9ed6895c4ad2f0cde171d486f80c55d8283	blk-mq: provide helper for setting up an SQ queue and tag set
+49d92c0dd64ae769c2d67fe27ac260ae31259ba6	block: Add PCI P2P flag for request queue
+72cd87576d1d885fc2968416ed5aca8f54749653	block: Introduce BLKGETZONESZ ioctl
+a2d6b3a2d39005ab4d4a83481a7db092ebf0e9d6	block: Improve zone reset execution
+965b652e901886ea54f93c60027b5be76328d958	block: Expose queue nr_zones in sysfs
+e76239a3748c90a8b0e197f8f4544a8ce52f126e	block: add a report_zones method
+bf5054569653c491ece544cc7ee333ae53b47121	block: Introduce blk_revalidate_disk_zones()
+b5f2954d30c77649bce9c27e7a0a94299d9cfdf8	blkcg: revert blkcg cleanups series
+df376b2ed51a2777c3398e038992f62523c0f932	block: respect virtual boundary mask in bvecs
+7ac257b862f2cfba3a909d1051499d390cffad6c	blk-mq: remove the request_list usage
+ba7b443422d66b765c1aafe67b050be7dad7c676	blk-mq: remove legacy check in queue blk_freeze_queue()
+9ba20527f4d1430b5f3e5f566be5af3e156a3284	blk-mq: provide mq_ops->busy() hook
+c6f2882691e8fd128083abdcc3c5aa5b410c2367	block: remove q->lld_busy_fn()
+6a23e05c2fe3c64ec012fd81e51e3ab51e4f2f9f	dm: remove legacy request-based IO path
+3a7ea2c483a53fc89e336f69c6ee1d7defe00811	scsi: provide mq_ops->busy() hook
+f664a3cc17b7d0a2bc3b3ab96181e1029b0ec0e6	scsi: kill off the legacy IO path
+aae3b069d5ce865ca5ef2902c2a22cef7ab4f3a2	bsg: pass in desired timeout handler
+5e28b8d8a1b03ce86f33d38a64a4983d2b5c7679	bsg: provide bsg_remove_queue() helper
+771a93c489bf486b957c7399f89ee06d43ba2d93	block: remove blk_complete_request()
+2cdf2caecda6cb16c24c6bdd2484d4cec99cfbb3	blk-cgroup: remove legacy queue bypassing
+7ca01926463a15f5d2681458643b2453930b873a	block: remove legacy rq tagging
+-	scsi: ufs: ufshpb: drop unreachable legacy request_fn prefetch path
+7e992f847a08ecda3f658ceebb39a4d8e739ba36	block: remove non mq parts from the flush code
+404b8f5a03d840f74669fd55e26f8e3564cc2dd8	block: cleanup kick/queued handling
+f382fb0bcef4c37dc049e9f6963e3baf204d815c	block: remove legacy IO schedulers
+a1ce35fa49852db60fc6e268038530be533c5b15	block: remove dead elevator code
+-	scsi: sd, ufshpb: drop unreachable legacy request_queue paths
+f9cd4bfe96955e7a1d3ec54b393dee87b815ba3b	block: get rid of MQ scheduler ops union
+92bc5a24844ada9b010f03c49a493e3edeadaa54	block: remove __blk_put_request()
+-	block: convert remaining ops.mq users after scheduler ops union removal
+4316b79e4321d4140164e42f228778e5bc66c84f	block: kill legacy parts of timeout handling
+1028e4b335665290dc563d5272f3c6b84e7fd66e	bsg: move bsg-lib parts outside of request queue
+db6d995235606191fa9db0c717e9d843200b71ea	block: remove request_list code
+820efc62fc6ccf07be40a1040d4b793286de8439	block: kill request slab cache
+2081a56bfaadfbcec479d25c8f3120e2224a745d	block: remove req_no_special_merge() from merging code
+8b98a97f80ed0345d254fb645e7c78c40ebed8a6	blk-merge: kill dead queue lock held check
+7d692330e7cd581ccfee982334bf06b236cb999a	block: get rid of blk_queued_rq()
+c7bb9ad1744ea14e61e5fff99ee5282709b0c9d9	block: get rid of q->softirq_done_fn()
+9cf2bab6307659b940da65d16dcc8f82c69f3a97	block: kill request ->cpu member
+-	mmc, scsi: cqhci, ufs-qcom: replace rq->cpu with blk_mq_rq_cpu()
+a8908939af569ce2419f43fd56eeaf003bc3d85d	blk-mq: kill q->mq_map
+ed76e329d74a4b15ac0f5fd3adbd52ec0178a134	blk-mq: abstract out queue map
+ff2c56609d9b1f0739ae3a3bfdb78191d01e4192	blk-mq: provide dummy blk_mq_map_queue_type() helper
+f9afca4d367b8c915f28d29fcaba7460640403ff	blk-mq: pass in request/bio flags to queue mapping
+f31967f0e455d08d3ea1d2f849bf62dafc92dbf4	blk-mq: allow software queue to map to multiple hardware queues
+a783b81820fe3532809c98371ec904dfdb0ea9e5	blk-mq: add 'type' attribute to the sysfs hctx directory
+b3c661b15d5ab11d982e58bee23e05c1780528a1	blk-mq: support multiple hctx maps
+392546aed22009060911f76b6ea24520e2f8b50f	blk-mq: separate number of hardware queues from nr_cpu_ids
+ea4f995ee8b8f0578b3319949f2edd5d812fdb0a	blk-mq: cache request hardware queue mapping
+67cae4c948a5311121905a2a8740c50daf7f6478	blk-mq: cleanup and improve list insertion
+3110fc79606fb6003949246c6fb325dd43445273	blk-mq: improve plug list sorting
+843477d4cc5c4bb4e346c561ecd3b9d0bd67e8c8	blk-mq: initial support for multiple queue maps
+4b04cc6a8f86c4842314def22332de1f15de8523	nvme: add separate poll queue map
+7baa85727d0406ffd2b2303cd803a145aa35c505	blk-mq-tag: change busy_iter_fn to return whether to continue or not
+ae8799125d565c798e49dcab4bf182dbfc483524	blk-mq: provide a helper to check if a queue is busy
+-	blk-mq: return bool from whole-disk inflight busy_iter_fn callbacks
+ab11fe5af1049598d1ff73014f3ea65663246a6e	blk-mq-tag: document tag iteration helper return value
+9d037ad707ed6069fbea4e38e6ee37e027b13f1d	block: remove req->timeout_list
+0e17e06cbf7ede285ab74bab44d888b40c21f828	block: remove the BLKPREP_* values.
+e41128cfd9389b889e91097b8ca61574d1e71482	block: remove set but not used variable 'et'
+98c98cb770da9469ee868f21299b2ba21fe438ac	block: clean up dead code that is now redundant
+c092d4ec53c9c7e690ad517b414078db4da6870b	scsi: simplify scsi_prep_state_check
+785ba83b4f3e4fde236f03205dd1cd98fd6a5255	scsi: push blk_status_t up into scsi_setup_{fs,scsi}_cmnd
+14784565f740e862adae4b1d7c91f51b4038c4f5	scsi: clean up error handling in scsi_init_io
+159b2cbf59f44f2a0c005c1f323f8f05fb0a19f8	scsi: return blk_status_t from scsi_init_io and ->init_command
+4c1cb67c03511a4a404aaaeb206222d5bebdc4ca	scsi: return blk_status_t from device handler ->prep_fn
+7ff4f8035695984c513598e2d49c8277d5d234ca	block: remove dead queue members
+e96c0d8336fdc5f1a6cae798bfa9c6e730001ad4	block: make blk_try_req_merge() static
+8f4236d9008b0973a8281256ccfde6913cdec6cb	block: remove QUEUE_FLAG_BYPASS and ->bypass
+079076b3416e78ba2bb3ce38e05e320c388c3120	block: remove deadline __deadline manipulation helpers
+39795d6534c6e698c4f9c065e0a5f4a2e5af7543	block: don't hold the queue_lock over blk_abort_request
+57d74df90783f6a6b3e79dfdd2a567ce5db3b790	block: use atomic bitops for ->queue_flags
+373e4af34ec13c17a6b80227c7d5d3719122eb77	block: remove queue_lockdep_assert_held
+d53375608ebf13c37721cf30677eba4333d18020	block: remove the unused lock argument to rq_qos_throttle
+9809b4eed2cf3718ea160f70693b1714768f9822	block: update a few comments for the legacy request removal
+b6676f653f13f83582985bc713525a48d735b2a3	block: remove a few unused exports
+7fb1763de6f8b4d6e7a69a08a14ce5496500f2c5	blk-cgroup: move locking into blkg_destroy_all
+6d46964230d182c4b6097379738849a809d791dc	block: remove the lock argument to blk_alloc_queue_node
+0d945c1f966b2bcb67bb12be749da0a7fb00201b	block: remove the queue_lock indirection
+-	block, mmc: convert remaining ->queue_lock users to embedded spinlock
+-	mmc: core: use embedded request_queue->queue_lock
+344e9ffcbd1898e1dc04085564a6e05c30ea8199	block: add queue_is_mq() helper
+e504545446e4be916b170f159b6495c352a2b5a5	blk-rq-qos: inline check for q->rq_qos functions
+0619317ff8baa2da9238191ad5167ed3618c16d9	block: add polled wakeup task helper
+2b78eae147a13ab2ca7caa121dd3fca2eecf8613	block: remove the rq_alloc_data request_queue field
+849a370016a5489c49253338507ee6cc4a08df4b	block: avoid ordered task state change for polled IO
+85f4d4b65fdd67f1d6dc9eeb1d91923cef07eb6a	block: have ->poll_fn() return number of entries polled
+e2b3fa5af70c1e646270f6c7c799414f5e904d7a	block: Remove bio->bi_ioc
+64845a1ddd655574886eb48e9a5eaeeb9b05bf0d	block: Introduce get_current_ioprio()
+668ffc03418bc779f699797c72ecf968cd6525a9	block: prevent merging of requests with different priorities
+0c62bff1fd633774756be6d88d71002cd37615e0	block: fix attempt to assign NULL io_context
+1db4909e76f64a85f4aaa187f0f683f5c85a471d	blk-mq: not embed .mq_kobj and ctx->kobj into queue instance
+1052b8ac5282daf35df331edcbdb645839d17e6a	blk-mq: when polling for IO, look for any completion
+9743139c5d11ab170f70a308dcb88c342390adfb	blk-mq: remove 'tag' parameter from mq_ops->poll()
+0a1b8b87d064a47fad9ec475316002da28559207	block: make blk_poll() take a parameter on whether to spin or not
+aa61bec30eca11816789dc25c2090366b0ccfaf8	blk-mq: ensure mq_ops ->poll() is entered at least once
+4ab32bf3305eedb4d31f85cac68a67becab10494	blk-mq: never redirect polled IO completions
+af78ff7c6e66832afcdf5418f67b11c409f9e7a1	blk-mq: Simplify request completion state
+5f0ed774ed2914decfd397569fface997532e94d	block: sum requests in the plug structure
+4711b57317f0ff5ca9fbd5e2df6c73b2c07ddc53	blk-mq: fix failure to decrement plug count on single rq removal
+-	block: define REQ_HIPRI flag bit in blk_types.h
+f1342709d18af97b0e71449d5696b8873d1a456c	scsi: Do not rely on blk-mq for double completions
+ce5b009cff1961137127edf91f44effd0eec8ffd	block: improve logic around when to sort a plug list
+d666ba98f849ad44c4405ecc2180390ebe80f4f9	blk-mq: add mq_ops->commit_rqs()
+be94f058f2bde6f0b0ee9059a35daa8e15be308f	blk-mq: use bd->last == true for list inserts
+b2c5d16b72df1116f05c9be16a630ac939d34101	blk-mq: use plug for devices that implement ->commits_rqs()
+ea86ea2cdced20057da4d2c32965c1219c238197	sbitmap: ammortize cost of clearing bits
+5d2ee7122c73be6a3b6bfe90d237e8aed737cfaa	sbitmap: optimize wakeup check
+fe1f452640d888c4311ef35c8ee497f47c3ea17c	blk-mq: don't call ktime_get_ns() if we don't need it
+8c2def893afc60d88160d524acf345765cf0c447	sbitmap: fix sbitmap_for_each_set()
+e20ba6e1da029136ded295f33076483d65ddf50a	block: move queues types to the block layer
+529262d56dbebe6a26df5d2fd24cc0e1bc8579e5	block: remove ->poll_fn
+376f7ef8bfeaee3993c2e85df1bbaa06725b9342	block: only allow polling if a poll queue_map exists
+6544d229bf433b755e77800002e078e54cd9b42b	block: enable polling by default if a poll map is initalized
+6e0de61107f03c3222550d9b548cd331d31d82d1	blk-mq: remove QUEUE_FLAG_POLL from default MQ flags
+0fe061b9f03c27d0370888efc22d4b3ac7af90cf	blkcg: fix ref count issue with bio_blkcg() using task_css
+b978962ad4f7f9c06e5aa07b2a9b22f6d600456c	blkcg: update blkg_lookup_create() to do locking
+beea9da07d8a6228a7e4a31a83f9478d513bf03f	blkcg: convert blkg_lookup_create() to find closest blkg
+2268c0feb0ffb1c1bb6e1d4d5505d30f485aa77b	blkcg: introduce common blkg association logic
+892ad71f622bbf39c6de321d5ca9b0fdec237c24	dm: set the static flush bio device on demand
+5cdf2e3fea5ee37b66842d76a9b06e6dac0b933d	blkcg: associate blkg when associating a device
+e439bedf6b24264f620cc05627e23a90054bde41	blkcg: consolidate bio_issue_init() to be a part of core
+6a7f6d86a561473032287c8e4583eac5853c6efa	blkcg: associate a blkg for pages being evicted by swap
+fd42df305f804ddc0d5ac028e944784283b2f92d	blkcg: associate writeback bios with a blkg
+db6638d7d177a8bc74c9e539e2e0d7d061c767b1	blkcg: remove bio->bi_css and instead use bio->bi_blkg
+-	blk-crypto-fallback: convert bio_clone_blkcg_association() to bio_clone_blkg_association()
+fc5a828bfad628c1092194f2814604943561c52d	blkcg: remove additional reference to the css
+6f70fb66182b02e50deea65e9a3a86b7bf659a39	blkcg: remove bio_disassociate_task()
+7fcf2b033b84e261dca283bc2911aaea4b07b525	blkcg: change blkg reference counting to use percpu_ref
+7754f669ffde3919e398a9e591cd7510d6cf4e73	blkcg: rename blkg_try_get() to blkg_tryget()
+84f603246db9703aca05aad58b94a54dfbf44327	block: add rq_qos_wait to rq_qos
+4705de735b3383792c84a92e57508d6865caa85f	blkcg: put back rcu lock in blkcg_bio_issue_check()
+5938870247be4453ef6602c7ce467bebb48113c8	blk-mq: re-build queue map in case of kdump kernel
+58ab5e32e6fd83e33943614e7257f2ac5823824a	sbitmap: silence bogus lockdep IRQ warning
+112f158f66cbe25fd561a5dfe9c3826e06abf757	block: stop passing 'cpu' to all percpu stats methods
+-	dm: remove unused cpu parameter from __dm_part_stat_sub
+5b18b5a737600fd20ba2045f320d5926ebbf341a	block: delete part_round_stats and switch to less precise counting
+80a787ba3809deb694ee632919badb73890daf05	dm: dont rewrite dm_disk(md)->part0.in_flight
+1226b8dd0e91331cfab500f305b2c264445a0392	block: switch to per-cpu in-flight counters
+e016b78201a2d9ff40f3f0da072292689af24c7f	block: return just one value from part_in_flight
+b2dbff1bb893d5dfdf501231ff5505ca10cdede3	sbitmap: flush deferred clears for resize and shallow gets
+0273ac349f08f4ff9ef88aaaf9c9f2aa6e87d2be	blkcg: handle dying request_queue when associating a blkg
+a45eb575cdb44d8b493fead6352f17bcc36da66a	block: remove the unused bio_set_pages_dirty and bio_check_pages_dirty exports
+7f556a44e61d0b62d78db9a2662a5f0daef010f2	blk-mq: refactor the code of issue request directly
+5b7a6f128aad761b471ca0ff620b4841b38e596f	blk-mq: issue directly with bypass 'false' in blk_mq_sched_insert_requests
+d6a51a97c0b2e21fec224746c2683ff739bcf4ae	blk-mq: replace and kill blk_mq_request_issue_directly
+d04c406f29d9f4dbcb5eb5aa79ce0445c7e9d652	block: clear REQ_HIPRI if polling is not supported
+cc56694f132a8f5fa9334e3afe990de8c3378866	blk-mq-debugfs: support rq_qos
+07b35eb5a364fa59f88f65e6c786192f2c9163be	blk-mq: fix allocation for queue mapping table
+346fc1089e5d4734990b4b6c3cd0cdeae9ae482d	blk-mq: export hctx->type in debugfs instead of sysfs
+5aceaeb26394538858a9dbae5830d628469a44cf	blk-mq: only dispatch to non-defauly queue maps if they have queues
+c16d6b5a9f47d0e581882269fca1d73be60208b2	blk-mq: fix dispatch from sw queue
+13369816cb648f897ce9cbf57e55eeb742ce4eb3	block: fix blk-iolatency accounting underflow
+e5edd5f298fafda28284bafb8371e6f0b7681035	blk-mq: skip zero-queue maps in blk_mq_map_swqueue
+3c94d83cb352627f221d971b05f163c17527de74	blk-mq: change blk_mq_queue_busy() to blk_mq_queue_inflight()
+cd19181bf9ad4b7f40f2a4e0355d052109c76529	blk-mq: enable IO poll if .nr_queues of type poll > 0
+7b7ab780a048699d2b9f416bf2d5c089d8d1028c	block: make request_to_qc_t public
+3a762de55b4ede47a5369f57d0f92979738be638	block: save irq state in blkg_lookup_create()
+9f6b7ef6c3ebe35be77b0ae3cf12e4d25ae80420	sbitmap: add helpers for add/del wait queue handling
+00203ba40d40d7f33857416adfb18adaf0e40123	kyber: use sbitmap add_wait_queue/list_del wait helpers
+4dd4130a722fb046e941010cf5576aed252bb58a	scsi: make sure all drivers set the use_clustering flag
+2a3d4eb8e228061c09d5ca8bf39e7f00c2091213	scsi: flip the default on use_clustering
+50c2e9107f176a82e14567b39c5d0f2a208cc82c	scsi: introduce a max_segment_size host_template parameters
+4af14d113bcf95c12d1462ba623b7e7117bd3fb3	scsi: remove the use_clustering flag
+38417468d4f05cfed62fca8f407d2df0cbe3fcc8	scsi: block: remove the cluster flag
+6ab2187992f4b0112852e5a097a2b6c7d167e2e5	blkcg: clean up blkg_tryget_closest()
+6b4505352e4b1ee27faa97ae46b9baa8bc6a31f0	blkcg: remove unused __blkg_release_rcu()
+40405851af73c59678ffd8f490e6b288c7fbaf29	block: clarify documentation for blk_{start|finish}_plug
+649d4968860ba708636ad643bd52b28027367042	block: fix kerneldoc comment for blk_attempt_plug_merge()
+3719876809e745b9db5293d418600c194bbf5c23	sbitmap: Protect swap_lock from softirqs
+fe76fc6aaf538df27708ffa3e5d549a6c8e16142	sbitmap: Protect swap_lock from hardirq
+7809167da5c86fd6bf309b33dee7a797e263342f	block: don't lose track of REQ_INTEGRITY flag
+745815f955f65f22d378d69822da11043d00aaff	uapi: fix ioctl documentation
+8367de2c99a13d35960a51d6084631c883e93a4d	block: Fix comment typo
+2698484178ca5cbfdde189b1d8809e1528f82a10	blk-mq: remove duplicated definition of blk_mq_freeze_queue
+8ccdf4a3775229314c8bd365ac88c2cbdf36be13	blk-mq: save queue mapping result into ctx directly
+bb94aea1444b9859faa8d72aff3713fcd11c6696	blk-mq: save default hctx into ctx->hctxs for not-supported type
+d11a3998985b351aaab6bbdc23bc884bd5e815c8	block: kill QUEUE_FLAG_FLUSH_NQ
+-	block: update mq-deadline and kyber blk_mq_map_queue callers for ctx arg
+eca7abf31abba2acac445ec6a1d3f94cf0cab918	block: queue flag cleanup
+fbd72127c975dc8e532ecc73d52f3b1b00935bec	block: avoid setting none scheduler if it's already none
+19d62f6d00972f957c94aba0975c14490cfed385	block: remove bvec_iter_rewind()
+3d75ca0adef4280650c6690a0c4702a74a6f3c95	block: introduce multi-page bvec helpers
+d18d91740ad22e9d7998884c4d80523d0ba95ddf	block: introduce bio_for_each_bvec() and rq_for_each_bvec()
+dcebd755926b0f39dd1e3ef75bd3b46943400df0	block: use bio_for_each_bvec() to compute multi-page bvec count
+862e5a5e6fa2c7fd514c179e9ceea27a49a3327f	block: use bio_for_each_bvec() to map sg
+45a3fb95298b326ab8175f2bd97bd8666017b692	block: introduce mp_bvec_last_segment()
+6861428921b51113520cd47897be6c2774e4fc58	block: always define BIO_MAX_PAGES as 256
+2705c93742e91730d335838025d75d8043861174	block: kill QUEUE_FLAG_NO_SG_MERGE
+56d18f62f556b80105e38e7975975cf7465aae3e	block: kill BLK_MQ_F_SG_MERGE
+49b1f22b567ba1d7d8174950be4398a69d0effb7	block: avoid to READ fields of null bio
+4d633062c1c0794a6b3836b7b55afba4599736e8	block: introduce bvec_nth_page()
+48d7727cae1209235700ed90f8f11426027b333b	block: optimize __blk_segment_map_sg() for single-page bvec
+bbcbbd567cc15823a6e9d4e2c5899ea3defa7b6d	block: optimize blk_bio_segment_split for single-page bvec
+594b9a89af8e7629e95a4cd844d188361be32790	block: introduce mp_bvec_for_each_page() for iterating over page
+7d76f8562f4c42a5515741375790843fe4b8df83	blk-mq: use HCTX_TYPE_DEFAULT but not 0 to index blk_mq_tag_set->map
+dfc76d11dd455a63d50e63bf0a7edc690b3a37d0	block: Replace function name in string with __func__
+aaeee62c841cc1e48231e1d60c304d2da9c4e41c	block: fix updating bio's front segment size
+6d0c48aede85e38316d0251564cab39cbc2422f6	block: implement bio helper to add iter bvec pages to bio
+ccf3209f0044e46236e238494181ae1a73275fad	scsi: bsg: refactor bsg_ioctl
+972248e9111ee6fe9fb56c24ecfd7434f3d713ac	scsi: bsg-lib: handle bidi requests without block layer help
+b9f91992991b27e72d93113095b9b92919ed0b71	scsi: stop setting up request->special
+ae3d56d81507c33024ba7c1eae2ef433aa9bc0d5	scsi: remove bidirectional command support
+69ed175c195595c73901e18366cb0ebeaeb68b8a	scsi: block: remove req->special
+8b3238cabd50e2715b6544e724e74685209b190a	scsi: block: remove bidi support
+05b700ba6003fd98c41314f390df36e2b893e167	block: fix segment calculation for passthrough IO
+29ece8b4354f8c5eaee798a3d8a1b356efee426f	block: add BLK_MQ_POLL_CLASSIC for hybrid poll and return EINVAL for unexpected value
+e6c987120e24cb913cb7bd4e675129a30fa49e0d	block: Unexport blk_mq_add_to_requeue_list()
+537d71b3f774c3e825540ab626bad6c0ed2b5ff7	blkcg: Fix kernel-doc warnings
+1e4471e74c75acb3f89959ffa02a241227937ae2	sbitmap: trivial - update comment for sbitmap_deferred_clear_bit
+13f063815265c5397ee92d84436804bc9fb6b58b	blk-mq: use blk_mq_put_driver_tag() to put tag
+85fae294e1a506b4213668716acb586bd6b4ae1e	blk-mq: update comment for blk_mq_hctx_has_pending()
+e861857545567adec8da3bdff728efdf7db12285	blk-mq: fix sbitmap ws_active for shared tags
+e6d1fa584e0dd9bfebaf345e9feea588cf75ead2	sbitmap: order READ/WRITE freed instance and setting clear bit
+ff3b74b8e1675c802e09157a56c97ca38a659b9d	blk-mq: add trace block plug and unplug for multiple queues
+bcc816dfe51ab86ca94663c7b225f2d6eb0fddb9	blk-mq: do not reset plug->rq_count before the list is sorted
+fd9c40f64c514bdc585a21e2e33fa5f83ca8811b	block: Revert v5.0 blk_mq_request_issue_directly() changes
+1b8f21b74c3c9c82fce5a751d7aefb7cc0b8d33d	blk-mq: introduce blk_mq_complete_request_sync()
+b40fabc05ea047f6af5933d26a5483873340b0d4	block: kill all_q_node in request_queue
+800f5aa1e7e1093fce197eecf2ff05b8491a5935	block: Replace all ktype default_attrs with groups
+0383ad4374f7ad7edd925a2ee4753035c3f5508a	block: pass page to xen_biovec_phys_mergeable
+190470871ae28da7bdb3909f6124385c8472fc97	block: put the same page when adding it to bio
+16e3e4187758d8936d358b26149de785b7d5a9b7	block: reuse __blk_bvec_map_sg() for mapping page sized bvec
+2b24e6f63ac9e817630424c6d8f008256348dfc4	block: bio: ensure newly added bio flags don't override BVEC_POOL_IDX
+3aef3cae4342c1d8137a1c0782cbb66f1be3943c	block: add a req_bvec helper
+2a876f5e25e8ec9fa5777d36e5695ee33dd63f6f	block: add a rq_integrity_vec helper
+9d9de535f385a8b3ba0e88ca0abf386c5704bbfc	block: add a rq_dma_dir helper
+3ab3a0313cb8c50391d74e40fd46a3408d8e4de9	block: add dma_map_bvec helper
+d0b0a81acbd809228b57fb27a89028ecd0fc542a	block: remove unused variable 'def'
+8a96a0e408102fb7aa73d8aa0b5e2219cfd51e55	block: rewrite blk_bvec_map_sg to avoid a nth_page call
+a10584c3cda9cbb1a1ccd072783bfd625f99e40d	block: refactor __bio_iov_bvec_add_pages
+14eacf12dbc75352fa746dfd9e24de3170ba5ff5	block: don't allow multiple bio_iov_iter_get_pages calls per bio
+673387a930059fc4ad8060847a1d46f94e702281	block: genhd: remove async_events field
+c92e2f04b35938da23eb9a7f7101cbdd5ac7cdc4	block: disk_events: introduce event flags
+cdf3e3deb747d5e193dee617ed37c83060eb576f	block: check_events: don't bother with events if unsupported
+f9f76879bc4521019697970bad3bc1dd0bec211f	block: avoid scatterlist offsets > PAGE_SIZE
+4d25339e32a1b6e1f490bb78b1e5b0fa9eb3e073	block: don't show io_timeout if driver has no timeout handler
+4713839dfe8269d27d83a33d1e39f9c2970eb31a	block: remove the __bio_add_pc_page export
+12adb7a013e318de553ccee4a006a718667972b3	block: remove the unused blk_queue_dma_pad function
+e87eb301bee183d82bb3d04bd71b6660889a2588	blk-mq: grab .q_usage_counter when queuing request from plug code path
+7c6c5b7c9186e3fb5b10afb8e5f710ae661144c6	blk-mq: split blk_mq_alloc_and_init_hctx into two parts
+2f8f1336a48bd5186de3476da0a3e2ec06d0533a	blk-mq: always free hctx after request queue is freed
+943f45b9399ed8b2b5190cbc797995edaa97f58f	blk-mq: Fix kmemleak in blk_mq_init_allocated_queue
+1b97871b501f1bac0fd39a073c4c8473ee457a55	blk-mq: move cancel of hctx->run_work into blk_mq_hw_sysfs_release
+662156641bc409a28fa313fca1a755105425d278	block: don't drain in-progress dispatch in blk_cleanup_queue()
+09324d32d2a0843e66652a087da6f77924358e62	block: force an unlimited segment size on queues with a virt boundary
+200a9aff7b02feea30b01141b0df9bc19457a232	block: remove the segment size check in bio_will_gap
+47cdee29ef9d94e485eb08f962c74943023a5271	block: move blk_exit_queue into __blk_release_queue
+fe2008640ae36e3920cf41507a84fb5d3227435a	block: don't protect generic_make_request_checks with blk_queue_enter
+98d669b49120bad6a09c361daa71c92e6a9f8fbb	block: Drop unlikely before IS_ERR(_OR_NULL)
+c3e2219216c92919a6bd1711f340f5faa98695e6	block: free sched's request pool in blk_cleanup_queue
+6cfc0081b046ebf50dd38c38e688c8de143614f3	blk-mq: no need to check return value of debugfs_create functions
+c326f846ebc2a30eca386b85dffba96e23803d81	blk-mq: remove WARN_ON(!q->elevator) from blk_mq_sched_free_requests
+4569180495600ac59f5cd27f67242a6cb51254f3	block: fix page leak when merging to same page
+ef069b97feec11c2399bbc5f6f347b35482105dc	blkcg: perpcu_ref init/exit should be done from blkg_alloc/free()
+71c814077de60b2e7415dac6f5c4e98f59d521fd	blkcg: blkcg_activate_policy() should initialize ancestors first
+2f578aaf51624aa6fcff041fc7dc5c2d4dfa447f	block: move tag field position in struct request
+3a211b71529fdd0a89095b18fb19155db0c8fb5d	blk-core: Remove blk_end_request*() declarations
+-	block: adapt the same-page merge leak fix to the single-page bvec merge helper
+-	block: remove the unused blk_mq_sched_free_tags()
+0c8cf8c2a553f01732f23ba407fae8edb0a18ff5	block: initialize the write priority in blk_rq_bio_prep
+f924cddebc900f7cb10d5538d69523e558fa681c	block: remove blk_init_request_from_bio
+1aa0a133fbabeca9e8785fb11de471841009d6d9	block: mark blk_rq_bio_prep as inline
+239eeb085753d4356f731a773f363eb5bed4fe81	blk-cgroup: factor out a helper to read rwstat counter
+5d0b6e48cbef3219c0ed75e0e746c4ed259303c2	blk-cgroup: pass blkg_rwstat structures by reference
+7af6fd9112ba310a889c60d0606b4b74049cfe14	blk-cgroup: introduce a new struct blkg_rwstat_sample
+c0ce79dca5b0e8373a546ebea2af7b3df94c584e	blk-cgroup: move struct blkg_stat to bfq
+178cc590e54a9e04a749a0474fcaac0e8c20888f	block: improve print_req_error
+b0e5168a77387d19caee1622e30f77464c369885	block: update print_req_error()
+a5b47a40bed8b19e956872fb55097d676a68f59e	block: Remove unused code
+-	block: cast the sector in print_req_error() for the sector_t format
+417232880c8a646739dbf4666a231505a1917fcb	sbitmap: Replace cmpxchg with xchg
+c05f42206f4de12b6807270fc669b45472f1bdb7	blk-mq: remove blk_mq_put_ctx()
+970d168de636ddac8221cbd4a11d7678943e7379	blk-mq: simplify blk_mq_make_request()
+d665e12aa713e598a1100a320e5679c3f73823ed	block: nr_phys_segments needs to be zero for REQ_OP_WRITE_ZEROES
+d3f77dfdc71835f8db71ca57d272b1fbec9dfc18	blkcg: implement REQ_CGROUP_PUNT
+113ab72ed4794c193509a97d7c6d32a6886e1682	block: Fix potential overflow in blk_report_zones()
+36847a005489cfb74dc6388952da73346f867dca	block: Remove unused definitions
+9305d5d721f2bd5e2eeb670035159b560ca211ca	block: Fix elevator name declaration
+b49773e7bcf316f238f6709ad9e1999dcc3ed433	block: Disable write plugging for zoned block devices
+b4c5875d36178e8df409bdce232f270cac89fafe	block: Allow mapping of vmalloc-ed buffers
+07b0fdecb2477396bcb69609019aade2b22124a1	blkcg: allow blkcg_policy->pd_stat() to print non-debug info too
+64e7ea875ef63b2801be7954cf7257d1bfccc266	rq-qos: don't reset has_sleepers on spurious wakeups
+d14a9b389a86a5154b704bc88ce8dd37c701456a	rq-qos: set ourself TASK_UNINTERRUPTIBLE after we schedule
+ac38297f7038cd5b80d66f8809c7bbf5b70031f3	rq-qos: use a mb for got_token
+327fe1d42b83f8a06b33ba30159582b49af5fc8e	block: blk-mq: Remove blk_mq_sched_started_request and started_request
+c6c84f78e2f77be37b9a150ed33be992198741f0	block: fix max segment size handling in blk_queue_virt_boundary
+f9934a80f91dba8c7029ba7601459e41ea7770aa	blk-mq: introduce blk_mq_tagset_wait_completed_request()
+dbe3ece1287dafe4113c64ada3113c39f344c64a	dm: don't reuse bio for flushes
+1ac5cd4978794bd060d448acc0305e9fc996ba92	block: don't use un-ordered __set_current_state(TASK_UNINTERRUPTIBLE)
+b685a7350ae76bc0f388e24b36d06a63776c68ee	mm/page_io.c: fix polled swap page in
+72d04bdcf3f7d7e07d82f9757946f68802a7270a	sbitmap: fix io hung due to race on sbitmap_word::cleared
+18e962ac0781bcb70d433de3b2a325ff792b4288	kyber: fix wrong strlcpy() size in trace_kyber_latency()
+29cadd2bb6670405086b177120593c1291273fb9	scsi: Fix a harmless double shift bug
+98256376f81ab7afd8dd233b99c78356159c21d5	uapi: linux/blkzoned.h: fix BLKGETZONESZ and BLKGETNRZONES definitions
+34743bfddef2c50af20234ae873324ca49320a55	dm rq: cleanup leftover code from recently removed q->mq_ops branching
+a8cf59a6692c9c55a5a10257de97919fae6edef8	scsi: communicate max segment size to the DMA mapping code
+cd464d838041b3a69464c0dd3938c1f912487bd3	scsi: core: Remove an atomic instruction from the hot path
+e689fbab3ddd92557134ef92c40a780a33299d05	dm: remove unused _rq_tio_cache and _rq_cache
+a87ccce0b5a06ee546931859fa62e10f1bce54f9	blk-mq: remove blk_mq_complete_request_sync
+af2c68fe94e8c0a628519b60ba070c5cf6526a99	block: Declare several function pointer arguments 'const'
+9cc5169cd478bc596902a57580804f1da3dfd74e	block: Improve physical block alignment of split bios
+e84e8f0663956f45c747df5629046794cff93893	block: add req op to reset all zones and flag
+6e33dbf280d60db8c1c11dbf99c0bc475946f9c8	blk-zoned: implement REQ_OP_ZONE_RESET_ALL
+556f36e90dbe7dded81f4fac084d2bc8a2458330	blk-mq: balance mapping between present CPUs and queues
+988721db93b2f5e6477cb0ea0b64ba9bcfd67778	block: remove struct request_queue queue_head
+9685b2270211628e27ea7880a02b52efd4524099	block: Remove blk_mq_register_dev()
+cf09a8ee19ad1f78b4e18cdde9f2a61133efacf5	blkcg: pass @q and @blkcg into blkcg_pol_alloc_pd_fn()
+015d254cb02b6d8eec4b3366274bf4672f9e0b64	blkcg: separate blkcg_conf_get_disk() out of blkg_conf_prep()
+-	block: ssg: adapt the blkcg pd_alloc_fn to the (gfp, q, blkcg) signature
+d3e65ffff61c329fb2d0bf15736c440c2d0cfc97	block/rq_qos: add rq_qos_merge()
+9677a3e01f838622d2efc9a3ccb97090a2c3156a	block/rq_qos: implement rq_qos_ops->queue_depth_changed()
+beab17fc2a507e85dd18b3cef83820c5770c5f34	blkcg: s/RQ_QOS_CGROUP/RQ_QOS_LATENCY/
+6f816b4b746c2241540e537682d30d8e9997d674	blk-mq: add optional request->alloc_time_ns
+65f666c6203600053478ce8e34a1db269a8701c9	lib/sbitmap: define swap_lock as raw_spinlock_t
+85c0a037dc7a1a34d6add49d6eaa2deddbf43d7b	block: elevator.c: Remove now unused elevator= argument
+61db437d1cc16c470cf6fccc04d34be9cf6e4e4b	block: Cleanup elevator_init_mq() use
+954b4a5ce4a806e7c284ce6b2659abdd03d0b6e2	block: Change elevator_init_mq() to always succeed
+68c43f133a754c7bf5cb1018bb16dc0821cc43a1	block: Introduce elevator features
+a0958ba7fcdc316e3900f8d2afda519850d60985	block: Improve default elevator selection
+737eb78e82d52d35df166d29af32bf61992de71d	block: Delay default elevator initialization
+a26142559c2be8c0975b941e3110d23a9e552ce5	block: fix elevator_get_by_features()
+89f3b6d62f2c7c1ed7b2e672be605016d9ff60f2	bfq: Fix bfq linkage error
+9a91b05bba58e5bd83034e69407d11641e8064e9	block: also check RQF_STATS in blk_mq_need_time_stamp()
+54d4e6ab91eb24b47a58403d8561206e916f0242	block: centralize PI remapping logic to the block layer
+284b94be1925dbe035ce5218d8b5c197321262c7	blk-mq: move lockdep_assert_held() into elevator_exit
+2af2783f2ea4f273598557b247e320509247df80	rq-qos: get rid of redundant wbt_update_limits()
+a12de1d42d74ef3c80e9fb9a2da94daaef747869	blk-mq: honor IO scheduler for multiqueue devices
+3154df262db52f1d27e01020e871f4345ec2f9a8	blk-mq: apply normal plugging for HDD
+7a7c5e715e722c86d602c56a09e77f000364e263	block: Fix elv_support_iosched()
+9d179b865449b351ad5cb76dbea480c9170d4a27	blkcg: Fix multiple bugs in blkcg_activate_policy()
+e3a5d8e386c3fb973fa75f2403622a8f3640ec06	block: check bi_size overflow before merge
+9566256518de0520c964bdf23140eac324b136af	block: Remove request_queue.nr_queues
+bae85c156f619939ef6261f1bd4fabbe24361b50	block: Remove "dying" checks from sysfs callbacks
+73f1c77e65117e8f44074402e7cf5f4934505bfb	block: Reduce sysfs_lock locking inside blk_cleanup_queue()
+-	block: open-code the bi_size overflow check in __bio_try_merge_page()
+27a46989a82c71028f2ba15a3f2c8f30451fda33	blk-mq: Inline status checkers
+bb4e6b149103c285aeeba43a8141ea3b7009c0fa	blk-mq: Reuse callback in blk_mq_in_flight*()
+a2e80f6f044526e00a788aa8e1ed72b1911f4534	blk-mq: Embed counters into struct mq_inflight
+ac0d6b926e741f328b23c8af0134312af7c032d9	block: Reduce the amount of memory required per request queue
+f7e76dbc24df695f1b8e88ed3201be22215ec969	block: Reduce the amount of memory used for tag sets
+993e4cdebb5a53bc87f21cdd34d1dc42225de43d	block: reorder bio::__bi_remaining for better packing
+626fb735a43ddcb7b2c58c27cb03b098acc03339	blk-mq: Make blk_mq_run_hw_queue() return void
+f8db383507d658c5a729b062c97710efda876cd4	block: Warn if elevator= parameter is used
+8a80d5d6638b7d58480a83aef49d587de63d4cbb	blk-cgroup: remove now unused blkg_print_stat_{bytes|ios}_recursive()
+f73316482977ac401ac37245c9df48079d4e11f3	blk-cgroup: reimplement basic IO stats using cgroup rstat
+1d156646e0d8ec390e5d5ac288137df02d4207be	blk-cgroup: separate out blkg_rwstat under CONFIG_BLK_CGROUP_RWSTAT
+cb711b91a3c685192f2cabd3735ca3de04694ed8	blk-mq: Delete blk_mq_has_free_tags() and blk_mq_can_queue()
+708edafa883186f55b24fa0c380242b5282f9105	sbitmap: Delete sbitmap_any_bit_clear()
+496074f94b19574c77240d3b3f84cfb1097de51d	blk-cgroup: cgroup_rstat_updated() shouldn't be called on cgroup1
+b6866318657717c8914673a6394894d12bc9ff5e	block: add iostat counters for flush requests
+f902b02600028dfc0c9df811eb711ac7d7fca09f	block: refactor rescan_partitions
+5addeae1bedc4c126b179f61e43e039bb373581f	blk-cgroup: remove blkcg_drain_queue
+df034c93f15ee71df231ff9fe311d27ff08a2a52	sbitmap: only queue kyber's wait callback if not already active
+21d37340912d74b1222d43c11aa9dd0687162573	compat_ioctl: block: handle BLKGETZONESZ/BLKGETNRZONES
+4b43f31d65dac587dae09ee27a48fd68a0cfd8c2	compat_ioctl: block: handle add zone open, close and finish ioctl
+-	block: compat_ioctl: guard zone ioctls not yet defined in this tree
+429120f3df2dba2bf3a4a19f4212a53ecefc7102	block: fix splitting segments on boundary masks
+57415790f405534e5578d0106d806630c325dcb3	block: remove unused mp_bvec_last_segment
+4a2f704eb2d831a2d73d7f4cdd54f45c49c3c353	block: fix get_max_segment_size() overflow on 32bit arch
+7d30a621028a22a9e8fbae5c5d8dc455869e4999	blk-mq: optimise rq sort function
+95ed0c5b1292fb90fe100af88541a7bef6ba44ec	blk-mq: optimise blk_mq_flush_plug_list()
+28ca0d6d39ab1d01c86762c82a585b7cedd2920c	list: introduce list_for_each_continue()
+ee6a129dffe10ae30b45b5a744e7c0a056291d13	compat_ioctl: block: add blkdev_compat_ptr_ioctl
+8f8f562038c188046d683e2b650f7731739869dd	compat_ioctl: move CDROMREADADIO to cdrom.c
+bdc1ddad3e5f385698df150a0cfaaac62b491e7e	compat_ioctl: block: move blkdev_compat_ioctl() into ioctl.c
+5fb889f587fa2ae486e067d8a00df955ae6492b3	compat_ioctl: block: simplify compat_blkpg_ioctl()
+9b81648cb5e3ae7296825f0c8d2f98e50631ee84	compat_ioctl: simplify up block/ioctl.c
+01e99aeca3979600302913cef3f89076786f32c8	blk-mq: insert passthrough request into hctx->dispatch directly
+cae740a04b4d6d5166f19ee5faf04ea2a1f34b3d	blk-mq: Remove some unused function arguments
+cc3200eac4c5eb11c3f34848a014d1f286316310	blk-mq: insert flush request to the front of dispatch queue
+b53df2e7442c73a932fb74228147fb946e531585	block: Fix partition support for host aware zoned block devices
+6e66b49392419f3fe134e1be583323ef75da1e4b	blk-mq: Keep set->nr_hw_queues and set->map[].nr_queues in sync
+d0930bb8f46b8fb4a7d429c0bf1c91b3ed00a7cf	blk-mq: Fix a recently introduced regression in blk_mq_realloc_hw_ctxs()
+35ed78b32cbbb6499b82e7a3a6769fa14e4b3c92	block: use bio_{wouldblock,io}_error in direct_make_request
+fc4cc772102511de90e708e72754800686aa0043	block: remove redundant setting of QUEUE_FLAG_DYING
+361301a222193c85bc53dbe64770271a4d4ff7f4	block: cleanup for _blk/blk_rq_prep_clone
+754a15726f8d82afa87076505ce00a6a5806a48f	block: remove unneeded argument from blk_alloc_flush_queue
+9243c6f3e012a92dd900d97ef45efaf8a8edc448	block: Document genhd capability flags
+de6a78b601c529398ad1448e3bffcade1fcf5a70	block: Prevent hung_check firing during long sync IO
+e598a72faeb543599bdf0d930df3a71906404e6f	block/genhd: Notify udev about capacity change
+5cbd28e3cef14b43b2a8271d36b75fc61c13bb8a	block: move disk_name and related helpers out of partition-generic.c
+3ad5cee5cd000dc05e6c2410b06fc1d818e7b1e9	block: move sysfs methods shared by disks and partitions to genhd.c
+f17c21c1ecb80e957bafa07d6454836854be7cf2	block: remove alloc_part_info and free_part_info
+1a9fba3a77a5b39d1c9e1611758303f2649474e9	block: unexport read_dev_sector and put_dev_sector
+74cc979c3c7f8328b24651daf15280f07533e735	block: cleanup how md_autodetect_dev is called
+ffa9ed647aa4cda79fa8cb9583a566e9d777dd4c	block: remove warn_no_part
+3f1b95ef81b7dd5e5481347d7b7a7b427b29307a	block: declare all partition detection routines in check.h
+f6d17358dc7eb2259115c0017a1ff9958a59eb2b	block: remove block/partitions/karma.h
+3466f63a7cfe55217534e71af866037be2e1909e	block: remove block/partitions/osf.h
+95f77ef35a990e2947cee100f72c0e3ddd1ccd75	block: remove block/partitions/sgi.h
+cbb5cb3b29f9eb158bd2db39cdc07db6d8087461	block: remove block/partitions/sun.h
+1442f76d4317b420580e11238d20789708c742a4	block: move struct partition out of genhd.h
+0226e9ead44b2eb8f2471d24e0b0c5ff60bc322c	block: move the *_PARTITION enum out of genhd.h
+cb0ab52652123c47cb72e665ce9fdd3029dcb175	partitions/msdos: remove LINUX_SWAP_PARTITION
+3f4fc59c1321b74df27dcd5d77b37989ed93265b	block: move the various x86 Unix label formats out of genhd.h
+387048bf67eeff8bdf7c2a41b03b48230a88b3d3	block: merge partition-generic.c and check.c
+2b8bd423614c595540eaadcfbc702afe8e155e50	block/diskstats: more accurate approximation of io_ticks for slow disks
+ea18e0f0a63af9064db3d4065d90fa743ae0991b	block/diskstats: accumulate all per-cpu counters in one pass
+8cd5b8fc00716fb71f6b32d594b38a8f286d6c20	block/diskstats: replace time_in_queue with sum of request times
+31eb6186797c149665fd44f3847bdf8d539efa59	block: mark block_depr static
+6005771c17db56b6a9acc12bd084134191560e18	block: mark part_in_flight and part_in_flight_rw static
+572e7fc85b7ac3bfbf4d4ec7d2c6e7ad3507f57a	block: unexport disk_get_part
+581e26004a09c50e5017caadc850ea17e374a5ee	block: move block layer internals out of include/linux/genhd.h
+c6a564ffadc9105880329710164ee493f0de103c	block: move the part_stat* helpers from genhd.h to a new header
+348e114bbd4dce430eae70f01a04c8fc259b4cf1	block: move the ->devnode callback to struct block_device_operations
+2f227bb99934a4faa6dfe2cda2594bce8897a323	block: add a blk_mq_init_queue_data helper
+3d745ea5b095a3985129e162900b7e6c22518a9d	block: simplify queue allocation
+654a3667df364f778b9b5bcdfb32e545aceb6a51	block: return NULL in blk_alloc_queue() on error
+-	block: declare __blk_alloc_queue() in blk.h
+-	block: vs_block_client: use the new blk_alloc_queue() calling convention
+f01b411f41f91fc3196eae4317cf8b4d872830a6	Revert "blkdev: check for valid request queue before issuing flush"
+130879f1ee0e25b0391b8c78b3baac6fe41f4d38	block: move bio_map_* to blk-map.c
+02694e86356dcf72d39329e52630234ad687e206	block: add a zone condition debug helper
+6fdb79ff27ee0d385ec8481458d2fd1d69fec50b	scsi: core: Allow non-root users to perform ZBC commands
+d866dbf6178713e37d2fec2870af00b345684e1a	blkcg: rename blkcg->cgwb_refcnt to ->online_pin and always use it
+4308a434e5e08c78676aa66bc626ef78cbef0883	blkcg: don't offline parent blkcg first
+536167d47ade11a5540b4b1a7125308b1641da7a	blk-mq: don't commit_rqs() if none were queued
+d3ef5536274faf89e626276b833be122a16bdb81	block: fix busy device checking in blk_drop_partitions
+cb6b771b05c3026a85ed4817c1b87c5e6f41d136	block: fix busy device checking in blk_drop_partitions again
+5fe56de799ad03e92d794c7936bf363922b571df	blk-mq: Put driver tag in blk_mq_dispatch_rq_list() when no budget
+0a368bf00e3a7c57a57efc1bf79b79facb97639c	bio: Replace zero-length array with flexible-array member
+f36aaf8be421099103193c49796a14213d3be315	blk-mq: Replace zero-length array with flexible-array member
+5a58ec8cfc8621f5bdbd610202f62f817e5da204	blk_types: Replace zero-length array with flexible-array member
+10c70d95c0f2f9a6f52d0e33243d2877370cef51	block: remove the bd_openers checks in blk_drop_partitions
+ab3cee3762e5e69f27c302c43691289fdfc12316	blk-mq: In blk_mq_dispatch_rq_list() "no budget" is a reason to kick
+b9151e7bca82a17ff7aa442a168e0f924a07443c	blk-mq: Add blk_mq_delay_run_hw_queues() API call
+a0823421a4d7264fc91c7b3769612331493cec1b	blk-mq: Rerun dispatching in the case of budget contention
+fa9156ae597c244df4e12891dc8329f649970d9a	block: refactor blkpg_ioctl
+cddae808aeb77e5c29d22a8e0dfbdaed413f9e04	block: pass a hd_struct to delete_partition
+8da2892e27833c5ee78788a66941e0e96eedad22	block: cleanup hd_struct freeing
+4377b48da6da44360cc76cd3e0562dbb47dd4904	block: remove hd_struct_kill
+21be6cdc00954b5e5e5842b69ec8e83fb3cb0816	dasd: use blk_drop_partitions instead of badly reimplementing it
+e669c1da03a9dde0e7d43852a5b6ade8312e8701	block: don't call invalidate_partition from blk_drop_partitions
+d5f3178ec9ab8a3a71763310d260e1d2a047baf1	block: simplify block device syncing in bdev_del_partition
+e64a0e16928415648d53d721b3d6fc3635eddf92	block: remove RQF_COPY_USER
+-	block: keep the do_copy flag in blk_rq_map_kern()
+89de1504d53b59b12bfff227328ee3e63dd3a112	block: provide a blk_rq_map_sg variant that returns the last element
+0475bd6c65976c390e3805a1e5f10fc30ca8def2	scsi: merge scsi_init_sgtable into scsi_init_io
+cc97923a5bccc776851c242b61015faf288d5c22	block: move dma drain handling to scsi
+bdf8710d69f82ee6fd41b0166300c3306898b3c1	block: move dma_pad handling from blk_rq_map_sg into the callers
+28d65729b050977d8a9125e6726871e83bd22124	block: Limit number of items taken from the I/O scheduler in one go
+3e82c3485e835b4dc7374316357fa388676201d7	block: remove create_io_context
+8cf7961dab42c9177a556b719c15f5b9449c24d1	block: bypass ->make_request_fn for blk-mq drivers
+ae3cc8d8ff061d3ffca96665685550e70a86472a	dm: remove the make_request_fn check in device_area_is_invalid
+e1b586f2b83d56f40faa5f23d5ecac866d61320d	blk-mq: make function '__blk_mq_sched_dispatch_requests' static
+760f83ea63a7b2c12b3b1e656b24cbb880b6b814	block: cleanup the memory stall accounting in submit_bio
+0376e9efe18388bd486a65edbc16d34b84bddc8f	block: replace BIO_QUEUE_ENTERED with BIO_CGROUP_ACCT
+accea322f5439df22b19465bbe67b836f36165e8	block: add a bio_queue_enter helper
+54c52e10dc9b939084a7e6e3d32ce8fd8dee7898	blk-iocost: switch to fixed non-auto-decaying use_delay
+a711d91cd97e6c9a554ccd1652527a7f36661857	block: add a cdrom_device_info pointer to struct gendisk
+a2584e43f5672e2715c0c5ca28ccff3b9f381581	block: save previous hardware queue count before udpate
+fd689871bbfbb41cd77379d3e9e5f4def0f7d6c6	block: alloc map and request for new hardware queue
+03b63b029dcb394c00736c4ce1a8d07e13e458da	block: rename __blk_mq_alloc_rq_map
+3c5d202b55d3fa9106607f99cdd5044b02b5929b	bdi: remove bdi_register_owner
+aa880ad690ab6d4c53934af85fb5a43e69ecb0f5	block: reset mapping if failed to update hardware queue count
+520138c3b9425c615d1417687947d86821003319	block: re-organize fields of 'struct hd_part'
+27eb3af9a37a85ca35f82830a8fc29753700058a	block: don't hold part0's refcount in IO path
+02992df822e7e36685593aad10721a5a9f8d3402	block: provide fallbacks for blk_queue_zone_is_seq and blk_queue_zone_no
+71ac860af824ce9ebbbe8de20044e777c0fc33b9	block: move blk_io_schedule() out of header file
+a5ea5811058ddb91da604afe77acd5ff29babe29	blk-mq: move the call to blk_queue_enter_live out of blk_mq_get_request
+22fa792cd8c67958adbddc9d436b850e148a623b	blk-mq: remove a pointless queue enter pair in blk_mq_alloc_request
+35b371ff01410ec7c73312f1c1c320de35fcfd0f	blk-mq: remove a pointless queue enter pair in blk_mq_alloc_request_hctx
+ac7c5675fa45a372fab27d78a72d2e10e4734959	blk-mq: allow blk_mq_make_request to consume the q_usage_counter reference
+f1394b79881458c3cfb12c1cac813085549f2c7d	block: mark blk_account_io_completion static
+b2f609e191edc9c7a9dec603318461eeb23f8a6b	block: move the blk-mq calls out of part_in_flight{,_rw}
+76268f3ac0a69e76270af5f67ab239ccd796ae56	block: don't call part_{inc,dec}_in_flight for blk-mq devices
+10ec5e86f9b840b7070b9146257a199dd0227d7e	block: merge part_{inc,dev}_in_flight into their only callers
+c8210a57655a64c0a9b53c58c2ad5d8426c15097	block: Fix type of first compat_put_{,u}long() argument
+c1527c0e12d461ff4c603996f77983f37b85c286	bio.h: Declare the arguments of the bio iteration functions const
+172ce41db4b2d6fa5956c4baa63475b15f5d4bd8	block: Remove unused flush_queue_delayed in struct blk_flush_queue
+c81b49d4d6ca3876fad42fe99e685605294f757c	block: remove the disk and queue NULL checks in blkdev_issue_flush
+956d510ee78caebc83c0eaeb892db5b239a36a06	block: add disk/bio-based accounting helpers
+e722fff238bbfe6308d7778a8c2163c181bf998a	block: remove generic_{start,end}_io_acct
+d7614e4480fad946ceb1f3f7003850497549d73f	zram: nvdimm: use bio_{start,end}_io_acct and disk_{start,end}_io_acct
+86240d5b6813d6855845959b133d5b4a95c60f92	dm: use bio_{start,end}_io_acct
+0fd92f89a44d3ba32c1056f3ceaba8f8bdc08712	nvdimm: use bio_{start,end}_io_acct
+85750aeb748fd17a393d1f510f7b33e3336c395e	bcache: use bio_{start,end}_io_acct
+421716bccd2abce8ce0bc2e7507cb178de80b026	rsxx: use bio_{start,end}_io_acct
+24d69293d9a561645e0b4d78c2fb179827e35f53	drbd: use bio_{start,end}_io_acct
+dc35ada4251f183137ee3a524543c9329d7a4fa2	block: fix a warning when blkdev.h is included for !CONFIG_BLOCK builds
+9123bf6f21b015cce16f3ce066c72aac9fc78d2f	block: move update_io_ticks to blk-core.c
+58d4f14fc30ac26288cfed74d7e566921c22cf59	block: always use a percpu variable for disk stats
+b9c54f5660e7eff10dd2ddd1eae554573105b15d	block: account merge of two requests
+b5af37ab3a2b143e278340d2c6fa5790d53817e7	block: add a blk_account_io_merge_bio helper
+8ab1d40a646e753adb6814642432a093d93dbf47	block: remove rcu_read_lock() from part_stat_lock()
+524f9ffd6a4d3622aa48ca286ff85a30ed1cdbcf	block: reduce part_stat_lock() scope
+7b11eab041dacfeaaa6d27d9183b247a995bc16d	blk-mq: blk-mq: provide forced completion method
+5d9c305b8ea3fbc95bedfde01f7dd91e68082098	blk-mq: remove the bio argument to ->prepare_request
+-	block: ssg: drop the bio argument of ssg_prepare_request()
+e6e7abffe386b614a194ec32457a00c304c980f4	blk-mq: simplify the blk_mq_get_request calling convention
+7ea4d8a4d683298abd346abf89567774de2fa34a	blk-mq: move more request initialization to blk_mq_rq_ctx_init
+419c3d5e8012928fbf9a086b07b618146cc9277b	blk-mq: rename BLK_MQ_TAG_FAIL to BLK_MQ_NO_TAG
+766473681c131f2da81d62472864c8c97e021373	blk-mq: use BLK_MQ_NO_TAG in more places
+600c3b0cea784aaba77df3ed4a6b4f2ebfa935ce	blk-mq: open code __blk_mq_alloc_request in blk_mq_alloc_request_hctx
+602380d28e28b454683efac41dc4b2862d055d91	blk-mq: add blk_mq_all_tag_iter
+bf0beec0607db3c6f6fb7bd2c6d503792b05cf3f	blk-mq: drain I/O when all CPUs in a hctx are offline
+6ee858a3d3270a68902d66bb47c151a83622535c	blk-mq: avoid sleep in blk_mq_alloc_request_hctx
+10845a105bbcb030647a729f1716c2309da71d33	blk-mq: skip CPU offline notify on unmapped hctx
+c196bf43d706592d8801a7513603765080e495fb	blk-mq: Abort suspend when wakeup events are pending
+b77412372b6812a05eaa996e1a93cafa2fa1eec2	blk-throttle: remove blk_throtl_drain
+c295ee4742fda49de598a304ef9a95cf8da6b1f5	block: always define struct blk_integrity in genhd.h
+1072c12d7d58b5512b6c05c2268f57d32f1ab76c	block: add bio_for_each_bvec_all()
+d24de76af836260a99ca2ba281a937bd5bc55591	block: remove the error argument to the block_bio_complete tracepoint
+d94ecfc399715f06da347922e7979c088b1d8834	blk-mq: split out a __blk_mq_get_driver_tag helper
+22f614bc0f376e7a1bcf1a2cd912885f4a933045	blk-mq: fix blk_mq_all_tag_iter
+8a631c26bd184a94f9699b0cc7e0d1d34428d395	block: Replace zero-length array with flexible-array
+a8a5e383cf41c3852621f8cdfb9141c77b004cdd	blk-mq: Remove redundant 'return' statement
+fe35ec58f0d339221643287bbb7cee15c93a5389	block: update hctx map when use multiple maps
+bfe373f608cf81b7626dfeb904001b0e867c5110	blk-mq-debugfs: update blk_queue_flag_name[] accordingly for new flags
+05a4fed69ff00a8bd83538684cb602a4636b07a7	blk-mq: consider non-idle request as "inflight" in blk_mq_rq_inflight()
+c3077b5d97a39223a2d4b95a21ccff660836170f	blk-mq: merge blk-softirq.c into blk-mq.c
+115243f5534c7b3980cc946e00f79740fdc0e068	blk-mq: factor out a helper to reise the block softirq
+dea6f3993812c82b4dd5f61acd41c55a311a445f	blk-mq: remove raise_blk_irq
+6aab1da603e731383b342dbe612f92cd222fe56b	blk-mq: complete polled requests directly
+d6cc464cc58424e137eca5e0a53226291044f5d2	blk-mq: short cut the IPI path in blk_mq_force_complete_rq for !SMP
+d391a7a399e46315a8adc65eb8fb5d9123b91700	blk-mq: merge the softirq vs non-softirq IPI logic
+15f73f5b3e5958f2d169fe13c420eeeeae07bbf2	blk-mq: move failure injection out of blk_mq_complete_request
+4c8fc19686dc761f600833fc9b8fa390eaf73dd5	blk-mq: remove the get_cpu/put_cpu pair in blk_mq_complete_request
+963395269c758641e1cb7208f3bdce6824ea608d	blk-mq: factor out a blk_mq_complete_need_ipi helper
+f3a9c95a15d2f4466acad5c68faeff79ca5e9f47	dm: remove fake timeout to avoid leak request
+978b7922d3dca672b41bb4b8ce6c06ab77112741	scsi: core: Fix a race between scsi_done() and scsi_timeout()
+40d09b53bfc557af7481b9d80f060a7ac9c7d314	blk-mq: add a new blk_mq_complete_request_remote API
+763b58923aeb0a06c5a5f7e5fbb4c654c644d91d	block: clarify context for refcount increment helpers
+e8c7d14ac6c37c173ec606907d38802b00302988	block: revert back to synchronous request_queue removal
+85e0cbbb8a79537dbc465e9deb449a08b2b092a6	block: create the request_queue debugfs_dir on registration
+d2de7ea48d83195ef1310555f1fdd9e8e1bab0d3	fs: move the buffer_heads_over_limit stub to buffer_head.h
+f3bdc62fd82ed93dbe4d049eacba310de7eb2a6a	blktrace: Provide event for request merging
+db9819c76c1fd48c30699381c94bba5c95dd467e	block: remove bio_disassociate_blkg
+d92c370a16cbe0276954c761b874bd024a7e4fac	block: really clone the block cgroup in bio_clone_blkg_association
+2badf06cf906c7af4bdd4bc1da62890c8e686341	block: merge __bio_associate_blkg into bio_associate_blkg_from_css
+4ef2c5c2462d59024adfa090af763a33dcff2f1a	dm: use bio_uninit instead of bio_disassociate_blkg
+a18b9b1590ca64f877588700de32c9ad236f405c	block: move bio_associate_blkg_from_page to mm/page_io.c
+28fc591ff9d64cbc2b780be95ee3fde8f6ade7fd	block: move the bio cgroup associatation helpers to blk-cgroup.c
+8c5462875224a6d81683e733087f501f58fccd4c	block: merge blkg_lookup_create and __blkg_lookup_create
+a5b97526bf2860fe8306959f19ee428d1f5cc732	block: bypass blkg_tryget_closest for the root_blkg
+13c7863d48c160152c42c62700a722293bddeca4	block: move the initial blkg lookup into blkg_tryget_closest
+81630e27fff3dc1ccbf64ecb48a70170d7071545	blk-cgroup: remove the !bio->bi_blkg check in blkcg_bio_issue_check
+93b8063804b62b55248e16499d853e1b20eff905	blk-cgroup: move rcu locking from blkcg_bio_issue_check to blk_throtl_bio
+db18a53e5ba840993a3fc908dec648402ed740bd	blk-cgroup: remove blkcg_bio_issue_check
+36a3df5a4574d5ddf59804fcd0c4e9654c514d9a	blk-mq: put driver tag when this request is completed
+42fdc5e49c2be97db112d410d07044e0e2c7d5bb	blk-mq: remove the BLK_MQ_REQ_INTERNAL flag
+65c763694398a2de63803b264dcf906b47f9d4c1	blk-mq: pass request queue into get/put budget callback
+445874e89f662c8c6a56e6bb820cbe9fbef61428	blk-mq: pass hctx to blk_mq_dispatch_rq_list
+b4fd63f42647110c963d4bfcd526ac48f5a5faff	Revert "scsi: core: run queue if SCSI device queue isn't ready and queue is idle"
+7538352453189abf3a96461e187b1085b0ae0c6c	blk-mq: move getting driver tag and budget into one helper
+1fd40b5ea72cf830cfb932bbf791533931c615e9	blk-mq: pass obtained budget count to blk_mq_dispatch_rq_list
+6e6fcbc27e7788af54139c53537395d95560f2ef	blk-mq: support batching dispatch in case of io
+570e9b73b0af2e5381ca5343759779b8c1ed20e3	blk-mq: move blk_mq_get_driver_tag into blk-mq.c
+723bf178f158abd1ce6069cb049581b3cb003aab	blk-mq: move blk_mq_put_driver_tag() into blk-mq.c
+37f4a24c2469a10a4c16c641671bd766e276cf9f	blk-mq: centralise related handling into blk_mq_get_driver_tag
+f695ca3886ce72b027af7aa6040cd420cae2088c	block: remove the request_queue argument from blk_queue_split
+833f84e2b9b512c02a8d751e63e2b7de4ea2aa82	block: remove the NULL queue check in generic_make_request_checks
+e439ab710fb0564dccb52b0519b3d354ea2a9c50	block: remove the nr_sectors variable in generic_make_request_checks
+c62b37d96b6eb3ec5ae4cbe00db107bf15aebc93	block: move ->make_request_fn to struct block_device_operations
+ed00aabd5eb9fb44d6aff1173234a2e911b9fead	block: rename generic_make_request to submit_bio_noacct
+566acf2daaf2048c692abfc2342ab4a49b59ee40	block: refator submit_bio_noacct
+ff93ea0ce7636345df1bf77a2be09dbb59f4517e	block: shortcut __submit_bio_noacct for blk-mq drivers
+-	block: use blk_crypto_submit_bio() in __submit_bio_noacct_mq()
+5a6c35f9af416114588298aa7a90b15bbed15a41	block: remove direct_make_request
+e556f6ba10f0f3c3484a1597382ceaec1e7bc700	block: remove the bd_queue field from struct block_device
+47b5e00322a3033851ab304f3c3873aebdfb4979	block: remove the unused bd_private field from struct block_device
+6bf0eb5504529cdf50a24135e4c4442a093c06d6	sbitmap: Consider cleared bits in sbitmap_bitmap_show()
+4e2f62e566b5bddec00682f36a404e05a3b64b6a	Revert "blk-mq: put driver tag when this request is completed"
+7c792f33c1b3e231cfd50fea589194c593a6ce3c	block: initialize current->bio_list[1] in __submit_bio_noacct_mq
+0e6e255e7a58cdf4ee4163f83deeb5ce4946051e	block: remove a bogus warning in __submit_bio_noacct_mq
+568f2700657794b8258e72983ba508793a658942	blk-mq: centralise related handling into blk_mq_get_driver_tag
+492d76b215660be833f12c3fa7cf2faf39434841	writeback: remove {set,clear}_wb_congested
+8c911f3d4c074a17955a1757c9d1d5a9a5209ca5	writeback: remove struct bdi_writeback_congested
+106e71c51287b9bdf9d400cac657a9af7f0f1e3d	blk-mq: Remove unnecessary local variable
+87890092ee6504a49841d854ff81a71a85c19a5d	blk-mq: remove redundant validation in __blk_mq_end_request()
+9054650fac24b784df8500aba2869ebf240d069a	block: relax jiffies rounding for timeouts
+a43f085f8720c4f705b86e7432d19ef955750b36	block: remove unnecessary ioc nested locking
+ab96bbab467c884ad684c5f669c91272a0455087	block: remove retry loop in ioc_release_fn()
+943c4d9074aa05b86af89eec25330c1995e807c9	block: make blk_timeout_init() static
+b5718d6c00afe51ce5327cf2beae4019da0c8e74	block: defer flush request no matter whether we have elevator
+ecdef9f459ad24bf987267df6c25967819016707	block: change REQ_OP_ZONE_RESET and REQ_OP_ZONE_RESET_ALL to be odd numbers
+cd1fc4b98fb5953a220d690d45b11470fd9325d6	blk-cgroup: make iostat functions visible to stat printing
+ef45fe470e1e5410db4af87abc5d5055427945ac	blk-cgroup: show global disk stats in root cgroup io.stat
+0516c2f6ae6570a0c4a081189d71a48cfadc34a7	block: Remove callback typedefs for blk_mq_ops
+5a473e8311b582a40c10409a0f4bb39f42aa8123	block: provide plug based way of signaling forced no-wait semantics
+3093a479727be194996dbc40f803711af5877be4	block: inherit the zoned characteristics in blk_stack_limits
+9efa82ef2b15d1757dd6cc518988a4506554e893	block: remove bdev_stack_limits
+b9b1a5d71533f2ccd54b810dffdcf0789b30ba9b	block: remove blk_queue_stack_limits
+71df6fb976c37a290c0fd15db29288c3499bed4e	scsi: core: Remove scsi_sdb_cache
+c1e2b8422bf946c80e832cee22b3399634f87a2c	block: fix double account of flush request's driver tag
+e4b469c66f3cbb81c2e94d31123d7bcdf3c1dabd	block: fix get_max_io_size()
+08fc1ab6d748ab1a690fd483f41e2938984ce353	block: fix locking in bdev_del_partition
+e11d80a849e010f78243bb6f6af7dccef3a71a90	blk-stat: make q->stats->lock irqsafe
+88ce2a530cc9865a894454b2e40eba5957a60e1a	block: restore a specific error code in bdev_del_partition
+e8a8a185051a460e3eb0617dca33f996f4e31516	block: only call sched requeue_request() for scheduled requests
+632bfb6323799c087fcb4108dfe59518609667a7	blk-mq: call commit_rqs while list empty but error happen
+db04e18dbb0146d3c753dc05f7233350375bbc48	block: Make request_queue.rpm_status an enum
+611bee526b4a89d49f1b9914a770bfdc101d5fb5	block: replace bd_set_size with bd_set_nr_sectors
+f3256075ba49d80835b601bfbff350a2140b2924	block: remove the BIO_NULL_MAPPED flag
+7b63c052a580d7d5ed83a6e2a327e85881fa679a	block: remove __blk_rq_unmap_user
+3310eebafe6f9a872c1f757b3d822dafae9c0cd8	block: remove the BIO_USER_MAPPED flag
+8e756373d7c8eb6f8876411bed45e4b1c736eb53	block: Move bio merge related functions into blk-merge.c
+bdc6a287bc98e8f32bf52c9cb2d1bdf75975f5a0	block: Move blk_mq_bio_list_merge() into blk-merge.c
+7d7ca7c5269becab86c9f595309c8e90ce268967	block: Add a new helper to attempt to merge a bio
+cdfcef9ee87745d9511ad8825e1d2b8b861884da	block: Remove blk_mq_attempt_merge() function
+e44a6a2359808e0b97ff894569748ad2593b06f9	blk-mq: use BLK_MQ_NO_TAG for no tag
+7b8917f5e29c377be1db5680249fe30e038cb3eb	block: remove the alignment_offset field from struct hd_struct
+7cf34d97ab45203b975396393ded9d3867dfa8bf	block: remove the discard_alignment field from struct hd_struct
+f93af2a494e1d28377065a2320d11da98110a970	block: cleanup __alloc_disk_node
+8328eb28369a7dbfab6ff26366dbe8094425acc4	block: remove the disk argument to delete_partition
+1f06959bd2c96342dbac8e29994dd4f69deb956e	block: remove the unused q argument to part_in_flight and part_in_flight_rw
+-	block: drop the queue argument in the vendor iostats_show()
+5160a5a53c0c4ae3708959d9465ea43ad5d90542	blk-iocost: implement delay adjustment hysteresis
+9d3a39a5f1e45827b008fff1ee9cf3cac3409665	block: grant IOPRIO_CLASS_RT to CAP_SYS_NICE
+143d2600faf1563fd4125686ab84afaab5fb513b	block: Return blk_status_t instead of errno codes
+8327cce5ff9376fac9ff713a8d5c99c16ba3fa33	block: better deal with the delayed not supported case in blk_cloned_rq_check_limits
+265600b7b6e88f3cc4cef2774afe0eb4abe72d72	block: Remove a duplicative condition
+659e56ba864d37b7ee0a49cd432205b2a5ca815e	block: add a new revalidate_disk_size helper
+b8086d3f5a0e88b1912d55a158b8a6a43ad6604b	block: use revalidate_disk_size in set_capacity_revalidate_and_notify
+51db1c37ee166159c5753ce8d64d6bacf113e0f0	blk-mq: Rename BLK_MQ_F_TAG_SHARED as BLK_MQ_F_TAG_QUEUE_SHARED
+655ac30094da0d724ce66161f15675d30da89cd8	blk-mq: Rename blk_mq_update_tag_set_depth()
+4d063237b92a4e8d99350ad05492a45009a3c78c	blk-mq: Free tags in blk_mq_init_tags() upon error
+1c0706a70a64eda48477caa880657e07f5196512	blk-mq: Pass flags for tag init/free
+222a5ae03cdd12e7643f2f64689a39ed547650cb	blk-mq: Use pointers for blk_mq_tags bitmap tags
+32bc15afed04bd73e29d713d8db47818d6aa89af	blk-mq: Facilitate a shared sbitmap per tagset
+a0235d230f3245aa4bd70b514d5effb24be61acd	blk-mq: Relocate hctx_may_queue()
+bccf5e26d99c28980bd6ced474422a1b18402263	blk-mq: Record nr_active_requests per queue for when using shared sbitmap
+f1b49fdc1c64db110aa1315831e5fe0f8599fa56	blk-mq: Record active_queues_shared_sbitmap per tag_set for when using shared sbitmap
+ddfb8b0beda1c371a44897c0359adccf030f7c58	block: Remove unused blk_mq_sched_free_hctx_data()
+3562614705c6f2324f79a959a2cf1ae24d142578	block: add helper macros for queue sysfs entries
+fc93fe145316dad6186d8eb4b4f49f68b1cba0c3	block: make QUEUE_SYSFS_BIT_FNS more useful
+192f1c6bc2d2dc59de6c39dc229156910fdf6fe8	blkcg: add plugging support for punt bio
+84ed2573c5427de47c71a69d8b0a18020d5f6dd5	block: remove duplicate include statement in scsi_ioctl.c
+285008501c65a3fcee05d2c2c26cbf629ceff2f0	blk-mq: always allow reserved allocation in hctx_may_queue
+7b26410b05f8c262688de8a689ba8e5d0c3cff01	block: introduce part_[begin|end]_io_acct
+-	block: include scsi/sg.h at the top of scsi_ioctl.c
+0385971754f0aa0507ecd7f0a0f4a48781906eda	block: fix bmd->is_null_mapped initialization
+22ada802ede89829dd010a317d9b812b7df7111a	block: use lcm_not_zero() when stacking chunk_sectors
+07d098e6bbad04030dab5b3e64149601fcb063ce	block: allow 'chunk_sectors' to be non-power-of-2
+9301fe734384990ef9a2463cb7aeb3b00bf5dad5	block: cleanup partition scanning in register_disk
+478162821dfb4396c53f07ad82dc32cd0f525cea	block: cleanup blkdev_bszset
+c2e4cd57cfa1f627b786c764d185fff85fd12be9	block: lift setting the readahead size into the block layer
+ed7b6b4f6e915cb0bc52d0000bcc63168867b6ac	bdi: remove BDI_CAP_CGROUP_WRITEBACK
+1cb039f3dc1619eb795c54aad0a98fdb379b4237	bdi: replace BDI_CAP_STABLE_WRITES with a queue and a sb flag
+fa01b1e9733fd59ecb8b5b6d85dfb481d2025fbf	block: add a bdev_is_partition helper
+8a63a86e1f933dc7f114497408c50c58a633b8bc	block: use bd_partno in bdevname
+021a24460dc28e7412aecfae89f60e1847e685c0	block: add QUEUE_FLAG_NOWAIT
+8229cca8c3ea70bcb3b73aa105ae1d00aafbd3c8	blk-mq: add cond_resched() in __blk_mq_alloc_rq_maps()
+07560151db960d26b425410d6fd778e6757a5da2	block: make bio_crypt_clone() able to fail
+cf785af19319f9fc0fc0c0604d259f1ef31b502f	block: warn if !__GFP_DIRECT_RECLAIM in bio_crypt_set_ctx()
+0549e87c30ae0d43d7e10424f2222bcd8bbe986d	block: move 'q_usage_counter' into front of 'request_queue'
+92cf2fd156b273879198bb1d7e58851f822c481f	block: remove the unused blk_integrity_merge_rq export
+d59da41998bc794441d7c039a059ed6eb0c2dc4d	block: remove the unused blk_integrity_merge_bio export
+eda5cc997abd21054085486c9dee3fee269f3592	block: move blk_mq_sched_try_merge to blk-merge.c
+a926c7afffcc0f2e35e6acbccb16921bacf34617	block: Consider only dispatched requests for inflight statistic
+dd1c372d656600234a1704f456f9977ca684865c	block: invoke blk_mq_exit_sched no matter whether have .exit_sched
+6251b754f5b29d44d088cc73f508d15ddfb8d978	block: remove redundant mq check
+75e6c00fc75c53577bfc4831d909162c56e799ce	block: use helper function to test queue register
+0841031ab9a8fb2551880c24a8419997b8e834bc	blk-mq: use helper function to test hw stopped
+c728152413312de6c95731a845d30c9ae735d656	blk-mq: get rid of the dead flush handle code path
+47ce030b7ac5a5259a9a5919f230b52497afc31a	blk-mq: move cancel of hctx->run_work to the front of blk_exit_queue
+f5ace5ef37b1e1de49882248656f35c45e041585	block: scsi_ioctl: Avoid the use of one-element arrays
+681cc5e8667e8579a2da8fa4090c48a2d73fc3bb	dm: fix request-based DM to not bounce through indirect dm_submit_bio
+576e85c5e92486f1aa8be3cb1a30cb59d4415981	blk-mq: remove the calling of local_memory_node()
+65ff5cd04551daf2c11c7928e48fc3483391c900	blk-mq: mark flush request as IDLE in flush_end_io()
+7e890c37c25c7cbca37ff0ab292873d8146e713b	block: add a return value to set_capacity_revalidate_and_notify
+9f16a66733c90b5f33f624b0b0e36a345b0aaf93	block: mark flush request as IDLE when it is really finished
+b7131ee0bac5e5df73e4098e77bbddb3a31d06ff	blk-cgroup: fix a hd_struct leak in blkcg_fill_root_iostats
+89478335718c98557f10470a9bc5c555b9261c4e	dm: fix bug with RCU locking in dm_blk_report_zones
+7e7986f9d3ba69a7375a41080a1f8c8012cb0923	block: use gcd() to fix chunk_sectors limit stacking
+4a9d6d667f0bafed55a9e9f5ae8bceb3680749d7	block: don't call into the driver for BLKFLSBUF
+732e12d805a77f74c907c0a28ece271ef1e81e01	block: don't call into the driver for BLKROSET
+98f49b63e84d4ee1a5c327d0b5f4e8699f6c70fe	block: remove set_device_ro
+a7cb3d2f09c8405aed59d97a7d02cebea43cd3c7	block: remove __blkdev_driver_ioctl
+6b3ba9762f9f9f651873af34481ca20e4a6791e7	block: cleanup del_gendisk a bit
+62b508f8b6b1b52843cd90f0b2068ed963f25bd3	block: open code kobj_map into in block/genhd.c
+e49fbbbf0aa14f011ab037086f37f58bd058a6ee	block: split block_class_lock
+7a2f0ce19f2e2ed93b5ace60375b908392ec8afb	loop: use set_disk_ro
+-	block: open code the driver ioctl call in the compat ioctl helpers
+bd8eff3ba2caca53ea72cf3cc87a7797771dd7d2	block: rework requesting modules for unclaimed devices
+a160c6159d4a0cf82f28bc1658a958e278ec3688	block: add an optional probe callback to major_names
+7cc178a6b994b7c994f1811c4b9fedc015ee0c9e	brd: use __register_blkdev to allocate devices on demand
+996e509bbc956d60f761dc955f5c5131e9a8fb13	sd: use __register_blkdev to avoid a modprobe for an unregistered dev_t
+8410d38c255200f71b67ddb37021c36273e7e78c	loop: use __register_blkdev to allocate devices on demand
+e418de3abcda8b102f737919e830024d1455938f	block: switch gendisk lookup to a simple xarray
+449f4ec9892ebc2f37a7eae6d97db2cf7c65e09a	block: remove the update_bdev parameter to set_capacity_revalidate_and_notify
+b601d148a16ea16dfbaf3600be35ee175847a09b	block: remove a duplicate __disk_get_part prototype
+3f50b95e0edd22824b2650eb65466bf7060f7488	block: remove a superflous check in blkpg_do_ioctl
+e79319af6d8cfd7311fef1bfbb1c59c94e6e10a9	block: use disk_part_iter_exit in disk_part_iter_next
+efdc41c8d49fc1ff9bbef8f68f1cf1d8d59164a1	block: use put_device in put_disk
+-	fs: use disk_get_part in guard_bio_eod
+c2637e80a09e0d6c698d2771d7230f59c2138122	init: refactor name_to_dev_t
+c64dc3bd87097e7f08b9437819440f8bfddef995	block: simplify part_to_disk
+-	block: restore the device model based part_to_disk
+22b56c2964386ddced252be407150b22f85e209e	bio: optimise bvec iteration
+6b6667aa4d1e0866f00b62d35a9be3875c7551f8	block: optimise for_each_bvec() advance
+e8a676d61c07eccfcd9d6fddfe4dcb630651c29a	block: simplify and extend the block_bio_merge tracepoint class
+b81b8f40c5b43dcb2ff473236baccc421706435f	block: remove the unused block_sleeprq tracepoint
+eb6f7f7cd3af0f67ce57b21fab1bc64beb643581	block: remove the request_queue argument to the block_split tracepoint
+1c02fca620f7273b597591065d366e2cca948d8f	block: remove the request_queue argument to the block_bio_remap tracepoint
+a54895fa057c67700270777f7661d8d3c7fda88a	block: remove the request_queue to argument request based tracepoints
+f6f371f7db42917c7b2a861c4fc923cb352ce5a1	blk-mq: skip hybrid polling if iopoll doesn't spin
+b78beea038a3087df63bba7adaacb476a8ca95af	sbitmap: optimise sbitmap_deferred_clear()
+c3250c8d2451ffbea14ba95164c59edd943ee4be	sbitmap: replace CAS with atomic and
+cc29e1bf0d63f728a5bd60ef22638bbf77369552	block: disable iopoll for split bio
+fb01a2932e81a1fb2273f87ff92dc8172b8880ee	blk-mq: add new API of blk_mq_hctx_set_fq_lock_class
+91cdf265b74bf63a69949d6db08a60523207400c	blk-mq: add helper allocating tagset->tags
+53ffabfd4ddb3a24c5603ae82eefb5537ecb5c20	block: move blk_rq_bio_prep() to linux/blk-mq.h
+e21ee5a6b9c9d30fd07ce5bd3e4a5668a03af6d9	scsi: block: Return status code in blk_mq_end_request()
+e6582cb5dab4ae572513412cc10fd0ffe07e0b05	blk-mq: Remove 'running from the wrong CPU' warning
+71425189b2b75336d869cfdedea45c9d319fc9c9	blk-mq: Don't complete on a remote CPU in force threaded mode
+0854bcdcdec26aecdc92c303816f349ee1fba2bc	scsi: block: Introduce BLK_MQ_REQ_PM
+a4d34da715e3cb7e0741fe603dcd511bed067e00	scsi: block: Remove RQF_PREEMPT and BLK_MQ_REQ_PREEMPT
+-	block: keep RQF_PREEMPT and BLK_MQ_REQ_PREEMPT for now
+2569063c7140c65a0d0ad075e95ddfbcda9ba3c0	blk-mq: test QUEUE_FLAG_HCTX_ACTIVE for sbitmap_shared in hctx_may_queue
+ef49d40b61a3e18a11edd5eb1c30b0183af9e850	block: Fix an error handling in add_partition
+6c635caef410aa757befbd8857c1eadde5cc22ed	blk-cgroup: Use cond_resched() when destroy blkgs
+ae29333fa644679b96d88c9dd3afbef25cbac0f6	block: add bio_add_zone_append_page
+-	block: drop bio_add_zone_append_page for now
+bc359d03c7ec1bf3b86d03bafaf6bbb21e6414fd	block: add a disk_uevent helper
+0470dd9d5f103e7f1d5ba8f755f687c3106c7df1	block: remove DISK_PITER_REVERSE
+b6e68ee82585f2ee890b0a897a6aacbf49a467bb	blk-mq: Improve performance of non-mq IO schedulers with multiple HW queues
+49d1ec8573f74ff1e23df1d5092211de46baa236	block: manage bio slab cache by xarray
+9f180e315a93cde559ac1c9c4c5ce980aa681c1c	block: don't allocate inline bvecs if this bioset needn't bvecs
+eec716a1c18c796a69db0be5e2a6f282ba5bccd6	block: move three bvec helpers declaration into private helper
+0f7b4bc6bb1e57c48ef14f1818df947c1612b206	bsg: free the request before return error code
+8eeed0b554b9fda61be05b17cbb0b89ea2cbbb65	block: remove unnecessary argument from blk_execute_rq_nowait
+684da7628d93bbdcfba9081b917d99f29ad04c23	block: remove unnecessary argument from blk_execute_rq
+49d1822bc05e702be1665ffc2092ec5711e77491	blkcg: delete redundant get/put operations for queue
+4eb1d689045552eb966ebf25efbc3ce648797d96	blk-crypto: use bio_kmalloc in blk_crypto_clone_bio
+3175199ab0ac8c874ec25c6bf169f74888917435	block: split bio_kmalloc from bio_alloc_bioset
+6b4eeba331cd857701bcc28f4b688510b5d7a3e7	blk-cgroup: Remove obsolete macro
+8358c28a5d44bf0223a55a2334086c3707bb4185	block: fix memory leak of bvec
+dc0b8a57ad7b05036fcb19a5bf0319467597e67a	block: reuse BIO_INLINE_VECS for integrity bvecs
+6ac0b71537e1c14e7532408fe4aae553aa314237	block: move struct biovec_slab to bio.c
+f007a3d66c5480c8dae3fa20a89a06861ef1f5db	block: streamline bvec_alloc
+de76fd893074ab2cea132c28ac9efd9d0434215e	block: remove the 1 and 4 vec bvec_slabs entries
+0f2e6ab851ae146c468bc5151c302c6e2473f70a	block: turn the nr_iovecs argument to bio_alloc* into an unsigned short
+7a800a20ae6329e803c5c646b20811a6ae9ca136	block: use bi_max_vecs to find the bvec pool
+83fba8c8114748a18e20391565cfdfdf8466075c	blk-mq: introduce blk_mq_set_request_complete
+0a2efafbb1c752a7041652445bc1232114409633	blk-mq: Always complete remote completions requests in softirq
+9fb407179c6fd910005040bebb040094ef959b6c	block: Remove unused blk_pm_*() function definitions
+1f83bb4b491472310ae7aeca505ed3725149906c	blktrace: add blk_fill_rwbs documentation comment
+b357e4a694ac4b95096715df253548f7e1f2723f	block: get rid of the trace rq insert wrapper
+ffa772cfe9356ce94d3061335c2681f60e7c1c5b	kyber: introduce kyber_depth_updated()
+-	block: ssg: trace request insertion directly
+c0ea57608b691d6cde8aff23e11f9858a86b5918	blktrace: remove debugfs file dentries from struct blk_trace
+75ab6afacda01a6bd2d3ecd4cb8485f7c8fa2fdb	block: don't skip empty device in in disk_uevent
+5407334c53e9922c1c3fb28801e489d0b74f2c8d	block-crypto-fallback: use a bio_set for splitting bios
+5218e12e9f3a324f41c05da4874d76d7ea3677cb	block: Drop leftover references to RQF_SORTED
+4f44657d74873735e93a50eb25014721a66aac19	blk-cgroup: Fix the recursive blkg rwstat
+f06c609645ecd043c79380fac94145926603fb33	block: remove the unused RQF_ALLOCED flag
+68e6582e8f2dc32fd2458b9926564faa1fb4560e	block: return -EBUSY when there are open partitions in blkdev_reread_part
+28af742875d7d2d8ae008701c60cd4b238f3e2b2	block: add sysfs entry for virt boundary mask
+39aa56db50b9ca5cad597e561b4b160b6cbbb65b	blk-mq: Always use blk_mq_is_sbitmap_shared
+580dca8143d215977811bd2ff881e1e4f6ff39f0	blk-mq: set default elevator as deadline in case of hctx shared tagset
+b896fa85e0ee4f09ba4be48a3f405fc82c38afb4	dasd: use bdev_disk_changed instead of blk_drop_partitions
+907d52310024fae6632aabfc7e833decaf185e5f	block: add queue_to_disk() to get gendisk from request_queue
+5f03414d4098b5718f1a5e99b43b9d9cb6f3612a	block: move bio_list_copy_data to pktcdvd
+8d663f34f8afcf5fc6a84c3cc4fa28cc84d58e39	blk-mq: bypass IO scheduler's limit_depth for passthrough request
+7687b38ae470f01749e420079c36cccb24b8619a	bfq/mq-deadline: remove redundant check for passthrough request
+4ec591790356f0e5a95f8d278b0cfd04aea2ae52	scsi: sbitmap: Remove sbitmap_clear_bit_unlock
+efe1f3a1d5833c0ddd61ee50dbef8908f65a0a5e	scsi: sbitmap: Maintain allocation round_robin in sbitmap
+bf2c4282a10a92810ba83e85677a5273d6ca0df5	scsi: sbitmap: Add helpers for updating allocation hint
+c548e62bcf6adc7066ff201e9ecc88e536dd8890	scsi: sbitmap: Move allocation hint into sbitmap
+cbb9950b41dd9dfb7c2be3429ba09f83b8b1ff98	scsi: sbitmap: Export sbitmap_weight
+2d13b1ea9f4affdaa7af0e0e4a1358d28f80c54f	scsi: sbitmap: Add sbitmap_calculate_shift() helper
+d022d18c045fc2ccf92d0f14cf80f98eb0a8e119	scsi: blk-mq: Add callbacks for storing & retrieving budget token
+2a5a24aa83382a88c43d18a901fab66e6ffe1199	scsi: blk-mq: Return budget token from .get_budget callback
+035e9f471691a16c32b389c8b2f236043a2a50d7	scsi: sbitmap: Silence a debug kernel warning triggered by sbitmap_put()
+dc26532aed0ab25c0801a34640d1f3b9b9098a48	cgroup: rstat: punt root-level optimization to individual controllers
+4ee60ec156d91c315d1f62dfc1bc5799dcc6b473	include: remove pagemap.h from blkdev.h
+190515f610946db025cdedebde93958b725fb583	blkdev.h: remove unused codes blk_account_rq
+03f26d8f11403295de445b6e4e0e57ac57755791	blk-mq: plug request for shared sbitmap
+3af3d772f7216cf23081bb4176e86f1219d32ebc	block_dump: remove block_dump feature
+b5f3352e0868611b555e1dcb2e1ffb8e346c519c	blkcg: drop CLONE_IO check in blkcg_can_attach()
+8c390ff910c5500fc16cca6f90ac2a60c7c84979	block: remove unneeded parenthesis from blk-sysfs
+84da7acc3ba53af26f15c4b0ada446127b7a7836	block: avoid double io accounting for flush request
+2e315dc07df009c3e29d6926871f62a30cfae394	blk-mq: grab rq->refcount before calling ->fn in blk_mq_tagset_busy_iter
+bd63141d585bef14f4caf111f6d0e27fe2300ec6	blk-mq: clear stale request in tags->rq[] before freeing one request pool
+364b61818f65045479e42e76ed8dd6f051778280	blk-mq: clearing flush request reference in tags->rqs[]
+56b68085e536eff2676108f2f8356889a7dbbf55	blk-mq: Some tag allocation code refactoring
+-	blk-mq: take the extended tags lock when clearing the flush request
+d97e594c51660bea510a387731637b894651e4b5	blk-mq: Use request queue-wide tags for tagset-wide sbitmap
+613471549f366cdf4170b81ce0f99f3867ec4d16	block: Do not pull requests from the scheduler when we cannot dispatch them
+c9c9762d4d44dcb1b2ba90cfb4122dc11ceebf31	block: return the correct bvec when checking for gaps
+cdb14e0f7775e767484843e8ecd736bb21754c58	blk-mq: factor out a blk_mq_alloc_sq_tag_set helper
+26a9750aa875126e4b7fc5ee6de652a529c5b7ee	blk-mq: improve the blk_mq_init_allocated_queue interface
+08c1d480ed38995690a7d83f2c6a505f6cbbed9f	blk-mq: remove blk_mq_init_sq_queue
+a72c374f97a4c7b2f9dde5144c867fec4bdcd798	block: mark queue init done at the end of blk_register_queue
+f0c1c4d2864ed614f90d2da1bab1a1c42907b940	blk-mq: fix use-after-free in blk_mq_exit_sched
+e42cfb1da0bf33c313318da201730324c423351d	block: Remove unnecessary elevator operation checks
+19688d7f9592b8222f530037d9328fdc90fff14c	block/blk-cgroup: Swap the blk_throtl_init() and blk_iolatency_init() calls
+fb44023e70224c3bd9eb949bd3ab66876bd14c56	block/blk-rq-qos: Move a function from a header file into a C file
+556910e39249d55e23deaec479f49e7d85bc0d24	block: Introduce the ioprio rq-qos policy
+2f295beab40f13ab93c004d45372238f2066a5ee	block/mq-deadline: Remove two local variables
+3e9a99eba058f79736dccaf25934f8d6ca380fb3	block/mq-deadline: Rename dd_init_queue() and dd_exit_queue()
+004a26b327c2e1ea88b2638cf16c0e30e82f297e	block/mq-deadline: Improve compile-time argument checking
+d6d7f013d65491eaff477b9bd83b80111f5be9e4	block/mq-deadline: Improve the sysfs show and store macros
+d672d325b1492f5b0e54b7226f01e2d57b58bfb4	block/mq-deadline: Micro-optimize the batching algorithm
+c807ab520fc3fd056c47c74ced63f9d3991a171b	block/mq-deadline: Add I/O priority support
+38ba64d12d4cf9fa260c45d7398e2a24afaceefa	block/mq-deadline: Track I/O statistics
+55a51ea14094a1e7dd0d7f33237d246033dd39ab	block/mq-deadline: Move dd_queued() to fix defined but not used warning
+cb9516be7708a2a18ec0a19fe3a225b5b3bc92c7	blk-mq: update hctx->dispatch_busy in case of real scheduler
+c28a61471c5898e832c6e8634b2659249761b833	block: export blk_next_bio()
+d0ea6bde141df9311bc36e7b07ad37b449f2c4f5	block: introduce bio zone helpers
+1b1774998b2dec837a57d729d1a22e5eb2d6d206	partitions: msdos: fix one-byte get_unaligned()
+21eccf304b3a16c26fc2878faca4665907a318ec	scsi: scsi_ioctl: Return error code when blk_rq_map_kern() fails
+d2bcbeab4200665b694ec4f92a7a2fd58b70b1e8	scsi: blkcg: Add app identifier support for blkcg
+d2500a0c0e73d4387cde9185edcdf397f52e428b	scsi: blkcg: Fix application ID config options
+9dbbc3b9d09d6deba9f3b9e1d5b355032ed46a75	lib: fix spelling mistakes
+5ec780a6eddacbbbc1c5d5838753c3ca43f93526	block: mark blk_mq_init_queue_data static
+da6269da4cfe29f484e8fd27c1496b81b47e2499	block: remove REQ_OP_SCSI_{IN,OUT}
+c01b5a814e7b28e327883838bad159194bdd68e8	block: support polling through blk_execute_rq
+fb9b16e15cd70e21d8af7f03d700deb9509c2ce8	block: return errors from blk_execute_rq()
+a731763fc479a9c64456e0643d0ccf64203100c9	blk-cgroup: prevent rcu_sched detected stalls warnings while iterating blkgs
+ec645dc96699ea6c37b6de86c84d7288ea9a4ddf	block: increase BLKCG_MAX_POLS
+fb7b9b0231ba8f77587c23f5257a4fdb6df1219e	kyber: make trace_block_rq call consistent with documentation
+c3df5fb57fe8756d67fd56ed29da65cdfde839f9	cgroup: rstat: fix A-A deadlock on 32bit around u64_stats_sync
+454bb6775202d94f0f489c4632efecdb62d3c904	blk-mq: clear active_queues before clearing BLK_MQ_F_TAG_QUEUE_SHARED
+c797b40ccc340b8a66f7a7842aecc90bf749f087	blk-mq: don't grab rq's refcount in blk_mq_check_expired()
+-	block: bounce: test for passthrough bios with blk_op_is_passthrough()
+c2da19ed50554ce52ecbad3655c98371fe58599f	blk-mq: fix kernel panic during iterating over flush request
+a9ed27a764156929efe714033edb3e9023c5f321	blk-mq: fix is_flush_rq
+b6d2b054e8baaee53fd2d4854c63cbf0f2c6262a	mq-deadline: Fix request accounting
+e45cef51dba9765a6e1df1be724f3d26323512c8	bvec: fix the include guards for bvec.h
+e6e7471706dc42cbe0e01278540c0730138d43e5	bvec: add a bvec_kmap_local helper
+f93a181af40b159aabea2ccf1a0496e9280be2d5	bvec: add memcpy_{from,to}_bvec and memzero_bvec helper
+bb90d4bc7b6a536b2e4db45f4763e467c2008251	mm/highmem: Lift memcpy_[to|from]_page to core
+28961998f858114e51d2ae862065b858afcfa2b2	iov_iter: lift memzero_page() to highmem.h
+ab6c340eeac426fb649ddb4f23b7c752f0092204	block: use memzero_page in zero_fill_bio
+bda135d9c03fae64c910a8c8d751eccd8408f400	block: remove bvec_kmap_irq and bvec_kunmap_irq
+f8b679a070c536600c64a78c83b96aa617f8fa71	block: rewrite bio_copy_data_iter to use bvec_kmap_local and memcpy_to_bvec
+d24920e20ca66780d4059e2ece9f858cbae02310	block: use memcpy_from_bvec in bio_copy_kern_endio_read
+453b8ab696b32cfd8bad80a5501937440d1cf214	block: simplify printing the device names disk_stack_limits
+1d7035478f64c040441c9cb2aa32e0d7fae526d2	block: simplify disk name formatting in check_partition
+2bc1f6e442eec88fa60f1ee6bef2c9871227cf8a	block: remove blk-mq-sysfs dead code
+5ed964f8e54eb3191b8b7b45aeb52672a0c995dc	mm: hide laptop_mode_wb_timer entirely behind the BDI API
+471aa704db4904f7af5a50019ca3b5b018c0cf62	block: pass a gendisk to blk_queue_update_readahead
+1008162b2782a3624d12b0aee8da58bc75d12e19	block: add a queue_has_disk helper
+866663b7b52d2da267b28e12eed89ee781b8fed1	block: return ELEVATOR_DISCARD_MERGE if possible
+018eca456c4b4dca56aaf1ec27f309c74d0fe246	block: move some macros to blkdev.h
+4f1e9630afe6332de7286820fedd019f19eac057	blk-throtl: optimize IOPS throttle for large IO scenarios
+49cb5168a7c6abf9835f9acdce6263bc2deefeb6	blk-cgroup: refactor blkcg_print_stat
+252c651a4c854b328445a536bd1892e999103fca	blk-cgroup: stop using seq_get_buf
+69f87cc7086558ad84f20001256474aa611fc0eb	block: unexport blk_register_queue
+e70344c05995a190a56bbd1a23dc2218bcc8c924	block: fix default IO priority handling
+e589f46445960c274cc813a1cc8e2fc73b2a1849	block: fix default IO priority handling again
+40b3a52ffc5bc3b5427d5d35b035cfb19d03fdd6	block: add a sanity check for a live disk in del_gendisk
+-	block: provide disk_live() for the hd_struct based gendisk
+614310c9c8ca15359f4e71a5bbd9165897b4d54e	block: return errors from blk_integrity_add
+c4b2b7d150d2b155b317b3e2f66492c6befab2b5	block: remove CONFIG_DEBUG_BLOCK_EXT_DEVT
+d9cf3bd531844ffbfe94b16e417037a16efc988d	bio: fix page leak bio_add_hw_page failure
+0bdfbca8a623e262e0f343b143151000a300cbaf	block: Add alternative_gpt_sector() operation
+466d9c4904deb25e2e8dcd29d3a998f4e3fa7c17	partitions/efi: Support non-standard GPT location
+9f2869921f2a102e209297d4f742f34b46ed3d36	block: refine the disk_live check in del_gendisk
+cc40b7225151f611ef837f6403cfaeadc7af214a	blk-crypto: fix check for too-large dun_bytes
+da521626ac620d8719d674a48b8ec3620eefd42a	bio: optimize initialization of a bio
+-	block: initialize all bio fields of this tree in bio_init()
+6c7ef543df909dbdcd8cb24ef30627cba62a4e91	fs: add kiocb alloc cache flag
+be4d234d7aebbfe0c233bc20b9cdef7ab3408ff4	bio: add allocation cache abstraction
+be863b9e4348a791e360d25611a1bdde2c9595ed	block: clear BIO_PERCPU_CACHE flag if polling isn't supported
+-	block: include cpuhotplug.h in bio.c
+270a1c913ebd745ebee716af5f7215e1c2b30cc0	block: provide bio_clear_hipri() helper
+e83502ca5f1e1f03fb1393008ec22d17e7dc9882	block: fix argument type of bio_trim()
+beec64d0c9749afedf51c3c10cf52de1d9a89cc0	scsi: bsg: Remove support for SCSI_IOCTL_SEND_COMMAND
+dfbb3409b27fa42b96f5727a80d3ceb6a8663991	block: genhd: don't call blkdev_show() with major_names_lock held
+7f2a6a69f7ced6db8220298e0497cf60482a9d4b	blk-mq: allow 4x BLK_MAX_REQUEST_COUNT at blk_plug for multiple_queues
+67f3b2f822b7e71cfc9b42dbd9f3144fa2933e0b	blk-mq: avoid to iterate over stale request
+6f5ddde41069fcd1f0993ec76c9dbbf9d021fd4d	blkcg: fix memory leak in blk_iolatency_init
+a647a524a46736786c95cdb553a070322ca096e3	block: don't call rq_qos_ops->done_bio if the bio isn't tracked
+1f14a0989073459c2be6b5c7b3fb7f9f3d7fa2af	block: factor out a blk_try_enter_queue helper
+a6741536f44ae65491cfde6870ae518aabe1ca36	block: split bio_queue_enter from blk_queue_enter
+a20417611b98e12a724e5c828c472ea16990b71f	block: warn when putting the final reference on a registered disk
+5370b0f49078203acf3c064b634a09707167a864	blk-cgroup: blk_cgroup_bio_start() should use irq-safe operations on blkg->iostat_cpu
+a846a8e6c9a5949582c5a6a8bbc83a7d27fd891e	blk-mq: don't free tags if the tag_set is used by other device in queue initialztion
+b781d8db580c058ecd54ed7d5dde7f8270b25f5b	blkcg: Remove extra blkcg_bio_issue_init
+180dccb0dba4f5e84a4a70c1be1d34cbb6528b32	blk-mq: fix tag_get wait task can't be awakened
+10825410b956dc1ed8c5fbc8bbedaffdadde7f20	blk-mq: Fix wrong wakeup batch configuration which will cause hang
+f122d103b564e5fb7c82de902c6f8f6cbdf50ec9	blk-cgroup: set blkg iostat after percpu stat aggregation
+86d7331299fda7634b11c1b7c911432679d525a5	block: update io_ticks when io hang
+65fac0d54f374625b43a9d6ad1f2c212bd41f518	blk-mq: fix io hung due to missing commit_rqs
+ac1171bd2c7a3a32dfbdd3c347919fee32b745a1	elevator: update the document of elevator_switch
+-	blk-mq: test the dispatch status directly for commit_rqs
+b5fcf7871acb7f9a3a8ed341a68bd86aba3e254a	sbitmap: correct wake_batch recalculation to avoid potential IO hung
+4f1731df60f9033669f024d06ae26a6301260b55	blk-mq: fix potential io hang by wrong 'wake_batch'
+43c9835b144c7ce29efe142d662529662a9eb376	block: don't allow enabling a cache on devices that don't support it
+c8f6f88d25929ad2f290b428efcae3b526f3eab0	block: Clear zone limits for a non-zoned stacked queue
+-	Revert "block: Clear zone limits for a non-zoned stacked queue"
+d1248436cbef1f924c04255367ff4845ccd9025e	blk-cgroup: Fix class @block_class's subsystem refcount leakage
+482fc257de95ab181688e9d1dfcc6b6a58857b1e	block/kyber-iosched: flush per-cpu latency buckets over possible CPUs
+f0a0cdddb14c7a32e7ca68f45fbc44aa347e959d	kyber: fix integer overflow of latency targets on 32-bit
+7e41c3c9b6ceb2da52ba9d2b328d1851f269a48e	blk-mq: fix up placement of debugfs directory of queue files
+d74ffae8b8dd17eaa8b82fc163e6aa2076dc8fb1	usb-storage: Add a limitation for blk_queue_max_hw_sectors()
+98e5440271172ca5c654784a31e46453464a3ca9	block: Fix three kernel-doc warnings
+5bcc066c05909d2af5c954911309f02312b0b02e	trace/events/block.h: drop kernel-doc for dropped function parameter
+45dc656aeb4d50e6a4b2ca110345fb0c96cf1189	blktrace: fix up a kerneldoc comment
+dc30432605bbbd486dfede3852ea4d42c40a84b4	block: add debugfs stanza for QUEUE_FLAG_NOWAIT
+02f938e9fed1681791605ca8b96c2d9da9355f6a	blk-mq-debugfs: Add decode for BLK_MQ_F_TAG_HCTX_SHARED
+b0719245098c27b36a9b52969af0300ae6219591	blktrace: fix blk_rq_merge documentation
+-	Revert "usb-storage: Add a limitation for blk_queue_max_hw_sectors()"
+b90994c6ab623baf9268df9710692f14920ce9d2	block: fix bounce_clone_bio for passthrough bios
+94d4bffdda21baa2c749bc229c41811a7559dd15	blktrace: fix documentation for blk_fill_rw()
+8dad53a11f8d94dceb540a5f8f153484f42be84b	mm: call flush_dcache_page() in memcpy_to_page() and memzero_page()
+d9a42b53bdf7b0329dc09a59fc1b092640b6da19	mm: use kmap_local_page in memzero_page
+99d26de2f6d79badc80f55b54bd90d4cb9d1ad90	writeback: make the laptop_mode prototypes available unconditionally
+e2c7275dc0fe3cba6a3de5a5f4c98f923e3d9d14	block/mq-deadline: Improve request accounting further
+94c4b4fd25e6c3763941bdec3ad54f2204afa992	block: Check ADMIN before NICE for IOPRIO_CLASS_RT
+245a489e81e13dd55ae46d27becf6d5901eb7828	block: avoid to quiesce queue in elevator_init_mq
+30939293262eb433c960c4532a0d59c4073b2b84	blktrace: fix use after free for struct blk_trace
+2a19b28f7929866e1cec92a3619f4de9f2d20005	blk-mq: cancel blk-mq dispatch work in both blk_cleanup_queue and disk_release()
+aa1b46dcdc7baaf5fec0be25782ef24b26aa209e	block: fix rq-qos breakage from skipping rq_qos_done_bio()
+572299f03afd676dd4e20669cdaf5ed0fe1379d4	block: limit request dispatch loop duration
+8535c0185d14ea41f0efd6a357961b05daf6687e	block: fix offset/size check in bio_trim()
+3607849df47822151b05df440759e2dc70160755	blk-cgroup: always terminate io.stat lines
+5d05426e2d5fd7df8afc866b78c36b37b00188b7	blk-mq: don't touch ->tagset in blk_mq_get_sq_hctx
+403d50341cce6b5481a92eb481e6df60b1f49b55	block: take destination bvec offsets into account in bio_copy_data_iter
+605f7415ecfb426610195dd6c7577b30592b3369	block: make bioset_exit() fully resilient against being called twice
+b81c14ca14b631aa1abae32fb5ae75b5e9251012	blk-mq: do not update io_ticks with passthrough requests
+22b106e5355d6e7a9c3b5cb5ed4ef22ae585ea94	block: fix bio_clone_blkg_association() to associate with proper blkcg_gq
+f3ec5d11554778c24ac8915e847223ed71d104fc	blk-mq: don't create hctx debugfs dir until q->debugfs_dir is created
+-	block: use bio_blkcg(src)->css in bio_clone_blkg_association()
+47df9ce95cd568d3f84218c4f65e9fbd4dfeda55	blk-mq: Fix potential io hung for shared sbitmap per tagset
+3d2af77e31ade05ff7ccc3658c3635ec1bea0979	blk-cgroup: Reinit blkg_iostat_set after clearing in blkcg_reset_stats()
+-	blk-cgroup: drop bis->blkg assignment in blkcg_reset_stats()
+ddad59331a4e16088468ca0ad228a9fe32d7955a	blk-mq: fix blk_mq_hw_ctx active request accounting
+ec14a87ee1999b19d8b7ed0fa95fea80644624ae	blk-cgroup: Fix NULL deref caused by blkg_policy_data being installed before init
+86e6ca55b83c575ab0f2e105cf08f98e58d3d7af	blk-cgroup: Fix UAF in blkcg_unpin_online()
+457ef47c08d2979f3e59ce66267485c3faed70c8	block: retry call probe after request_module in blk_request_module
+d60055cf52703a705b86fb25b9b7931ec7ee399c	block/mq-deadline: Switch back to a single dispatch list
+afc1de47a7ab607ae6403c4bfda36b0bf3cd342f	blk-mq: clear stale inactive flag on hctx reuse
+e335b853d919f2c6246ca0993115285742a2acc1	blk-cgroup: fix root io.stat byte counts on 32-bit
+4def096314cf29fb6940b74c087a0b923185580e	blk-cgroup: don't free a blkg with its punt work queued
+67c43ceaa29e9b904216651697adf20445b219fc	block: don't lose the status of a failed flush request
+-	block/mq-deadline: keep async_write_cnt balanced for bypassed requests
+f70f44640759728d6e31326acbee08ca22d1066f	fs/buffer.c: use bvec iterator to truncate the bio
+-	bvec: restore mp_bvec_last_segment() for guard_bio_eod()
+86af5952a8470f96b53830372c64469cb7ce780c	block: loop: pass multi-page bvec to iov_iter
+6dc4f100c175dd0511ae8674786e7c9006cdfbfa	block: allow bio_for_each_segment_all() to iterate over multi-page bvec
+2e1f4f4d2481d8bf111904c3e45fc0c4c94bf76e	bcache: avoid to use bio_for_each_segment_all() in bch_bio_alloc_pages()
+-	fscrypt/DualDAR: keep bios within BIO_MAX_PAGES pages
+07173c3ec276cbb18dc0e0687d37d310e98a1480	block: enable multipage bvecs
+ac4fa1d107addb2c6b21067d8945a39316a09fc8	block: document usage of bio iterator helpers
+8f4e80da764ec1ca44c83f3e17dbc9bf0209bccc	block: bounce: make sure that bvec table is updated
+-	block: only merge within a page in __bio_iov_iter_get_pages()
+399254aaf4892113c806816f7e64cf40c804d46d	block: add BIO_NO_PAGE_REF flag
+1200e07f3ad4b9d976cf2fff3a0c3d9a1faecb3e	block: don't use for-inside-for in bio_for_each_segment_all
+6bedf00e55e5dd0a4ed1ad3f06131edd6fb56ec8	block: make sure that bvec length can't be overflow
+60a27b906d1a372474669c914c10d6c993858a4a	block: fix handling for BIO_NO_PAGE_REF
+db5ebd6edd2627d7e81a031643cf43587f63e66c	block: avoid to break XEN by multi-page bvec
+fd7d8d4232f08b0df623d9ea7e941f0350a26e14	block: don't merge adjacent bvecs to one segment in bio blk_queue_split
+5919482e222908d40279a616b1fe6400549e32b4	block: check if page is mergeable in one helper
+489fbbcb51d0249569d863f9220de69cb31f1922	block: enable multi-page bvec for passthrough IO
+f6970f83ef79503cb24ca8324e5cfa1188674f85	block: don't check if adjacent bvecs in one bio can be mergeable
+b21e11c5c8311b8bf6923ff29d57f2a5f997e939	block: fix build warning in merging bvecs
+7321ecbfc7cf85211460a1dc6bb0ccfc3dcf9df0	block: change how we get page references in bio_iov_iter_get_pages
+52d52d1c98a90cfe860b83498e4b6074aad95c15	block: only allow contiguous page structs in a bio_vec
+551879a48f01826fd86568d7bd1e774cb0de3295	block: clarify that bio_add_page() and related helpers can add multi pages
+0257c0ed5ea3de3e32cb322852c4c40bc09d1b97	block: don't run get_page() on pages from non-bvec iov iter
+2b070cfe582b8e99fec6ada57d2e59e194aae202	block: remove the i argument to bio_for_each_segment_all
+dcdca753c152efe8d86ec7a15423307807a516a7	block: clean up __bio_add_pc_page a bit
+b8753433fc611e23e31300e1d099001a08955c88	block: fix mismerge in bvec_advance
+eded341c085bebdd653f8086c02179098cb81748	block: don't decrement nr_phys_segments for physically contigous segments
+6869875fbc04042ad01654591da60862706e86e3	block: remove the bi_seg_{front,back}_size fields in struct bio
+ff896738be381efa6e50ba9a3b6cdc94f69ada42	block: return from __bio_try_merge_page if merging occured in the same page
+1a5f439c7c02837d943e528d46501564d4226757	mm, swap: fix THP swap out
+-	block: adapt bio_init() and __bio_iov_iter_get_pages() to the bvec changes
+14ccb66b3f585b2bc21e7256c96090abed5a512c	block: remove the bi_phys_segments field in struct bio
+e9cd19c0c198aa1c893e142b015fde6da862ed52	block: simplify blk_recalc_rq_segments
+d627065d88469933bc1527f97c539c464482f0bb	block: untangle the end of blk_bio_segment_split
+b2d0d99135ad145667765cbd27f148c1a4cd50d1	block: move the BIO_NO_PAGE_REF check into bio_release_pages
+d241a95f3514a5eb544dfd8d9d141ffd1c89b707	block: optionally mark pages dirty in bio_release_pages
+163cc2d3cd87af82b589bc2327285505eeac3842	block: use bio_release_pages in bio_unmap_user
+506e0798479ed54d48f063547b1b62d33b18d54c	block: use bio_release_pages in bio_map_user_iov
+147a60538d91ddd431c970f83527b3365d72eefc	iomap: use bio_release_pages in iomap_dio_bio_end_io
+57dfe3ce10e5cecfb3d073e90c0454f432a86873	block_dev: use bio_release_pages in blkdev_bio_end_io
+9fec4a21886e67c3337e1762eda9f71a1822cba8	block_dev: use bio_release_pages in bio_unmap_user
+d7c8aa85ed204ccebf0c18f29b941d52b33deae3	direct-io: use bio_release_pages in dio_bio_complete
+b620743077e291ae7d0debd21f50413a8c266229	block: never take page references for ITER_BVEC
+79d08f89bb1b5c2c1ff90d9bb95497ab9e8aa7e0	block: fix .bi_size overflow
+ff9811b3cf2092fe6c39cf694e5e7f949f3b2c16	block: Simplify bvec_split_segs()
+708b25b344fd9bedd02ccc0f8eee71f7006d7d07	block: Simplify blk_bio_segment_split()
+320ea869a12cec206756207c6ca5f817ec45c7f2	block: improve the gap check in __bio_add_pc_page
+384209cd5b93a926321fafe880ed05b1bca97260	block: create a bio_try_merge_pc_page helper
+d1916c86ccdcb67996278a850a22762102702d85	block: move same page handling from __bio_add_pc_page to the callers
+fa53228721876515adabc7bc74368490bd97aa3b	block: avoid blk_bio_segment_split for small I/O operations
+59db8ba2f6528a9c39668f9ed8c81eac1dff3b38	block: still try to split bio if the bvec crosses pages
+85a8ce62c2eabe28b9d76ca4eecf37922402df93	block: add bio_truncate to fix guard_bio_eod
+-	block: remove mp_bvec_last_segment() again
+83c9c547168e8b914ea6398430473a4de68c52cc	fs: move guard_bio_eod() after bio_set_op_attrs
+29125ed624eeb3ac2eb7bca313a8de29c1c84dcd	block: move guard_bio_eod to bio.c
+e4581105771b3523ced88f781eb2672195d217aa	block: rename __bio_add_pc_page to bio_add_hw_page
+29b2a3aa296711cfdadafbf627c2d9a388fc84ee	block: export bio_release_pages and bio_iov_iter_get_pages
+854b5f01dc6a7b59f0dddd646a80b1fcd767a8db	block: Document the bio_vec properties
+d81665198b83e55a28339d1f3e4890ed8a434556	block: Fix page_is_mergeable() for compound pages
+2cd896a5e86fc326bda8614b96c0401dcc145868	block: Set same_page to false in __bio_try_merge_page if ret is false
+7589ad6729d6a707c6ce97693106d42cbb121b42	block: remove __blk_rq_map_user_iov
+0f1d344feb534555a0dcd0beafb7211a37c5355e	splice: don't generate zero-len segement bvecs
+9b2e0016d04c6542ace0128eb82ecb3b10c97e43	bvec/iter: disallow zero-length segment bvecs
+0cf41e5e9bafc185490624c3e321c915885a91f3	block/psi: remove PSI annotations from direct IO
+54c8195b4ebe10af66b49ab9c809bc16939555fc	iov_iter: optimise bvec iov_iter_advance()
+3e1a88ec96259282b9a8b45c3f1fda7a3ff4f6ea	bio: add a helper calculating nr segments to alloc
+c42bca92be928ce7dece5fc04cf68d0e37ee6718	bio: don't copy bvec for direct IO
+86004515ed80c01d59ab54b5d048164750af3c4b	block: remove a layer of indentation in bio_iov_iter_get_pages
+ed97ce5e1daf26d456760443fc89dc14d2b677e5	block: set BIO_NO_PAGE_REF in bio_iov_bvec_set
+977be01273844626ddeef4a464b42b99418d76e6	block: mark the bio as cloned in bio_iov_bvec_set
+3ee859e384d453d6ac68bfd5971f630d9fa46ad3	block: Fix wrong offset in bio_truncate()
+5905afc2c7bb713d52c7c7585565feecbb686b44	block: fix pin count management when merging same-page segments
+-	block: fix the discard case of blk_recalc_rq_segments()
+6ea5aad32dd8b35af68b1ba955daa368900d3b98	erofs: add REQ_RAHEAD flag to readahead requests
+f4d4e5fc2b3d03c7e4f3c24ee694a01f8fe27d53	erofs: directly use wrapper erofs_page_is_managed() when shrinking
+d252ff3de786a28b1bedf4c03fb31d142d32219b	erofs: remove the mapping parameter from erofs_try_to_free_cached_page()
+d95ae5e25326092d61613acf98280270dde22778	erofs: add support for the full decompressed length
+2a9dc7a8fec6ca287e2c038f9441e24269e10b5f	erofs: introduce chunk-based file on-disk format
+c5aa903a59db274554718cddfda9039913409ec9	erofs: support reading chunk-based uncompressed files
+1266b4a7ecb679587dc4d098abe56ea53313d569	erofs: fix double free of 'copied'
+d705117ddd724a9d4877e338e4587010ab6a1c62	erofs: fix misbehavior of unsupported chunk format check
+c40dd3ca2a45d5bd6e8b3f4ace5cb81493096263	erofs: clear compacted_2b if compacted_4b_initial > totalidx
+d5d188b8f8b38d3d71dd05993874b4fc9284ce95	erofs: fix missing unmap if z_erofs_get_extent_compressedlen() fails
+c505feba4c0d76084e56ec498ce819f02a7043ae	erofs: validate the extent length for uncompressed pclusters
+0bc8061ffc733a0a246b8689b2d32a3e9204f43c	erofs: handle NONHEAD !delta[1] lclusters gracefully
+db902986dee453bfb5835cbc8efa67154ab34caf	erofs: fix potential return value overflow of z_erofs_shrink_scan()
+579450277780159b8ba94a08b2f1d1da2002aec5	erofs: allow 16-byte volume name again
+21e161de2dc660b1bb70ef5b156ab8e6e1cca3ab	erofs: fix unsigned underflow in z_erofs_lz4_handle_overlap()
+-	bus: mhi: stop device DMA when it ignores an MHI reset
+-	mm: rbincache: honour the rbincache.enabled parameter
+-	mm: rbincache: drop the old copy when a put does not store the new one
+-	power: reset: msm: restart into recovery on an unconfirmed boot-time panic
+-	build.sh: use a fixed security patch level instead of the build date

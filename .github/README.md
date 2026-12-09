@@ -11,10 +11,13 @@ subsystems brought forward from newer upstream Linux and the Android Common Kern
 - memory management largely at upstream v5.10, with Multi-Gen LRU, maple tree and per-VMA locking;
 - RCU, locking (lockdep, seqlock, percpu-rwsem), timekeeping/timers/vDSO and signal handling at upstream v5.10,
   with the compiler/atomic/KCSAN headers they depend on;
+- a large part of the block layer (blk-mq, bio, I/O schedulers, cgroup I/O control), the SCSI core,
+  device mapper and the UFS driver brought forward towards upstream v5.10 (work in progress), and EROFS at v5.15;
+- a safety net for kernel updates: a panic early in an unconfirmed boot restarts into recovery instead of looping;
 - Rust support and the Rust binder driver, fanotify/inotify, BPF/BTF, UFS blk-mq with the SSG scheduler, and more.
 
 [`BACKPORTS.tsv`](../BACKPORTS.tsv) lists every change on top of the UN1CA kernel base (`596368289cc3`, 4.19.325-cip136) in order:
-4118 upstream commits with their upstream commit id, and 440 local changes (`-`), such as adaptations, vendor-driver conversions
+5303 upstream commits with their upstream commit id, and 496 local changes (`-`), such as adaptations, vendor-driver conversions
 and configuration.
 
 ## Build
