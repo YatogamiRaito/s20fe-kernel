@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "serial": 3,
+  "serial": 4,
   "kernels": [
     {
       "seq": 1,
@@ -33,7 +33,23 @@
       "notes": "Test only: reboots into recovery, which installs a zip that only writes /cache/recovery/last_kupdate-probe.txt.",
       "backup_advised": false,
       "withdrawn": false
+    },
+    {
+      "seq": 3,
+      "name": "Test kernel o3g-f1b (block layer to v5.15)",
+      "channel": "test",
+      "kernel_release": "4.19.325-cip137-st21-perf-06117-g1b117e0d9d79",
+      "url": "https://raw.githubusercontent.com/YatogamiRaito/s20fe-kernel/ota/test/S20FE-kernel-o3g-f1b-ab1ca9b9.zip",
+      "sha256": "3b1c8102ba7c2ef564cac21e5a1266151689b493a981c49d1e494aed1f5bfd35",
+      "size": 45065255,
+      "model_prefix": "G780G",
+      "rom_abi_min": 1,
+      "rom_abi_max": 1,
+      "os_patch_level": "2026-09",
+      "notes": "Test only, not yet tried on a phone: block layer and storage drivers brought towards Linux 5.15. The current kernel is saved to /cache/kupdate/boot.bak first.",
+      "backup_advised": true,
+      "withdrawn": false
     }
   ],
-  "updated": "2026-12-11T19:30:37Z"
+  "updated": "2026-12-11T19:49:36Z"
 }
