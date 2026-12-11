@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "serial": 1,
+  "serial": 3,
   "kernels": [
     {
       "seq": 1,
@@ -16,8 +16,24 @@
       "os_patch_level": "",
       "notes": "Test only: reboots into recovery, which installs a zip that only writes /cache/recovery/kupdate-probe.txt.",
       "backup_advised": false,
+      "withdrawn": true
+    },
+    {
+      "seq": 2,
+      "name": "OTA probe 2 (writes no partition)",
+      "channel": "test",
+      "kernel_release": "ota-probe-2",
+      "url": "https://raw.githubusercontent.com/YatogamiRaito/s20fe-kernel/ota/probe/S20FE-ota-probe-2.zip",
+      "sha256": "163cd4c8d02c49b41b4ede3396f260be38f8d70986705d8c4ea15dbf13713015",
+      "size": 1286,
+      "model_prefix": "G780G",
+      "rom_abi_min": 1,
+      "rom_abi_max": 1,
+      "os_patch_level": "",
+      "notes": "Test only: reboots into recovery, which installs a zip that only writes /cache/recovery/last_kupdate-probe.txt.",
+      "backup_advised": false,
       "withdrawn": false
     }
   ],
-  "updated": "2026-12-10T00:01:33Z"
+  "updated": "2026-12-11T19:30:37Z"
 }
