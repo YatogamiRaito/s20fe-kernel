@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "serial": 4,
+  "serial": 6,
   "kernels": [
     {
       "seq": 1,
@@ -48,8 +48,27 @@
       "os_patch_level": "2026-09",
       "notes": "Test only, not yet tried on a phone: block layer and storage drivers brought towards Linux 5.15. The current kernel is saved to /cache/kupdate/boot.bak first.",
       "backup_advised": true,
-      "withdrawn": false
+      "withdrawn": true
+    },
+    {
+      "seq": 4,
+      "name": "Kernel 2026.12.13 (root fix)",
+      "channel": "test",
+      "kernel_release": "4.19.325-cip137-st21-perf-g85bd22629f14",
+      "url": "https://raw.githubusercontent.com/YatogamiRaito/s20fe-kernel/ota/kernels/S20FE-kernel-2026.12.13-69094c8d.zip",
+      "sha256": "b116253ca415a7b8df5b7902f419542fb8ee527ce6ce0ef942e8792a6688d7ed",
+      "size": 45171836,
+      "model_prefix": "G780G",
+      "rom_abi_min": 1,
+      "rom_abi_max": 1,
+      "os_patch_level": "2026-09",
+      "notes": "Fixes root on ROM 2026.12.12: the bundled KernelSU Next manager is recognised again. Only the kernel changes; your data and apps stay.",
+      "backup_advised": true,
+      "withdrawn": false,
+      "roms": [
+        "3.2.1-2026.12.12"
+      ]
     }
   ],
-  "updated": "2026-12-11T19:49:36Z"
+  "updated": "2026-12-12T22:30:22Z"
 }
