@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "serial": 9,
+  "serial": 11,
   "kernels": [
     {
       "seq": 1,
@@ -83,13 +83,13 @@
       "os_patch_level": "2026-09",
       "notes": "Test channel only: the kernel of ROM 2026.12.13 under a new version name, to test remote kernel updates. Only the kernel changes; your data and apps stay.",
       "backup_advised": false,
-      "withdrawn": false,
+      "withdrawn": true,
       "roms": [
         "3.2.1-2026.12.13"
       ]
     }
   ],
-  "updated": "2026-12-13T07:32:08Z",
+  "updated": "2026-12-13T14:31:41Z",
   "app": {
     "version_code": 13,
     "version_name": "2.1.3",
@@ -99,6 +99,6 @@
     "notes": "Kernel updates are offered only when the list names your ROM version (a test entry was shown as an update every time).",
     "channel": "test",
     "min_rom_abi": 0,
-    "withdrawn": false
+    "withdrawn": true
   }
 }
