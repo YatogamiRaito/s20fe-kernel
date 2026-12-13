@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "serial": 6,
+  "serial": 7,
   "kernels": [
     {
       "seq": 1,
@@ -32,7 +32,7 @@
       "os_patch_level": "",
       "notes": "Test only: reboots into recovery, which installs a zip that only writes /cache/recovery/last_kupdate-probe.txt.",
       "backup_advised": false,
-      "withdrawn": false
+      "withdrawn": true
     },
     {
       "seq": 3,
@@ -70,5 +70,5 @@
       ]
     }
   ],
-  "updated": "2026-12-12T22:30:22Z"
+  "updated": "2026-12-13T07:29:18Z"
 }
