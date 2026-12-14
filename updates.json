@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "serial": 11,
+  "serial": 12,
   "kernels": [
     {
       "seq": 1,
@@ -89,16 +89,16 @@
       ]
     }
   ],
-  "updated": "2026-12-13T14:31:41Z",
+  "updated": "2026-12-14T07:41:29Z",
   "app": {
-    "version_code": 13,
-    "version_name": "2.1.3",
-    "url": "https://raw.githubusercontent.com/YatogamiRaito/s20fe-kernel/ota/app/S20FEUpdates-2.1.3.apk",
-    "sha256": "9ab8a10205cd2702bb5d4b7cf5d9c63fa561a15407e94d2c084919adeb57124c",
-    "size": 575411,
-    "notes": "Kernel updates are offered only when the list names your ROM version (a test entry was shown as an update every time).",
+    "version_code": 15,
+    "version_name": "2.1.5",
+    "url": "https://raw.githubusercontent.com/YatogamiRaito/s20fe-kernel/ota/app/S20FEUpdates-2.1.5.apk",
+    "sha256": "727de180d5a5a258f2fbcab8ca0fcbf4c861d8feed7474bfef9dad50f6a25c34",
+    "size": 640947,
+    "notes": "Translations into 16 more languages; performance profile card on ROMs that support it.",
     "channel": "test",
     "min_rom_abi": 0,
-    "withdrawn": true
+    "withdrawn": false
   }
 }
