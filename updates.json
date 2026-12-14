@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "serial": 12,
+  "serial": 13,
   "kernels": [
     {
       "seq": 1,
@@ -89,14 +89,14 @@
       ]
     }
   ],
-  "updated": "2026-12-14T07:41:29Z",
+  "updated": "2026-12-14T08:27:19Z",
   "app": {
-    "version_code": 15,
-    "version_name": "2.1.5",
-    "url": "https://raw.githubusercontent.com/YatogamiRaito/s20fe-kernel/ota/app/S20FEUpdates-2.1.5.apk",
-    "sha256": "727de180d5a5a258f2fbcab8ca0fcbf4c861d8feed7474bfef9dad50f6a25c34",
+    "version_code": 16,
+    "version_name": "2.1.6",
+    "url": "https://raw.githubusercontent.com/YatogamiRaito/s20fe-kernel/ota/app/S20FEUpdates-2.1.6.apk",
+    "sha256": "131b6e90796fb1e45490c349ec359c77877aad41d3cdee8f08f9fd22ac5df6e2",
     "size": 640947,
-    "notes": "Translations into 16 more languages; performance profile card on ROMs that support it.",
+    "notes": "Fixes the in-app update (it failed while installing in 2.1.2-2.1.5); 16 more languages.",
     "channel": "test",
     "min_rom_abi": 0,
     "withdrawn": false
