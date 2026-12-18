@@ -6137,10 +6137,6 @@ static struct sock *sk_lookup(struct net *net, struct bpf_sock_tuple *tuple,
 {
 	bool refcounted = false;
 	struct sock *sk = NULL;
-	int dif = 0;
-
-	if (skb->dev)
-		dif = skb->dev->ifindex;
 
 	if (family == AF_INET) {
 		__be32 src4 = tuple->ipv4.saddr;
