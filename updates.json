@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "serial": 13,
+  "serial": 14,
   "kernels": [
     {
       "seq": 1,
@@ -87,9 +87,29 @@
       "roms": [
         "3.2.1-2026.12.13"
       ]
+    },
+    {
+      "seq": 6,
+      "name": "Kernel 2026.12.18 (NoMount, Rust Binder only)",
+      "channel": "stable",
+      "kernel_release": "4.19.325-cip137-st21-perf-g9ec7ac88ce7a",
+      "url": "https://raw.githubusercontent.com/YatogamiRaito/s20fe-kernel/ota/kernels/S20FE-kernel-2026.12.18-26b47c1b.zip",
+      "sha256": "017d18cb45f1a65ce7d9f564e6f08b321c19a63a7170b3037289461a8f8673d4",
+      "size": 45999068,
+      "model_prefix": "G780G",
+      "rom_abi_min": 1,
+      "rom_abi_max": 1,
+      "os_patch_level": "2026-09",
+      "notes": "Raito Kernel 2026.12.18: NoMount support (for the NoMount module), C Binder driver removed (Rust Binder only). Same kernel as the 2026.12.18 ROM.",
+      "backup_advised": true,
+      "withdrawn": false,
+      "roms": [
+        "3.2.1-2026.12.15",
+        "3.2.1-2026.12.18"
+      ]
     }
   ],
-  "updated": "2026-12-14T08:27:19Z",
+  "updated": "2026-12-18T06:02:09Z",
   "app": {
     "version_code": 16,
     "version_name": "2.1.6",
