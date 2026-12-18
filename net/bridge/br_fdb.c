@@ -518,7 +518,6 @@ static struct net_bridge_fdb_entry *fdb_create(struct net_bridge *br,
 		if (is_static)
 			set_bit(BR_FDB_STATIC, &fdb->flags);
 		fdb->offloaded = 0;
-		fdb->is_sticky = 0;
 		fdb->updated = fdb->used = jiffies;
 		if (rhashtable_lookup_insert_fast(&br->fdb_hash_tbl,
 						  &fdb->rhnode,
