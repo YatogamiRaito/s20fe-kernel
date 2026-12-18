@@ -6429,6 +6429,63 @@ out:
 	return ret;
 }
 
+/*
+ * The ethtool core no longer calls ->get_settings/->set_settings. Keep the
+ * driver's legacy handlers (they carry the diag and autopm handling) and
+ * expose them through the link_ksettings interface with the same field
+ * conversion the core used to do.
+ */
+static int rtl8152_get_link_ksettings(struct net_device *netdev,
+				      struct ethtool_link_ksettings *cmd)
+{
+	struct ethtool_cmd ecmd = { .cmd = ETHTOOL_GSET };
+	int ret;
+
+	ret = rtl8152_get_settings(netdev, &ecmd);
+	if (ret < 0)
+		return ret;
+
+	ethtool_convert_legacy_u32_to_link_mode(cmd->link_modes.supported,
+						ecmd.supported);
+	ethtool_convert_legacy_u32_to_link_mode(cmd->link_modes.advertising,
+						ecmd.advertising);
+	ethtool_convert_legacy_u32_to_link_mode(cmd->link_modes.lp_advertising,
+						ecmd.lp_advertising);
+	cmd->base.speed = ethtool_cmd_speed(&ecmd);
+	cmd->base.duplex = ecmd.duplex;
+	cmd->base.port = ecmd.port;
+	cmd->base.phy_address = ecmd.phy_address;
+	cmd->base.autoneg = ecmd.autoneg;
+	cmd->base.mdio_support = ecmd.mdio_support;
+	cmd->base.eth_tp_mdix = ecmd.eth_tp_mdix;
+	cmd->base.eth_tp_mdix_ctrl = ecmd.eth_tp_mdix_ctrl;
+
+	return 0;
+}
+
+static int rtl8152_set_link_ksettings(struct net_device *netdev,
+				      const struct ethtool_link_ksettings *cmd)
+{
+	struct ethtool_cmd ecmd = { .cmd = ETHTOOL_SSET };
+
+	ethtool_convert_link_mode_to_legacy_u32(&ecmd.supported,
+						cmd->link_modes.supported);
+	ethtool_convert_link_mode_to_legacy_u32(&ecmd.advertising,
+						cmd->link_modes.advertising);
+	ethtool_convert_link_mode_to_legacy_u32(&ecmd.lp_advertising,
+						cmd->link_modes.lp_advertising);
+	ethtool_cmd_speed_set(&ecmd, cmd->base.speed);
+	ecmd.duplex = cmd->base.duplex;
+	ecmd.port = cmd->base.port;
+	ecmd.phy_address = cmd->base.phy_address;
+	ecmd.autoneg = cmd->base.autoneg;
+	ecmd.mdio_support = cmd->base.mdio_support;
+	ecmd.eth_tp_mdix = cmd->base.eth_tp_mdix;
+	ecmd.eth_tp_mdix_ctrl = cmd->base.eth_tp_mdix_ctrl;
+
+	return rtl8152_set_settings(netdev, &ecmd);
+}
+
 static const char rtl8152_gstrings[][ETH_GSTRING_LEN] = {
 	"tx_packets",
 	"rx_packets",
@@ -6733,8 +6790,8 @@ static int rtl8152_set_coalesce(struct net_device *netdev,
 
 static struct ethtool_ops ops = {
 	.get_drvinfo = rtl8152_get_drvinfo,
-	.get_settings = rtl8152_get_settings,
-	.set_settings = rtl8152_set_settings,
+	.get_link_ksettings = rtl8152_get_link_ksettings,
+	.set_link_ksettings = rtl8152_set_link_ksettings,
 	.get_link = ethtool_op_get_link,
 	.nway_reset = rtl8152_nway_reset,
 	.get_msglevel = rtl8152_get_msglevel,
