@@ -4140,10 +4140,10 @@ static int valid_bridge_getlink_req(const struct nlmsghdr *nlh,
 			return -EINVAL;
 		}
 
-		err = nlmsg_parse_strict(nlh, sizeof(struct ifinfomsg), tb,
+		err = nlmsg_parse_deprecated_strict(nlh, sizeof(struct ifinfomsg), tb,
 					 IFLA_MAX, ifla_policy, extack);
 	} else {
-		err = nlmsg_parse(nlh, sizeof(struct ifinfomsg), tb,
+		err = nlmsg_parse_deprecated(nlh, sizeof(struct ifinfomsg), tb,
 				  IFLA_MAX, ifla_policy, extack);
 	}
 	if (err < 0)
