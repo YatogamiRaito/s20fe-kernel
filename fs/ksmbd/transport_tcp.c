@@ -70,7 +70,7 @@ static inline void ksmbd_tcp_reuseaddr(struct socket *sock)
 #endif
 }
 
-#if LINUX_VERSION_CODE < KERNEL_VERSION(5, 4, 0)
+#ifndef SO_RCVTIMEO_OLD
 #define SO_RCVTIMEO_OLD SO_RCVTIMEO
 #define SO_SNDTIMEO_OLD SO_SNDTIMEO
 #endif
