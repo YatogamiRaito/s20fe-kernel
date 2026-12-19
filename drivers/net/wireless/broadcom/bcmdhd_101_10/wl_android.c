@@ -750,6 +750,7 @@ static struct genl_family wl_genl_family = {
 	.name = "bcm-genl",        /* Netlink I/F for Android */
 	.version = WL_GENL_VER,     /* Version Number */
 	.maxattr = BCM_GENL_ATTR_MAX,
+	.policy = wl_genl_policy,
 };
 
 /* commands: mapping between the command enumeration and the actual function */
@@ -758,7 +759,6 @@ struct genl_ops wl_genl_ops[] = {
 	{
 	.cmd = BCM_GENL_CMD_MSG,
 	.flags = 0,
-	.policy = wl_genl_policy,
 	.doit = wl_genl_handle_msg,
 	.dumpit = NULL,
 	},
@@ -767,7 +767,6 @@ struct genl_ops wl_genl_ops[] = {
 struct genl_ops wl_genl_ops = {
 	.cmd = BCM_GENL_CMD_MSG,
 	.flags = 0,
-	.policy = wl_genl_policy,
 	.doit = wl_genl_handle_msg,
 	.dumpit = NULL,
 
