@@ -4027,7 +4027,7 @@ devlink_health_buffer_prepare_skb(struct sk_buff *skb,
 		case DEVLINK_ATTR_HEALTH_BUFFER_OBJECT_PAIR:
 		case DEVLINK_ATTR_HEALTH_BUFFER_OBJECT_VALUE:
 		case DEVLINK_ATTR_HEALTH_BUFFER_OBJECT_VALUE_ARRAY:
-			buffer_nlattr[i] = nla_nest_start(skb, desc->attrtype);
+			buffer_nlattr[i] = nla_nest_start_noflag(skb, desc->attrtype);
 			if (!buffer_nlattr[i])
 				goto nla_put_failure;
 			i++;
