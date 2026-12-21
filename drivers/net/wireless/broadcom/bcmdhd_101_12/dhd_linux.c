@@ -20932,11 +20932,11 @@ int custom_rps_map_set(struct netdev_rx_queue *queue, char *buf, size_t len)
 	spin_unlock(&rps_map_lock);
 
 	if (map) {
-		static_key_slow_inc(&rps_needed);
+		static_branch_inc(&rps_needed);
 	}
 	if (old_map) {
 		kfree_rcu(old_map, rcu);
-		static_key_slow_dec(&rps_needed);
+		static_branch_dec(&rps_needed);
 	}
 	free_cpumask_var(mask);
 
