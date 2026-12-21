@@ -99,7 +99,7 @@ module_param_named(tx_free_high, atl_tx_free_high, uint, 0644);
 
 static inline int skb_xmit_more(struct sk_buff *skb)
 {
-	return skb->xmit_more;
+	return netdev_xmit_more();
 }
 
 static netdev_tx_t atl_map_xmit_skb(struct sk_buff *skb,
