@@ -695,7 +695,7 @@ int netpoll_setup(struct netpoll *np)
 		if (!netdev_uses_dsa(dev))
 			continue;
 
-		err = dev_change_flags(dev, dev->flags | IFF_UP);
+		err = dev_change_flags(dev, dev->flags | IFF_UP, NULL);
 		if (err < 0) {
 			np_err(np, "%s failed to open %s\n",
 			       np->dev_name, dev->name);

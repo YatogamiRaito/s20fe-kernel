@@ -421,7 +421,7 @@ static void reset_device_work(struct work_struct *work)
 		goto out;
 
 	dev_close(dev);
-	dev_open(dev);
+	dev_open(dev, NULL);
 
 out:
 	rtnl_unlock();
