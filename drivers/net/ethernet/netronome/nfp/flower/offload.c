@@ -34,6 +34,7 @@
 #include <linux/skbuff.h>
 #include <net/devlink.h>
 #include <net/pkt_cls.h>
+#include <net/vxlan.h>
 
 #include "cmsg.h"
 #include "main.h"

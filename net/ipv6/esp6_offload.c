@@ -126,7 +126,7 @@ static void esp6_gso_encap(struct xfrm_state *x, struct sk_buff *skb)
 
 	skb_push(skb, -skb_network_offset(skb));
 
-	if (x->outer_mode->encap == XFRM_MODE_TRANSPORT) {
+	if (x->outer_mode.encap == XFRM_MODE_TRANSPORT) {
 		__be16 frag;
 
 		ipv6_skip_exthdr(skb, sizeof(struct ipv6hdr), &proto, &frag);

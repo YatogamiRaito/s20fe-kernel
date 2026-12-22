@@ -2296,6 +2296,7 @@ static int mlxsw_sp_switchdev_event(struct notifier_block *unused,
 	struct mlxsw_sp_switchdev_event_work *switchdev_work;
 	struct switchdev_notifier_fdb_info *fdb_info = ptr;
 	struct net_device *br_dev;
+	int err;
 
 	if (event == SWITCHDEV_PORT_ATTR_SET) {
 		err = switchdev_handle_port_attr_set(dev, ptr,
