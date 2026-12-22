@@ -8292,6 +8292,7 @@ ipv6_retry:
 
 		if (!ipv4_set) {
 			struct in_device *idev;
+			struct in_ifaddr *ifa;
 
 			sockaddr_storage->Family = cpu_to_le16(INTERNETWORK);
 			sockaddr_storage->addr4.Port = 0;
@@ -8299,11 +8300,14 @@ ipv6_retry:
 			idev = __in_dev_get_rtnl(netdev);
 			if (!idev)
 				continue;
-			for_primary_ifa(idev) {
-					sockaddr_storage->addr4.IPv4address =
-						ifa->ifa_address;
-					break;
-				} endfor_ifa(idev);
+			in_dev_for_each_ifa_rtnl(ifa, idev) {
+				if (ifa->ifa_flags & IFA_F_SECONDARY)
+					continue;
+
+				sockaddr_storage->addr4.IPv4address =
+					ifa->ifa_address;
+				break;
+			}
 			nbytes += sizeof(struct network_interface_info_ioctl_rsp);
 			ipv4_set = true;
 			goto ipv6_retry;
