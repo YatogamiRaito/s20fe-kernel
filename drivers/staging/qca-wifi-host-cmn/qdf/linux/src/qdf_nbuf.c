@@ -3895,9 +3895,8 @@ __qdf_nbuf_frag_info(struct sk_buff *skb, qdf_sglist_t  *sg)
 	for (int i = 1; i <= sh->nr_frags; i++) {
 		skb_frag_t    *f        = &sh->frags[i - 1];
 
-		sg->sg_segs[i].vaddr    = (uint8_t *)(page_address(f->page) +
-			f->page_offset);
-		sg->sg_segs[i].len      = f->size;
+		sg->sg_segs[i].vaddr    = (uint8_t *)skb_frag_address(f);
+		sg->sg_segs[i].len      = skb_frag_size(f);
 
 		qdf_assert(i < QDF_MAX_SGLIST);
 	}

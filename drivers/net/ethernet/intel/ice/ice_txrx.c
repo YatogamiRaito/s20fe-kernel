@@ -694,7 +694,7 @@ static struct sk_buff *ice_fetch_rx_buf(struct ice_ring *rx_ring,
  */
 static void ice_pull_tail(struct sk_buff *skb)
 {
-	struct skb_frag_struct *frag = &skb_shinfo(skb)->frags[0];
+	skb_frag_t *frag = &skb_shinfo(skb)->frags[0];
 	unsigned int pull_len;
 	unsigned char *va;
 
@@ -714,7 +714,7 @@ static void ice_pull_tail(struct sk_buff *skb)
 
 	/* update all of the pointers */
 	skb_frag_size_sub(frag, pull_len);
-	frag->page_offset += pull_len;
+	skb_frag_off_add(frag, pull_len);
 	skb->data_len -= pull_len;
 	skb->tail += pull_len;
 }

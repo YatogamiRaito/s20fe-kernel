@@ -1146,8 +1146,8 @@ again:
 		buf = skb_frag_dma_map(&dev->pci_dev->dev, frag, 0,
 				       skb_frag_size(frag), DMA_TO_DEVICE);
 		dprintk("frag: buf=%08Lx  page=%08lx offset=%08lx\n",
-			(long long)buf, (long) page_to_pfn(frag->page),
-			frag->page_offset);
+			(long long)buf, (long) page_to_pfn(skb_frag_page(frag)),
+			(long) skb_frag_off(frag));
 		len = skb_frag_size(frag);
 		frag++;
 		nr_frags--;
