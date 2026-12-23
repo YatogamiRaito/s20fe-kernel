@@ -141,10 +141,18 @@ struct dma_buf *dma_buf_iter_next(struct dma_buf *dmabuf)
 	return ret;
 }
 
+/* The default name is buf_name itself, which lives as long as the buffer. */
+static void dma_buf_free_name(struct dma_buf *dmabuf)
+{
+	if (dmabuf->name != dmabuf->buf_name)
+		kfree(dmabuf->name);
+}
+
 static void dmabuf_dent_put(struct dma_buf *dmabuf)
 {
 	if (atomic_dec_and_test(&dmabuf->dent_count)) {
-		kfree(dmabuf->name);
+		dma_buf_free_name(dmabuf);
+		kfree(dmabuf->buf_name);
 		kfree(dmabuf);
 	}
 }
@@ -497,7 +505,7 @@ static long dma_buf_set_name(struct dma_buf *dmabuf, const char __user *buf)
 		goto out_unlock;
 	}
 	spin_lock(&dmabuf->name_lock);
-	kfree(dmabuf->name);
+	dma_buf_free_name(dmabuf);
 	dmabuf->name = name;
 	spin_unlock(&dmabuf->name_lock);
 
