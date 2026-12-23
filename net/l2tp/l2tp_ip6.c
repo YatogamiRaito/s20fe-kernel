@@ -539,6 +539,7 @@ static int l2tp_ip6_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
 	fl6.flowi6_uid = sk->sk_uid;
 
 	ipcm6_init(&ipc6);
+	ipc6.sockc.mark = sk->sk_mark;
 
 	if (lsa) {
 		if (addr_len < SIN6_LEN_RFC2133)
