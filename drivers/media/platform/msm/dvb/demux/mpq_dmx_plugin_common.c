@@ -332,7 +332,7 @@ static int mpq_dmx_vaddr_map(int ion_fd,
 	 */
 	new_va = dma_buf_vmap(new_dma_buf);
 	if (!new_va) {
-		MPQ_DVB_ERR_PRINT("%s: dma_buf_kmap failed\n", __func__);
+		MPQ_DVB_ERR_PRINT("%s: dma_buf_vmap failed\n", __func__);
 		ret = -ENOMEM;
 		goto err_unmap;
 	}

@@ -33,6 +33,7 @@ struct msm_framebuffer {
 	struct drm_framebuffer base;
 	const struct msm_format *format;
 	void *vaddr[MAX_PLANE];
+	struct dma_buf *kmap_buf[MAX_PLANE];
 	atomic_t kmap_count;
 	u32 flags;
 };
@@ -204,7 +205,13 @@ static int msm_framebuffer_kmap(struct drm_framebuffer *fb)
 			continue;
 		}
 		dma_buf_begin_cpu_access(bo->dma_buf, DMA_BIDIRECTIONAL);
-		msm_fb->vaddr[i] = dma_buf_kmap(bo->dma_buf, 0);
+		msm_fb->vaddr[i] = dma_buf_vmap(bo->dma_buf);
+		if (msm_fb->vaddr[i]) {
+			get_dma_buf(bo->dma_buf);
+			msm_fb->kmap_buf[i] = bo->dma_buf;
+		} else {
+			dma_buf_end_cpu_access(bo->dma_buf, DMA_BIDIRECTIONAL);
+		}
 		DRM_INFO("FB[%u]: vaddr[%d]:%ux%u:0x%llx\n", fb->base.id, i,
 				fb->width, fb->height, (u64) msm_fb->vaddr[i]);
 	}
@@ -232,10 +239,11 @@ static void msm_framebuffer_kunmap(struct drm_framebuffer *fb)
 		bo = msm_framebuffer_bo(fb, i);
 		if (!bo || !msm_fb->vaddr[i])
 			continue;
-		if (bo->dma_buf) {
-			dma_buf_kunmap(bo->dma_buf, 0, msm_fb->vaddr[i]);
-			dma_buf_end_cpu_access(bo->dma_buf, DMA_BIDIRECTIONAL);
-		}
+		/* bo->dma_buf is gone once the last handle is closed */
+		dma_buf_vunmap(msm_fb->kmap_buf[i], msm_fb->vaddr[i]);
+		dma_buf_end_cpu_access(msm_fb->kmap_buf[i], DMA_BIDIRECTIONAL);
+		dma_buf_put(msm_fb->kmap_buf[i]);
+		msm_fb->kmap_buf[i] = NULL;
 		msm_fb->vaddr[i] = NULL;
 	}
 }

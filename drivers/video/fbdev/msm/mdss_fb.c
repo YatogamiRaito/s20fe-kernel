@@ -2159,10 +2159,10 @@ void mdss_fb_free_fb_ion_memory(struct msm_fb_data_type *mfd)
 		return;
 	}
 
+	dma_buf_vunmap(mfd->fbmem_buf, mfd->fbi->screen_base);
+
 	mfd->fbi->screen_base = NULL;
 	mfd->fbi->fix.smem_start = 0;
-
-	dma_buf_kunmap(mfd->fbmem_buf, 0, mfd->fbi->screen_base);
 
 	dma_buf_end_cpu_access(mfd->fbmem_buf, DMA_BIDIRECTIONAL);
 
@@ -2241,10 +2241,10 @@ int mdss_fb_alloc_fb_ion_memory(struct msm_fb_data_type *mfd, size_t fb_size)
 
 	dma_buf_begin_cpu_access(mfd->fbmem_buf, DMA_BIDIRECTIONAL);
 
-	vaddr  = dma_buf_kmap(mfd->fbmem_buf, 0);
+	vaddr  = dma_buf_vmap(mfd->fbmem_buf);
 	if (IS_ERR_OR_NULL(vaddr)) {
-		pr_err("ION memory mapping failed - %ld\n", PTR_ERR(vaddr));
-		rc = PTR_ERR(vaddr);
+		pr_err("ION memory mapping failed\n");
+		rc = -ENOMEM;
 		goto err_unmap;
 	}
 	pr_debug("alloc 0x%zxB vaddr = %pK for fb%d\n", fb_size,
