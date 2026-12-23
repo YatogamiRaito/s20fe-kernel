@@ -36,6 +36,8 @@ static struct nla_policy rmnet_shs_genl_attr_policy[RMNET_SHS_GENL_ATTR_MAX + 1]
 #define RMNET_SHS_GENL_OP(_cmd, _func)			\
 	{						\
 		.cmd	= _cmd,				\
+		.validate = GENL_DONT_VALIDATE_STRICT |	\
+			    GENL_DONT_VALIDATE_DUMP,	\
 		.doit	= _func,			\
 		.dumpit	= NULL,				\
 		.flags	= 0,				\

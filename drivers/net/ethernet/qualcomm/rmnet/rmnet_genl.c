@@ -23,6 +23,8 @@ static struct nla_policy rmnet_genl_attr_policy[RMNET_CORE_GENL_ATTR_MAX +
 #define RMNET_CORE_GENL_OP(_cmd, _func)			\
 	{						\
 		.cmd	= _cmd,				\
+		.validate = GENL_DONT_VALIDATE_STRICT |	\
+			    GENL_DONT_VALIDATE_DUMP,	\
 		.doit	= _func,			\
 		.dumpit	= NULL,				\
 		.flags	= 0,				\

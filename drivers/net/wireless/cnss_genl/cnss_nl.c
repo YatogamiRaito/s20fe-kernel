@@ -167,6 +167,8 @@ static int __cld80211_init(void)
 	pr_info("CLD80211: Initializing\n");
 	for (i = 0; i < CLD80211_MAX_COMMANDS; i++) {
 		nl_ops[i].cmd = i + 1;
+		nl_ops[i].validate = GENL_DONT_VALIDATE_STRICT |
+				     GENL_DONT_VALIDATE_DUMP;
 		nl_ops[i].doit = cld80211_doit;
 		nl_ops[i].flags = GENL_ADMIN_PERM;
 	}
