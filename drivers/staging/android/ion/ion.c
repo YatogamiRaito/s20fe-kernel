@@ -194,15 +194,18 @@ err2:
 
 void ion_buffer_destroy(struct ion_buffer *buffer)
 {
+	struct ion_heap *heap = buffer->heap;
+
 	if (buffer->kmap_cnt > 0) {
 		pr_warn_ratelimited("ION client likely missing a call to dma_buf_vunmap\n");
-		buffer->heap->ops->unmap_kernel(buffer->heap, buffer);
+		heap->ops->unmap_kernel(heap, buffer);
 	}
-	buffer->heap->ops->free(buffer);
-	spin_lock(&buffer->heap->stat_lock);
-	buffer->heap->num_of_buffers--;
-	buffer->heap->num_of_alloc_bytes -= buffer->size;
-	spin_unlock(&buffer->heap->stat_lock);
+	/* The secure system heap points buffer->heap to the system heap here. */
+	heap->ops->free(buffer);
+	spin_lock(&heap->stat_lock);
+	heap->num_of_buffers--;
+	heap->num_of_alloc_bytes -= buffer->size;
+	spin_unlock(&heap->stat_lock);
 
 	kfree(buffer);
 }
