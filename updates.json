@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "serial": 14,
+  "serial": 15,
   "kernels": [
     {
       "seq": 1,
@@ -107,9 +107,49 @@
         "3.2.1-2026.12.15",
         "3.2.1-2026.12.18"
       ]
+    },
+    {
+      "seq": 7,
+      "name": "Kernel 2026.12.23-2",
+      "channel": "stable",
+      "kernel_release": "4.19.325-cip137-st21-perf-gcdf3a55c5dc7",
+      "url": "https://raw.githubusercontent.com/YatogamiRaito/s20fe-kernel/ota/kernels/S20FE-kernel-2026.12.23-2-b5373e7c.zip",
+      "sha256": "457d14ea4faa466888107bfd451268a0e85f716ec4a35801db8523e2cd9b4876",
+      "size": 46431932,
+      "model_prefix": "G780G",
+      "rom_abi_min": 1,
+      "rom_abi_max": 1,
+      "os_patch_level": "2026-09",
+      "notes": "Fixes the camera of face recognition, which could fail to start when the memory was fragmented, and a memory leak in the protected camera buffers. For ROM 2026.12.23; ROM 2026.12.23-2 already has this kernel. Only the kernel changes; your data and apps stay.",
+      "backup_advised": false,
+      "withdrawn": false,
+      "roms": [
+        "3.2.1-2026.12.23",
+        "3.2.1-2026.12.23-2"
+      ]
+    },
+    {
+      "seq": 8,
+      "name": "Kernel 2026.12.23-2",
+      "channel": "stable",
+      "kernel_release": "4.19.325-cip137-st21-perf-gcdf3a55c5dc7",
+      "url": "https://raw.githubusercontent.com/YatogamiRaito/s20fe-kernel/ota/kernels/S20FE-kernel-2026.12.23-2-b5373e7c.zip",
+      "sha256": "457d14ea4faa466888107bfd451268a0e85f716ec4a35801db8523e2cd9b4876",
+      "size": 46431932,
+      "model_prefix": "G781B",
+      "rom_abi_min": 1,
+      "rom_abi_max": 1,
+      "os_patch_level": "2026-09",
+      "notes": "Fixes the camera of face recognition, which could fail to start when the memory was fragmented, and a memory leak in the protected camera buffers. For ROM 2026.12.23; ROM 2026.12.23-2 already has this kernel. Only the kernel changes; your data and apps stay.",
+      "backup_advised": false,
+      "withdrawn": false,
+      "roms": [
+        "3.2.1-2026.12.23",
+        "3.2.1-2026.12.23-2"
+      ]
     }
   ],
-  "updated": "2026-12-18T06:02:09Z",
+  "updated": "2026-12-23T09:12:22Z",
   "app": {
     "version_code": 16,
     "version_name": "2.1.6",
