@@ -9,7 +9,6 @@
 #include <linux/delay.h>
 #include <linux/sort.h>
 #include <linux/kernel_stat.h>
-#include <linux/irq_cpustat.h>
 #include <linux/slab.h>
 #include <linux/jiffies.h>
 #include <linux/kthread.h>

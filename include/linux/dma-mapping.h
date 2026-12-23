@@ -834,6 +834,15 @@ static inline int dma_coerce_mask_and_coherent(struct device *dev, u64 mask)
 
 extern u64 dma_get_required_mask(struct device *dev);
 
+/*
+ * None of the dma_map_ops in this tree report a maximum mapping size, so
+ * there is no limit to hand out.
+ */
+static inline size_t dma_max_mapping_size(struct device *dev)
+{
+	return SIZE_MAX;
+}
+
 #ifndef arch_setup_dma_ops
 static inline void arch_setup_dma_ops(struct device *dev, u64 dma_base,
 				      u64 size, const struct iommu_ops *iommu,

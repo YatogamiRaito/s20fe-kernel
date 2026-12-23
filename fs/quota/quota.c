@@ -18,6 +18,7 @@
 #include <linux/quotaops.h>
 #include <linux/types.h>
 #include <linux/writeback.h>
+#include <linux/blkdev.h>
 #include <linux/nospec.h>
 #include "../internal.h"
 

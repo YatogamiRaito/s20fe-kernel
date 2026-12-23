@@ -131,7 +131,7 @@ static inline int bio_get_nr_vecs(struct block_device *bdev)
 #elif LINUX_VERSION_CODE >= KERNEL_VERSION(4, 1, 0)
 static inline int bio_get_nr_vecs(struct block_device *bdev)
 {
-	return BIO_MAX_PAGES;
+	return BIO_MAX_VECS;
 }
 #else /* LINUX_VERSION_CODE < KERNEL_VERSION(4,1,0) */
 	/* EMPTY */

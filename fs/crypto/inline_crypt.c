@@ -439,10 +439,10 @@ bool fscrypt_mergeable_bio(struct bio *bio, const struct inode *inode,
 	/*
 	 * DualDAR bounces writes into a bio with one bvec per page and maps
 	 * each page of a bio into its control pages, so a bio must not carry
-	 * more than BIO_MAX_PAGES pages even if its bvecs are multi-page.
+	 * more than BIO_MAX_VECS pages even if its bvecs are multi-page.
 	 */
 	if (fscrypt_dd_encrypted_inode(inode) &&
-	    bio->bi_iter.bi_size >= (BIO_MAX_PAGES << PAGE_SHIFT))
+	    bio->bi_iter.bi_size >= (BIO_MAX_VECS << PAGE_SHIFT))
 		return false;
 #endif
 	if (!!bc != fscrypt_inode_uses_inline_crypto(inode))

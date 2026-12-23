@@ -170,8 +170,8 @@ void ufshpb_mq_undo_read16(struct ufshcd_lrb *lrbp)
 	unsigned char *cdb;
 	unsigned int len;
 
-	if (!cmd || !cmd->request || !cmd->device ||
-	    blk_rq_is_passthrough(cmd->request))
+	if (!cmd || !cmd->device ||
+	    blk_rq_is_passthrough(scsi_cmd_to_rq(cmd)))
 		return;
 
 	cdb = cmd->cmnd;
@@ -217,7 +217,7 @@ static void ufshpb_set_dirty(struct ufshpb_lu *hpb, struct ufshcd_lrb *lrbp,
 	struct ufshpb_subregion *srgn;
 	int cnt, bit_cnt, bit_dword, bit_offset;
 
-	cnt = blk_rq_sectors(lrbp->cmd->request) >> sects_per_blk_shift;
+	cnt = blk_rq_sectors(scsi_cmd_to_rq(lrbp->cmd)) >> sects_per_blk_shift;
 	ufshpb_get_bit_offset(hpb, srgn_offset, &bit_dword, &bit_offset);
 
 	do {
@@ -426,7 +426,7 @@ void ufshpb_end_pre_req(struct ufsf_feature *ufsf, struct request *req)
 
 static int ufshpb_fill_passthrough_rq(struct scsi_cmnd *cmd)
 {
-   struct request *rq = cmd->request;
+   struct request *rq = scsi_cmd_to_rq(cmd);
    struct scsi_device *sdp = cmd->device;
    struct bio *bio = rq->bio;
    sector_t sector = 0;
@@ -492,8 +492,8 @@ int ufshpb_prepare_pre_req(struct ufsf_feature *ufsf, struct scsi_cmnd *cmd,
 	if (!ufsf_is_valid_lun(lun))
 		return -ENODEV;
 
-	if (unlikely(blk_rq_is_passthrough(cmd->request) &&
-		     cmd->request->__sector == (sector_t) -1)) {
+	if (unlikely(blk_rq_is_passthrough(scsi_cmd_to_rq(cmd)) &&
+		     scsi_cmd_to_rq(cmd)->__sector == (sector_t) -1)) {
 		ret = ufshpb_fill_passthrough_rq(cmd);
 		if (ret)
 			return ret;
@@ -528,7 +528,7 @@ int ufshpb_prepare_add_lrbp(struct ufsf_feature *ufsf, int add_tag)
 	}
 
 	/* Vote PM QoS for the pre_req */
-	ufshcd_vops_pm_qos_req_start(hba, pre_cmd->request);
+	ufshcd_vops_pm_qos_req_start(hba, scsi_cmd_to_rq(pre_cmd));
 
 	err = ufshcd_comp_scsi_upiu(hba, add_lrbp);
 	if (err)
@@ -542,12 +542,12 @@ int ufshpb_prepare_add_lrbp(struct ufsf_feature *ufsf, int add_tag)
 	return 0;
 map_err:
 	scsi_dma_unmap(pre_cmd);
-	ufshcd_vops_pm_qos_req_end(hba, pre_cmd->request, true);
+	ufshcd_vops_pm_qos_req_end(hba, scsi_cmd_to_rq(pre_cmd), true);
 	ufshcd_release_all(hba);
 hold_err:
 	add_lrbp->cmd = NULL;
 	clear_bit_unlock(add_tag, &hba->lrb_in_use);
-	ufsf_hpb_end_pre_req(&hba->ufsf, pre_cmd->request);
+	ufsf_hpb_end_pre_req(&hba->ufsf, scsi_cmd_to_rq(pre_cmd));
 	return -EIO;
 }
 
@@ -730,7 +730,7 @@ static void ufshpb_update_active_info_by_flag(struct ufshpb_lu *hpb,
 					      struct scsi_cmnd *cmd)
 {
 	struct ufshpb_region *rgn;
-	struct request *rq = cmd->request;
+	struct request *rq = scsi_cmd_to_rq(cmd);
 	int s_rgn_idx, e_rgn_idx, rgn_idx, srgn_idx;
 	bool is_update = false;
 	unsigned int start_lpn, end_lpn;
@@ -777,7 +777,7 @@ static void ufshpb_update_inactive_info_by_flag(struct ufshpb_lu *hpb,
 						struct scsi_cmnd *cmd)
 {
 	struct ufshpb_region *rgn;
-	struct request *rq = cmd->request;
+	struct request *rq = scsi_cmd_to_rq(cmd);
 	int s_rgn_idx, s_srgn_idx, s_offset;
 	int e_rgn_idx, e_srgn_idx, e_offset;
 	int rgn_idx;
@@ -956,7 +956,7 @@ void ufshpb_prep_fn(struct ufsf_feature *ufsf, struct ufshcd_lrb *lrbp)
 	    !ufshpb_is_discard_cmd(cmd))
 		return;
 
-	rq = cmd->request;
+	rq = scsi_cmd_to_rq(cmd);
 	hpb = ufsf->ufshpb_lup[lrbp->lun];
 	ret = ufshpb_lu_get(hpb);
 	if (ret)
@@ -1507,7 +1507,7 @@ static int ufshpb_execute_map_req(struct ufshpb_lu *hpb,
 	req = map_req->req;
 
 	/* 1. request setup */
-	blk_rq_append_bio(req, &bio); /* req->__data_len is setted */
+	blk_rq_append_bio(req, bio); /* req->__data_len is setted */
 	req->end_io_data = (void *)map_req;
 
 	/* 2. scsi_request setup */
@@ -2351,7 +2351,7 @@ static int ufshpb_execute_map_req_wait(struct ufshpb_lu *hpb,
 	if (ret)
 		return ret;
 
-	req = blk_get_request(q, REQ_OP_DRV_IN, BLK_MQ_REQ_PREEMPT);
+	req = blk_get_request(q, REQ_OP_DRV_IN, BLK_MQ_REQ_PM);
 	if (IS_ERR(req)) {
 		WARNING_MSG("cannot get request");
 		ret = -EIO;
@@ -2369,10 +2369,10 @@ static int ufshpb_execute_map_req_wait(struct ufshpb_lu *hpb,
 		goto mem_free_out;
 
 	/* 1. request setup*/
-	blk_rq_append_bio(req, &bio); /* req->__data_len */
+	blk_rq_append_bio(req, bio); /* req->__data_len */
 	req->timeout = msecs_to_jiffies(30000);
 	req->cmd_flags |= REQ_OP_READ;
-	req->rq_flags |= RQF_QUIET | RQF_PREEMPT;
+	req->rq_flags |= RQF_QUIET;
 
 	/* 2. scsi_request setup */
 	rq = scsi_req(req);
@@ -2435,7 +2435,7 @@ static int ufshpb_issue_unset_rt_all_req(struct ufshpb_lu *hpb)
 				msecs_to_jiffies(30000), 3, 0, 0, NULL);
 		if (ret) {
 			ERR_MSG("issue unset_rt_all_req failed. (%d)", retries);
-			if (driver_byte(ret) & DRIVER_SENSE)
+			if (ret > 0 && scsi_sense_valid(&sshdr))
 				scsi_print_sense_hdr(sdev, NULL, &sshdr);
 		} else {
 			break;

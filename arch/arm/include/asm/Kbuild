@@ -19,6 +19,7 @@ generic-y += segment.h
 generic-y += serial.h
 generic-y += simd.h
 generic-y += sizes.h
+generic-y += softirq_stack.h
 generic-y += timex.h
 generic-y += trace_clock.h
 

@@ -380,11 +380,11 @@ int ufshcd_prepare_lrbp_crypto_spec(struct ufs_hba *hba,
 {
 	struct bio_crypt_ctx *bc;
 
-	if (!bio_crypt_should_process(cmd->request)) {
+	if (!bio_crypt_should_process(scsi_cmd_to_rq(cmd))) {
 		lrbp->crypto_enable = false;
 		return 0;
 	}
-	bc = cmd->request->bio->bi_crypt_context;
+	bc = scsi_cmd_to_rq(cmd)->bio->bi_crypt_context;
 
 	if (WARN_ON(!ufshcd_is_crypto_enabled(hba))) {
 		/*
@@ -399,7 +399,7 @@ int ufshcd_prepare_lrbp_crypto_spec(struct ufs_hba *hba,
 	lrbp->crypto_enable = true;
 	lrbp->crypto_key_slot = bc->bc_keyslot;
 	if (bc->is_ext4) {
-		lrbp->data_unit_num = (u64)cmd->request->bio->bi_iter.bi_sector;
+		lrbp->data_unit_num = (u64)scsi_cmd_to_rq(cmd)->bio->bi_iter.bi_sector;
 		lrbp->data_unit_num >>= 3;
 	} else {
 		lrbp->data_unit_num = bc->bc_dun[0];

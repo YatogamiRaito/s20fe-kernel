@@ -3221,7 +3221,7 @@ mpt3sas_base_get_smid_scsiio(struct MPT3SAS_ADAPTER *ioc, u8 cb_idx,
 	struct scsi_cmnd *scmd)
 {
 	struct scsiio_tracker *request = scsi_cmd_priv(scmd);
-	unsigned int tag = scmd->request->tag;
+	unsigned int tag = scsi_cmd_to_rq(scmd)->tag;
 	u16 smid;
 
 	smid = tag + 1;

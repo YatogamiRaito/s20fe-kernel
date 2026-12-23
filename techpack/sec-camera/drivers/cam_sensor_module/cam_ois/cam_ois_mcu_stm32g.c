@@ -3636,6 +3636,22 @@ int cam_ois_write_dual_cal(struct cam_ois_ctrl_t *o_ctrl)
 }
 #endif
 
+#if defined(CONFIG_SEC_R8Q_PROJECT)
+/*
+ * One kernel serves every r8q. The US and Canadian boards (SM-G781U/U1/V/W) boot with the USA device tree
+ * overlay and keep the revision based gyro setup of the stock USA kernel; the others use the EUR values.
+ */
+static bool cam_ois_r8q_usa_board(void)
+{
+	const char *model = NULL;
+
+	if (of_property_read_string(of_root, "model", &model))
+		return false;
+
+	return strstr(model, "R8Q USA") || strstr(model, "SM-G781V");
+}
+#endif
+
 int cam_ois_write_gyro_orientation(struct cam_ois_ctrl_t *o_ctrl)
 {
 	int rc = 0;
@@ -3691,8 +3707,10 @@ int cam_ois_write_gyro_orientation(struct cam_ois_ctrl_t *o_ctrl)
 	}
 #if defined(CONFIG_MACH_R8Q_EUR_OPEN) || defined(CONFIG_MACH_R8Q_CHN_HKX) || defined(CONFIG_MACH_R8Q_CHN_OPEN)\
 	|| defined(CONFIG_MACH_R8Q_KOR_SINGLE)
-	new_data1[0] = 0x00, new_data1[1] = 0x01, new_data1[2] = 0x01;
-	new_data2[0] = 0x01, new_data2[1] = 0x00;
+	if (!cam_ois_r8q_usa_board()) {
+		new_data1[0] = 0x00, new_data1[1] = 0x01, new_data1[2] = 0x01;
+		new_data2[0] = 0x01, new_data2[1] = 0x00;
+	}
 #endif
 #elif defined(CONFIG_SEC_F2Q_PROJECT) || defined(CONFIG_SEC_VICTORY_PROJECT)
 	uint8_t new_data1[3] = { 0x00, 0x00, 0x01 };

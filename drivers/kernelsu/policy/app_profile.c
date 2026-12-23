@@ -223,8 +223,9 @@ int escape_with_root_profile(void)
     // v5.14+ added cred->ucounts, so we must refresh it after changing uid/user:
     // https://github.com/torvalds/linux/commit/905ae01c4ae2ae3df05bb141801b1db4b7d83c61#diff-ff6060da281bd9ef3f24e17b77a9b0b5b2ed2d7208bb69b29107bee69732bd31
     // on older kernels, per-UID process accounting lives in user_struct.
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 14, 0)
-    if (set_cred_ucounts(cred)) {
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 14, 0) || defined(KSU_HAS_CRED_UCOUNTS)
+    ret = set_cred_ucounts(cred);
+    if (ret) {
         goto out_abort_creds;
     }
 #endif
@@ -253,9 +254,11 @@ int escape_with_root_profile(void)
     }
 
 #ifdef CONFIG_KSU_TRACEPOINT_HOOK
+    rcu_read_lock();
     for_each_thread (p, t) {
-        ksu_set_task_tracepoint_flag(t);
+        ksu_mark_task(t, true);
     }
+    rcu_read_unlock();
 #endif
 
     setup_mount_ns(profile->namespaces);
@@ -286,14 +289,15 @@ void __init ksu_app_profile_init(void)
 #if NEED_BACKPORT_COMPAT
     unsigned long size = 0;
     int ret;
-    void *raw_spin_lock_irq_sym = find_kernel_symbol_exact("_raw_spin_lock_irq");
-    void *seccomp_filter_release_sym = find_kernel_symbol_exact("seccomp_filter_release");
+    unsigned long raw_spin_lock_irq_sym = find_kernel_symbol_exact("_raw_spin_lock_irq");
+    unsigned long seccomp_filter_release_sym = find_kernel_symbol_exact("seccomp_filter_release");
     ret = kallsyms_lookup_size_offset(seccomp_filter_release_sym, &size, NULL);
     if (!ret || !size) {
         pr_err("failed to get size of seccomp_filter_release: %d, use 128\n", ret);
         size = 128;
     }
-    has_call_to_spin_lock = scan_call_to(seccomp_filter_release_sym, size, raw_spin_lock_irq_sym) != NULL;
+    has_call_to_spin_lock =
+        scan_call_to((void *)seccomp_filter_release_sym, size, (void *)raw_spin_lock_irq_sym) != NULL;
     pr_info("seccomp_filter_release has_call_to_spin_lock = %d\n", has_call_to_spin_lock);
 #endif
 }

@@ -1883,7 +1883,7 @@ static bool kswapd_is_running(pg_data_t *pgdat)
 	for (hid = 0; hid < MAX_KSWAPD_THREADS; hid++) {
 		struct task_struct *tsk = pgdat->kswapd[hid];
 
-		if (tsk && tsk->state == TASK_RUNNING)
+		if (tsk && task_is_running(tsk))
 			return true;
 	}
 	return false;

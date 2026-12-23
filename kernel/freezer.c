@@ -9,6 +9,7 @@
 #include <linux/export.h>
 #include <linux/syscalls.h>
 #include <linux/freezer.h>
+#include <linux/sched/signal.h>
 #include <linux/kthread.h>
 
 /* total number of freezing conditions in effect */
@@ -30,6 +31,17 @@ EXPORT_SYMBOL_GPL(pm_freezing);
 /* protects freezing and frozen transitions */
 static DEFINE_SPINLOCK(freezer_lock);
 
+/*
+ * A task that is dying in a cgroup with freezer.killable set has to leave the
+ * refrigerator to exit.  Look at the signal state itself, not at
+ * TIF_SIGPENDING: __refrigerator() clears that flag.
+ */
+static bool freezer_task_dying(struct task_struct *p)
+{
+	return (READ_ONCE(p->signal->flags) & SIGNAL_GROUP_EXIT) ||
+	       __fatal_signal_pending(p);
+}
+
 /**
  * freezing_slow_path - slow path for testing whether a task needs to be frozen
  * @p: task to be tested
@@ -45,6 +57,14 @@ bool freezing_slow_path(struct task_struct *p)
 		return false;
 
 	if (test_tsk_thread_flag(p, TIF_MEMDIE))
+		return false;
+
+	/*
+	 * During a system-wide freeze dying tasks stay frozen as well;
+	 * thaw_processes() wakes them up and they exit then.
+	 */
+	if (!pm_freezing && !pm_nosig_freezing &&
+	    cgroup_freezer_killable(p) && freezer_task_dying(p))
 		return false;
 
 	if (pm_nosig_freezing || cgroup_freezing(p))
@@ -63,12 +83,16 @@ bool __refrigerator(bool check_kthr_stop)
 	/* Hmm, should we be allowed to suspend when there are realtime
 	   processes around? */
 	bool was_frozen = false;
+	bool fix_sigpending = false;
 	long save = current->state;
 
 	pr_debug("%s entered refrigerator\n", current->comm);
 
 	for (;;) {
-		set_current_state(TASK_UNINTERRUPTIBLE);
+		bool killable = cgroup_freezer_killable(current);
+
+		set_current_state(killable ? TASK_INTERRUPTIBLE :
+					     TASK_UNINTERRUPTIBLE);
 
 		spin_lock_irq(&freezer_lock);
 		current->flags |= PF_FROZEN;
@@ -80,7 +104,22 @@ bool __refrigerator(bool check_kthr_stop)
 		if (!(current->flags & PF_FROZEN))
 			break;
 		was_frozen = true;
+		/*
+		 * A pending non-fatal signal must not keep schedule() from
+		 * sleeping.  A SIGKILL racing with this is not lost: it wakes
+		 * us up and freezing() checks the signal state itself.
+		 */
+		if (killable) {
+			clear_thread_flag(TIF_SIGPENDING);
+			fix_sigpending = true;
+		}
 		schedule();
+	}
+
+	if (fix_sigpending) {
+		spin_lock_irq(&current->sighand->siglock);
+		recalc_sigpending();
+		spin_unlock_irq(&current->sighand->siglock);
 	}
 
 	pr_debug("%s left refrigerator\n", current->comm);

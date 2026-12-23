@@ -1660,6 +1660,19 @@ static int mms_probe(struct i2c_client *client, const struct i2c_device_id *id)
 
 	input_err(true, &client->dev, "%s\n", __func__);
 
+#if defined(CONFIG_SEC_R8Q_PROJECT)
+	/*
+	 * Of the r8q stock kernels only the Korean (SM-G781N) and US (SM-G781U/U1) ones enable this driver
+	 * (V and W share the US family). One kernel serves every r8q and this probe does not check the panel,
+	 * so leave the touch bus of the other models alone.
+	 */
+	if (!strstr(saved_command_line, "androidboot.em.model=SM-G781N") &&
+	    !strstr(saved_command_line, "androidboot.em.model=SM-G781U") &&
+	    !strstr(saved_command_line, "androidboot.em.model=SM-G781V") &&
+	    !strstr(saved_command_line, "androidboot.em.model=SM-G781W"))
+		return -ENODEV;
+#endif
+
 	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C)) {
 		input_err(true, &client->dev,
 			"%s EIO err!\n", __func__);

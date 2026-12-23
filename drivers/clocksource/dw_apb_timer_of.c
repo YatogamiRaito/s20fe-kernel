@@ -36,7 +36,7 @@ static void __init timer_get_base_and_rate(struct device_node *np,
 		panic("Unable to map regs for %s", np->name);
 
 	/*
-	 * Not all implementations use a periphal clock, so don't panic
+	 * Not all implementations use a peripheral clock, so don't panic
 	 * if it's not present
 	 */
 	pclk = of_clk_get_by_name(np, "pclk");

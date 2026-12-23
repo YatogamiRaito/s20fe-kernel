@@ -148,6 +148,13 @@ $(info -- $(REPO_NAME)/compat: modern alloc_Uid found)
 ccflags-y += -DKSU_HAS_MODERN_ALLOC_UID
 endif
 
+# 5.14+ counts per-UID limits in cred->ucounts, look for the field so that
+# backports are seen as well
+ifeq ($(shell grep -q "struct ucounts \*ucounts;" $(srctree)/include/linux/cred.h 2>/dev/null; echo $$?),0)
+$(info -- $(REPO_NAME)/compat: cred->ucounts found)
+ccflags-y += -DKSU_HAS_CRED_UCOUNTS
+endif
+
 # UL(4.3-), look for modern static_key interface
 # https://github.com/torvalds/linux/commit/11276d5306b8e5b438a36bbff855fe792d7eaa61
 ifeq ($(shell grep -q "DEFINE_STATIC_KEY_TRUE" $(srctree)/include/linux/jump_label.h 2>/dev/null; echo $$?),0)

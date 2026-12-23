@@ -1063,8 +1063,8 @@ void dump_cpu_stat(void)
 
 	/* sum again ? it could be updated? */
 	for_each_irq_nr(j)
-		if (kstat_irqs(j))
-			__pr_info(" irq-%d : %u\n", j, kstat_irqs(j));
+		if (kstat_irqs_usr(j))
+			__pr_info(" irq-%d : %u\n", j, kstat_irqs_usr(j));
 
 	__pr_info(__HLINE_LEFT __HLINE_RIGHT);
 	__pr_info("\nctxt %llu\n"

@@ -1853,25 +1853,13 @@ static int android_setup(struct usb_gadget *gadget,
 
 static void android_disconnect(struct usb_gadget *gadget)
 {
-	struct usb_composite_dev        *cdev = get_gadget_data(gadget);
-	struct gadget_info *gi;
+	struct usb_composite_dev	*cdev;
+	struct gadget_info		*gi;
+	unsigned long			flags;
 
+	cdev = get_gadget_data(gadget);
 	if (!cdev) {
 		pr_err("%s: gadget is not connected\n", __func__);
-		return;
-	}
-
-	gi = container_of(cdev, struct gadget_info, cdev);
-
-	/* FIXME: There's a race between usb_gadget_udc_stop() which is likely
-	 * to set the gadget driver to NULL in the udc driver and this drivers
-	 * gadget disconnect fn which likely checks for the gadget driver to
-	 * be a null ptr. It happens that unbind (doing set_gadget_data(NULL))
-	 * is called before the gadget driver is set to NULL and the udc driver
-	 * calls disconnect fn which results in cdev being a null ptr.
-	 */
-	if (cdev == NULL) {
-		WARN(1, "%s: gadget driver already disconnected\n", __func__);
 		return;
 	}
 
@@ -1883,6 +1871,15 @@ static void android_disconnect(struct usb_gadget *gadget)
 #ifdef CONFIG_USB_CONFIGFS_F_ACC
 	acc_disconnect();
 #endif
+	gi = container_of(cdev, struct gadget_info, cdev);
+	/* unbind clears the gadget data under this lock */
+	spin_lock_irqsave(&gi->spinlock, flags);
+	cdev = get_gadget_data(gadget);
+	if (!cdev || gi->unbind) {
+		spin_unlock_irqrestore(&gi->spinlock, flags);
+		return;
+	}
+
 	gi->connected = 0;
 
 #ifdef CONFIG_USB_ANDROID_SAMSUNG_COMPOSITE
@@ -1899,12 +1896,12 @@ static void android_disconnect(struct usb_gadget *gadget)
 		if (!gi->unbinding)
 			 schedule_work(&gi->work);
 	}
-	composite_disconnect(gadget);
 #else
 	if (!gi->unbinding)
 		schedule_work(&gi->work);
-	composite_disconnect(gadget);
 #endif
+	composite_disconnect(gadget);
+	spin_unlock_irqrestore(&gi->spinlock, flags);
 }
 #endif
 

@@ -306,8 +306,8 @@ int ufshcd_crypto_qti_prep_lrbp_crypto(struct ufs_hba *hba,
 	struct request *req;
 
 	lrbp->crypto_enable = false;
-	req = cmd->request;
-	if (!req || !req->bio)
+	req = scsi_cmd_to_rq(cmd);
+	if (!req->bio)
 		return ret;
 
 	if (!bio_crypt_should_process(req)) {
@@ -343,7 +343,7 @@ int ufshcd_crypto_qti_prep_lrbp_crypto(struct ufs_hba *hba,
 	lrbp->crypto_enable = true;
 	lrbp->crypto_key_slot = bc->bc_keyslot;
 	if (bc->is_ext4) {
-		lrbp->data_unit_num = (u64)cmd->request->bio->bi_iter.bi_sector;
+		lrbp->data_unit_num = (u64)scsi_cmd_to_rq(cmd)->bio->bi_iter.bi_sector;
 		lrbp->data_unit_num >>= 3;
 	} else {
 		lrbp->data_unit_num = bc->bc_dun[0];

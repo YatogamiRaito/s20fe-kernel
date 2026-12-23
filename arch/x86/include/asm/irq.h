@@ -22,8 +22,6 @@ extern void irq_ctx_init(int cpu);
 # define irq_ctx_init(cpu) do { } while (0)
 #endif
 
-#define __ARCH_HAS_DO_SOFTIRQ
-
 struct irq_desc;
 
 extern void fixup_irqs(void);

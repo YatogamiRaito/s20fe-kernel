@@ -478,7 +478,7 @@ static int vs_block_client_disk_add(struct block_client *client)
 		goto fail_remove_ida;
 	}
 
-	blk_queue_bounce_limit(blkdev->queue, BLK_BOUNCE_ANY);
+	blk_queue_bounce_limit(blkdev->queue, BLK_BOUNCE_NONE);
 	blk_queue_dma_alignment(blkdev->queue, 0);
 
 	/*

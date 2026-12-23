@@ -183,7 +183,7 @@ static inline long arch_atomic64_cmpxchg(atomic64_t *v, long old, long new)
 #define arch_atomic64_try_cmpxchg arch_atomic64_try_cmpxchg
 static __always_inline bool arch_atomic64_try_cmpxchg(atomic64_t *v, s64 *old, long new)
 {
-	return try_cmpxchg(&v->counter, old, new);
+	return arch_try_cmpxchg(&v->counter, old, new);
 }
 
 static inline long arch_atomic64_xchg(atomic64_t *v, long new)

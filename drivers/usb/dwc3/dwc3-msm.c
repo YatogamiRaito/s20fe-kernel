@@ -717,6 +717,7 @@ static int __dwc3_msm_ep_queue(struct dwc3_ep *dep, struct dwc3_request *req)
 	 * this can be initiated by the function driver when calling dequeue.
 	 */
 	req->started = true;
+	req->status = DWC3_REQUEST_STATUS_STARTED;
 	list_add_tail(&req->list, &dep->started_list);
 
 	/* First, prepare a normal TRB, point to the fake buffer */

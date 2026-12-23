@@ -362,14 +362,14 @@ iomap_readpage_actor(struct inode *inode, loff_t pos, loff_t length, void *data,
 
 	if (!ctx->bio || !is_contig || bio_full(ctx->bio, plen)) {
 		gfp_t gfp = mapping_gfp_constraint(page->mapping, GFP_KERNEL);
-		int nr_vecs = (length + PAGE_SIZE - 1) >> PAGE_SHIFT;
+		unsigned int nr_vecs = DIV_ROUND_UP(length, PAGE_SIZE);
 
 		if (ctx->bio)
 			submit_bio(ctx->bio);
 
 		if (ctx->is_readahead) /* same as readahead_gfp_mask */
 			gfp |= __GFP_NORETRY | __GFP_NOWARN;
-		ctx->bio = bio_alloc(gfp, min(BIO_MAX_PAGES, nr_vecs));
+		ctx->bio = bio_alloc(gfp, bio_max_segs(nr_vecs));
 		ctx->bio->bi_opf = REQ_OP_READ;
 		if (ctx->is_readahead)
 			ctx->bio->bi_opf |= REQ_RAHEAD;
@@ -1680,7 +1680,7 @@ iomap_dio_bio_actor(struct inode *inode, loff_t pos, loff_t length,
 			iomap_dio_zero(dio, iomap, pos - pad, pad);
 	}
 
-	nr_pages = bio_iov_vecs_to_alloc(&iter, BIO_MAX_PAGES);
+	nr_pages = bio_iov_vecs_to_alloc(&iter, BIO_MAX_VECS);
 	do {
 		size_t n;
 		if (dio->error) {
@@ -1733,7 +1733,7 @@ iomap_dio_bio_actor(struct inode *inode, loff_t pos, loff_t length,
 		pos += n;
 		copied += n;
 
-		nr_pages = bio_iov_vecs_to_alloc(&iter, BIO_MAX_PAGES);
+		nr_pages = bio_iov_vecs_to_alloc(&iter, BIO_MAX_VECS);
 
 		atomic_inc(&dio->ref);
 

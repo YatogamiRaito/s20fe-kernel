@@ -148,7 +148,7 @@ simscsi_sg_readwrite (struct scsi_cmnd *sc, int mode, unsigned long offset)
 		}
 		offset +=  sl->length;
 	}
-	sc->result = GOOD;
+	sc->result = SAM_STAT_GOOD;
 }
 
 /*
@@ -244,11 +244,11 @@ simscsi_queuecommand_lck (struct scsi_cmnd *sc, void (*done)(struct scsi_cmnd *)
 			buf[7] = 0;	/* various flags */
 			memcpy(buf + 8, "HP      SIMULATED DISK  0.00",  28);
 			scsi_sg_copy_from_buffer(sc, buf, 36);
-			sc->result = GOOD;
+			sc->result = SAM_STAT_GOOD;
 			break;
 
 		      case TEST_UNIT_READY:
-			sc->result = GOOD;
+			sc->result = SAM_STAT_GOOD;
 			break;
 
 		      case READ_6:
@@ -292,7 +292,7 @@ simscsi_queuecommand_lck (struct scsi_cmnd *sc, void (*done)(struct scsi_cmnd *)
 			buf[6] = 2;
 			buf[7] = 0;
 			scsi_sg_copy_from_buffer(sc, buf, 8);
-			sc->result = GOOD;
+			sc->result = SAM_STAT_GOOD;
 			break;
 
 		      case MODE_SENSE:
@@ -300,7 +300,7 @@ simscsi_queuecommand_lck (struct scsi_cmnd *sc, void (*done)(struct scsi_cmnd *)
 			/* sd.c uses this to determine whether disk does write-caching. */
 			scsi_sg_copy_from_buffer(sc, (char *)empty_zero_page,
 						 PAGE_SIZE);
-			sc->result = GOOD;
+			sc->result = SAM_STAT_GOOD;
 			break;
 
 		      case START_STOP:
@@ -312,7 +312,7 @@ simscsi_queuecommand_lck (struct scsi_cmnd *sc, void (*done)(struct scsi_cmnd *)
 		}
 	}
 	if (sc->result == DID_BAD_TARGET) {
-		sc->result |= DRIVER_SENSE << 24;
+		sc->result |= SAM_STAT_CHECK_CONDITION;
 		sc->sense_buffer[0] = 0x70;
 		sc->sense_buffer[2] = 0x00;
 	}

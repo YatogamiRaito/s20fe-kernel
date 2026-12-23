@@ -23,7 +23,8 @@ SEC_R8Q_USA_DTBO := \
 		kona-sec-r8q-usa-overlay-r03.dtbo \
 		kona-sec-r8q-usa-overlay-r04.dtbo \
 		kona-sec-r8q-usa-overlay-r05.dtbo \
-		kona-sec-r8q-usa-overlay-r06.dtbo
+		kona-sec-r8q-usa-overlay-r06.dtbo \
+		kona-sec-r8q-usa-overlay-r08.dtbo
 
 # R8Q EUR
 SEC_R8Q_EUR_DTBO := \
