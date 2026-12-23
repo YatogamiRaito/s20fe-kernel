@@ -1073,8 +1073,6 @@ static void rtnl_net_notifyid(struct net *net, int cmd, int id, u32 portid,
 	struct net_fill_args fillargs = {
 		.portid = portid,
 		.seq = nlh ? nlh->nlmsg_seq : 0,
-		.portid = portid,
-		.seq = nlh ? nlh->nlmsg_seq : 0,
 		.cmd = cmd,
 		.nsid = id,
 	};
