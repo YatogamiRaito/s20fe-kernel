@@ -2,30 +2,35 @@
   <img src="../raito-kernel-banner.jpeg" alt="Raito Kernel 1.0.0" width="100%" />
 </p>
 
-# Kernel for Galaxy S20 FE Snapdragon (SM-G780G and SM-G781B, r8q)
+# Kernel for Galaxy S20 FE Snapdragon (SM-G780G, SM-G781B, SM-G7810 and SM-G781N, r8q)
 
 Kernel source of the One UI 9 / Android 17 build for the S20 FE: <https://github.com/YatogamiRaito/s20fe-oneui9>.
+Telegram group of the project: [t.me/raitoproject](https://t.me/raitoproject)
 
 Base: Linux **4.19.325-cip137** ([UN1CA](https://github.com/salvogiangri/UN1CA) S20 FE kernel, Samsung SM8250 sources) with many
 subsystems brought forward from newer upstream Linux and the Android Common Kernel:
 - memory management largely at upstream v5.10, with Multi-Gen LRU, maple tree and per-VMA locking;
-- RCU, locking (lockdep, seqlock, percpu-rwsem), timekeeping/timers/vDSO and signal handling at upstream v5.10,
+- RCU, locking (lockdep, seqlock, percpu-rwsem), interrupts, timekeeping/timers/vDSO and signal handling at upstream v5.15,
   with the compiler/atomic/KCSAN headers they depend on;
 - a large part of the block layer (blk-mq, bio, I/O schedulers, cgroup I/O control), the SCSI core,
-  device mapper and the UFS driver brought forward towards upstream v5.10 (work in progress), and EROFS at v5.15;
-- BakaSU (formerly ReSukiSU, a KernelSU fork) built in, with SuSFS 2.4.0 (hiding root from chosen apps, used through the
+  device mapper and the UFS driver brought forward towards upstream v5.15 (work in progress), and EROFS at v5.15;
+- BakaSU v1.0.0 (UAPI 7; formerly ReSukiSU, a KernelSU fork) built in, with SuSFS 2.4.0 (hiding root from chosen apps, used through the
   SuSFS module); it accepts only the manager app bundled with the ROM;
 - the VFS and exec code SuSFS hooks into brought forward: directory reading (v5.8), path lookup (v5.12), `bprm_execve`
   (v5.9) and `statx` with mount ids (up to v6.8);
+- NoMount ([maxsteeel/nomount](https://github.com/maxsteeel/nomount)): path redirection and virtual files for systemless
+  modifications without mounting filesystems, ported to this kernel by Shiroyura (pull request #2);
 - a safety net for kernel updates: a panic early in an unconfirmed boot restarts into recovery instead of looping;
 - built for the SM8250 CPU (ARMv8.2) with CRC32/CRC32C in hardware (backported from v4.20);
 - GPU levels at 670 and 750 MHz on the faster speed bins (stock voltages, no undervolting);
-- the SM-G781B's Samsung LSI NFC and eSE drivers, so one kernel serves both models;
+- the Samsung LSI NFC and eSE drivers of the 5G models, and the Melfas touchscreen driver of the SM-G781N, so one kernel
+  serves the SM-G780G, SM-G781B, SM-G7810 and SM-G781N. The last two have not been tested on a phone yet;
 - newer Qualcomm driver fixes, such as the GPU (KGSL) ioctl size check and FastRPC buffer overlap handling;
-- Rust support and the Rust binder driver, fanotify/inotify, BPF/BTF, UFS blk-mq with the SSG scheduler, and more.
+- Rust support and the Rust binder driver, the only binder driver in this kernel (the C driver is removed), fanotify/inotify,
+  BPF/BTF, UFS blk-mq with the SSG scheduler, and more.
 
 [`BACKPORTS.tsv`](../BACKPORTS.tsv) lists every change on top of the UN1CA kernel base (`596368289cc3`, 4.19.325-cip136) in order:
-5803 upstream commits with their upstream commit id, and 556 local changes (`-`), such as adaptations, vendor-driver conversions
+6764 upstream commits with their upstream commit id, and 591 local changes (`-`), such as adaptations, vendor-driver conversions
 and configuration.
 
 ## Build

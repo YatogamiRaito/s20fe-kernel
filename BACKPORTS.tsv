@@ -6358,3 +6358,999 @@ bce2b68b891af3dd02fdc1603786c1c28db8bfad	exec: use flush_icache_user_range in re
 -	susfs: drop compatibility branches for kernels older than 4.19
 -	arm64: r8q: list the SuSFS options and restore the KernelSU config lines
 -	kernelsu: tidy the SuSFS setresuid, reboot and input hooks
+-	android: remove the C Binder driver, keep Rust Binder only
+-	media: cam_ois: keep the USA gyro setup on US and Canadian r8q boards
+-	arm64: dts: r8q: add the USA rev 08 (REV03B) overlay
+23acdc76f1798b090bb9dcc90671cd29d929834e	signal: clear non-uapi flag bits when passing/returning sa_flags
+1d82b7898f2ad9cc414805aef23b99b742218f10	arch: move SA_* definitions to generic headers
+7da5082a2f9a1d16eded00c204fdb52a855c2bb2	arch: provide better documentation for the arch-specific SA_* flags
+a54f0dfda754c5cecc89a14dab68a3edc1e497b5	signal: define the SA_UNSUPPORTED bit in sa_flags
+6ac05e832a9e96f9b1c42a8917cdd317d7b6c8fa	signal: define the SA_EXPOSE_TAGBITS bit in sa_flags
+31909e3330c8d65e9a928d40833ebd5feb4f64e6	timens: additional helper functions for boottime offset handling
+5c62634fc65101d350cbd47722fb76f02693059d	namespace: make timens_on_fork() return nothing
+2024f91e965f7d7a38364874031c2132dcd11992	ns: Add a common refcount into ns_common
+28c41efd08bf97fc64f75304035ee3943995b68e	time: Use generic ns_common::count
+76df441ade97556816e8fc522ae4c3b50a255fb4	signal: Convert to the new fallthrough notation
+5c251e9dc0e127bac6fc5b8e6696363d2e35f515	signal: Add task_sigpending() helper
+12db8b690010ccfadf9d0b49a1e1798e47dbbe1a	entry: Add support for TIF_NOTIFY_SIGNAL
+1d7637d89cfce54a4f4a41c2325288c2f47470e8	signal: Expose SYS_USER_DISPATCH si_code type
+3fcd6a230fa7d03bffcb831a81b40435c146c12b	x86/cpu: Avoid cpuinfo-induced IPIing of idle CPUs
+dfe564045c653d9e6969ccca57a8a04771d333f7	rcu: Panic after fixed number of stalls
+e3771c850d3b9349b48449c9a91c98944a08650c	rcu: Implement rcu_segcblist_is_offloaded() config dependent
+ed73860cecc3ec12aa50a6dcfb4900e5b4ae9507	rcu: Fix single-CPU check in rcu_blocking_is_gp()
+9f866dac94292f93d3b6bf8dbe860a44b954e555	rcu/tree: Add a warning if CPU being onlined did not report QS already
+7c47ee5aa00817d8b10f415b4a92d5fb3ac35273	rcu/tree: Make struct kernel_param_ops definitions const
+bd56e0a4a291bc9db2cbaddef20ec61a1aad4208	rcu/tree: nocb: Avoid raising softirq for offloaded ready-to-execute CBs
+4d60b475f858ebdb06c1339f01a890f287b5e587	rcu: Prevent lockdep-RCU splats on lock acquisition/release
+354c3f0e22dcb17c10d0b79f6e1c5ba286eec0b0	rcu: Fix a typo in rcu_blocking_is_gp() header comment
+50edb988534c621a56ca103c0c16ac59e7399f01	srcu: Take early exit on memory-allocation failure
+891cd1f99dd94746f0caf5eea0121079178ee9bf	rcu: Un-hide lockdep maps for !LOCKDEP
+f505d4346f6129d4708338491cf23ca9cf1d8f2a	srcu: Use a more appropriate lockdep helper
+65e9eb1ccfe56b41a0d8bfec651ea014968413cb	rcu: Prevent RCU_LOCKDEP_WARN() from swallowing the condition
+77dc174103fdb121c47621e9856d73704b7eddd2	rcu-tasks: Convert rcu_tasks_wait_gp() for-loop to while-loop
+27c0f1448389baf7f309b69e62d4b531c9395e88	rcutorture: Make grace-period kthread report match RCU flavor being tested
+75dc2da5ecd65bdcbfc4d59b9d9b7342c61fe374	rcu-tasks: Make the units of ->init_fract be jiffies
+932f8c64d38bb08f69c8c26a2216ba0c36c6daa8	futex: Remove unused empty compat_exit_robust_list()
+ab440b2c604b60fe90885270fcfeb5c3dd5d6fae	seqlock: Rename __seqprop() users
+b6498aad59b091e5618a9f05e7636e2ad2c6732d	completion: Drop init_completion define
+0f9368b5bf6db0c04afc5454b1be79022a681615	rwsem: Implement down_read_killable_nested
+d97f3bdf7a1c0346d3a272aa756d16633f0b8b3b	net: Un-hide lockdep_sock_is_held() for !LOCKDEP
+-	input: melfas mss100: enable for the Korean r8q (SM-G781N)
+9f14cb030d987ae5e201e88cd345c6d772bcce51	sched: Un-hide lockdep_tasklist_lock_is_held() for !LOCKDEP
+66bcfcdf89d00f2409f4b5da0f8c20c08318dc72	seqlock: Prefix internal seqcount_t-only macros with a "do_"
+cb262935a166bdef0ccfe6e2adffa00c0f2d038a	seqlock: kernel-doc: Specify when preemption is automatically altered
+1a2b85f1e2a93a3f84243e654d225e4088735336	timekeeping: Convert jiffies_seq to seqcount_raw_spinlock_t
+da88f9b3113620dcd30fc203236aa53d5430ee98	timer_list: Use printk format instead of open-coded symbol lookup
+c725dafc95f1b37027840aaeaa8b7e4e9cd20516	timers: Don't block on ->expiry_lock for TIMER_IRQSAFE timers
+a0f5a65fa5faeef708d022698d5fcba290a35856	time: Add missing colons for parameter documentation of time64_to_tm()
+199d280c884de44c3b0daeb77438db43f6db01a2	timekeeping: Remove static functions from kernel-doc markup
+e025b03113d27139ce2b28b82599018e4d8fa5f6	timekeeping: Add missing parameter documentation for update_fast_timekeeper()
+c1ce406e80fb15fa52b2b48dfd48fad6f3d2a32f	timekeeping: Fix up function documentation for the NMI safe accessors
+f27f7c3f100e74a7f451a63a15788f50c52f7cce	timekeeping: Add missing parameter docs for pvclock_gtod_[un]register_notifier()
+29efc4612ac1b888e65da408b41dafa4dd00842f	timekeeping: Fix parameter docs of read_persistent_wall_and_boot_offset()
+6e5a91901c2dff3a0f2eb9f10e427dce2b0488fc	timekeeping: Address parameter documentation issues for various functions
+cc947f2b9c04113d84eeef67cc7c6326e1982019	timers: Make run_local_timers() static
+66981c37b3199d293c58f84cf2366e86a06e1a3d	hrtimer: Fix kernel-doc markups
+f73f64d5687192bc8eb7f3d9521ca6256b79f224	tick/broadcast: Serialize access to tick_next_period
+c398960cd82b233886fbff163986f998b5a5c008	tick: Document protections for tick related data
+372acbbaa80940189593f9d69c7c069955f24f7a	tick/sched: Use tick_next_period for lockless quick check
+94ad2e3cedb82af034f6d97c58022f162b669f9b	tick/sched: Reduce seqcount held scope in tick_do_update_jiffies64()
+7a35bf2a6a871cd0252cd371d741e7d070b53af9	tick/sched: Optimize tick_do_update_jiffies64() further
+896b969e6732b68ee3c12ae4e1aeddf5db99bc46	tick/sched: Release seqcount before invoking calc_load_global()
+b996544916429946bf4934c1c01a306d1690972c	tick: Get rid of tick_period
+c9e6189fb03123a7dfb93589280347b46f30b161	ntp: Make the RTC synchronization more reliable
+33e62e832384c8cb523044e0e9d99d7133f98e93	ntp, rtc: Move rtc_set_ntp_time() to ntp code
+69eca258c85000564577642ba28335eb4e1df8f0	ntp: Make the RTC sync offset less obscure
+76e87d96b30b5fee91b381fbc444a3eabcd9469a	ntp: Consolidate the RTC update implementation
+aa3b66f401b372598b29421bab4d17b631b92407	tick/sched: Make jiffies update quick check more robust
+3cabca87b329cbcbdf295be0094adbd72c7b1f67	ntp: Fix prototype in the !CONFIG_GENERIC_CMOS_UPDATE case
+7a9f50a05843fee8366bd3a65addbebaa7cf7f07	irq_work: Cleanup
+2914b0ba61a9d253535e51af16c7122a8148995d	irq_work: Optimize irq_work_single()
+2cbd5a45e5296b28d64224ffbbd33d427704ba1b	genirq/irqdomain: Implement get_name() method on irqchip fwnodes
+8b5536ad1216c47fb9b37ef2cd0cfa70d79d4645	lockdep: Introduce in_softirq lockdep assert
+01bb86b380a306bd937c96da36f66429f3362137	driver core: Add fwnode_init()
+eda2845ae5e0ae466c1aca715d642b4977311747	irqdomain: Remove unused of_device_id forward declaration
+08219fb1efae451c83281cb6ba4bb6c35ac88fab	irqdomain: Add forward declaration of fwnode_handle
+c3a877fea962d9d0fb1e3747334699978f566930	irqdomain: Replace open coded of_node_to_fwnode()
+b6e95788fde8c9bc9da729102085dd36a5a0cda6	irqdomain: Introduce irq_domain_create_legacy() API
+f296dcd629aa412a80a53215e46087f53af87f08	genirq: Remove GENERIC_IRQ_LEGACY_ALLOC_HWIRQ
+e906a546bd8653ed2e7a14cb300fd17952d7f862	genirq/irqdomain: Make irq_domain_disassociate() static
+8c67d247dcad67fbdd07c8bab9818d0b8d9240bf	genirq: Fix kernel-doc markups
+769dda58d1f647a45270db2f02efe2e2de856709	irqstat: Get rid of nmi_count() and __IRQ_STAT()
+e091bc90cd2d65f48e4688faead2911558d177d7	irqstat: Move declaration into asm-generic/hardirq.h
+15115830c88751ba83068aa37da996602ddc6a61	preempt: Cleanup the macro maze a bit
+ae9ef58996a4447dd44aa638759f913c883ba816	softirq: Move related code into one section
+-	input: melfas mss100: also probe on the US and Canadian r8q
+-	arm64: declare irq_stat in asm/hardirq.h
+bc0500c1e43d95cca5352d2345fb0769f314ba22	device property: Add fwnode_get_name for returning the name of a node
+d3759e7184f8f6187e62f8c4e7dcb1f6c47c075a	irqtime: Move irqtime entry accounting after irq offset incrementation
+d14ce74f1fb376ccbbc0b05ded477ada51253729	irq: Call tick_irq_enter() inside HARDIRQ_OFFSET
+1d3aec89286254487df7641c30f1b14ad1d127a5	genirq/affinity: Add irq_update_affinity_desc()
+aa6159ab99a9ab5df835b4750b66cf132a5aa292	kernel.h: split out mathematical helpers
+114518eb6430b832d2f9f5a008043b913ccf0e24	task_work: Use TIF_NOTIFY_SIGNAL if available
+192caabd4dd92c98d23ed4334d7596af05af2fb4	arm64: add support for TIF_NOTIFY_SIGNAL
+03941ccfda161c2680147fa5ab92aead2a79cac1	task_work: remove legacy TWA_SIGNAL path
+98b89b649fce39dacb9dc036d6d0fdb8caff73f7	signal: kill JOBCTL_TASK_WORK
+e296dc4996b8094ccde45d19090d804c4103513e	kernel: remove checking for TIF_NOTIFY_SIGNAL
+a313357e704f2617f298333e3e617a38b1719760	genirq: Move irq_has_action() into core code
+fdd029630434b434b127efc7fba337da28f45658	genirq: Move status flag checks to core
+f1c6306c0d6b50844ba02c8a53e35405e9c0db05	genirq: Move irq_set_lockdep_class() to core
+3e2380123fb96987ce958f623207010c667ffa7c	genirq: Provide irq_get_effective_affinity()
+9e42ad10cedf0632fc39860381375806092212bd	genirq: Annotate irq stats data races
+26c19d0a8610fb233b31730fe26a31145f2d9796	genirq: Make kstat_irqs() static
+501e2db67fa4264b517de5c7934e94cca89b3a1e	genirq: Provide kstat_irqdesc_cpu()
+64a1b95bb9fe3ec76e1a2cd803eff06389341ae4	genirq: Restrict export of irq_to_desc()
+11cc92eb747aace5aa2b54b65b5cb8325a8981de	genirq: Fix export of irq_to_desc() for powerpc KVM
+f12ad423c4af877b2e4b5a80928b95195fccab04	tick: Remove pointless cpu valid check in hotplug code
+ba8ea8e7dd6e1662e34e730eadfc52aa6816f9dd	tick/sched: Remove bogus boot "safety" check
+91ea62d58bd661827c328a2c6c02a87fa4aae88b	softirq: Avoid bad tracing / lockdep interaction
+1b04fa9900263b4e217ca2509fd778b32c2b4eb2	rcu-tasks: Move RCU-tasks initialization to before early_initcall()
+35d0b389f3b23439ad15b610d6e43fc72fc75779	task_work: unconditionally run task_work from get_signal()
+e3fab2f3de081e98c50b7b4ace1b040161d95310	ntp: Fix RTC synchronization on 32-bit platforms
+06fde695ee76429634c1e8c8c1154035aa61191e	genirq/msi: Initialize msi_alloc_info before calling msi_domain_prepare_irqs()
+ce09ccc50208c04a1b03abfd530b5d6314258fd0	genirq: Export irq_check_status_bit()
+24c242ec7abb3d21fa0b1da6bb251521dc1717b5	ntp: Use freezable workqueue for RTC synchronization
+4c7bcb51ae25f79e3733982e5d0cd8ce8640ddfc	genirq: Prevent [devm_]irq_alloc_desc from returning irq 0
+c260954177c4f1926b423823bca5728f19b40d67	genirq: Use new tasklet API for resend_tasklet
+b5c28ea601b801d0ecd5ec703b8d54f77bfe5365	alarmtimer: Update kerneldoc
+a649d25dcc671a33b9cc3176411920fdc5fbd98e	rcu: Add lockdep_assert_irqs_disabled() to rcu_sched_clock_irq() and callees
+7dffe01765d9309b8bd5505503933ec0ec53d192	rcu: Add lockdep_assert_irqs_disabled() to raw_spin_unlock_rcu_node() macros
+bfba7ed084f8ab0269a5a1d2f51b07865456c334	rcu-tasks: Add RCU-tasks self tests
+84109ab58590dc6c4e7eb36329fdc7ec121ed5a5	rcu: Record kvfree_call_rcu() call stack for KASAN
+5130b8fd06901c1b3a4bd0d0f5c5ea99b2b0a6f0	rcu: Introduce kfree_rcu() single-argument macro
+5ea5d1ed572cb5ac173674fe770252253d2d9e27	rcu: Eliminate the __kvfree_rcu() macro
+b4b7914a6a73fc169fd1ce2fcd78a1d83d9528a9	rcu: Make call_rcu() print mem_dump_obj() info for double-freed callback
+6bc335828056f3b301a3deadda782de4e8f0db08	rcu/tree: Make rcu_do_batch count how many callbacks were executed
+c2e13112e830c06825339cbadf0b3bc2bdb9a716	rcu/segcblist: Add additional comments to explain smp_mb()
+ae5c2341ed3987bd434ed495bd4f3d8b2bc3e623	rcu/segcblist: Add counters to segcblist datastructure
+68804cf1c905ce227e4e1d0bc252c216811c59fd	rcu/tree: segcblist: Remove redundant smp_mb()s
+3afe7fa535491ecd0382c3968dc2349602bff8a2	rcu/trace: Add tracing for how segcb list changes
+b4e6039e8af8c20dfbbdfcaebfcbd7c9d9ffe713	rcu/segcblist: Add debug checks for segment lengths
+65e560327fe68153a9ad7452d5fd3171a1927d33	rcu/nocb: Turn enabled/offload states into a common flag
+8d346d438f93b5344e99d429727ec9c2f392d4ec	rcu/nocb: Provide basic callback offloading state machine bits
+126d9d49528dae792859e5f11f3b447ce8a9a9b4	rcu/nocb: Always init segcblist on CPU up
+d97b078182406c0bd0aacd36fc0a693e118e608f	rcu/nocb: De-offloading CB kthread
+ef005345e6e49859e225f549c88c985e79477bb9	rcu/nocb: Don't deoffload an offline CPU with pending work
+5bb39dc956f3d4f1bb75b5962b503426c45340ae	rcu/nocb: De-offloading GP kthread
+254e11efde66ca0a0ce0c99a62c377314b5984ff	rcu/nocb: Re-offload support
+69cdea873cde261586a2cae2440178df1a313bbe	rcu/nocb: Shutdown nocb timer on de-offloading
+314202f84ddd61e4d7576ef62570ad2e2d9db06b	rcu/nocb: Flush bypass before setting SEGCBLIST_SOFTIRQ_ONLY
+b9ced9e1ab51ed6057ac8198fd1eeb404a32a867	rcu/nocb: Set SEGCBLIST_SOFTIRQ_ONLY at the very last stage of de-offloading
+e3abe959fbd57aa751bc533677a35c411cee9b16	rcu/nocb: Only cond_resched() from actual offloaded batch processing
+32aa2f4170d22f0b9fcb75ab05679ab122fae373	rcu/nocb: Process batch locally as long as offloading isn't complete
+634954c2dbf88e67aa267798f60af6b9a476cf4b	rcu/nocb: Locally accelerate callbacks as long as offloading isn't complete
+dcd42591ebb8a25895b551a5297ea9c24414ba54	timer: Add timer_curr_running()
+341690611f8d488859f42a761f5d7cbac6ba2940	rcu/nocb: Add grace period and task state to show_rcu_nocb_state() output
+3d0cef50f32e2bc69f60909584c18623bba9a6c6	rcu/nocb: Add nocb CB kthread list to show_rcu_nocb_state() output
+-	drivers: samsung: sec_debug: use kstat_irqs_usr()
+f759081e8f5ac640df1c7125540759bbcb4eb0e2	rcu/nocb: Code-style nits in callback-offloading toggling
+-	rcu: drop the mem_dump_obj() call from the double-free report
+26e760c9a7c8ec31fa1a6bfbbce3f63f189ccef0	rcu: kasan: record and print call_rcu() call stack
+147c6852d34563b87ff0e67383c2bf675e8248f6	rcu: Do any deferred nocb wakeups at CPU offline time
+8b9a0ecc7ef5e1ed3afbc926de17399a37128c82	rcu: Unconditionally use rcuc threads on PREEMPT_RT
+36221e109eb20ac111bc3bf3e8d5639aa457c7e0	rcu: Enable rcu_normal_after_boot unconditionally for RT
+b08ea1de6a8f8929c7dafd6f708799365fa90c11	rcu: Mark obtuse portion of stall warning as internal debug
+243027a3c80564bf96e40437ffac46efb9f5f2b5	rcu: For RCU grace-period kthread starvation, dump last CPU it ran on
+725969ac11d7fa50aa701321daa600ce421fc21b	rcu: Do not NMI offline CPUs
+683954e55c981467bfd4688417e914bafc40959f	rcu: Check and report missed fqs timer wakeup on RCU stall
+29d2bb94a8a126ce80ffbb433b648b32fdea524e	srcu: Provide internal interface to start a Tree SRCU grace period
+74612a07b83fc46c2b2e6f71a541d55b024ebefc	srcu: Make Tiny SRCU use multi-bit grace-period counter
+1a893c711a600ab57526619b56e6f6b7be00956e	srcu: Provide internal interface to start a Tiny SRCU grace period
+8b5bd67cf6422b63ee100d76d8de8960ca2df7f0	srcu: Provide polling interfaces for Tiny SRCU grace periods
+5358c9fa54b09b5d3d7811b033aa0838c1bbaaf2	srcu: Provide polling interfaces for Tree SRCU grace periods
+4e7ccfae52b39aeee93ed39d4184d50ea201fbef	srcu: Add comment explaining cookie overflow/wrap
+dfd5e3f5fe27bda91d5cc028c86ffbb7a0614489	locking/lockdep: Mark local_lock_t
+eae6d58d67d9739be5f7ae2dbead1d0ef6528243	locking/lockdep: Fix lockdep_init_map_*() confusion
+997acaf6b4b59c6a9c259740312a69ea549cc684	lockdep: report broken irq restoration
+1ce53e2c2ac069e7b3c400a427002a70deb4a916	futex: Change utime parameter to be 'const ... *'
+bf594bf400016a1ac58c753bcc0393a39c36f669	locking/rtmutex: Add missing kernel-doc markup
+5a7987253ef0909d94e176cd97e511013de0fe19	rbtree, rtmutex: Use rb_add_cached()
+54b7429efffc99e845ba9381bee3244f012a06c2	rcu: Pull deferred rcuog wake up to rcu_eqs_enter() callers
+43789ef3f7d61aa7bed0cb2764e588fc990c30ef	rcu/nocb: Perform deferred wake up before last idle's need_resched() check
+f8bb5cae9616224a39cbb399de382d36ac41df10	rcu/nocb: Trigger self-IPI on late deferred wake up before user resume
+26128cb6c7e6731fe644c687af97733adfdb5ee9	locking/rwlocks: Add contention detection for rwlocks
+d8d0da4eee5c4e86ea08abde6975848376b4ac13	locking/arch: Move qrwlock.h include after qspinlock.h
+ed1054a02aa2323f1676093d6e58cde4484d8867	irqdomain: Mark fwnodes when their irqdomain is added/removed
+cd1a41ceba8a4caef4d18a3a14d6d0f8c656efe4	softirq: Move __ARCH_HAS_DO_SOFTIRQ to Kconfig
+db1cc7aede37eb9235759131ddfefd9c0ea5136f	softirq: Move do_softirq_own_stack() to generic asm header
+2d24dd5798d0474d9bf705bfca8725e7d20f9d54	rbtree: Add generic add and find helpers
+-	irqdomain: Drop the fwnode_dev_initialized() calls
+c034f48e99907d5be147ac8f0f3e630a9307c2be	kernel: delete repeated words in comments
+69dd4503a7e6bae3389b8e028e5768008be8f2d7	irqdomain: Remove debugfs_file from struct irq_domain
+bee645788e07eea63055d261d2884ea45c2ba857	locking/ww_mutex: Fix acquire/release imbalance in ww_acquire_init()/ww_acquire_fini()
+cbe16f35bee6880becca6f20d2ebf6b457148552	genirq: Add IRQF_NO_AUTOEN for request_irq/nmi()
+3a0ade0c521a542f8a25e96ce8ea0dfaa532ac75	tasklet: Remove tasklet_kill_immediate
+5c982c58752118b6c1f295024d3fda5ff22d3c52	genirq: Fix typos and misspellings in comments
+6b2c339df90788ce6aeecee78d6494f262929206	softirq: s/BUG/WARN_ONCE/ on tasklet SCHED state not set
+d2da74d1278a1b51ef18beafa9da770f0db1c617	tasklets: Replace barrier() with cpu_relax() in tasklet_unlock_wait()
+6951547a1399c8f56468ed93bea8f769b891aec3	tasklets: Use static inlines for stub implementations
+ca5f625118955fc544c3cb3dee7055d33ecadafb	tasklets: Provide tasklet_disable_in_atomic()
+b0cd02c2a9494dbf0a1cc7dc7a3b8b400c158d37	tasklets: Use spin wait in tasklet_disable() temporarily
+da044747401fc16202e223c9da970ed4e84fd84d	tasklets: Replace spin wait in tasklet_unlock_wait()
+697d8c63c4a2991a22a896a5e6adcdbb28fefe56	tasklets: Replace spin wait in tasklet_kill()
+eb2dafbba8b824ee77f166629babd470dd0b1c0a	tasklets: Prevent tasklet_unlock_spin_wait() deadlock on RT
+6fd4e861250b5c89ad460a9f265caeb1bbbfc323	tasklets: Switch tasklet_disable() to the sleep wait variant
+728b478d2d358480b333b42d0e10e0fecb20114c	softirq: Add RT specific softirq accounting
+f02fc963e91160e7343933823e8b73a0b2ab0a16	softirq: Move various protections into inline helpers
+8b1c04acad082dec76f3f8f7e1fa13493d6cbb79	softirq: Make softirq control and processing RT aware
+47c218dcae6587fb5bce30f1656b13e22391c8e3	tick/sched: Prevent false positive softirq pending warnings on RT
+ba9e6cab49c1465c2c322dcb03d771d5cbecb692	rcu: Prevent false positive softirq warning on RT
+a359f757965aafd0f58570de95dc6bc06cf12a9c	irq: Fix typos in comments
+c5e3a41187ac01425f5ad1abce927905e4ac44e4	kernel: Initialize cpumask before parsing
+7c07012eb1be8b4a95d3502fd30795849007a40e	genirq: Reduce irqdebug cacheline bouncing
+4a35d6a03744ded782c9301f5f5d78ad68ce680f	irqdomain: Get rid of irq_create_identity_mapping()
+1a0b05e435544cd53cd3936bdab425d88784b71a	irqdomain: Get rid of irq_create_strict_mappings()
+817aad5d08d2ee61de7353ecb4593b0df495b12e	irqdomain: Drop references to recusive irqdomain setup
+4bf07f6562a01a488877e05267808da7147f44a5	timekeeping, clocksource: Fix various typos in comments
+d4c7c28806616809e3baa0b7cd8c665516b2726d	timekeeping: Allow runtime PM from change_clocksource()
+07ff4aed015c564d03fd518d2fb54e5e6948903c	time/timecounter: Mark 1st argument of timecounter_cyc2time() as const
+d7840aaadd6e84915866a8f0dab586f6107dadf1	tick: Use tick_check_replacement() instead of open coding it
+9c336c9935cff267470bb3aaa85c66fac194b650	tick/broadcast: Allow late registered device to enter oneshot mode
+b0b8b689d78c9666a991e1cc87c3dad4c261007f	genirq: Allow architectures to override set_handle_irq() fallback
+4c81cb7e64436a729cf20cdddaf18a9b4a638430	tick/nohz: Improve tick_nohz_get_next_hrtimer() kerneldoc
+8df1947c71ee53c7e21c96c83796dd8cf06ae77c	livepatch: Replace the fake signal sending with TIF_NOTIFY_SIGNAL infrastructure
+7621350c6bb20fb6ab7eb988833ab96eac3dcbef	drm/syncobj: make lockdep complain on WAIT_FOR_SUBMIT v3
+3e70df91f961b9df7ab3c0ae1934bdf15454c536	rcu: deprecate "all" option to rcu_nocbs=
+d3ad5bbc4da70c25ad6b386e038e711d0755767b	rcu: Remove superfluous rdp fetch
+47fcbc8dd62f15dc75916225ebacdc3bca9c12b2	rcu: Fix CPU-offline trace in rcutree_dying_cpu
+5bb1369d4bea078dd1298dfc2c6ce781d9e34dde	rculist: Replace reference to atomic_ops.rst
+e75956bd00cf4246067c6aee7751faf313233435	rcu: Fix kfree_rcu() docbook errors
+1c0c4bc1ceb580851b2d76fdef9712b3bdae134b	softirq: Don't try waking ksoftirqd before it has been spawned
+7e937220afa3eada0d4611b31e4e3c60770e39b4	rcu: Add explicit barrier() to __rcu_read_unlock()
+565cfb9e64dac1aadf7e2130fcda19a1c018df66	rcu/tree: Add a trace event for RCU CPU stall warnings
+148e3731d124079a036b3acf780f3d35c1b9c0aa	kvfree_rcu: Directly allocate page for single-argument case
+b01b405092b7940bd366053a27ed54a87c84e96a	kvfree_rcu: Use __GFP_NOMEMALLOC for single-argument kvfree_rcu()
+7ffc9ec8eac196cbd85669a4d7920cd80f186a51	kvfree_rcu: Make krc_this_cpu_unlock() use raw_spin_unlock_irqrestore()
+3e7ce7a187fc6aaa9fda1310a2b8da8770342ff7	kvfree_rcu: Replace __GFP_RETRY_MAYFAIL by __GFP_NORETRY
+ee6ddf58475cce8a3d3697614679cd8cb4a6f583	kvfree_rcu: Use same set of GFP flags as does single-argument
+43759fe5a137389e94ed6d4680c3c63c17273158	cpu/hotplug: Add lockdep_is_cpus_held()
+3820b513a2e33d6dee1caa3b4815f92079cb9890	rcu/nocb: Detect unsafe checks for offloaded rdp
+5de2e5bb80aeef82f75fff76120874cdc86f935d	rcu/nocb: Comment the reason behind BH disablement on batch processing
+64305db2856b969a5d48e8f3a5b0d06b5594591c	rcu/nocb: Forbid NOCB toggling on offline CPUs
+8a682b3974c36853b52fc8ede14dee966e96e19f	rcu/nocb: Avoid confusing double write of rdp->nocb_cb_sleep
+ec711bc12c777b1165585f59f7a6c35a89e04cc3	rcu/nocb: Only (re-)initialize segcblist when needed on CPU up
+55adc3e1c82a25e99e9efef4f2b14b8b4806918a	rcu/nocb: Rename nocb_gp_update_state to nocb_gp_update_state_deoffloading
+9640dcab974fb7fba086d30fd9f0ec08b8876d12	rcu: Make nocb_nobypass_lim_per_jiffy static
+76d00b494d7962e88d4bbd4135f34aba9019c67f	rcu/nocb: Disable bypass when CPU isn't completely offloaded
+0efdf14a9f83618335a0849df3586808bff36cfb	rcu/nocb: Remove stale comment above rcu_segcblist_offload()
+e02691b7ef51c5fac0eee5a6ebde45ce92958fae	rcu/nocb: Move trace_rcu_nocb_wake() calls outside nocb_lock when possible
+7abb18bd7567480e34f46d3512369ec49499064e	rcu: Provide polling interfaces for Tree RCU grace periods
+85b86994284820ec070182ec269e6e79735f523a	rcu-tasks: Rectify kernel-doc for struct rcu_tasks
+a434dd10cd843c7348e7c54c77eb0fac27beceb4	rcu-tasks: Add block comment laying out RCU Tasks Trace design
+3e31f94752e454bdd0ca4a1d046ee21f80c166c5	lockdep: Add lockdep_assert_not_held()
+f8cfa46608f8aa5ca5421ce281ab314129c15411	lockdep: Add lockdep lock state defines
+9a4b99fce659c03699f1cb5003ebe7c57c084d49	kernel/futex: Kill rt_mutex_next_owner()
+a1565aa4699847febfdfd6af3bf06ca17a9e16af	kernel/futex: Make futex_wait_requeue_pi() only call fixup_owner()
+a3f2428d2b9c9ca70f52818774a2f6e0e30a0f0b	kernel/futex: Move hb unlock out of unqueue_me_pi()
+c2e4bfe0eef313eeb1c4c9d921be7a9d91d5d71a	kernel/futex: Explicitly document pi_lock for pi_state owner fixup
+5261ced47f8e89173c3b015f6152a05f11a418c3	locking/ww_mutex: Remove DEFINE_WW_MUTEX() macro
+e2db7592be8e83df47519116621411e1056b21c7	locking: Fix typos in comments
+2ea55bbba23e9d36996299664d618393c8602646	locking/locktorture: Fix false positive circular locking splat in ww_mutex test
+8af856d18bfbe89676ade38caa2a5d06f75f211d	locking/mutex: Remove repeated declaration
+c15380b72d7ae821ee090ba5a56fc6310828dbda	locking/rtmutex: Remove rt_mutex_timed_lock()
+2d445c3e4a8216cfa9703998124c13250cc13e5e	locking/rtmutex: Remove rtmutex deadlock tester leftovers
+6d41c675a5394057f6fb1dc97cc0a0e360f2c2f8	locking/rtmutex: Remove output from deadlock detector
+199cacd1a625cfc499d624b98b10dc763062f7dd	locking/rtmutex: Consolidate rt_mutex_init()
+8188d74e68174b11ff7c4a635ffc8fd31eacc6b9	locking/rtmutex: Remove empty and unused debug stubs
+fae37feee096bd3c85f6453713131a471404c6f5	locking/rtmutex: Move rt_mutex_debug_task_free() to rtmutex.c
+f7efc4799f8114ba85b68584f83293f435009de4	locking/rtmutex: Inline chainwalk depth check
+37350e3b2655eb0fce4e0e6ce8ce631c781136fe	locking/rtmutex: Remove pointless CONFIG_RT_MUTEXES=n stubs
+f5a98866e506a816f6a855df1e7ed41e1891ec66	locking/rtmutex: Decrapify __rt_mutex_init()
+f41dcc18698e660668a33cde8ab965e0298ac341	locking/rtmutex: Move debug functions as inlines into common header
+d7a2edb890c0bfe467140c0cd79fe7cf65249376	locking/rtmutex: Make text section and inlining consistent
+70c80103aafdeae99126694bc1cd54de016bc258	locking/rtmutex: Consolidate the fast/slowpath invocation
+82cd5b1039e26b1b1254886464991e34de439ac5	locking/rtmutex: Fix misleading comment in rt_mutex_postunlock()
+c2c360ed7f28fd6b7eb7e39e70af2d2ae405f466	locking/rtmutex: Restrict the trylock WARN_ON() to debug
+a51a327f3bcdcb1a37ed9325ad07e1456cd4d426	locking/rtmutex: Clean up signal handling in __rt_mutex_slowlock()
+fb6cc127e0b6e629252cdd0f77d5a1f49db95b92	signal: Introduce TRAP_PERF si_code and si_perf to siginfo
+3ddb3fd8cdb0a6c11b7c8d91ba42d84c4ea3cc43	signal, perf: Fix siginfo_t by avoiding u64 on 32-bit architectures
+ed8e50800bf4c2d904db9c75408a67085e6cca3d	signal, perf: Add missing TRAP_PERF case in siginfo_layout()
+69995ebbb9d3717306a165db88a1292b63f77a37	signal: Hand SIGQUEUE_PREALLOC flag to __sigqueue_alloc()
+4bad58ebc8bc4f20d89cff95417c9b4674769709	signal: Allow tasks to cache one sigqueue struct
+a460513ed4b6994bfeb7bd86f72853140bc1ac12	time64.h: Consolidated PSEC_PER_SEC definition
+58efe9f696cf908f40d6672aeca81cb2ad2bc762	lib/vdso: Mark do_hres_timens() and do_coarse_timens() __always_inline()
+808094fcbf4196be0feb17afbbdc182ec95c8cec	lib/vdso: Add vdso_data pointer as input to __arch_get_timens_vdso_data()
+b2c67cbe9f447312f5cdd7c6641b463f2349aec0	time: Add mechanism to recognize clocksource in time_get_snapshot
+67196fea0fcef92b25608882f62f3985bc59f1fe	irqdomain: Introduce irq_domain_create_simple() API
+28ce0e70ecc30cc7d558a0304e6b816d70848f9a	locking/qrwlock: Cleanup queued_write_lock_slowpath()
+b097d5ed33561507eeffc77120a8c16c2f0f2c4c	futex: Get rid of the val2 conditional dance
+51cf94d16860a324e97d1b670d88f1f2b643bc32	futex: Make syscall entry points less convoluted
+add0b32ef9146a8559a60aed54c37692a5f9d34f	siginfo: Move si_trapno inside the union inside _si_fault
+9abcabe3111811aeae0f3a14e159b14248631875	signal: Implement SIL_FAULT_TRAPNO
+af5eeab7e8e8c2f0fad10e4ab8cc8092012a2d5b	signal: Factor force_sig_perf out of perf_sigtrap
+0683b53197b55343a166f1507086823030809a19	signal: Deliver all of the siginfo perf data in _perf
+922e3013046b79b444c87eda5baf43afae1326a8	signalfd: Remove SIL_PERF_EVENT fields from signalfd_siginfo
+399f8dd9a866e107639eabd3c1979cd526ca3a98	signal: Prevent sigqueue caching after task got released
+b4b27b9eed8ebdbf9f3046197d29d733c8c944f3	Revert "signal: Allow tasks to cache one sigqueue struct"
+93d0955e6cf562d02aae37f5f8d98d9d9d16e0d4	locking: Fix comment typos
+a82adc7650044b5555d65078bda07866efa4a73d	futex: Deduplicate cond_resched() invocation in futex_wake_op()
+149876d96877eedce0ae3ffbd64edb56360b8926	seqlock: Remove trailing semicolon in macros
+e112c41341c03d9224a9fc522bdb3539bc849b56	futex: Prepare futex_lock_pi() for runtime clock selection
+bf22a6976897977b0a3f1aeba6823c959fc4fdae	futex: Provide FUTEX_LOCK_PI2 to support clock selection
+cc00c1988801dc71f63bb7bad019e85046865095	sched: Fix leftover comment typos
+37aadc687ab441bbcb693ddae613acf9afcea1ab	sched: Unbreak wakeups
+b03fbd4ff24c5f075e58eb19261d5f8b3e40d7c6	sched: Introduce task_is_running()
+600642ae9050a872055119ba09d0decc43f6c843	sched,timer: Use __set_current_state()
+f105dfec0a951cd0d5bfbfe9dc067ea69f71ad5c	tick/nohz: Evaluate the CPU expression after the static key
+a5183862e76fdc25f36b39c2489b816a5c66e2e5	tick/nohz: Conditionally restart tick on idle exit
+3f624314b3f7c580aa5844a8930befd71e2a287c	tick/nohz: Remove superflous check for CONFIG_VIRT_CPU_ACCOUNTING_NATIVE
+96c9b90396f9ab6caf13b4ebf00095818ac53b7f	tick/nohz: Update idle_exittime on actual idle exit
+29721b859217b946bfc001c1644745ed4d7c26cb	tick/nohz: Only wake up a single target cpu when kicking a task
+1e4ca26d367ae71743e25068e5cd8750ef3f5f7d	tick/nohz: Change signal tick dependency to wake up CPUs of member tasks
+a1dfb6311c7739e21e160bc4c5575a1b21b48c87	tick/nohz: Kick only _queued_ task whose tick dependency is updated
+0fdcccfafcffac70b452b3127cc3d981f0117655	tick/nohz: Call tick_nohz_task_switch() with interrupts disabled
+4d80d6ca5d77fde9880da8466e5b64f250e5bf82	genirq: Export affinity setter for modules
+c2b1063e8feb2115537addce10f36c0c82d11d9b	genirq: Add a IRQF_NO_DEBUG flag
+405e94e9aed2a38bdcd22efe53c36c6cd53185a6	irqdomain: Kill irq_domain_add_legacy_isa
+1da027362a7db422243601e895e6f8288389f435	irqdomain: Reimplement irq_linear_revmap() with irq_find_mapping()
+e37af8011a9631996e6cd32dd81a152708eee7d4	powerpc: Move the use of irq_domain_add_nomap() behind a config option
+4f86a06e2d6ece5316e4c42fbf946ee22acb30f3	irqdomain: Make normal and nomap irqdomains exclusive
+426fa316148bccabf48f9c91a13c387ee911eadc	irqdomain: Use struct_size() helper when allocating irqdomain
+48b15a7921d60680babe59f64e127816585a585c	irqdomain: Cache irq_data instead of a virq number in the revmap
+d4a45c68dc81f9117ceaff9f058d5fae674181b9	irqdomain: Protect the linear revmap with RCU
+d22558dd0a6c888b1829f9d3a0a627e330e27585	irqdomain: Introduce irq_resolve_mapping()
+a3016b26ee6ee13d5647d701404a7912d4eaea9e	genirq: Use irq_resolve_mapping() to implement __handle_domain_irq() and co
+9626d18a20e166a864e8d1f6ed6bbb84a0fa4989	irqdesc: Fix __handle_domain_irq() comment
+8240ef50d4864325b346e40bb9d30cda9f22102d	genirq: Add generic_handle_domain_irq() helper
+e1c054918c6c7a30a35d2c183ed86600a071cdab	genirq: Move non-irqdomain handle_domain_irq() handling into ARM's handle_IRQ()
+1fa98d96ea0ff6c8770eeba90417aab4b4e07f52	clockevents: Use DEVICE_ATTR_[RO|WO] macros
+c2d4fee3f6d170dee5ee7c337a0ba5e92fad7a64	tick/broadcast: Drop unneeded CONFIG_GENERIC_CLOCKEVENTS_BROADCAST guard
+e5007c288e7981e0b0cf8ea3dea443f0b8c34345	tick/broadcast: Split __tick_broadcast_oneshot_control() into a helper
+c94a8537df12708cc03da9120c3c3561ae744ce1	tick/broadcast: Prefer per-cpu oneshot wakeup timers to broadcast
+ea5c7f1b9aa1a7c9d1bb9440084ac1256789fadb	tick/broadcast: Program wakeup timer when entering idle if required
+245a057fee18be08d6ac12357463579d06bea077	timer_list: Print name of per-cpu wakeup device
+64ab7071254c178e81a6d0203354aad6521258ea	clockevents: Add missing parameter documentation
+7560c02bdffb7c52d1457fa551b9e745d4b9e754	clocksource: Check per-CPU clock synchronization when marked unstable
+fa218f1cce6ba40069c8daab8821de7e6be1cdd0	clocksource: Limit number of CPUs checked for clock synchronization
+2e27e793e280ff12cb5c202a1214c08b0d3a0f26	clocksource: Reduce clocksource-skew threshold
+1253b9b87e42ab6a3d5c2cb27af2bdd67d7e50ff	clocksource: Provide kernel module to test clocksource watchdog
+22a22383371667962b46bd90d534cc57669537ac	clocksource: Print deviation in nanoseconds when a clocksource becomes unstable
+4e82d2e20f3b11f253bc5c6e92f05ed3694a1ae3	clockevents: Use list_move() instead of list_del()/list_add()
+276010551664f73b6f1616dde471d6f0d63a73ba	time: Improve performance of time64_to_tm()
+b9964ce74544ea6cbc4eabd2c89a531adf7f291d	rcu: Create an unrcu_pointer() to remove __rcu from a pointer
+97c885d585c53d3f1ad4545b0ee10f0bdfaa1a4d	x86: signal: don't do sas_ss_reset() until we are certain that sigframe won't be abandoned
+a6814a79f2ca09a5e15e69324213dad29a5844ad	rcu/tree_plugin: Don't handle the case of 'all' CPU range
+4c9c3809ae2ecfcece9acb3f51427e617d21fafb	rcu: Fix typo in comment: kthead -> kthread
+ce7c169dee28866539abb0e603b9a23055d30fdc	rcu: Remove the unused rcu_irq_exit_preempt() function
+277ffe1b709280856391663c2ca5685a28308fc5	rcu: Improve tree.c comments and add code cleanups
+e44111ed20d8b2d7b05b20d694358ae77d4e93e2	rcu: Add ->rt_priority and ->gp_start to show_rcu_gp_kthreads() output
+27ba76e164fc83ffe6ceeb0415c427ad1191af6c	rcu: Add ->gp_max to show_rcu_gp_kthreads() output
+3066820034b5dd4e89bd74a7739c51c2d6f5e554	rcu: Reject RCU_LOCKDEP_WARN() false positives
+396eba65f62414ee8850ed5f7b5ce844719ebebf	rcu: Add quiescent states and boost states to show_rcu_gp_kthreads() output
+3ef5a1c3821ab61da3e9fe0f4561be903ae2bc84	rcu: Make RCU priority boosting work on single-CPU rcu_node structures
+b15805013b441b13fcf6e402c03421c03edb79c6	rcu: Make show_rcu_gp_kthreads() dump rcu_node structures blocking GP
+2f20de99a63b0de9bcceedafc3281e65fbf7d4fd	rcu: Make rcu_gp_cleanup() be noinline for tracing
+3d3a0d1b508dcc47e82b0e12cde6585bc088b0cc	rcu: Point to documentation of ordering guarantees
+f9c82a4ea89c384d49ce03768ba88d049ed3f1f0	Increase size of ucounts to atomic_long_t
+905ae01c4ae2ae3df05bb141801b1db4b7d83c61	Add a reference to ucounts for each cred
+b6c336528926ef73b0f70260f2636de2c3b94c14	Use atomic_t for ucounts reference counting
+21d1c5e386bc751f1953b371d72cd5b7d9c9e270	Reimplement RLIMIT_NPROC on top of ucounts
+6e52a9f0532f912af37bab4caf18b57d1b9845f4	Reimplement RLIMIT_MSGQUEUE on top of ucounts
+d64696905554e919321e31afc210606653b8f6a4	Reimplement RLIMIT_SIGPENDING on top of ucounts
+d7c9e99aee48e6bc0b427f3e3c658a6aba15001e	Reimplement RLIMIT_MEMLOCK on top of ucounts
+c1ada3dc7219b02b3467aa906c2f5f8b098578d1	ucounts: Set ucount_max to the largest positive value the type can hold
+f928ef685db5d9b82c1c1e24e229c167426c5a1f	ucounts: Silence warning in dec_rlimit_ucounts
+5e6b8a50a7cec5686ee2c4bda1d49899c79a7eae	cred: add missing return error code when set_cred_ucounts() failed
+f3791f4df569eadb3b1f5f2a247068d031fb91f5	Fix UCOUNT_RLIMIT_SIGPENDING counter leak
+345daff2e994ee844d6a609c37f085695fbb4c4d	ucounts: Fix race condition between alloc_ucounts and put_ucounts
+f153c2246783ba210493054d99c66353f56423c9	ucounts: add missing data type changes
+2863643fb8b92291a7e97ba46e342f1163595fa8	set_user: add capability check when rlimit(RLIMIT_NPROC) exceeds
+bbb6d0f3e1feb43d663af089c7dedb23be6a04fb	ucounts: Increase ucounts reference counter before the security hook
+5ddf994fa22f78ae3742d72520a8c3e8521d96cd	ucounts: Fix regression preventing increasing of rlimits in init_user_ns
+15bc01effefe97757ef02ca09e9d1b927ab22725	ucounts: Fix signal ucount refcounting
+34dc2fd6e6908499b669c7b45320cddf38b332e1	ucounts: Proper error handling in set_cred_ucounts
+5ebcbe342b1c12fae44b4f83cbeae1520e09857e	ucounts: Move get_ucounts from cred_alloc_blank to key_change_session_keyring
+629715adc62b0ad27ab04d0aa73a71927f886910	ucounts: Pair inc_rlimit_ucounts with dec_rlimit_ucoutns in commit_creds
+5fc9e37cd5ae762b856912cdedb226a884b3c3e0	ucounts: Remove unnecessary test for NULL ucount in get_ucounts
+da70d3109e74adf6ae9f8d1f6c7c0c9735d314ba	ucounts: Add get_ucounts_or_wrap for clarity
+32342701b4ba57a6fd77e8aca2f65f68c0fa1da6	ucounts: Use atomic_long_sub_return for clarity
+99c31f9feda41d0f10d030dc04ba106c93295aa2	ucounts: In set_cred_ucounts assume new->ucounts is non-NULL
+59ec71575ab440cd5ca0aa53b2a2985b3639fad4	ucounts: Fix rlimit max values check
+f9d87929d451d3e649699d0f1d74f71f77ad38f5	ucount:  Make get_ucount a safe get_user replacement
+a55d07294f1e9b576093bdfa95422f8119941e83	ucounts: Base set_cred_ucounts changes on the real user
+0cbae9e24fa7d6c6e9f828562f084da82217a0c5	ucounts: Handle wrapping in is_ucounts_overlimit
+c16bdeb5a39ffa3f32b32f812831a2092d2a3061	rlimit: Fix RLIMIT_NPROC enforcement failure caused by capability calls in set_user
+c923a8e7edb010da67424077cbf1a6f1396ebd2e	ucounts: Move RLIMIT_NPROC handling after set_user
+8f2f9c4d82f24f172ae439e5035fc1e0e4c229dd	ucounts: Enforce RLIMIT_NPROC not RLIMIT_NPROC+1
+0ac983f512033cb7b5e210c9589768ad25b1e36b	ucounts: Fix systemd LimitNPROC with private users regression
+5c2a956c3eea173b2bc89f632507c0eeaebf6c4a	mm/mlock: fix potential imbalanced rlimit ucounts adjustment
+e97824ff663ce3509fe040431c713182c2f058b1	mm/mlock: fix two bugs in user_shm_lock()
+de399236e240743ad2dd10d719c37b97ddf31996	ucounts: Split rlimit and ucount values and max values
+432dc0654c612457285a5dcf9bb13968ac6f0804	ucounts: fix counter leak in inc_rlimit_get_ucounts()
+9e05e5c7ee8758141d2db7e8fea2cab34500c6ed	signal: restore the override_rlimit logic
+f8cd9193b62e92ad25def5370ca8ea2bc7585381	ucount: fix atomic_long_inc_below() argument type
+a98621a0f187a934c115dcfe79a49520ae892111	unshare: fix nsproxy leak in ksys_unshare() on set_cred_ucounts() failure
+b14fcabd34e02c40f72d3cd1e9bd4fd18df40ff1	ucount: take the rlimit reference before checking the limit
+38bf603d1ea5d5a65a9cb277df75327ffec01ff1	ucount: read the parent ucounts before dropping the rlimit count
+-	kernelsu: charge the new UID in cred->ucounts when escaping to root
+1893afd63409111c6edcee9d6e1196fc06cf4fd7	rcu: Improve comments describing RCU read-side critical sections
+0223846010750e28e4330f1beefb5564ba406ef7	rcu: Remove obsolete rcu_read_unlock() deadlock commentary
+c70360c3343f975bd066b6b98159d93f1bd4219f	rcu: Add missing __releases() annotation
+d0bfa8b3c411e25e014e4131d2804afe29c440a6	kvfree_rcu: Release a page cache under memory pressure
+ac7625ebd5f7bad93f821b7397fe50635f58aa4b	kvfree_rcu: Use [READ/WRITE]_ONCE() macros to access to nr_bkv_objs
+d434c00fa3ac476ca6295b8310d097dd71984624	kvfree_rcu: Add a bulk-list check when a scheduler is run
+dd28c9f057ad099f6221829053e48f331e6f0b7f	kvfree_rcu: Update "monitor_todo" once a batch is started
+7fe1da33f6bad33b79135b1df6c3476f87856928	kvfree_rcu: Use kfree_rcu_monitor() instead of open-coded variant
+d8628f35bae0d0b1f06ca32fa57de76a7055e731	kvfree_rcu: Fix comments according to current code
+a78d4a2a1017dea67857a1164d73642743e89a0f	kvfree_rcu: Refactor kfree_rcu_monitor()
+d76e0926d8356e330afce1c711e0301132d06a67	rcu/nocb: Use the rcuog CPU's ->nocb_timer
+258ca95e2cd9a0fcc4508a1bf1742b1a3e9a7bbb	timer: Revert "timer: Add timer_curr_running()"
+c7ef7500a891432a3bb2b036f535bfdf58aa3605	rcu/nocb: Directly call __wake_nocb_gp() from bypass timer
+552cac80e65f38a0cc9022456c09efed7e88f9d6	rcu/nocb: Allow de-offloading rdp leader
+b6e2c4ed35c33d7e55197aa26d99645a690ca467	rcu/nocb: Cancel nocb_timer upon nocb_gp wakeup
+3b2348e2fdf403b25a317b394db605257f321966	rcu/nocb: Delete bypass_timer upon nocb_gp wakeup
+f9fc166b790bd214083035d865653133b8a963d1	rcu/nocb: Only cancel nocb timer if not polling
+870905169da8bfae0570df013efe860d33251b0f	rcu/nocb: Prepare for fine-grained deferred wakeup
+e75bcd48e2c4026b1f3feda916a2327b1744d664	rcu/nocb: Unify timers
+a616aec9aa140ef1ca61b06cec467391cbef11d7	rcu: Fix various typos in comments
+94df76a1971d9c61eb2c67ae10cc294b68cbd03b	srcu: Remove superfluous sdp->srcu_lock_count zero filling
+c75e9d29159b94904d10b23ad6aebdf869b61106	srcu: Remove superfluous ssp initialization for early callbacks
+7bf0a6141ab9c1d113bd85d6d13d43903a4278ba	srcu: Unconditionally embed struct lockdep_map
+8e9c01c717df7e05c5bd1ca86aaa3a74b31f37f1	srcu: Initialize SRCU after timers
+b5befe842e6612cf894cf4a199924ee872d8b7d8	srcu: Fix broken node geometry after early ssp init
+0a580fa65cfa08a40af1a0a2cf73d100863e4981	srcu: Early test SRCU polling start
+06a3ec9205d570526665c2071d1a5492c3091a54	rcu-tasks: Add block comment laying out RCU Tasks design
+9fc98e3143de7b7e8d766aef41b46ec0bc0ae4ca	rcu-tasks: Add block comment laying out RCU Rude design
+cf868c2af244417ed276ba7f716b980841a71340	rcu-tasks: Make ksoftirqd provide RCU Tasks quiescent states
+474d0997361c07d163693d0de41e76a2f2899d0a	tasks-rcu: Make show_rcu_tasks_gp_kthreads() be static inline
+0260b92e1c39412b1e345e202355c43169c16274	rcutorture: Forgive RCU boost failures when CPUs don't pass through QS
+063f5a4df99145ba0a5d4879d171a8175235f37b	rcutorture: Don't count CPU-stalled time against priority boosting
+5390473ec1697b71af0e9d63ef7aaa7ecd27e2c9	rcu: Don't penalize priority boosting when there is nothing to boost
+0e3c1f30b03599f2ee8ff3327eca53c99564ba13	genirq/irqdesc: Drop excess kernel-doc entry @lookup
+1d10bf55d85d34eb73dd8263635f43fd72135d2d	rcu-tasks: Don't delete holdouts within trc_inspect_reader()
+a9ab9cce9367a2cc02a3c7eb57a004dc0b8f380d	rcu-tasks: Don't delete holdouts within trc_wait_for_one_reader()
+07d25971b220e477eb019fcb520a9f2e3ac966af	locking/rtmutex: Use the correct rtmutex debugging config option
+a86baa69c2b7b85bab41692fa3ec188a5aae1d27	rcu: Remove special bit at the bottom of the ->dynticks counter
+2be57f732889277b07ccddd205ef0616c8c1941f	rcu: Weaken ->dynticks accesses and updates
+5fcb3a5f04ee6422714adb02f5364042228bfc2e	rcu: Mark accesses to ->rcu_read_lock_nesting
+751b1710eb09b0ba21718add68cd340707ca2446	rculist: Unify documentation about missing list_empty_rcu()
+ccfc9dd6914feaa9a81f10f9cce56eb0f7712264	rcu/tree: Handle VM stoppage in stall detection
+a80be428fbc1f1f3bc9ed9245906dd60850887f5	rcu: Do not disable GP stall detection in rcu_cpu_stall_reset()
+b169246feb1d82dbee5f3f6a4ce57368644dce95	rcu: Start timing stall repetitions after warning complete
+d9ee962feb4f26d4eac0042861457d941aa2df5f	rcu: Mark lockless ->qsmask read in rcu_check_boost_fail()
+f74126dcbcbffe0d9fc3cb9bbf171b124a6791e5	rcu: Make rcu_gp_init() and rcu_gp_fqs_loop noinline to conserve stack
+d283aa1b04d9ad9ed34bfc2f51ffe0371a16ee3c	rcu: Mark accesses in tree_stall.h
+eb880949ef41c98a203c4a033e06e05854d902ef	rcu: Remove useless "ret" update in rcu_gp_fqs_loop()
+8211e922de2854130e3633f52cd4fc2d7817ceb0	rcu: Use per_cpu_ptr to get the pointer of per_cpu variable
+521c89b3a4022269c75b35062358d1dae4ebfa79	rcu: Print human-readable message for schedule() in RCU reader
+d3dd95a8853f1d588e38e9d9d7c8cc2da412cc36	rcu: Replace deprecated CPU-hotplug functions
+dfcb27540213e8061ecffacd4bd8ed54a310a7b0	rcu/nocb: Start moving nocb code to its own plugin file
+cba712beebf32b27fea71241aa3cdd2ab0fc31a3	rcu/nocb: Remove NOCB deferred wakeup from rcutree_dead_cpu()
+45f4b4a202c03de14e315aaae3d305820cd12221	rcu-tasks: Add comments explaining task_struct strategy
+bdb0cca0d11060fce8a8a44588ac1470c25d62bc	rcu-tasks: Mark ->trc_reader_nesting data races
+f8ab3fad80dddf3f2cecb53983063c4431058ca1	rcu-tasks: Mark ->trc_reader_special.b.need_qs data races
+e4be1f44b6f8d36a8607a598d41c766044b74be3	rcu-tasks: Fix synchronize_rcu_rude() typo in comment
+fed31a4dd3adb5455df7c704de2abb639a1dc1c0	rcu: Fix macro name CONFIG_TASKS_RCU_TRACE
+ab4e4d9f79b2c95ef268985d2a9625a03a73c49a	locking/mutex: Use try_cmpxchg()
+ad90880dc9625682a58897cba2ecff657a2aa60b	locking/mutex: Introduce __mutex_trylock_or_handoff()
+e6b4457b05f36bb9e371f29ab1dd2d97272a1540	locking/mutex: Add MUTEX_WARN_ON
+b41cda03765580caf7723b8c1b672d191c71013f	locking/rtmutex: Set proper wait context for lockdep
+f07ec52202ca5bfc79d30ca7c54f86454eb1a9b0	locking/rtmutex: Remove rt_mutex_is_locked()
+785159301bedea25fae9b20cae3d12377246e941	locking/rtmutex: Convert macros to inlines
+709e0b62869f625afd18edd79f190c38cb39dfb2	locking/rtmutex: Switch to from cmpxchg_*() to try_cmpxchg_*()
+29f006fdefe6f88abde973a0b0f20d2704e93fd4	asm-generic/atomic: Add try_cmpxchg() fallbacks
+531ae4b06a737ed5539cd75dc6f6b9a28f900bba	locking/rtmutex: Split API from implementation
+830e6acc8a1cafe153a0d88f9b2455965b396131	locking/rtmutex: Split out the inner parts of 'struct rtmutex'
+ebbdc41e90ffce8b6bb3cbba1801ede2dd07a89b	locking/rtmutex: Provide rt_mutex_slowlock_locked()
+6bc8996add9f82d0153b0be44efe282bd45dc702	locking/rtmutex: Provide rt_mutex_base_is_locked()
+943f0edb754fac195043c620b44f920e4fb76ec8	locking/rt: Add base code for RT rw_semaphore and rwlock
+42254105dfe871a0dc4f9d376106aeb010e54341	locking/rwsem: Add rtmutex based R/W semaphore implementation
+c014ef69b3acdb8c9e7fc412e96944f4d5c36fa0	locking/rtmutex: Add wake_state to rt_mutex_waiter
+2c8bb85151d4bad825f8962792e9f53d22db81db	sched/wake_q: Provide WAKE_Q_HEAD_INITIALIZER()
+cd781d0ce8cb4d491910833c5eec90f150432da3	sched/wakeup: Introduce the TASK_RTLOCK_WAIT state bit
+b576e640ce5e22673e12949cf14ae3cb18d9b859	locking/rtmutex: Provide rt_wake_q_head and helpers
+7980aa397cc0968ea3ffee7a985c31c92ad84f81	locking/rtmutex: Use rt_mutex_wake_q_head
+456cfbc65cd072f4f53936ee5a37eb1447a7d3ba	locking/rtmutex: Prepare RT rt_mutex_wake_q for RT locks
+e17ba59b7e8e1f67e36d8fcc46daa13370efcf11	locking/rtmutex: Guard regular sleeping locks specific functions
+4f084ca74c3f0eb321ab50e69afd27c8fcb96a99	locking/spinlock: Split the lock types header, and move the raw types into <linux/spinlock_types_raw.h>
+a403abbdc715986760821e67731d60ff65bde4bd	locking/rtmutex: Prevent future include recursion hell
+cbcebf5bd3d056d7a0ae332118888d867ac346c0	locking/lockdep: Reduce header dependencies in <linux/debug_locks.h>
+e4e17af3b7f8841279b5a429de14907e26845c39	locking/rtmutex: Reduce <linux/rtmutex.h> header dependencies, only include <linux/rbtree_types.h>
+051790eecc03aff6978763791d38c1daea94c2f8	locking/spinlock: Provide RT specific spinlock_t
+342a93247e0837101f27bbcca26f402902df98dc	locking/spinlock: Provide RT variant header: <linux/spinlock_rt.h>
+1c143c4b65da09081d644110e619decc49c9dee4	locking/rtmutex: Provide the spin/rwlock core lock function
+089050cafa10f408c9e18ad53965db839b894840	rbtree: Split out the rbtree type definitions into <linux/rbtree_types.h>
+0f383b6dc96e976dfbf2721b0bf10bd96103b341	locking/spinlock: Provide RT variant
+8282947f67345246b4a6344dbceb07484d3d4dad	locking/rwlock: Provide RT variant
+715f7f9ece4685157bb59560f6c612340d730ab4	locking/rtmutex: Squash !RT tasks to DEFAULT_PRIO
+a321fb9038b335f3c447d1810b97d5f7eec152ac	locking/mutex: Consolidate core headers, remove kernel/locking/mutex-debug.h
+43d2d52d704e025518d35c3079fcbff744623166	locking/mutex: Move the 'struct mutex_waiter' definition from <linux/mutex.h> to the internal header
+4f1893ec8cfb4b17e3b89158a1e3e550a9a9bf3c	locking/ww_mutex: Move the ww_mutex definitions from <linux/mutex.h> into <linux/ww_mutex.h>
+ebf4c55c1ddbabaea120fe8d48ce25b4f5da93a1	locking/mutex: Make mutex::wait_lock raw
+cf702eddcd03dca3184947170930bf284aea27e9	locking/ww_mutex: Simplify lockdep annotations
+c0afb0ffc06e6b4e492a3b711f1fb32074f9949c	locking/ww_mutex: Gather mutex_waiter initialization
+aaa77de10b7c86fa779b2108802fa9e785fbe2e9	locking/ww_mutex: Split up ww_mutex_unlock()
+2674bd181f3338dc2c58a59caa766dc9d5779784	locking/ww_mutex: Split out the W/W implementation logic into kernel/locking/ww_mutex.h
+5297ccb2c50916c59294a63fae79fe01a7fbb79a	locking/ww_mutex: Remove the __sched annotation from ww_mutex APIs
+23d599eb2377404100d0d1508e12b0a2c40b49b1	locking/ww_mutex: Abstract out the waiter iteration
+843dac28f90ef80535b0aee0b78446f1770c8611	locking/ww_mutex: Abstract out waiter enqueueing
+9934ccc75cec2bafac552c2130835630530c4f7e	locking/ww_mutex: Abstract out mutex accessors
+bdb189148ded4ffa826a1387074c795fda43b3ba	locking/ww_mutex: Abstract out mutex types
+653a5b0bd9b405db999d5f4bfe08d34691e2c55a	locking/ww_mutex: Abstract out internal lock accesses
+dc4564f5dc2d4b11f3f3c8d3ac94012b1c7347d6	locking/ww_mutex: Implement rt_mutex accessors
+8850d773703f8114d7c8a2421fd20bde8a558f96	locking/ww_mutex: Add RT priority to W/W order
+2408f7a3782a6bfa69a573f5408b3a9666db78ca	locking/ww_mutex: Add rt_mutex based lock type and accessors
+add461325ec5bc39aa619a1bfcde7245e5f31ac7	locking/rtmutex: Extend the rtmutex core to support ww_mutex
+f8635d509d807c0a9deb273e19bc5a8a19c52895	locking/ww_mutex: Implement rtmutex based ww_mutex API functions
+bb630f9f7a7d43869e4e7f5e4c002207396aea59	locking/rtmutex: Add mutex variant for RT
+dc7109aaa233d83b573f75763a9f1ae207042a53	futex: Validate waiter correctly in futex_proxy_trylock_atomic()
+c363b7ed79253d5b53494197f6ae625cff64694f	futex: Clean up stale comments
+f6f4ec00b57a2c950235435bff8e888daafad5af	futex: Clarify futex_requeue() PI handling
+8e74633dcefb280f2cefb49b7201d99650243d96	futex: Remove bogus condition for requeue PI
+59c7ecf1544e1841b5be8847e81bc9842f838e7e	futex: Correct the number of requeued waiters for PI
+64b7b715f7f92ae3233446b4a4cdda3524fcd4b0	futex: Restructure futex_requeue()
+c18eaa3aca43688a3aee199d85ce4227686a29b6	futex: Clarify comment in futex_requeue()
+d69cba5c719b0c551f6380ec5da4ed8c20a3815a	futex: Reorder sanity checks in futex_requeue()
+6231acbd0802e76580c71ceb52c09646d42170fb	futex: Simplify handle_early_requeue_pi_wakeup()
+07d91ef510fb16a2e0ca7453222105835b7ba3b8	futex: Prevent requeue_pi() lock nesting issue on RT
+51711e825a6d1b2fe7ca46bb06d08c25d97656ee	locking/rtmutex: Prevent lockdep false positive with PI futexes
+015680aa4c5d784513d0a9728bc52ec7c4a64227	preempt: Adjust PREEMPT_LOCK_OFFSET for RT
+48eb3f4fcfd35495a8357459aa6fe437aa430b00	locking/rtmutex: Implement equal priority lock stealing
+992caf7f17243d736fc996770bac6566103778f6	locking/rtmutex: Add adaptive spinwait mechanism
+31552385f8e9d0869117014bf8e55ba0497e3ec8	locking/spinlock/rt: Prepare for RT local_lock
+b857174e68e26f9c4f0796971e11eb63ad5a3eb6	locking/ww_mutex: Initialize waiter.ww_ctx properly
+99409b935c9ac5ea36ab5218954115c52449234d	locking/semaphore: Add might_sleep() to down_*() family
+c3123c431447da99db160264506de9897c003513	locking/rtmutex: Dont dereference waiter lockless
+37e8abff2bebbf9947d6b784f5c75ed48a717089	locking/rtmutex: Dequeue waiter on ww_mutex deadlock
+6467822b8cc96e5feda98c7bf5c6329c6a896c91	locking/rtmutex: Prevent spurious EDEADLK return caused by ww_mutexes
+a055fcc132d4c25b96d1115aea514258810dc6fc	locking/rtmutex: Return success on deadlock for ww_mutex waiters
+d92df42d7685445a2b6c815d9230d9699d9d400b	genirq: Improve "hwirq" output in /proc and /sys/
+428e211641ed808b55cdc7d880a0ee349eff354b	genirq/affinity: Replace deprecated CPU-hotplug functions.
+61377ec144574313ebfbf31685895a7b9b9b7a9a	genirq: Clarify documentation for request_threaded_irq()
+91cc470e797828d779cd4c1efbe8519bcb358bae	genirq: Change force_irqthreads to a static key
+3b35e7e6daef5a8b4819e2bd2d15898b9b4d1669	genirq: Fix kernel-doc warnings in pm.c, msi.c and ipi.c
+04c2721d3530f0723b4c922a8fa9f26b202a20de	genirq: Fix kernel doc indentation
+88ffe2d0a55a165e55cedad1693f239d47e3e17e	genirq/cpuhotplug: Demote debug printk to KERN_DEBUG
+2f170814bdd26289e9daaa4ae359290f854e5dcf	genirq/msi: Move MSI sysfs handling from PCI to MSI core
+2b94b6b79b7c24092a6169db9e83c4565be0db42	PCI/MSI: Handle msi_populate_sysfs() errors correctly
+131d326ba969847daa43d708ac11c27978d78566	irqdomain: Export irq_domain_disconnect_hierarchy()
+698429f9d0e54ce3964151adff886ee5fc59714b	clocksource: Replace deprecated CPU-hotplug functions.
+1dae37c7e41d9a75a615ba7b0480acc2e04094d4	posix-timers: Remove redundant initialization of variable ret
+a5dec9f82ab2ae486119f0b0820ea16db3e522c3	posix-cpu-timers: Assert task sighand is locked while starting cputime counter
+175cc3ab28e3509ddee8de4f164b563d99daa570	posix-cpu-timers: Force next_expiration recalc after timer deletion
+406dd42bd1ba0c01babf9cde169bb319e52f6147	posix-cpu-timers: Force next expiration recalc after itimer reset
+d9c1b2a1089f606404284b9f5b045a584d73382d	posix-cpu-timers: Remove confusing return value override
+5c8f23e6b73c13d9f7b52614783dcb9169883296	posix-cpu-timers: Consolidate timer base accessor
+ee375328f579f94251eb66d5dc91aba056019a31	posix-cpu-timers: Recalc next expiration when timer_settime() ends up not queueing
+b14bca97c9f5c3e3f133445b01c723e95490d843	hrtimer: Consolidate reprogramming code
+8c3b5e6ec0fee18bc2ce38d1dfe913413205f908	hrtimer: Ensure timerfd notification for HIGHRES=n
+e71a4153b7c256ec103e79875398553808aeffd2	hrtimer: Force clock_was_set() handling for the HIGHRES=n, NOHZ=y case
+66f7b0c8aadd2785fc29f2c71477ebc16f4e38cc	timerfd: Provide timerfd_resume()
+a761a67f591a8c7476c30bb20ed0f09fdfb1a704	timekeeping: Distangle resume and clock-was-set events
+1b267793f4fd9a089ea8558f3b6698186b9a3214	time/timekeeping: Avoid invoking clock_was_set() twice
+17a1b8826b451c80e7999a7c68e06b70579b2b8f	hrtimer: Add bases argument to clock_was_set()
+81d741d3460ca422843ce0ec8351083f259c6166	hrtimer: Avoid unnecessary SMP function calls in clock_was_set()
+1e7f7fbcd40c69d23e3fe641ead9f3dc128fa8aa	hrtimer: Avoid more SMP function calls in clock_was_set()
+9482fd71dbb8f0d1a61821a83e467dc0a9d7b429	hrtimer: Use raw_cpu_ptr() in clock_was_set()
+f80e21489590c00f46226d5802d900e6f66e5633	hrtimer: Unbreak hrtimer_force_reprogram()
+d25a025201ed98f4b93775e0999a3f2135702106	clocksource: Make clocksource watchdog test safe for slow-HZ systems
+2c9f7eaf08659fa23d25b93a446f74306b3abea8	signal/sparc: si_trapno is only used with SIGILL ILL_ILLTRP
+7de5f68d497cbc700c4a28cc037dd61f00e452e8	signal/alpha: si_trapno is only used with SIGFPE and SIGTRAP TRAP_UNK
+c7fff9288dce1ee5fa9de8d656e09cc8e0e3281b	signal: Remove the generic __ARCH_SI_TRAPNO support
+50ae81305c7a3ee802f0a1988503ce913c79cd6e	signal: Verify the alignment and size of siginfo_t
+f4ac73023449e6f2f74f69e38f4840c83edfa840	signal: Rename SIL_PERF_EVENT SIL_FAULT_PERF_EVENT for consistency
+307d522f5eb86cd6ac8c905f5b0577dedac54ec5	signal/seccomp: Refactor seccomp signal and coredump generation
+d21918e5a94a862ccb297b9f2be38574c865fda0	signal/seccomp: Dump core when there is only one live thread
+5f58c39819ff78ca5ddbba2b3cd8ff4779b19bb5	memcg: enable accounting for signals
+c509723ec27e925bb91a20682c448e95d4bc8c9f	memcg: enable accounting for posix_timers_cache slab
+51be9e51a8000ffc6a33083ceca9da9303ed4dc5	KVM: PPC: Book3S HV: XIVE: Fix mapping of passthrough interrupts
+15eb7c888e749fbd1cc0370f3d38de08ad903700	locking/rwsem: Add missing __init_rwsem() for PREEMPT_RT
+a974b54036f79dd5e395e9f6c80c3decb4661a14	futex: Return error code instead of assigning it without effect
+4f07ec0d76f242d4ca0f0c0c6f7293c28254a554	futex: Prevent inconsistent state and exit race
+249955e51c8136189b3c66f54e212981a1350a0f	futex: Clarify comment for requeue_pi_wake_futex()
+340576590dac4bb58d532a8ad5bfa806d8ab473c	futex: Avoid redundant task lookup
+d66e3edee7af87fe212df611ab9846b987a5070f	futex: Remove unused variable 'vpid' in futex_proxy_trylock_atomic()
+e5480572706da1b2c2dc2c6484eab64f92b9263b	locking/rtmutex: Fix ww_mutex deadlock check
+7687201e37fabf2b7cf2b828f7ca46bf30e2948f	locking/rwbase: Properly match set_and_save_state() to restore_state()
+616be87eac9fa2ab2dca1069712f7236e50f3bf6	locking/rwbase: Extract __rwbase_write_trylock()
+81121524f1c798c9481bd7900450b72ee7ac2eef	locking/rwbase: Take care of ordering guarantee for fastpath reader
+20c36ce2164f1774b487d443ece99b754bc6ad43	irqdomain: Change the type of 'size' in __irq_domain_add() to be consistent
+8cd9da85d2bd87ce889043e7b1735723dd10eb89	posix-cpu-timers: Prevent spuriously armed 0-value itimer
+00b06da29cf9dc633cdba87acd3f57f4df3fd5c7	signal: Add SA_IMMUTABLE to ensure forced siganls do not get changed
+e349d945fac76bddc78ae1cb92a0145b427a87ce	signal: Don't always set SA_IMMUTABLE for forced signals
+8f556a326c93213927e683fc32bbf5be1b62540a	locking/rtmutex: Fix incorrect condition in rtmutex_spin_on_owner()
+5c72263ef2fbe99596848f03758ae2dc593adf2c	signal: HANDLER_EXIT should clear SIGNAL_UNKILLABLE
+6f194c99f466147148cc08452718b46664112548	irqdomain: Report irq number for NOMAP domains
+db370a8b9f67ae5f17e3d5482493294467784504	rtmutex: Ensure that the top waiter is always woken up
+f9d36cf445ffff0b913ba187a3eff78028f9b1fb	tick/broadcast: Make broadcast device replacement work correctly
+b96e7a5fa0ba9cda32888e04f8f4bac42d49a7f8	rcu/tree: Defer setting of jiffies during stall reset
+5916be8a53de6401871bdd953f6c60237b47d6d3	timekeeping: Fix bogus clock_was_set() invocation in do_adjtimex()
+05dc4a9fc8b36d4c99d76bbc02aa9ec0132de4c2	hrtimer: Fix softirq base check in update_needs_ipi()
+215c90ee656114f5e8c32408228d97082f8e0eef	device property: set fwnode->secondary to NULL in fwnode_init()
+-	futex: Prevent use-after-free during requeue-PI
+-	futex: Prevent lockup in requeue-PI during signal/ timeout wakeup
+06af8679449d4ed282df13191fc52d5ba28ec536	coredump: Limit what can interrupt coredumps
+7eba000621fff223dd7bab484d48918c7c77a307	device property: initialize the remaining fields of fwnode_handle in fwnode_init()
+5b88a17cfdeba75e0092bab2c79aaf7d9e7db482	block: optimize bvec iteration in bvec_iter_advance
+84f7a9de0602704bbec774a6c7f7c8c4994bee9c	scsi: sd: Remove a local variable
+c6c93fdd3451cc0de393dad891d6b0be71e50888	scsi: sd: Be consistent about blocks vs. sectors
+ec029758a10095c66fd24398f742c695c2e6ec2c	scsi: sd: Simplify misaligned I/O check
+78a02f49d0eb978b5eb85ffdf5f11582ac83c754	scsi: sd: Create helper functions for read/write commands
+e249e42d277ef4993230b193880fbe9a307084eb	scsi: sd: Clean up sd_setup_read_write_cmnd()
+cf64e5a5f6a5f602f7ef46897da4f70968e11fbc	scsi: sd: Rename 'SCpnt' into 'cmd'
+59abc8cc05856cb31d6e07a8e25f0d749d559233	scsi: libsas: Remove scsi_to_u32()
+db5db4b91cabcf57f3efd98d92d24ab875cde8ae	scsi: sd: Protect against READ(6) or WRITE(6) with zero block transfer length
+d7e6db20944c8fb26073bc3ba9d5328992b82858	scsi: sd: Improve sd_print_capacity()
+6f4e626fb0cc93d50b49b79c2ee33bd769ee57f0	scsi: ata: Use unsigned int for cmd's type in ioctls in scsi_host_template
+80f82c169b68b2dcd5adfc4625edd93a2ab954cf	scsi: sd: Remove superfluous residual assignments
+9fa505adf9f2914637e4e81620f62dcdaa575f71	scsi: core: Move resid from scsi_data_buffer to scsi_cmnd
+df46cac3f71c57e0b23f6865651629aaa54f8ca9	scsi: sd: Fix typo in sd_first_printk()
+b9cef50921eb018917e3c60b0c7f4ae1e113ad03	scsi: kill command serial number
+db983f6eef57a9d78af79bc32389b7e60eb3c47d	scsi: core: Also call destroy_rcu_head() for passthrough requests
+93ab8c8fc81e78b700b2b375ebc4847f0c1f8aed	scsi: core: reshuffle no_scsi2_lun_in_cdb for better alignment
+99bbf484c6df831290ef27435fd39f45beb4462e	scsi: core: Use HCTX_TYPE_DEFAULT for blk_mq_tag_set->map
+18c4f0a42b08ced680aa287a9cf3c94b6f9a752f	scsi: core: don't hold device refcount in IO path
+-	scsi: ufs: take the ioctl command as unsigned int
+4635873c561ac57b66adfcc2487c38106b1c916c	scsi: lib/sg_pool.c: improve APIs for allocating sg pool
+92524fa12312d1f082a473e14c590c48b4ef3fe5	scsi: core: avoid preallocating big SGL for protection information
+3dccdf53c2f38399b11085ded4447ce1467f006c	scsi: core: avoid preallocating big SGL for data
+3e99b3b13a1fc8f7354edaee4c04f73a07faba69	scsi: core: don't preallocate small SGL in case of NO_SG_CHAIN
+b79d9a09ae23c7047bdce3a15e284398334198ea	scsi: lib/sg_pool.c: clear 'first_chunk' in case of no preallocation
+bd976e52725965ddcceb9abecbcc7ca46863665c	block: Kill gfp_t argument of blkdev_report_zones()
+463cdad83823830dd59572fb81ac243f6a44b589	scsi: core: use scmd_printk() to print which command timed out
+7ad388d8e4c703980b7018b938cdeec58832d78d	scsi: core: add a host / host template field for the virt boundary
+bdd17bdef7d8da4d8eee254abb4c92d8a566bdc1	scsi: core: take the DMA max mapping size into account
+1b5d9a6e98350e0713b4faa1b04e8f239f63b581	scsi: core: fix the dma_max_mapping_size call
+d81e9d494354064cd0a99d08401097dd16f335c0	scsi: implement REQ_OP_ZONE_RESET_ALL
+5b9cce4c7eb0696558dfd4946074ae1fb9d8f05d	writeback: Generalize and expose wb_completion
+b804049dce9128a88558bc1594ff96d6632fbc10	scsi: core: remove dummy q->dev check
+-	dma-mapping: provide dma_max_mapping_size()
+8930a6c207918d5a5675eedab06a71096b1a3d47	scsi: core: add support for request batching
+6b6fa7a5c86e1269d9f0c9a5b902072351317387	scsi: core: fix dh and multipathing for SCSI hosts without request batching
+98aaaec4a150c39219a8aaa68c3adc6eed443ea8	compat_ioctl: reimplement SG_IO handling
+fd6c3d5accea8e7ed267b8a47ffecf4d4869ae0c	compat_ioctl: move SG_GET_REQUEST_TABLE handling
+d188b0675b21d5a6ca27b3e741381813983f4719	scsi: core: Add sysfs attributes for VPD pages 0h and 89h
+c92a6b5d63359dd6d2ce6ea88ecd8e31dd769f6b	scsi: core: Query VPD size before getting full page
+b5fc07a5fb56216a49e6c1d0b172d5464d99a89b	scsi: core: Consult supported VPD page list prior to fetching page
+4b1a2c2a8e0ddcb89c5f6c5003bd9b53142f69e3	scsi: core: Add BLIST_NO_VPD_SIZE for some VDASD
+6eb045e092efefafc6687409a6fa6d1dabf0fb69	scsi: core: avoid host-wide host_busy counter for scsi_mq
+4373534a9850627a2695317944898eb1283a2db0	scsi: core: Move scsi_host_busy() out of host lock for waking up EH handler
+4e6c9011990726f4d175e2cdfebe5b0b8cce4839	scsi: core: Move scsi_host_busy() out of host lock if it is for per-command
+fe2f8ad6f0999db3b318359a01ee0108c703a8c3	scsi: core: Wake up the error handler when final completions race against each other
+dccf3b1798b70f94e958b3d00b83010399e6fb05	scsi: core: wake eh reliably when using scsi_schedule_eh
+a62726cb9cb42b366f2af2c1951ae2fff66e2ad3	scsi: sg: sg_new_write(): replace access_ok() + __copy_from_user() with copy_from_user()
+d9fc5617bcb6f8278ffedd0f25bfbb697da5ca87	scsi: sg: sg_new_write(): don't bother with access_ok
+c8c12792d5fe11375af54c6bbbbebdda105eb933	scsi: sg: sg_read(): get rid of access_ok()/__copy_..._user()
+a64e5a868573d6fe3b76e8d17538b10499239631	scsi: sg: sg_write(): get rid of access_ok()/__copy_from_user()/__get_user()
+1feefb7ec2fe11d666f6bdca6daa7affbf9c6ce9	scsi: sg: sg_ioctl(): get rid of access_ok()
+960bf87a4fbe46bec1e69fcb6868f43c3c3c9456	scsi: libiscsi: Use scsi_[gs]et_resid() where appropriate
+42d387be5bdaa29f416e0ff210616538e92d6b94	scsi: scsi_debug: Use scsi_[gs]et_resid() where appropriate
+229531be6918906e92da5647c755ee8205fc1d7f	scsi: uas: Use scsi_[gs]et_resid() where appropriate
+9237f04e12cc385334043cd7cf84b74dcbda0256	scsi: core: Fix scsi_get/set_resid() interface
+35c3363363ac7c8877b4984cdd8a2af377a4e92e	scsi: core: Clean up SG_NONE
+795ee49c1a28d1b3eeb2b463f18d557700fc6153	block: optimise bvec_iter_advance()
+2496396fcb44404ead24b578c583d5286886e857	sched/rt, fs: Use CONFIG_PREEMPTION
+f3ee6e63a9df460963bc51a40891cd9b067404f3	compat_ioctl: move CDROM_SEND_PACKET handling into scsi
+7eafd1373b6a389b9859660e0d9c6d23a3c8aee5	compat_ioctl: add scsi_compat_ioctl
+d320a9551e394cb2d842fd32d28e9805c2a18fbb	compat_ioctl: scsi: move ioctl handling into drivers
+78ed001d9e7106171e0ee761cd854137dd731302	compat: scsi: sg: fix v3 compat read/write interface
+a10183d744fb4e3f8aa38086c2b5e6fdf0171a1a	scsi: simplify scsi_partsize
+03264ddde2453f6877a7d637d84068079632a3c5	scsi: compat_ioctl: cdrom: Replace .ioctl with .compat_ioctl in four appropriate places
+3d8b24a0f438d812d14849bd42516f54e80b57e8	scsi: core: remove .for_blk_mq
+5693340143702ecf791521dc5d2afa81f3bf3ed8	scsi: core: Delete scsi_use_blk_mq
+466552b9f3730f06fee75776a208f5fa9c06c6a3	scsi: core: add scsi_host_complete_all_commands() helper
+2bb955840c1dc44746af8a7873d9a0ba70debbd6	scsi: core: add scsi_host_(block,unblock) helper function
+dcece99e86b1191d2789fb5b5caa4c5b7fc2bfef	scsi: core: add scsi_host_busy_iter()
+c5a9707672fe22865d90fc04ac2fbc4f812666f3	scsi: core: Remove cmd_list functionality
+65ca846a53149a1a72cd8d02e7b2e73dd545b834	scsi: core: Introduce {init,exit}_cmd_priv()
+5febf6d6ae4d488a5dc388c46d96c17f9556238f	scsi: Replace zero-length array with flexible-array member
+b0962c53bde9a485c8ebc401fa1dbe821a76bc3e	scsi: core: avoid repetitive logging of device offline messages
+1b55940b9bcc64acb7336224b0e49203ff7987c6	scsi: core: Add DID_ALLOC_FAILURE and DID_MEDIUM_ERROR to hostbyte_table
+a656d47a010b74e390c4336efc0f617886ab407c	scsi_ioctl.c: switch SCSI_IOCTL_GET_IDLUN to copy_to_user()
+9398554fb3979852512ff4f1405e759889b45c16	block: remove the error_sector argument to blkdev_issue_flush
+b2d76adbc0828e0f108567973bcc500ed1abc139	block: use __this_cpu_add() instead of access by smp_processor_id()
+f983622ae60516d634008c7b1ff9ffff4f7bb8ae	scsi: core: Avoid calling synchronize_rcu() for each device in scsi_host_block()
+20a66f2bf280277ab5bb22e27445153b4eb0ac88	scsi: core: free sgtables in case command setup fails
+-	block: account per-cpu statistics through bd_stats
+2c644b1d70f55cca58bb58a5a58652ee25afb28c	scsi: aacraid: Do not wait for outstanding write commands on synchronize_cache
+a1855f612686077411af282a6957c745d98de021	scsi: aacraid: use scsi_host_complete_all_commands() to terminate outstanding commands
+5646e13a95502a6944f369f8542df3d3ab871972	scsi: aacraid: move scsi_(block,unblock)_requests out of _aac_reset_adapter()
+f4a0c9dbc665764e10cd603fe6a6a9ece26dc41d	scsi: aacraid: use scsi_host_busy_iter() to wait for outstanding commands
+35d2ce0b6570aa399184b5dfe7e5a821e5ff9f05	scsi: aacraid: use scsi_host_busy_iter() in get_num_of_incomplete_fibs()
+779dfcf6435b9ad612a630f0cae41adedbc0190b	scsi: aacraid: clean up warning cast-function-type
+646d4b507626f4c19d2d256ef5fc14a8d52521c6	scsi: core: Remove 'list' entry from struct scsi_cmnd
+0bd735df7681e41647a69b1fad0eb5594c60a727	scsi: sd: Signal drive managed SMR disks
+b64f239e6116857e8ec4f4effa2f9deff2758889	scsi: aacraid: replace aac_flush_ios() with midlayer helper
+3d3ca53b163914c1397289d0c2ee6d2f52362dcc	scsi: aacraid: use scsi_host_(block,unblock) to block I/O
+7df158ce6541e60e5ac063d7b032407f9394a230	scsi: mvumi: use request tag instead of serial_number
+f50e76052321cc49f9d49fe444c3d3806f223dc3	scsi: csiostor: drop serial_number usage
+840e1b55bb752c6617a85eb01d15432bebe8c559	scsi: core: Refactor scsi_mq_setup_tags function
+e094fd346021b820f37188aaa6b502c7490ab5b5	scsi: dh: Add Fujitsu device to devinfo and dh lists
+3f0dcfbcd2e162fc0a11c1f59b7acd42ee45f126	scsi: core: Run queue in case of I/O resource contention failure
+3f1266f1f82d7b8c72472a8921e80aa3e611fb62	block: move block-related definitions out of fs.h
+470d19e202f02cbf47e85f619232889fd80397e5	scsi: dpt_i2o: remove serial number usage
+22f0ba4a2825f9cb87c142f7fcd3bf3d496ded0f	scsi: dpt_i2o: rename adpt_i2o_to_scsi() to adpt_i2o_scsi_complete()
+84ff9532e5308d04f97f032a434021ba1b01b6a3	scsi: dpt_i2o: use scsi_host_complete_all_commands() to abort outstanding commands
+21cf866145047f8bfecb38ec8d2fed64464c074f	writeback: remove bdi->congested_fn
+e73a5e8e8003978e65d368f5475e36e1e2a0613b	scsi: core: Only return started requests from scsi_host_find_tag()
+811f39479c0c2d4da959b8d915f2f699d70ab143	scsi: core: Delete unnecessary buffer allocation for every loop iteration
+6337f58cec030b34ced435b3d9d7d29d63c96e36	scsi: ufs: Fix interrupt error message for shared interrupts
+6d53a9fe5a1983490bc14b3a64d49fabb4ccc651	block/scsi-ioctl: Fix kernel-infoleak in scsi_put_cdrom_generic_arg()
+bdb01301f3ea51a59eff252b06643fc1fe843e57	scsi: Add host and host template flag 'host_tagset'
+64f1501bd2a9c8ab1df548e1ed224552f9c7ac71	scsi: core: Show nr_hw_queues in sysfs
+8bb2dde069d860e7ea379862a7d0e8ee01cec5e9	scsi: ufs: Properly release resources if a task is aborted successfully
+ed5dd6a67d5eac5fb8873697b55dc1699752a9f3	scsi: core: Only re-run queue in scsi_end_request() if device queue is busy
+2a242d59d6b908341c0d426bc6e7f8e28871cbd0	scsi: core: Add limitless cmd retry support
+0610959fbbca62b534f1f276873fd297f76b164b	scsi: sd: Allow user to configure command retries
+2ba87c43872fc6bf30ff8c94adb96f82b61ee1d8	scsi: core: Don't export scsi_device_from_queue()
+40b93836a136a46d7240aa13840c87fb239c865c	scsi: core: Use rq_dma_dir in scsi_setup_cmnd()
+822bd2db798b3c300bbbcaa67701a7661e382533	scsi: core: Rename scsi_prep_state_check() to scsi_device_state_check()
+5843cc3d5acd8e6654eb2477f3e48c30e3a2e4f7	scsi: core: Rename scsi_mq_prep_fn() to scsi_prepare_cmd()
+7007e9dd56767a95de0947b3f7599bcc2f21687f	scsi: core: Clean up allocation and freeing of sgtables
+74e5e6c1b18ca0ed1c8499cbaf2e3b758f67dbc6	scsi: core: Remove scsi_setup_cmnd() and scsi_setup_fs_cmnd()
+ed7fb2d018fdda4fcf0e9a8602e5000c7f0d8851	scsi: core: Only start the request just before dispatching
+b6ba9b0e201a1c36972143366a3c22e672c43a61	scsi: core: Set sc_data_direction to DMA_NONE for no-transfer commands
+3ee16db390b42b8a21f2ad2ea2518f3469c6e532	dm: fix IO splitting
+65f33b35722952fa076811d5686bfd8a611a80fa	block: fix incorrect branching in blk_max_size_offset()
+268940b80fa4096397fd0a28e6ad807e64120215	scsi: scsi_dh_alua: Return BLK_STS_AGAIN for ALUA transitioning state
+-	dm: get the queue through dm_table_get_md() in max_io_len()
+e6044f714b256259df9611ff49af433e5411c5c8	scsi: core: Only process PM requests if rpm_status != RPM_ACTIVE
+e5cc9002caafacbaa8dab878d17a313192c3b03b	scsi: sd: Suppress spurious errors when WRITE SAME is being disabled
+be2553358cd40c0db11d1aa96f819c07413b2aae	scsi: sd: Remove obsolete variable in sd_remove()
+eeb1b55b6e25c5f7265ff45cd050f3bc2cc423a4	scsi: ufs: Fix tm request when non-fatal error happens
+c6bf3f0e25f4c0f0ecce6cf8d1c589bd9d74d3cf	block: use an on-stack bio in blkdev_issue_flush
+962c8dcdd5fa680e2bd68320d54e797b6d8c17fe	scsi: core: Add a new error code DID_TRANSPORT_MARGINAL in scsi.h
+60bee27ba2dff82eb921c515e49236abfb6c54ab	scsi: core: No retries on abort success
+d8cd784ff7b3439c21cbad94b5b1f1f8cf7c36e4	scsi: aic7xxx: aic79xx: Drop internal SCSI message definition
+d37932a91600ec47738c4ea98c3a6345b43f6794	scsi: core: Add 'set_status_byte()' accessor
+5f7136db82996089cdfb2939c7664b29e9da141d	block: Add bio_max_segs
+a8affc03a9b375e19bc81573de0c9108317d78c7	block: rename BIO_MAX_PAGES to BIO_MAX_VECS
+4b42d557a8add52b9a9924fb31e40a218aab7801	scsi: ufs: core: Fix wrong Task Tag used in task management request UPIUs
+1794ef2b150dd502bc31cb50ad36c901337b4d0e	scsi: aha1542: convert to DMA mapping API
+4e3ea141b5cb79ded7f4a67bb32e5b23a06a784a	scsi: osst: kill obsolete driver
+0653c358d2dc7904c5553c5a9f2cbadc236e3f60	scsi: Drop gdth driver
+2f2fef022c3e7a29680cb5cb45c460d0ae786d05	aha1542: use a local bounce buffer
+8cad3b66bff4ee7c7d52b9a663cb6a2c5f66a7f7	Buslogic: remove ISA support
+a5f7a122dc04d7000ed60f6f7df76aa5be8bd7cf	BusLogic: reject broken old firmware that requires ISA-style bounce buffering
+9b4c8eaa68d0ce85be4ae06cbbd158c53f66fe4f	advansys: remove ISA support
+aaff5ebaa2694f283b7d07fdd55fb287ffc4f1e9	scsi: remove the unchecked_isa_dma flag
+ce288e0535688cc3475a3c3d4d96624514c3550c	block: remove BLK_BOUNCE_ISA support
+7559d612dff0389aba5b49664e3bc94a150e45f2	mmc: core: let the dma map ops handle bouncing
+9bb33f24abbd0fa2fadad01ec75438d7cc239189	block: refactor the bounce buffering code
+393bb12e00580aaa23356504eed38d8f5571153a	block: stop calling blk_queue_bounce for passthrough requests
+cbb749cf377aa8aa32a036ebe9dd9f2d89037bf0	block: remove an incorrect check from blk_rq_append_bio
+9ebb4d70dc0e0e8989a13d156020db9d55fcfafd	scsi: core: Put hot fields of scsi_host_template in one cacheline
+8278807abd338f2246b6ae8057f2ec61a80a5614	scsi: core: Add scsi_device_busy() wrapper
+ca44532139514f5fb0a5a081cd8576e4abe54e65	scsi: core: Make sure sdev->queue_depth is <= max(shost->can_queue, 1024)
+-	cgroup: freezer: let killed tasks leave a frozen v1 cgroup
+-	alarmtimer: do not dereference a missing alarm in the suspend abort log
+-	arm64: configs: r8q: enable the USB Ethernet and HID drivers of the stock kernel
+020b0f0a31920e5b7e7e120d4560453b67b70733	scsi: core: Replace sdev->device_busy with sbitmap
+210d36d892de5195e6766c45519dfb1e65f3eb83	futex: Clear stale exiting pointer in futex_lock_pi() retry path
+-	scsi: core: set the budget token callbacks for hosts without batching
+82a9ac7130cf51c2640800fb0ef19d3a05cb8fff	scsi: core: fix missing .cleanup_rq for SCSI hosts without request batching
+066c5b46b6eaf2f13f80c19500dbb3b84baabb33	scsi: core: Always send batch on reset or error handling command
+3369046e54ca8f82e0cb17740643da2d80d3cfa8	scsi: core: Show SCMD_LAST in text form
+af1830956dc3dca0c87b2d679f7c91a8fe0331e1	scsi: core: Add mq_poll support to SCSI layer
+4309ea74b0c30f00c6a93b94db018ebb416dc14c	scsi: core: Set shost as hctx driver_data
+fe515ac827689d6f71d967c8e300a59cfeded42b	scsi: core: Remove duplicate declarations
+6bfe9855daa3e952faca691dbb2895c523c81b36	scsi: core: scsi_host_cmd_pool is declared twice
+886874af943953bc4ee575d828c3e3cc7d1aebe9	scsi: core: Remove an incorrect comment
+0d2810cd62d91bd44f42c87f386c126f6620a43d	scsi: core: Rename scsi_softirq_done() into scsi_complete()
+280e91b026653af77296b5feb54f16d85973b104	scsi: core: Modify the scsi_send_eh_cmnd() return value for the SDEV_BLOCK case
+b8e162f9e7e2da6e823a4984d6aa0523e278babf	scsi: core: Introduce enum scsi_disposition
+41e70e3006f63b89ae3b0d49557ac9f620bac524	scsi: sd: Introduce a new local variable in sd_check_events()
+ce4f62f9dd8cf43ac044045ed598a0b80ef33890	scsi: ufs: core: Narrow down fast path in system suspend path
+1ee2753422349723d27009f2f973d03289d430ab	scsi: core: Treat device offline as a failure
+b790a56d66eaac4a1ac6c558575fd0a694b06159	scsi: target: core: Add the VERSION DESCRIPTOR fields to the INQUIRY data
+8793613de913e03e7c884f4cc56e350bc716431e	scsi: core: Fixup calling convention for scsi_mode_sense()
+ced202f7bd78eb6a79c441a8b217e0f3d38bccfc	scsi: core: Stop using DRIVER_ERROR
+f2b1e9c6f867ec8f929e96ba4e4010e267587448	scsi: core: Introduce scsi_build_sense()
+c65be1a63f1df224c8f22d72b9ec824241ada585	scsi: core: check for equality of result byte values
+64aaa3dd096a1949ab216cdcc105a10059ab1244	scsi: core: Reshuffle response handling in scsi_mode_sense()
+d0672a03e0af5dd4b07dc9175b38e44290722192	scsi: core: Introduce scsi_status_is_check_condition()
+464a00c9e0ad45e3f42ff6ea705491a356df818e	scsi: core: Kill DRIVER_SENSE
+4bd51e54e16ad0b0dba4feb0fdb70861feb2869d	scsi: core: Use DID_TIME_OUT instead of DRIVER_TIMEOUT
+58bedf351f3eace10447b5e1f70b9079ab4d04d2	scsi: xen-scsiback: Use DID_ERROR instead of DRIVER_ERROR
+b840abeffc23c5bf2e4dd53f0448d72bdedf1666	scsi: xen-scsifront: Compability status handling
+16576ad8a8f0c05f8cd86779e3f2c0ee9f5e5552	scsi: core: Do not use DRIVER_INVALID
+00da6a701a69b685ee7cac95b5c276e2d011dbca	scsi: st: Return error code in st_scsi_execute()
+54c29086195fd72b6a290ef367e71f73fa657b1f	scsi: core: Drop the now obsolete driver_byte definitions
+7b25bdb1c828719a4732600faeaf0ba3f34816e6	scsi: NCR5380: Fold SCSI message ABORT onto DID_ABORT
+f6b5a697064900c207876c12af55e176ec83f49e	scsi: core: Add get_{status,host}_byte() accessor functions
+735b830c6104af6f4ec0e9a22822cd4067ac0bf5	scsi: core: Add scsi_msg_to_host_byte()
+9a588d239f2392fca24aa9e95d2a9174048db8e9	scsi: qlogicfas408: make ql_pcmd() a void function
+5751a9eaf1870003c7e4541856c00901cd9206b7	scsi: qlogicfas408: Whitespace cleanup
+3ff451e929838b368c1be3939045db080058b3df	scsi: mesh: Translate message to host byte status
+3c969131457a8e3be8aa7c6e236b0f16121f5b04	scsi: acornscsi: Remove acornscsi_reportstatus()
+a9d2d8065821feec2e061ee39988d2f4d27631ea	scsi: acornscsi: Translate message byte to host byte
+aec166fde7827643c8e049f20bc30ea61b14ea53	scsi: aha152x: Modify done() to use separate status bytes
+fdabe57d126954fe4132ef271366dfd75b411224	scsi: aha152x: Do not set message byte when calling scsi_done()
+7f33f56b02ca49d23d3b3014d693a16b0cf6324a	scsi: fas216: Translate message to host byte status
+df1303147649e4379d4141206d62ac9bec58a270	scsi: fas216: Use get_status_byte() to avoid using Linux-specific status codes
+a87afe2896e49822b7eff0532c8755097fffb38e	scsi: FlashPoint: Use standard SCSI definitions
+54cf31d07aa859e142c527f04eefa254659e1af2	scsi: core: Drop message byte helper
+75dd44395af2b4d4f14d22027411326a07954281	scsi: dc395: Use standard macros to set SCSI result
+5bfaafb652d1659001a68324d47a3a4b149dfd33	scsi: dc395: Translate message bytes
+ac87ee0ac120119f52cfc8e5fce696d8fc84dbb4	scsi: advansys: Do not set message byte in SCSI status
+6e39836ebccd6dfd9ee14ec6cf6acbe0ed0da5c7	scsi: wd33c93: Translate message byte to host byte
+0e00ba7338cf07059dec28d1285e2f0af0cfefa3	scsi: nsp32: Do not set message byte
+a7479a8477e61420df43e1e8964986d90764efca	scsi: core: Kill message byte
+3273c91bbd01b464655c23ae83f766cb755f9173	scsi: zfcp: Do not set COMMAND_COMPLETE
+502071489548b984957cc84d41da9aca59d92ea7	scsi: pcmcia: nsp_cs: Use SAM_STAT_CHECK_CONDITION
+14b40c1e7ccc07e486719362f6f29ec5e3151331	scsi: target: Use standard SAM status types
+3d45cefc8edd7f560e6c97a8d9928ad571f76dec	scsi: core: Drop obsolete Linux-specific SCSI status codes
+149d0e489e807f1e6dc265f975a793cea11ecbea	scsi: core: Introduce enums for the SAM and host status codes
+62af0ee94bfb9e626ed73b5890fc68c6e1651843	scsi: core: Change the type of the second argument of scsi_host_complete_all_commands()
+59506abe5e3474cd69b768b2c1a5760f872c72fe	scsi: core: Inline scsi_mq_alloc_queue()
+c43ddbf97f46b93727718408d60a47ce8c08f30c	scsi: virtio_scsi: Do not overwrite SCSI status
+3e3ac9c39e1b575e970ecab90504b6cb090f6b05	scsi: core: Remove obsoleted declaration for scsi_driverbyte_string()
+06447ae5e33bfbc5a777cc06d9854a31f3912833	ioprio: move user space relevant ioprio bits to UAPI includes
+1113f0b69c6a98ff4e733c306a6658a31f8cbc49	bvec: add a bvec_virt helper
+c3c770563510aa66fd8e84b374daf43e236fa4ba	sd: use bvec_virt
+25bca50e523cbe96c0207fbb92f22ff2bc28e9aa	block: improve ioprio class description comment
+a553a835ca57668b0d9907d8ec2507ec51292d9a	block: change ioprio_valid() to an inline function
+ba05200fcce0a73fa8db16c514fbaa476d1d9399	block: fix IOPRIO_PRIO_CLASS() and IOPRIO_PRIO_VALUE() macros
+202bc942c5cd4340d37b06c4e0b8b03f9925d818	block: Introduce IOPRIO_NR_LEVELS
+7ba46799d34695534666a3f71a2be10ea85ece6c	scsi: core: Add scsi_prot_ref_tag() helper
+f0f214fe8cd32224267ebea93817b8c32074623d	scsi: core: Introduce scsi_get_sector()
+d2c945f01d233085fedc9e3cf7ec180eaa2b7a85	scsi: core: Make scsi_get_lba() return the LBA
+f591a2e0548da88130c7b1c79f1f735273adc683	scsi: core: Add new flag BLIST_IGN_MEDIA_CHANGE
+73e61d5c22bfad25573a5373739ee1be8bb7d63d	scsi: zfcp: Use the proper SCSI midlayer interfaces for PI
+87662a472a9d8980b26ba5803447df2c4981d467	scsi: iser: Use scsi_get_sector() instead of scsi_get_lba()
+4cc0096e2d54bc31ead127be59e3a2d02a187ac9	scsi: isci: Use the proper SCSI midlayer interfaces for PI
+ed4246d37f3b94e429d020cac692434a00bae4cc	scsi: sd: REQUEST SENSE for BLIST_IGN_MEDIA_CHANGE devices in runtime_resume()
+9abe677951d15a099964b909010daaf92307bd4b	scsi: core: Add BLIST_IGN_MEDIA_CHANGE for Ultra HS-SD/MMC USB card readers
+443283109f5c9dbcd878f4572a1b8876eae3b6c0	scsi: sd: Consolidate compat ioctl handling
+2c2db2c6059a426ac27f467062ff2ba6871b69e6	scsi: sg: Consolidate compat ioctl handling
+6fade4505af898c849ebe80f54313aa9c387e6da	scsi: core: Remove scsi_compat_ioctl()
+782e067dba52de989a445f1bfa4bb770abb34480	virtio-blk: remove VIRTIO_BLK_F_SCSI support
+558e3fbe228a495166eda5f594d5976ee7cb18fc	scsi: sr: Consolidate compat ioctl handling
+bce96675091f2f1f98567c3566944f4009a7fbd1	scsi: ch: Consolidate compat ioctl handling
+dba7688fc9037c8343ff298d32a3e56352046d37	scsi: st: Simplify ioctl handling
+e9ee7fea45787d657c2e56134fa8484382a90444	scsi: cdrom: Remove the call to scsi_cmd_blk_ioctl() from cdrom_ioctl()
+fb1ba406c451045f1063ace70086b4645d4e9d54	scsi: scsi_ioctl: Remove scsi_cmd_blk_ioctl()
+4f07bfc56157ebc689ef54879e90c48a47294083	scsi: scsi_ioctl: Remove scsi_verify_blk_ioctl()
+-	scsi: st: drop the duplicate user pointer in st_ioctl()
+2e27f576abc6f056e63ef207b9911b1a04d07020	scsi: scsi_ioctl: Call scsi_cmd_ioctl() from scsi_ioctl()
+bc5519c18a32ce855bb51b9f5eceb77a9489d080	scsi: sr: Fix typo in CDROM(CLOSETRAY|EJECT) handling
+547e2f7093b19a993d76c249b4c3ec8af8127d09	scsi: block: Add a queue_max_bytes() helper
+d52fe8f436a6d9850b5e528cb94a651563a77374	scsi: bsg: Decouple from scsi_cmd_ioctl()
+78011042684dfbb50f7060f4623793f7a5c74a01	scsi: bsg: Move bsg_scsi_ops to drivers/scsi/
+2cece3778475abc855084d897a3cf61249798ad9	scsi: scsi_ioctl: Remove scsi_req_init()
+b69367dffd86813495cf01e128ff2c8a8e41bb83	scsi: scsi_ioctl: Move scsi_command_size_tbl to scsi_common.c
+7353dc06c9a8e37c80da7ff986e6ef5123bec8ce	scsi: scsi_ioctl: Simplify SCSI passthrough permission checking
+f2542a3be3277a65c766fa6e86b930d3d839f79e	scsi: scsi_ioctl: Move the "block layer" SCSI ioctl handling to drivers/scsi
+a9705477f552c1c9a2da8e94bb9914086f7798bf	scsi: scsi_ioctl: Remove a very misleading comment
+33ff4ce45b124e0356a396a381f374751b9ec7ba	scsi: core: Rename CONFIG_BLK_SCSI_REQUEST to CONFIG_SCSI_COMMON
+514761874350b2804ce5027606efc412f0bc78f3	scsi: scsi_ioctl: Consolidate the START STOP UNIT handling
+-	scsi: bsg: keep the SG_SET_TIMEOUT range check
+-	ide: select SCSI_COMMON instead of BLK_SCSI_REQUEST
+2102a5cc1233ff84a0ebf95bbc4d346eb4927c8f	scsi: scsi_ioctl: Factor SCSI_IOCTL_GET_IDLUN handling into a helper
+b2123d3b0987a2164e5bef116cafe19ac2281e34	scsi: scsi_ioctl: Factor SG_IO handling into a helper
+08dc2f9b53afbbc897bc895aa41906194f5af1cf	scsi: scsi_ioctl: Unexport sg_scsi_ioctl()
+cd2f076f1d7ac20a93029ab38646b303f1c1468e	bsg: convert to use blk-mq
+d46fe2cb2dce7f5038473b5859e03f5e16b7428e	block: drop device references in bsg_queue_rq()
+c44a4edb20938c85b64a256661443039f5bffdea	block: Fix the type of 'sts' in bsg_queue_rq()
+-	scsi: scsi_ioctl: keep the error variable of scsi_ioctl()
+ead09dd3aed5cc6a6c6288a87a5bfa9bbc8d5ecf	scsi: bsg: Simplify device registration
+cf93a27446fe1a6e0acb9bbedf5fce1e98e4fc5b	scsi: block: Remove BLK_SCSI_MAX_CMDS
+1e61c1a804d2a2a3c46add01cac3a6e9eca01080	scsi: block: Remove the remaining SG_IO-related fields from struct request_queue
+75ca56409e5b35aa6ceef94462f39ef4f533fc41	scsi: bsg: Move the whole request execution into the SCSI/transport handlers
+5c0f61377b765e650b1bc85298b79add1148c97f	scsi: bsg: Fix commands without data transfer in scsi_bsg_sg_io_fn()
+659a37844abc00c3dc676bb1faed29c1dacbf59f	scsi: bsg-lib: Fix commands without data transfer in bsg_transport_sg_io_fn()
+51f3a478892873337c54068d1185bcd797000a52	scsi: core: Introduce the scsi_cmd_to_rq() function
+aa8e25e5006aac52c943c84e9056ab488630ee19	scsi: core: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+5999ccff0fd664e0dac0fe0093b9a5962161d636	scsi: sd: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+2266a2def97ce11ec979b6c58a1b637a16eca7dd	scsi: core: Remove the request member from struct scsi_cmnd
+6a20e21ae1e25f73385cc248f53440e78dd3cb94	scsi: core: Add helper to return number of logical blocks in a request
+4c7b6ea336c1e415fc002c756449835de768914c	scsi: core: Remove scsi_cmnd.tag
+848ade90ba9c1e2bc2f7869fbe5d08bb32f3db09	scsi: sd: Do not exit sd_spinup_disk() quietly
+04a71cdc46a94b13ee876290ad961b4886e24c76	scsi: core: scsi_ioctl: Fix error code propagation in SG_IO
+4521428c48118b0f5f7a637ce7dedd76c29bcdaa	scsi: sd: Make sd_spinup_disk() less noisy
+1a0db7744e453844aa2db3f2959aea4a378025ea	scsi: bsg: Fix device unregistration
+a4869faf9642518145a8aa4b52e0d5ab0e7ee896	scsi: core: Remove 'current_tag'
+e8c2da7e329ce004fee748b921e4c765dc2fa338	scsi: ufs: Fix illegal offset in UPIU event trace
+3f2c1002e0fcb61f0b0776cb24c7dd8f06a152b9	scsi: ufs: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+12bc2f13f3813e95d7b13239291f9eb36dae83cb	scsi: ufs: ufshpb: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+9c4a6d5281854e1491acd51c7e3794c5d00574ce	scsi: usb-storage: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+eb43d41de2917a5b290fd1f3e48af85f81495edf	scsi: scsi_transport_spi: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+c8329cd55bf4f2ae294121b3db1e44d7612b30fc	scsi: ata: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+99247108c0f2aac3a153fd255f12e17db40432a2	scsi: RDMA/iser: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+d78f31ce7ef9a3bccb63ecb668d124166e591dfc	scsi: zfcp: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+cd4b46cdb4917a3186bbf6c068aa30cd8d64b6a4	scsi: 53c700: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+2e4b231ac1252cff05cb9c1a737cf4850ecbcd17	scsi: NCR5380: Use sc_data_direction instead of rq_data_dir()
+8779b4bdbc12c3fd3a6567a8ec2a8d375b874ad2	scsi: aacraid: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+40e16ce7b6fa6c75b000bcd984d5094a667b7529	scsi: advansys: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+11bf4ec580737c77755c1c4ab698d12988dd93e6	scsi: aha1542: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+4bfb9809b877ee9ee8bfdeec7104f0ec80c94ada	scsi: bnx2i: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+c14f1fee18f07bd9073defd101ac4ffb4178efb9	scsi: csiostor: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+d3e16aecea2bee65ef80c4da797029156c014bc6	scsi: cxlflash: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+3ada9c791b1df0aa1d101d97e6ab46c4bbeb8374	scsi: dpt_i2o: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+84090d42c437a510598da3710eb5db705cfbe133	scsi: hpsa: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+0cd75102014b8a72192f3ca72c68a423bede0bc7	scsi: ibmvscsi: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+240ec1197786f5c81e957f256f9eebc46d5a07a4	scsi: ips: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+cad1a780e065b7789df7f947dfa635e6481a8379	scsi: libsas: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+ce425dd7dbc9a35ebd6016ca03beb5736cf96fa2	scsi: mvumi: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+0f8f3ea84a894b637b6353191b56ced57f0e69a8	scsi: ncr53c8xx: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+44656cfb01028d742410e9c1159f33ceee5e8615	scsi: qedi: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+3f5e62c5e074242449567ed8843ea99952e13ae8	scsi: qla1280: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+924b3d7a3a74f4b719369b9d25f76f01a6babc06	scsi: qla4xxx: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+ba4baf0951bba4bf51eb3ab088063c92c35950d1	scsi: qlogicpti: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+ec808ef9b83874ffdfef76b0bab4b49e8e1e3e09	scsi: snic: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+bbfa8d7d128397bcfaaf5c0b08f4772047efe086	scsi: stex: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+6c5d5422c5337ec496991defe2b6bea2b422289a	scsi: sun3_scsi: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+77ff7756c73ebebd2dac936e965b01e645feb53d	scsi: sym53c8xx: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+7cc4554ef2c2eef56aaf96610c3bda37a93fd701	scsi: virtio_scsi: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+80ca10b6052dd0148095a6a9825ed1b817a538c7	scsi: xen-scsifront: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+c563c126e293d58b5f730813160c1c2acf156145	scsi: qla1280: Stop using scsi_cmnd.tag
+6a2ea0d34af1ca807d5ba6a8350a037ff3cd35cc	scsi: st: Add missing break in switch statement in st_ioctl()
+bc41fcbffd5759c9610f7de211420eae6b379503	scsi: fas216: Kill scmd->tag
+756fb6a895afbf1f0615d93ebdd14863a00b1198	scsi: acornscsi: Remove tagged queuing vestiges
+c4deb5b5ddd4d924d5067988290bde43ec2b519d	scsi: sr: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+9c5274eec75b13e8d26fe562c5276b0b91a254a9	scsi: RDMA/srp: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+e1c9f0cfac4f2ed2bc6e89f2f4061dcf1538d4cd	scsi: fnic: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+4221c8a4bdd347b561ad865f890ffebd8e018ccd	scsi: lpfc: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+4bccecf1c9a95b7094ba75319955e29a3c76e959	scsi: megaraid: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+24b3c922bc8318dda1047d79489d77596f39eee7	scsi: mpt3sas: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+d995da61228608bbd4cc986874359e8ad634b13b	scsi: qedf: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+c7d6b2c2cd5656b05849afb0de3f422da1742d0f	scsi: qla2xxx: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+a6e76e6f2c0efd9e2cf8cf93f532c4d46070e5c5	scsi: scsi_debug: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+12db0f9347ad1ff82c8b686959a9d73bb046ec9a	scsi: smartpqi: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+cb22f89e7a12a4a9b3a203b78b3c9a275693d47f	scsi: tcm_loop: Use scsi_cmd_to_rq() instead of scsi_cmnd.request
+e2a1dc571e1944469bab2ffc16f31f0c50e38065	scsi: wd719: Stop using scsi_cmnd.tag
+e0aebd25fdd93ebfb53b11e3c3e142619ca9fe1e	scsi: fnic: Stop setting scsi_cmnd.tag
+6a036ce0e25c737d5258d42abeee3a31d21801fb	scsi: ibmvfc: Stop using scsi_cmnd.tag
+edb854a3680bacc9ef9b91ec0c5ff6105886f6f3	scsi: core: Reallocate device's budget map on queue depth change
+eaba83b5b8506bbc9ee7ca2f10aeab3fff3719e7	scsi: core: Fix sbitmap depth in scsi_realloc_sdev_budget_map()
+5363ee9d110e139584c2d92a0b640bc210588506	scsi: core: Use GFP_NOIO to avoid circular locking dependency
+782e2efb749f617209363b1ec1dd5cfc41a427e9	scsi: ufs: Fix NOP OUT timeout value
+c5336400ca8b5f83123d965ce1eb9ac4a604cc95	scsi: acornscsi: Remove scsi_cmd_to_tag() reference
+492ca4da6f0798cf20ecaf330abc8d79e540a43a	scsi: aha1542: Fix zeroday __udivdi3 warning
+7e7606330b167a0ff483fb02caed9267bfab69ee	scsi: aic7xxx: Restore several defines for aic7xxx firmware build
+4e6c78d16a798bdc54a95528be670535701540f8	scsi: aacraid: do not overwrite retval in aac_reset_adapter()
+0cf9f4e547cebb5f5d2d046437c71ddcc8ea4a39	scsi: sd: define variable dif as unsigned int instead of bool
+6cbb7aeded716b8660ee5d4b3dc082f791cdebaa	scsi: core: Allow the state change from SDEV_QUIESCE to SDEV_BLOCK
+f30785db7546520acd53aac7497d42352ff031e0	scsi: core: Add missing scsi_device_put() in scsi_host_block()
+4c7b4d63273d22c5198c171fbaf93539fbb40ca2	scsi: core: Fix formatting errors in scsi_lib.c
+f952eefe74a4083142b4cdf0626ebbc07378aeb5	block: drop double zeroing
+3a8dc5bbc8c04db2646ed0842118b0f66659a3db	scsi: core: Remove scsi_init_cmd_errh
+85374b6392293d103c2b3406ceb9a1253f81d328	scsi: sd: Fix crashes in sd_resume_runtime()
+5f7cf82c1d7373fcf9e1062f5654efd5fa2b9211	scsi: bsg: Fix errno when scsi_bsg_register_queue() fails
+4bc3bffc1a885eb5cb259e4a25146a4c7b1034e3	scsi: core: Fix scsi_device_max_queue_depth()
+89e637c19b2441aabc8dbf22a8745b932fd6996e	scsi: RDMA/srp: Fix residual handling
+d09c05aa35909adb7d29f92f0cd79fdcd1338ef0	scsi: core: Handle devices which return an unusually large VPD page count
+f03e94f23b04c2b71c0044c1534921b3975ef10c	scsi: core: Fix the return value of scsi_logical_block_count()
+8e00c4e9dd852f7a9bf12234fad65a2f2f93788f	writeback: fix use-after-free in finish_writeback_work()
+c7233b3d99db9760daf07c4e95daa9675c6c0cba	scsi: advansys: Drop ISA_DMA_API remnants
+edc1f5432f450b486091b79697c4ddc7f0f3845a	scsi: sd_zbc: Fix sd_zbc_complete()
+e347946439ed70e3af0d0c330b36d5648e71727b	null_blk: fixup ->report_zones() for !CONFIG_BLK_DEV_ZONED
+9ec6671b137de06f0345962fb8091466b7d56a96	scsi: aha1542: Remove unneeded scsi_dma_unmap() call
+-	scsi: sd: restore the request length saved before WRITE SAME setup
+53fffe29a9e664a999dd3787e4428da8c30533e0	aio: fix failure to put the file pointer
+75a037f3604ceb781ae23167e0cdfbe5d71533d7	f2fs: fix livelock in swapfile writes
+26c6c2f8a907c9e3a2f24990552a4d77235791e6	USB: HCD: Fix URB giveback issue in tasklet function
+1c0908d8e441631f5b8ba433523cf39339ee2ba0	rtmutex: Add acquire semantics for rtmutex lock acquisition slow path
+ccf1e1626d37745d0a697db67407beec9ae9d4b8	HID: playstation: sanity check DualSense calibration data.
+3aa51c61cb4a4dcb40df51ac61171e9ac5a35321	f2fs: retry to update the inode page given data corruption
+267c159f9c7bcb7009dae16889b880c5ed8759a8	f2fs: fix kernel crash due to null io->bio
+5cdb422c839134273866208dad5360835ddb9794	f2fs: fix to avoid use-after-free for cached IPU bio
+1ba1199ec5747f475538c0d25a32804e5ba1dfde	writeback, cgroup: fix null-ptr-deref write in bdi_split_work_to_wbs
+4903fde8047a28299d1fc79c1a0dcc255e928f12	tty: fix hang on tty device with no_room set
+f7853c34241807bb97673a5e97719123be39a09e	locking/rtmutex: Fix task->pi_waiters integrity
+add2c24d32a38402dfec3c1465f332ab8a769890	scsi: sd: Fix scsi_mode_sense caller's sshdr use
+4961acdd65c956e97c1a000c82d91a8c1cdbe44b	f2fs: fix to tag gcing flag on page during block migration
+8cb1f4080dd91c6e6b01dbea013a3f42341cb6a1	f2fs: assign CURSEG_ALL_DATA_ATGC if blkaddr is valid
+a4d7f2b3238fd5f76b9e6434a0bd5d2e29049cff	f2fs: fix to wait page writeback before setting gcing flag
+c3af1f13476ec23fd99c98d060a89be28c1e8871	f2fs: fix the wrong f2fs_bug_on condition in f2fs_do_replace_block
+212fe1c0df4a150fb6298db2cfff267ceaba5402	zram: fix potential UAF of zram table
+aa1be8dd64163eca4dde7fd2557eb19927a06a47	f2fs: fix to detect gcing page in f2fs_is_cp_guaranteed()
+a9201960623287927bf5776de3f70fb2fbde7e02	f2fs: don't over-report free space or inodes in statvfs
+edcbe06453ddfde21f6aa763f7cab655f26133cc	xhci: fix memory leak regression when freeing xhci vdev devices depth first
+a3af5e3ad3f11a0001317da9e9fb78b371c5f603	usb: dwc3: gadget: add dwc3_request status tracking
+e4037689a366743c4233966f0e74bc455820d316	usb: dwc3: Fix race condition between concurrent dwc3_remove_requests() call paths
+0a3fe972a7cb1404f693d6f1711f32bc1d244b1c	HID: core: Mitigate potential OOB by removing bogus memset()
+2c85c61d1332e1e16f020d76951baf167dcb6f7a	HID: pass the buffer size to hid_report_raw_event
+206342541fc887ae919774a43942dc883161fece	HID: core: introduce hid_safe_input_report()
+63a694c51bf120a37550890b8e7736b4888985e9	HID: uhid: convert to hid_safe_input_report()
+d0ff08d946c83b51359a8063c41e9f5af067e628	HID: core: demote warning to debug level
+053fc4f755ad43cf35210677bcba798ccdc48d0c	fuse: fix UAF in rcu pathwalks
+4deb3edead0c0e172cc7349e8855d741d3c5e162	cuse: wait for pending RCU callbacks on module exit
+9b1dbd69ba6f8f8c69bc7b77c2ce3b9c6ed05ba6	ALSA: pcm: fix use-after-free on linked stream runtime in snd_pcm_drain()
+88fe2e3658726cb21ff2dcf9770bf672f9b9d31b	ALSA: PCM: Fix wait queue list corruption in snd_pcm_drain() on linked streams
+9b110a9dcecc59516c77cb3c0caf1f492f75df2d	ALSA: pcm: Serialize PCM mmap with buffer reallocation to fix page UAF
+8ccd731b63a0183ca2b0e18f3ca15864b3f37eda	posix-cpu-timers: Fix pid refcount leak in do_cpu_nanosleep() signal path
+ac4b449b39e605123c12ea10042cafc9b6f39603	aio: don't let exit_aio() return before complete() is done
+36cfd6f81afc6d2eab297f686f00eafd5a807cec	ANDROID: usb: gadget: Resolve NULL pointer dereference in composite_disconnect
+af2cd50b4a43fc8d0c13239233279cd561d52d4b	ANDROID: fuse-bpf: Fix VFS locking in file creation
+90949cad150f5a4d20f9a6b24956bc08e159bdda	ANDROID: fuse-bpf: atomic backing inode swap and refcount fix
+9a49157deeb23581fc5c8189b486340d7343264a	scsi: core: Fix error handler encryption support
+-	Revert "aio: fix failure to put the file pointer"
+af1a9b65ebe8a948eda805c14b78d4d0767cb1b5	HID: core: Fix OOB read in hid_get_report for numbered reports
+fd62de114f8c9df098dcd43b5d83c5714176dd12	scsi: ufs: Avoid to call REQ_CLKS_OFF to CLKS_OFF
+6948a96a0d69b7e8203758f44849ce4ab06ff788	scsi: ufs: Relocate flush of exceptional event
+-	drivers: kernelsu: update BakaSU to v1.0.0
+-	kernelsu: pin the BakaSU v1.0.0 version in Kbuild
+-	kernelsu: make the volume-up fastbootd rescue optional, off by default
+-	kernelsu: report a missing manager as 0xffffffff in the UID policy snapshot
+-	scripts: kallsyms: hide the symbols added by BakaSU v1.0.0
+4acb83417cadfdcbe64215f9d0ddcf3132af808e	sbitmap: fix batched wait_cnt accounting
+30514bd2dd4e86a3ecfd6a93a3eadf7b9ea164a0	sbitmap: fix lockup while swapping
+4f8126bb2308066b877859e4b5923ffb54143630	sbitmap: Use single per-bitmap counting to wake up queued tags
+976570b4ecd30d3ec6e1b0910da8e5edc591f2b6	sbitmap: Advance the queue index before waking up a queue
+26edb30dd1c0c9be11fa676b4f330ada7b794ba6	sbitmap: Try each queue to wake up at least one waiter
+106397376c0369fcc01c58dd189ff925a2724a57	sbitmap: fix batching wakeup
+-	f2fs: set the size of the stat attributes in sysfs
+-	firmware: add the built-in Melfas firmware of the SM-G781N
+-	rust_binder: allocate the scatter-gather state with KVVec
+-	techpack: sec-camera: release the attachment of secure buffers
