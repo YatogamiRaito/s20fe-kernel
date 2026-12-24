@@ -21,8 +21,10 @@
 #include "include/sec_battery.h"
 
 struct sb_full_soc {
+	/* written from sysfs, used by the monitor work; protected by lock */
 	int full_capacity;
 	unsigned int full_cap_event;
+	bool full_cap_update;
 
 	bool is_eu_eco_rechg;
 	bool eu_eco_rechg_state;
@@ -89,14 +91,6 @@ int get_full_capacity(struct sb_full_soc *fs)
 }
 EXPORT_SYMBOL(get_full_capacity);
 
-static void set_full_capacity(struct sb_full_soc *fs, int new_cap)
-{
-	if (fs == NULL)
-		return;
-
-	fs->full_capacity = new_cap;
-}
-
 bool is_full_capacity(struct sb_full_soc *fs)
 {
 	if (fs == NULL)
@@ -106,36 +100,26 @@ bool is_full_capacity(struct sb_full_soc *fs)
 }
 EXPORT_SYMBOL(is_full_capacity);
 
-static void set_full_cap_event(struct sb_full_soc *fs, unsigned int new_cap_event)
+/*
+ * There is no charging vote in this driver: the last sec_bat_set_charge() wins.
+ * So the charger is only touched here when nothing else holds it off. The
+ * temperature check, the slate mode and the cable work restart charging by
+ * themselves when their reason is gone.
+ */
+static bool sb_full_soc_can_charge(struct sec_battery_info *battery)
 {
-	if (fs == NULL)
-		return;
-
-	fs->full_cap_event = new_cap_event;
-}
-
-static unsigned int get_full_cap_event(struct sb_full_soc *fs)
-{
-	if (fs == NULL)
-		return 0;
-
-	return fs->full_cap_event;
-}
-
-static bool is_full_cap_event_highsoc(struct sb_full_soc *fs)
-{
-	if (fs == NULL)
+	if (battery->health != POWER_SUPPLY_HEALTH_GOOD || battery->swelling_mode)
 		return false;
 
-	return (fs->full_cap_event == SB_FULL_CAP_EVENT_HIGHSOC);
-}
+	if (is_nocharge_type(battery->cable_type) || is_slate_mode(battery) ||
+		(battery->current_event & SEC_BAT_CURRENT_EVENT_USB_SUSPENDED))
+		return false;
 
-static void set_eu_eco_rechg(struct sb_full_soc *fs, bool enable)
-{
-	if (fs == NULL)
-		return;
+	/* usb suspend mode of pd max power 0, see sec_bat_cable_work() */
+	if (is_pd_wire_type(battery->cable_type) && battery->charge_power == 0)
+		return false;
 
-	fs->eu_eco_rechg_state = enable;
+	return true;
 }
 
 bool is_eu_eco_rechg(struct sb_full_soc *fs)
@@ -153,6 +137,12 @@ bool check_eu_eco_full_status(struct sec_battery_info *battery)
 
 	if (fs == NULL)
 		return false;
+
+	/* eu_eco_work() had to wait */
+	if (fs->is_eu_eco_rechg != fs->eu_eco_rechg_state) {
+		__pm_stay_awake(fs->ws);
+		queue_delayed_work(battery->monitor_wqueue, &fs->eu_eco_work, 0);
+	}
 
 	if ((!fs->is_eu_eco_rechg) ||
 		(battery->status != POWER_SUPPLY_STATUS_FULL)) {
@@ -214,6 +204,16 @@ static void eu_eco_work(struct work_struct *work)
 	mutex_lock(&fs->lock);
 	if (fs->is_eu_eco_rechg == fs->eu_eco_rechg_state)
 		goto end_work;
+
+	/* wait: leaving the eco mode here would show 100% for a battery that is not full */
+	if (!fs->eu_eco_rechg_state && battery->status == POWER_SUPPLY_STATUS_FULL &&
+		battery->capacity < 100 && !sb_full_soc_can_charge(battery))
+		goto end_work;
+
+	if (fs->eu_eco_rechg_state)
+		enable_eu_eco_rechg(battery);
+	else
+		disable_eu_eco_rechg(battery);
 
 	if ((battery->status != POWER_SUPPLY_STATUS_FULL) ||
 		(battery->capacity >= 100))
@@ -298,7 +298,7 @@ static ssize_t sb_full_soc_show_attrs(struct device *dev,
 #if defined(CONFIG_ENG_BATTERY_CONCEPT)
 	case BATT_FULL_CAP_EVENT:
 		i += scnprintf(buf, PAGE_SIZE, "%s\n",
-			conv_full_cap_str(get_full_cap_event(battery->fs)));
+			conv_full_cap_str(battery->fs->full_cap_event));
 		break;
 	case BATT_FULL_SOC_TEST:
 		i += scnprintf(buf, PAGE_SIZE, "%d, 0x%x, %d\n",
@@ -325,37 +325,34 @@ static ssize_t sb_full_soc_store_attrs(struct device *dev,
 	switch (offset) {
 	case BATT_FULL_CAPACITY:
 	{
+		struct sb_full_soc *fs = battery->fs;
 		unsigned int full_cap_event = SB_FULL_CAP_EVENT_NONE;
-		int x = 0, n = 0;
+		char cap_event[MAX_CAP_EVENT_STR] = { 0, };
+		int x = 0;
 		bool is_changed = false;
 
-		if (sscanf(buf, "%10d%n", &x, &n) <= 0) {
+		if (sscanf(buf, "%10d %15s", &x, cap_event) < 1) {
 			pr_info("%s: invalid arguments\n", __func__);
 			return -EINVAL;
 		} else if (x < 0 || x > 100) {
 			pr_info("%s: out of range(%d)\n", __func__, x);
 			break;
 		}
+		full_cap_event = conv_full_cap_event_value(cap_event);
 
-		if (n > 0) {
-			char cap_event[MAX_CAP_EVENT_STR] = { 0, };
-
-			if (sscanf(buf + n, "%s\n", cap_event) > 0)
-				full_cap_event = conv_full_cap_event_value(cap_event);
-		}
-
-		if ((get_full_capacity(battery->fs) != x) ||
-			(get_full_cap_event(battery->fs) != full_cap_event)) {
+		/* the monitor work applies it: it owns the charging state */
+		mutex_lock(&fs->lock);
+		if (fs->full_capacity != x || fs->full_cap_event != full_cap_event) {
+			fs->full_capacity = x;
+			fs->full_cap_event = full_cap_event;
+			fs->full_cap_update = true;
 			is_changed = true;
+		}
+		mutex_unlock(&fs->lock);
 
-			set_full_capacity(battery->fs, x);
-			set_full_cap_event(battery->fs, full_cap_event);
-
-			/* recov full cap */
-			sec_bat_recov_full_capacity(battery);
-
+		if (is_changed) {
 			__pm_stay_awake(battery->monitor_wake_lock);
-			queue_delayed_work(battery->monitor_wqueue, &battery->monitor_work, 0);
+			mod_delayed_work(battery->monitor_wqueue, &battery->monitor_work, 0);
 		}
 		pr_info("%s: %s full cap(%d, %s)\n",
 			__func__, (is_changed ? "set" : "same"), x, conv_full_cap_str(full_cap_event));
@@ -371,19 +368,14 @@ static ssize_t sb_full_soc_store_attrs(struct device *dev,
 		}
 
 		mutex_lock(&battery->fs->lock);
-		set_eu_eco_rechg(battery->fs, !!x);
-		if (x)
-			enable_eu_eco_rechg(battery);
-		else
-			disable_eu_eco_rechg(battery);
+		battery->fs->eu_eco_rechg_state = !!x;
 
 		/* start eu eco work */
 		__pm_stay_awake(battery->fs->ws);
 		queue_delayed_work(battery->monitor_wqueue, &battery->fs->eu_eco_work, 0);
 		mutex_unlock(&battery->fs->lock);
 
-		pr_info("%s: set eu eco rechg(%d)\n",
-			__func__, is_eu_eco_rechg(battery->fs));
+		pr_info("%s: set eu eco rechg(%d)\n", __func__, !!x);
 	}
 		break;
 #if defined(CONFIG_ENG_BATTERY_CONCEPT)
@@ -428,76 +420,130 @@ create_attrs_succeed:
 	return rc;
 }
 
-static void sb_full_soc_remove_attrs(struct device *dev)
+/*
+ * The swelling check leaves its mode without restoring the float voltage when
+ * the limit stops charging. Undo that once the temperature is normal.
+ */
+static void sb_full_soc_restore_vfloat(struct sec_battery_info *battery)
 {
-	int i = 0;
+#if defined(CONFIG_BATTERY_SWELLING)
+	int high_recov = is_wireless_type(battery->cable_type) ?
+		battery->pdata->swelling_wc_high_temp_recov :
+		battery->pdata->swelling_high_temp_recov;
+	union power_supply_propval val = {0, };
 
-	for (; i < ARRAY_SIZE(sb_full_soc_attrs); i++)
-		device_remove_file(dev, &sb_full_soc_attrs[i]);
+	if (battery->temperature > high_recov ||
+		battery->temperature < battery->pdata->swelling_low_temp_recov_2nd)
+		return;
+
+	psy_do_property(battery->pdata->charger_name, get,
+		POWER_SUPPLY_PROP_VOLTAGE_MAX, val);
+	if (val.intval != battery->pdata->swelling_drop_float_voltage)
+		return;
+
+	val.intval = battery->pdata->swelling_normal_float_voltage;
+	psy_do_property(battery->pdata->charger_name, set,
+		POWER_SUPPLY_PROP_VOLTAGE_MAX, val);
+	pr_info("%s: float voltage = %d\n", __func__, val.intval);
+#endif
+}
+
+static void sb_full_soc_hold(struct sec_battery_info *battery, int chg_mode)
+{
+	/* the temperature check does not clear this one while the limit is on */
+	if (battery->health == POWER_SUPPLY_HEALTH_GOOD)
+		battery->is_abnormal_temp = false;
+
+	sec_bat_set_charging_status(battery, POWER_SUPPLY_STATUS_NOT_CHARGING);
+	sec_bat_set_charge(battery, chg_mode);
 }
 
 void sec_bat_recov_full_capacity(struct sec_battery_info *battery)
 {
 	sec_bat_set_misc_event(battery, 0, BATT_MISC_EVENT_FULL_CAPACITY);
-	if (battery->status == POWER_SUPPLY_STATUS_NOT_CHARGING
-		&& battery->health == POWER_SUPPLY_HEALTH_GOOD) {
-#if defined(CONFIG_ENABLE_FULL_BY_SOC)
-		if (battery->capacity >= 100)
-			sec_bat_set_charging_status(battery,
-				POWER_SUPPLY_STATUS_FULL);
-		else
-#endif
-			sec_bat_set_charging_status(battery,
-				POWER_SUPPLY_STATUS_CHARGING);
+
+	if (!sb_full_soc_can_charge(battery) ||
+		(battery->status != POWER_SUPPLY_STATUS_NOT_CHARGING &&
+		 battery->status != POWER_SUPPLY_STATUS_CHARGING))
+		return;
+
+	battery->is_abnormal_temp = false;
+	sb_full_soc_restore_vfloat(battery);
+
+	/* the cable was connected while the limit was on */
+	if (battery->charging_mode == SEC_BATTERY_CHARGING_NONE) {
+		battery->is_recharging = false;
+		battery->charging_mode = SEC_BATTERY_CHARGING_1ST;
 	}
 
-	if (!is_full_cap_event_highsoc(battery->fs))
-		sec_bat_set_charge(battery, SEC_BAT_CHG_MODE_CHARGING);
+#if defined(CONFIG_ENABLE_FULL_BY_SOC)
+	if (battery->capacity >= 100)
+		sec_bat_set_charging_status(battery, POWER_SUPPLY_STATUS_FULL);
+	else
+#endif
+		sec_bat_set_charging_status(battery, POWER_SUPPLY_STATUS_CHARGING);
+	sec_bat_set_charge(battery, SEC_BAT_CHG_MODE_CHARGING);
 }
 EXPORT_SYMBOL(sec_bat_recov_full_capacity);
 
+/* runs in the monitor work, before the temperature and the swelling check */
 void sec_bat_check_full_capacity(struct sec_battery_info *battery)
 {
-	int now_full_capacity = get_full_capacity(battery->fs);
-	int rechg_capacity = now_full_capacity - DEF_RECHG_SOC_DIF;
+	struct sb_full_soc *fs = battery->fs;
+	int full_capacity, chg_mode = SEC_BAT_CHG_MODE_CHARGING_OFF;
+	unsigned int event;
+	bool update;
 
-	if (is_full_cap_event_highsoc(battery->fs) &&
-		(battery->capacity <= now_full_capacity)) {
-		set_full_cap_event(battery->fs, SB_FULL_CAP_EVENT_NONE);
-		if (battery->misc_event & BATT_MISC_EVENT_FULL_CAPACITY)
-			sec_bat_set_charge(battery, SEC_BAT_CHG_MODE_CHARGING_OFF);
-	}
+	if (fs == NULL)
+		return;
 
-	if (!is_full_capacity(battery->fs) ||
+	mutex_lock(&fs->lock);
+	full_capacity = fs->full_capacity;
+	event = fs->full_cap_event;
+	update = fs->full_cap_update;
+	fs->full_cap_update = false;
+	mutex_unlock(&fs->lock);
+
+	if (full_capacity <= 0 || full_capacity >= 100 ||
 		battery->status == POWER_SUPPLY_STATUS_DISCHARGING) {
 		if (battery->misc_event & BATT_MISC_EVENT_FULL_CAPACITY) {
 			pr_info("%s: full_capacity(%d) status(%d)\n",
-				__func__, now_full_capacity, battery->status);
+				__func__, full_capacity, battery->status);
 			sec_bat_recov_full_capacity(battery);
 		}
 		return;
 	}
 
+	/* HIGHSOC: run on the battery until it is down to the limit */
+	if (event == SB_FULL_CAP_EVENT_HIGHSOC && battery->capacity > full_capacity)
+		chg_mode = SEC_BAT_CHG_MODE_BUCK_OFF;
+
 	if (battery->misc_event & BATT_MISC_EVENT_FULL_CAPACITY) {
-		if (battery->capacity <= rechg_capacity ||
-			battery->status == POWER_SUPPLY_STATUS_CHARGING) {
+		if (battery->capacity <= full_capacity - DEF_RECHG_SOC_DIF ||
+			(battery->capacity < full_capacity &&
+			 (update || battery->status == POWER_SUPPLY_STATUS_CHARGING))) {
 			pr_info("%s : start re-charging(%d, %d) status(%d)\n",
-				__func__, battery->capacity, rechg_capacity, battery->status);
-			set_full_cap_event(battery->fs, SB_FULL_CAP_EVENT_NONE);
+				__func__, battery->capacity, full_capacity, battery->status);
 			sec_bat_recov_full_capacity(battery);
+		} else if ((battery->status != POWER_SUPPLY_STATUS_NOT_CHARGING ||
+			battery->charger_mode != chg_mode) &&
+			sb_full_soc_can_charge(battery)) {
+			/* the cable, the event or the temperature changed at the limit */
+			sb_full_soc_hold(battery, chg_mode);
 		}
-	} else if (battery->capacity >= now_full_capacity) {
+	} else if (battery->capacity >= full_capacity) {
 		union power_supply_propval value = {0, };
 
 		pr_info("%s : stop charging(%d, %d, %s)\n", __func__,
-			battery->capacity, now_full_capacity,
-			conv_full_cap_str(get_full_cap_event(battery->fs)));
+			battery->capacity, full_capacity, conv_full_cap_str(event));
 		sec_bat_set_misc_event(battery, BATT_MISC_EVENT_FULL_CAPACITY,
 			BATT_MISC_EVENT_FULL_CAPACITY);
-		sec_bat_set_charging_status(battery, POWER_SUPPLY_STATUS_NOT_CHARGING);
-		sec_bat_set_charge(battery,
-			(is_full_cap_event_highsoc(battery->fs) ?
-				SEC_BAT_CHG_MODE_BUCK_OFF : SEC_BAT_CHG_MODE_CHARGING_OFF));
+
+		/* held off for another reason: the branch above follows when it is gone */
+		if (!sb_full_soc_can_charge(battery) && battery->charging_block)
+			return;
+
+		sb_full_soc_hold(battery, chg_mode);
 
 		if (is_wireless_fake_type(battery->cable_type)) {
 			value.intval = POWER_SUPPLY_STATUS_FULL;
@@ -517,15 +563,10 @@ int sb_full_soc_init(struct sec_battery_info *battery)
 	if (!fs)
 		return -ENOMEM;
 
-	ret = sb_full_soc_create_attrs(&battery->psy_bat->dev);
-	if (ret) {
-		pr_err("%s: failed to create attrs(%d)\n", __func__, ret);
-		goto err_attrs;
-	}
-
 	fs->ws = wakeup_source_register(battery->dev, "full-soc");
 	if (!fs->ws) {
 		pr_err("%s: failed to register wakeup\n", __func__);
+		ret = -ENOMEM;
 		goto err_ws;
 	}
 
@@ -533,21 +574,20 @@ int sb_full_soc_init(struct sec_battery_info *battery)
 	INIT_DELAYED_WORK(&fs->eu_eco_work, eu_eco_work);
 
 	fs->battery = battery;
-
-	fs->full_capacity = 0;
 	fs->full_cap_event = SB_FULL_CAP_EVENT_NONE;
-
-	fs->is_eu_eco_rechg = false;
-	fs->eu_eco_rechg_state = false;
 	fs->old_recharge_condition_type = battery->pdata->recharge_condition_type;
 	fs->old_recharge_condition_soc = battery->pdata->recharge_condition_soc;
 
-	battery->fs = fs;
-	return 0;
+	/* the monitor work is running already and the nodes use battery->fs */
+	smp_store_release(&battery->fs, fs);
+
+	ret = sb_full_soc_create_attrs(&battery->psy_bat->dev);
+	if (ret)	/* keep fs, the monitor work may be using it */
+		pr_err("%s: failed to create attrs(%d)\n", __func__, ret);
+
+	return ret;
 
 err_ws:
-	sb_full_soc_remove_attrs(&battery->psy_bat->dev);
-err_attrs:
 	kfree(fs);
 	return ret;
 }

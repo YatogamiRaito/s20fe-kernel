@@ -2277,7 +2277,9 @@ void sec_bat_set_charging_status(struct sec_battery_info *battery,
 	case POWER_SUPPLY_STATUS_DISCHARGING:
 		if ((battery->status == POWER_SUPPLY_STATUS_FULL ||
 		     (battery->capacity == 100 && !is_slate_mode(battery))) &&
-		    !battery->store_mode && !is_eu_eco_rechg(battery->fs)) {
+		    !battery->store_mode &&
+		    !(battery->status == POWER_SUPPLY_STATUS_FULL && battery->capacity < 100 &&
+		      is_eu_eco_rechg(battery->fs))) {
 
 			pr_info("%s : Update fg scale to 101%%\n", __func__);
 			value.intval = 100;
@@ -9878,7 +9880,6 @@ static int sec_battery_probe(struct platform_device *pdev)
 	battery->health_change = false;
 	battery->usb_temp_flag = false;
 
-	battery->batt_full_capacity = 0;
 	battery->usb_slow_chg = false;
 
 	/* '1' means disable usb temp check & high temp/highlimit temp */
