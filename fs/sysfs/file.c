@@ -714,6 +714,7 @@ int sysfs_change_owner(struct kobject *kobj, kuid_t kuid, kgid_t kgid)
 }
 EXPORT_SYMBOL_GPL(sysfs_change_owner);
 
+/**
  *	sysfs_emit - scnprintf equivalent, aware of PAGE_SIZE buffer.
  *	@buf:	start of PAGE_SIZE buffer.
  *	@fmt:	format
