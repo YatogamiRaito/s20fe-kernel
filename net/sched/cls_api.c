@@ -3569,7 +3569,6 @@ static enum flow_action_hw_stats tc_act_hw_stats(u8 hw_stats)
 
 	return hw_stats;
 }
-}
 
 int tc_setup_flow_action(struct flow_action *flow_action,
 			 const struct tcf_exts *exts)
