@@ -126,6 +126,7 @@ extern char *sec_cable_type[];
 #define BATT_MISC_EVENT_HEALTH_OVERHEATLIMIT		0x00100000
 #define BATT_MISC_EVENT_ABNORMAL_PAD		0x00200000
 #define BATT_MISC_EVENT_FULL_CAPACITY		0x01000000
+#define BATT_MISC_EVENT_PASS_THROUGH		0x02000000
 
 #define BATTERY_HEALTH_SHIFT                16
 enum misc_battery_health {

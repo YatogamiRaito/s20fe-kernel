@@ -25,6 +25,10 @@ struct sb_full_soc {
 	int full_capacity;
 	unsigned int full_cap_event;
 	bool full_cap_update;
+	bool pass_through;
+
+	/* capacity held by pass_through, 0 if none; used by the monitor work only */
+	int pass_through_cap;
 
 	bool is_eu_eco_rechg;
 	bool eu_eco_rechg_state;
@@ -51,6 +55,7 @@ enum {
 #define DEF_ECO_RECHG_DIF	5
 #define DEF_RECHG_SOC_DIF	2
 #define MIN_HIGHSOC_CAP	50
+#define MIN_PASS_THROUGH_CAP	20
 
 static int conv_full_cap_event_value(const char *str)
 {
@@ -271,6 +276,7 @@ sb_full_soc_store_attrs(struct device *, struct device_attribute *, const char *
 enum sec_bat_attrs {
 	BATT_FULL_CAPACITY = 0,
 	BATT_SOC_RECHG,
+	PASS_THROUGH,
 #if defined(CONFIG_ENG_BATTERY_CONCEPT)
 	BATT_FULL_CAP_EVENT,
 	BATT_FULL_SOC_TEST,
@@ -280,6 +286,7 @@ enum sec_bat_attrs {
 static struct device_attribute sb_full_soc_attrs[] = {
 	SB_FULL_SOC_ATTR(batt_full_capacity),
 	SB_FULL_SOC_ATTR(batt_soc_rechg),
+	SB_FULL_SOC_ATTR(pass_through),
 #if defined(CONFIG_ENG_BATTERY_CONCEPT)
 	SB_FULL_SOC_ATTR(batt_full_cap_event),
 	SB_FULL_SOC_ATTR(batt_full_soc_test),
@@ -301,6 +308,9 @@ static ssize_t sb_full_soc_show_attrs(struct device *dev,
 		break;
 	case BATT_SOC_RECHG:
 		i += scnprintf(buf, PAGE_SIZE, "%d\n", is_eu_eco_rechg(battery->fs));
+		break;
+	case PASS_THROUGH:
+		i += scnprintf(buf, PAGE_SIZE, "%d\n", battery->fs->pass_through);
 		break;
 #if defined(CONFIG_ENG_BATTERY_CONCEPT)
 	case BATT_FULL_CAP_EVENT:
@@ -388,6 +398,33 @@ static ssize_t sb_full_soc_store_attrs(struct device *dev,
 		mutex_unlock(&battery->fs->lock);
 
 		pr_info("%s: set eu eco rechg(%d)\n", __func__, !!x);
+	}
+		break;
+	case PASS_THROUGH:
+	{
+		struct sb_full_soc *fs = battery->fs;
+		bool is_changed = false;
+		int x = 0;
+
+		if (sscanf(buf, "%10d\n", &x) != 1) {
+			pr_info("%s: invalid arguments\n", __func__);
+			return -EINVAL;
+		}
+
+		mutex_lock(&fs->lock);
+		if (fs->pass_through != !!x) {
+			fs->pass_through = !!x;
+			fs->full_cap_update = true;
+			is_changed = true;
+		}
+		mutex_unlock(&fs->lock);
+
+		if (is_changed) {
+			__pm_stay_awake(battery->monitor_wake_lock);
+			mod_delayed_work(battery->monitor_wqueue, &battery->monitor_work, 0);
+		}
+		pr_info("%s: %s pass through(%d)\n",
+			__func__, (is_changed ? "set" : "same"), !!x);
 	}
 		break;
 #if defined(CONFIG_ENG_BATTERY_CONCEPT)
@@ -506,13 +543,41 @@ void sec_bat_recov_full_capacity(struct sec_battery_info *battery)
 }
 EXPORT_SYMBOL(sec_bat_recov_full_capacity);
 
+/*
+ * Pass through (pause charging while gaming): hold the capacity the battery had
+ * when it was turned on, so the phone runs on the cable. Newer devices do this
+ * with the direct charger; here the switching charger feeds the system with
+ * charging off, the same way as at the full capacity limit.
+ */
+static int sb_full_soc_get_pass_through_cap(struct sec_battery_info *battery, bool enable)
+{
+	struct sb_full_soc *fs = battery->fs;
+	int cap = fs->pass_through_cap;
+
+	if (!enable || !is_wired_type(battery->cable_type) ||
+		is_nocharge_type(battery->cable_type) ||
+		battery->status == POWER_SUPPLY_STATUS_DISCHARGING)
+		cap = 0;
+	else if (!cap && battery->capacity > MIN_PASS_THROUGH_CAP)
+		cap = battery->capacity;
+
+	if (cap != fs->pass_through_cap) {
+		pr_info("%s: %d -> %d\n", __func__, fs->pass_through_cap, cap);
+		fs->pass_through_cap = cap;
+		sec_bat_set_misc_event(battery, cap ? BATT_MISC_EVENT_PASS_THROUGH : 0,
+			BATT_MISC_EVENT_PASS_THROUGH);
+	}
+
+	return cap;
+}
+
 /* runs in the monitor work, before the temperature and the swelling check */
 void sec_bat_check_full_capacity(struct sec_battery_info *battery)
 {
 	struct sb_full_soc *fs = battery->fs;
-	int full_capacity, chg_mode = SEC_BAT_CHG_MODE_CHARGING_OFF;
+	int full_capacity, pt_cap, chg_mode = SEC_BAT_CHG_MODE_CHARGING_OFF;
 	unsigned int event;
-	bool update;
+	bool update, pass_through;
 
 	if (fs == NULL)
 		return;
@@ -521,8 +586,17 @@ void sec_bat_check_full_capacity(struct sec_battery_info *battery)
 	full_capacity = fs->full_capacity;
 	event = fs->full_cap_event;
 	update = fs->full_cap_update;
+	pass_through = fs->pass_through;
 	fs->full_cap_update = false;
 	mutex_unlock(&fs->lock);
+
+	pt_cap = sb_full_soc_get_pass_through_cap(battery, pass_through);
+	if (pt_cap) {
+		/* the lower limit wins, but do not discharge the battery meanwhile */
+		if (full_capacity <= 0 || full_capacity > pt_cap)
+			full_capacity = pt_cap;
+		event = SB_FULL_CAP_EVENT_NONE;
+	}
 
 	if (full_capacity <= 0 || full_capacity >= 100 ||
 		battery->status == POWER_SUPPLY_STATUS_DISCHARGING) {
