@@ -150,9 +150,6 @@ static bool xp_check_cheap_dma(struct xsk_buff_pool *pool)
 			!ops->sync_single_for_device;
 	}
 
-	if (!dma_is_direct(ops))
-		return false;
-
 	if (!xp_check_swiotlb_dma(pool))
 		return false;
 
