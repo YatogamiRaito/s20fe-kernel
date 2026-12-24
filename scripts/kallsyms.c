@@ -194,10 +194,37 @@ static int symbol_in_range(struct sym_entry *s, struct addr_range *ranges,
 	return 0;
 }
 
+/*
+ * Every name of KernelSU and susfs with one of these prefixes, and their
+ * initcalls. ThinLTO and static variables add a suffix (.llvm.<hash>, .<n>)
+ * to the names, so the exact list in symbol_valid() is compared without it.
+ */
+static int is_ksu_susfs_symbol(const char *name, const char * const *names)
+{
+	static const char * const prefixes[] = {
+		"ksu_", "__ksu_", "ksud_", "susfs_", NULL };
+	size_t len = strcspn(name, ".");
+	int i;
+
+	for (i = 0; prefixes[i]; i++)
+		if (!strncmp(name, prefixes[i], strlen(prefixes[i])))
+			return 1;
+
+	if (!strncmp(name, "__initcall_", 11) && strstr(name, "_kernelsu_init"))
+		return 1;
+
+	for (; *names; names++)
+		if (!strcmp(name, *names) ||
+		    (len && !strncmp(name, *names, len) && !(*names)[len]))
+			return 1;
+
+	return 0;
+}
+
 static int symbol_valid(struct sym_entry *s)
 {
 	/* KernelSU / susfs symbols, will be removed in compile time when the feature is enabled. */
-	static const char * const ksu_susfs_prefixes[] = {
+	static const char * const ksu_susfs_names[] = {
 		"__initcall__kmod_kernelsu__355_187_kernelsu_init6",
 		"__kcfi_typeid_allowed_for_su",
 		"__kcfi_typeid_always_allow",
@@ -771,6 +798,50 @@ static int symbol_valid(struct sym_entry *s)
 		"uid_policy_release",
 		"volumedown_pressed_count",
 		"volumeup_pressed_count",
+		"backup_policydb",
+		"backup_sidtab",
+		"cached_zygote_next_sid",
+		"crown_manager",
+		"crown_manager_pkg",
+		"detect_conflict_thread",
+		"do_dynamic_manager",
+		"do_get_full_version",
+		"do_get_hook_type",
+		"do_get_kernel_patch_implement",
+		"do_get_managers",
+		"do_track_throne",
+		"get_pkg_from_apk_path",
+		"has_v1_signature_file",
+		"inode_doinit_with_dentry_fn",
+		"context_struct_compute_av_fn",
+		"is_ksud_exists",
+		"is_manager",
+		"is_zygote_next",
+		"kAdbd",
+		"kallsyms_on_each_symbol_fn",
+		"kernel_patch_type",
+		"manage_try_umount",
+		"my_sel_open_handle_status",
+		"my_write_access",
+		"my_write_context",
+		"orig_access_write",
+		"orig_context_write",
+		"orig_sel_open_handle_status",
+		"scan_call_to",
+		"security_context_to_sid_live",
+		"security_dump_masked_av_fn",
+		"sel_open_handle_status_slot",
+		"selinux_setprocattr_hook_ptr",
+		"selinux_setxattr_hook_ptr",
+		"selinux_write_op",
+		"setup_ksu_cred_selinux",
+		"setup_ksu_cred_session_keyring",
+		"stop_init_rc_hook",
+		"symbol_region",
+		"try_umount",
+		"__param_string_block_modules",
+		"cfi_suffix",
+		"search_bundled_manager",
 		NULL
 	};
 
@@ -829,13 +900,8 @@ static int symbol_valid(struct sym_entry *s)
 			return 0;
 	}
 
-	if (ksu_susfs_symbol_hide) {
-		const char * const *p;
-
-		for (p = ksu_susfs_prefixes; *p; p++)
-			if (!strcmp(sym_name, *p))
-				return 0;
-	}
+	if (ksu_susfs_symbol_hide && is_ksu_susfs_symbol(sym_name, ksu_susfs_names))
+		return 0;
 
 	/* Exclude symbols which vary between passes. */
 	for (i = 0; special_symbols[i]; i++)
