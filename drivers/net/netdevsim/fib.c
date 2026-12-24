@@ -33,6 +33,7 @@ struct nsim_per_fib_data {
 };
 
 struct nsim_fib_data {
+	struct notifier_block fib_nb;
 	struct nsim_per_fib_data ipv4;
 	struct nsim_per_fib_data ipv6;
 };
@@ -120,9 +121,9 @@ static int nsim_fib_rule_account(struct nsim_fib_entry *entry, bool add,
 	return err;
 }
 
-static int nsim_fib_rule_event(struct fib_notifier_info *info, bool add)
+static int nsim_fib_rule_event(struct nsim_fib_data *data,
+			   struct fib_notifier_info *info, bool add)
 {
-	struct nsim_fib_data *data = net_generic(info->net, nsim_fib_net_id);
 	struct netlink_ext_ack *extack = info->extack;
 	int err = 0;
 
@@ -157,9 +158,9 @@ static int nsim_fib_account(struct nsim_fib_entry *entry, bool add,
 	return err;
 }
 
-static int nsim_fib_event(struct fib_notifier_info *info, bool add)
+static int nsim_fib_event(struct nsim_fib_data *data,
+			   struct fib_notifier_info *info, bool add)
 {
-	struct nsim_fib_data *data = net_generic(info->net, nsim_fib_net_id);
 	struct netlink_ext_ack *extack = info->extack;
 	int err = 0;
 
@@ -178,18 +179,21 @@ static int nsim_fib_event(struct fib_notifier_info *info, bool add)
 static int nsim_fib_event_nb(struct notifier_block *nb, unsigned long event,
 			     void *ptr)
 {
+	struct nsim_fib_data *data = container_of(nb, struct nsim_fib_data,
+						  fib_nb);
 	struct fib_notifier_info *info = ptr;
 	int err = 0;
 
 	switch (event) {
 	case FIB_EVENT_RULE_ADD: /* fall through */
 	case FIB_EVENT_RULE_DEL:
-		err = nsim_fib_rule_event(info, event == FIB_EVENT_RULE_ADD);
+		err = nsim_fib_rule_event(data, info,
+					  event == FIB_EVENT_RULE_ADD);
 		break;
 
 	case FIB_EVENT_ENTRY_ADD:  /* fall through */
 	case FIB_EVENT_ENTRY_DEL:
-		err = nsim_fib_event(info, event == FIB_EVENT_ENTRY_ADD);
+		err = nsim_fib_event(data, info, event == FIB_EVENT_ENTRY_ADD);
 		break;
 	}
 
@@ -199,25 +203,15 @@ static int nsim_fib_event_nb(struct notifier_block *nb, unsigned long event,
 /* inconsistent dump, trying again */
 static void nsim_fib_dump_inconsistent(struct notifier_block *nb)
 {
-	struct nsim_fib_data *data;
-	struct net *net;
+	struct nsim_fib_data *data = container_of(nb, struct nsim_fib_data,
+						  fib_nb);
 
-	rcu_read_lock();
-	for_each_net_rcu(net) {
-		data = net_generic(net, nsim_fib_net_id);
+	data->ipv4.fib.num = 0ULL;
+	data->ipv4.rules.num = 0ULL;
 
-		data->ipv4.fib.num = 0ULL;
-		data->ipv4.rules.num = 0ULL;
-
-		data->ipv6.fib.num = 0ULL;
-		data->ipv6.rules.num = 0ULL;
-	}
-	rcu_read_unlock();
+	data->ipv6.fib.num = 0ULL;
+	data->ipv6.rules.num = 0ULL;
 }
-
-static struct notifier_block nsim_fib_nb = {
-	.notifier_call = nsim_fib_event_nb,
-};
 
 /* Initialize per network namespace state */
 static int __net_init nsim_fib_netns_init(struct net *net)
@@ -230,11 +224,21 @@ static int __net_init nsim_fib_netns_init(struct net *net)
 	data->ipv6.fib.max = (u64)-1;
 	data->ipv6.rules.max = (u64)-1;
 
-	return 0;
+	data->fib_nb.notifier_call = nsim_fib_event_nb;
+	return register_fib_notifier(net, &data->fib_nb,
+				     nsim_fib_dump_inconsistent, NULL);
+}
+
+static void __net_exit nsim_fib_netns_exit(struct net *net)
+{
+	struct nsim_fib_data *data = net_generic(net, nsim_fib_net_id);
+
+	unregister_fib_notifier(net, &data->fib_nb);
 }
 
 static struct pernet_operations nsim_fib_net_ops = {
 	.init = nsim_fib_netns_init,
+	.exit = nsim_fib_netns_exit,
 	.id   = &nsim_fib_net_id,
 	.size = sizeof(struct nsim_fib_data),
 };
@@ -242,7 +246,6 @@ static struct pernet_operations nsim_fib_net_ops = {
 void nsim_fib_exit(void)
 {
 	unregister_pernet_subsys(&nsim_fib_net_ops);
-	unregister_fib_notifier(&init_net, &nsim_fib_nb);
 }
 
 int nsim_fib_init(void)
@@ -250,18 +253,8 @@ int nsim_fib_init(void)
 	int err;
 
 	err = register_pernet_subsys(&nsim_fib_net_ops);
-	if (err < 0) {
+	if (err < 0)
 		pr_err("Failed to register pernet subsystem\n");
-		goto err_out;
-	}
 
-	err = register_fib_notifier(&init_net, &nsim_fib_nb,
-				    nsim_fib_dump_inconsistent);
-	if (err < 0) {
-		pr_err("Failed to register fib notifier\n");
-		goto err_out;
-	}
-
-err_out:
 	return err;
 }

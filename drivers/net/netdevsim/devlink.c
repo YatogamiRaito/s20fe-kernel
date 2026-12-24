@@ -147,7 +147,7 @@ out:
 	return err;
 }
 
-static int nsim_devlink_reload_down(struct devlink *devlink,
+static int nsim_devlink_reload_down(struct devlink *devlink, bool netns_change,
 				    struct netlink_ext_ack *extack)
 {
 	return 0;

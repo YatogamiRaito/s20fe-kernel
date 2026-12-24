@@ -820,9 +820,6 @@ int nfp_flower_compile_action(struct nfp_app *app,
 	const struct tc_action *a;
 	u32 csum_updated = 0;
 
-	if (!flow_action_basic_hw_stats_check(&flow->rule->action, extack))
-		return -EOPNOTSUPP;
-
 	memset(nfp_flow->action_data, 0, NFP_FL_MAX_A_SIZ);
 	nfp_flow->meta.act_len = 0;
 	tun_type = NFP_FL_TUNNEL_NONE;
