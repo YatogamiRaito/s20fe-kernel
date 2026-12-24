@@ -19,6 +19,7 @@
 #if !defined(__DP_RX_THREAD_H)
 #define __DP_RX_THREAD_H
 
+#include <linux/netdevice.h>
 #include <qdf_lock.h>
 #include <qdf_event.h>
 #include <qdf_threads.h>
@@ -36,6 +37,27 @@
  * elements from dp_rx_tm_handle. It should be via an API.
  */
 struct dp_rx_tm_handle_cmn;
+
+/**
+ * dp_rx_napi_rx_list_flush() - pass the skbs batched in a napi to the stack
+ * @napi: napi used for napi_gro_receive() and napi_gro_flush()
+ *
+ * GRO collects the skbs it hands to the stack in napi->rx_list, and the core
+ * empties that list only when it polls the napi. The napis of the rx threads
+ * are never polled, so the list has to be emptied here. Call with bottom
+ * halves disabled.
+ *
+ * Return: None
+ */
+static inline void dp_rx_napi_rx_list_flush(struct napi_struct *napi)
+{
+	if (!napi->rx_count)
+		return;
+
+	netif_receive_skb_list(&napi->rx_list);
+	INIT_LIST_HEAD(&napi->rx_list);
+	napi->rx_count = 0;
+}
 
 /**
  * struct dp_rx_thread_stats - structure holding stats for DP RX thread
