@@ -638,6 +638,16 @@ static char *string_nocheck(char *buf, char *end, const char *s,
 	return widen_string(buf, len, end, spec);
 }
 
+static noinline_for_stack
+char *string(char *buf, char *end, const char *s,
+	     struct printf_spec spec)
+{
+	if ((unsigned long)s < PAGE_SIZE)
+		s = "(null)";
+
+	return string_nocheck(buf, end, s, spec);
+}
+
 static char *err_ptr(char *buf, char *end, void *ptr,
 		     struct printf_spec spec)
 {
@@ -655,16 +665,6 @@ static char *err_ptr(char *buf, char *end, void *ptr,
 	spec.flags |= SIGN;
 	spec.base = 10;
 	return number(buf, end, err, spec);
-}
-
-static noinline_for_stack
-char *string(char *buf, char *end, const char *s,
-	     struct printf_spec spec)
-{
-	if ((unsigned long)s < PAGE_SIZE)
-		s = "(null)";
-
-	return string_nocheck(buf, end, s, spec);
 }
 
 static char *pointer_string(char *buf, char *end,
@@ -1629,9 +1629,6 @@ char *restricted_pointer(char *buf, char *end, const void *ptr,
 
 	return pointer_string(buf, end, ptr, spec);
 }
-
-static char *ptr_to_id(char *buf, char *end, void *ptr,
-		       struct printf_spec spec);
 
 static noinline_for_stack
 char *netdev_bits(char *buf, char *end, const void *addr,
