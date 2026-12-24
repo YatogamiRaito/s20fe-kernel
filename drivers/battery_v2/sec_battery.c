@@ -7310,6 +7310,10 @@ static int sec_bat_check_status(struct sec_battery_info *battery)
 		return POWER_SUPPLY_STATUS_CHARGING;
 #endif
 
+	/* like the newer devices: Game Booster drops the option if this is not charging */
+	if (is_pass_through_hold(battery))
+		return POWER_SUPPLY_STATUS_CHARGING;
+
 	if (is_eu_eco_rechg(battery->fs) &&
 		(battery->status == POWER_SUPPLY_STATUS_FULL)) {
 		if (battery->is_recharging) {
@@ -7547,6 +7551,9 @@ static int sec_bat_get_property(struct power_supply *psy,
 			break;
 		case POWER_SUPPLY_EXT_PROP_CURRENT_EVENT:
 			val->intval = battery->current_event;
+			break;
+		case POWER_SUPPLY_EXT_PROP_PASS_THROUGH_MODE:
+			val->intval = is_pass_through_hold(battery);
 			break;
 #if defined(CONFIG_WIRELESS_TX_MODE)
 		case POWER_SUPPLY_EXT_PROP_WIRELESS_TX_AVG_CURR:

@@ -25,6 +25,7 @@ struct sb_full_soc;
 int get_full_capacity(struct sb_full_soc *fs);
 bool is_full_capacity(struct sb_full_soc *fs);
 bool is_eu_eco_rechg(struct sb_full_soc *fs);
+bool is_pass_through_hold(struct sec_battery_info *battery);
 
 bool check_eu_eco_full_status(struct sec_battery_info *battery);
 bool check_eu_eco_rechg_ui_condition(struct sec_battery_info *battery);

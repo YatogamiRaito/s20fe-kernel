@@ -135,6 +135,12 @@ static int sec_direct_chg_check_charging_source(struct sec_direct_charger_info *
 				POWER_SUPPLY_PROP_STATUS, value);
 	charger->batt_status = value.intval;
 
+	/* the status above is for the UI then, the battery is not charging */
+	psy_do_property("battery", get,
+				POWER_SUPPLY_EXT_PROP_PASS_THROUGH_MODE, value);
+	if (value.intval)
+		charger->batt_status = POWER_SUPPLY_STATUS_NOT_CHARGING;
+
 	psy_do_property("battery", get,
 				POWER_SUPPLY_PROP_CAPACITY, value);
 	charger->capacity = value.intval;

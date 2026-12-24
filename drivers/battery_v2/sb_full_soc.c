@@ -133,6 +133,17 @@ static bool sb_full_soc_can_charge(struct sec_battery_info *battery)
 	return true;
 }
 
+/* pass_through keeps the charger off and nothing else is wrong */
+bool is_pass_through_hold(struct sec_battery_info *battery)
+{
+	unsigned int hold = BATT_MISC_EVENT_PASS_THROUGH | BATT_MISC_EVENT_FULL_CAPACITY;
+
+	return (battery->misc_event & hold) == hold &&
+		battery->status == POWER_SUPPLY_STATUS_NOT_CHARGING &&
+		battery->health == POWER_SUPPLY_HEALTH_GOOD && !battery->swelling_mode;
+}
+EXPORT_SYMBOL(is_pass_through_hold);
+
 bool is_eu_eco_rechg(struct sb_full_soc *fs)
 {
 	if (fs == NULL)

@@ -1236,7 +1236,10 @@ ssize_t sec_bat_show_attrs(struct device *dev,
 		break;
 #endif
 	case BATT_MISC_EVENT:
+		/* do not show the battery protection message for pass_through */
 		i += scnprintf(buf + i, PAGE_SIZE - i, "%d\n",
+				is_pass_through_hold(battery) ?
+				battery->misc_event & ~BATT_MISC_EVENT_FULL_CAPACITY :
 				battery->misc_event);
 		break;
 	case BATT_TX_EVENT:
