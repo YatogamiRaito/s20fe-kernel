@@ -2528,16 +2528,6 @@ struct pcpu_lstats {
 	struct u64_stats_sync syncp;
 } __aligned(2 * sizeof(u64));
 
-static inline void dev_lstats_add(struct net_device *dev, unsigned int len)
-{
-	struct pcpu_lstats *lstats = this_cpu_ptr(dev->lstats);
-
-	u64_stats_update_begin(&lstats->syncp);
-	lstats->bytes += len;
-	lstats->packets++;
-	u64_stats_update_end(&lstats->syncp);
-}
-
 void dev_lstats_read(struct net_device *dev, u64 *packets, u64 *bytes);
 
 static inline void dev_lstats_add(struct net_device *dev, unsigned int len)
