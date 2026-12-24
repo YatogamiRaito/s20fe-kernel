@@ -50,6 +50,7 @@ enum {
 #define MAX_CAP_EVENT_STR	16
 #define DEF_ECO_RECHG_DIF	5
 #define DEF_RECHG_SOC_DIF	2
+#define MIN_HIGHSOC_CAP	50
 
 static int conv_full_cap_event_value(const char *str)
 {
@@ -100,6 +101,12 @@ bool is_full_capacity(struct sb_full_soc *fs)
 }
 EXPORT_SYMBOL(is_full_capacity);
 
+/* usb suspend mode of pd max power 0, see sec_bat_cable_work() */
+static bool sb_full_soc_is_pd_power_zero(struct sec_battery_info *battery)
+{
+	return is_pd_wire_type(battery->cable_type) && battery->charge_power == 0;
+}
+
 /*
  * There is no charging vote in this driver: the last sec_bat_set_charge() wins.
  * So the charger is only touched here when nothing else holds it off. The
@@ -115,8 +122,7 @@ static bool sb_full_soc_can_charge(struct sec_battery_info *battery)
 		(battery->current_event & SEC_BAT_CURRENT_EVENT_USB_SUSPENDED))
 		return false;
 
-	/* usb suspend mode of pd max power 0, see sec_bat_cable_work() */
-	if (is_pd_wire_type(battery->cable_type) && battery->charge_power == 0)
+	if (sb_full_soc_is_pd_power_zero(battery))
 		return false;
 
 	return true;
@@ -229,6 +235,7 @@ static void eu_eco_work(struct work_struct *work)
 		battery->is_recharging = false;
 		battery->charging_mode = SEC_BATTERY_CHARGING_1ST;
 		sec_bat_set_charge(battery, SEC_BAT_CHG_MODE_CHARGING);
+		battery->polling_count = 1;	/* with the temperature check */
 		pr_info("%s: battery status full -> charging, Cap(%d)\n",
 			__func__, battery->capacity);
 		value.intval = POWER_SUPPLY_STATUS_CHARGING;
@@ -339,6 +346,11 @@ static ssize_t sb_full_soc_store_attrs(struct device *dev,
 			break;
 		}
 		full_cap_event = conv_full_cap_event_value(cap_event);
+		/* HIGHSOC discharges the battery down to the limit */
+		if (full_cap_event == SB_FULL_CAP_EVENT_HIGHSOC && x > 0 && x < MIN_HIGHSOC_CAP) {
+			pr_info("%s: too low for highsoc(%d)\n", __func__, x);
+			break;
+		}
 
 		/* the monitor work applies it: it owns the charging state */
 		mutex_lock(&fs->lock);
@@ -422,23 +434,18 @@ create_attrs_succeed:
 
 /*
  * The swelling check leaves its mode without restoring the float voltage when
- * the limit stops charging. Undo that once the temperature is normal.
+ * the limit stops charging, and the aging step is not written in the swelling
+ * mode. Start again from the normal voltage: the swelling check of the same
+ * monitor work lowers it when the temperature still asks for that.
  */
 static void sb_full_soc_restore_vfloat(struct sec_battery_info *battery)
 {
 #if defined(CONFIG_BATTERY_SWELLING)
-	int high_recov = is_wireless_type(battery->cable_type) ?
-		battery->pdata->swelling_wc_high_temp_recov :
-		battery->pdata->swelling_high_temp_recov;
 	union power_supply_propval val = {0, };
-
-	if (battery->temperature > high_recov ||
-		battery->temperature < battery->pdata->swelling_low_temp_recov_2nd)
-		return;
 
 	psy_do_property(battery->pdata->charger_name, get,
 		POWER_SUPPLY_PROP_VOLTAGE_MAX, val);
-	if (val.intval != battery->pdata->swelling_drop_float_voltage)
+	if (val.intval == battery->pdata->swelling_normal_float_voltage)
 		return;
 
 	val.intval = battery->pdata->swelling_normal_float_voltage;
@@ -458,9 +465,18 @@ static void sb_full_soc_hold(struct sec_battery_info *battery, int chg_mode)
 	sec_bat_set_charge(battery, chg_mode);
 }
 
+/* runs in the monitor work only */
 void sec_bat_recov_full_capacity(struct sec_battery_info *battery)
 {
+	/* the temperature check would start charging without the event: keep it */
+	if (sb_full_soc_is_pd_power_zero(battery))
+		return;
+
 	sec_bat_set_misc_event(battery, 0, BATT_MISC_EVENT_FULL_CAPACITY);
+
+	/* the time at the limit is no charging time, do not count it */
+	battery->expired_time = battery->pdata->expired_time;
+	battery->prev_safety_time = 0;
 
 	if (!sb_full_soc_can_charge(battery) ||
 		(battery->status != POWER_SUPPLY_STATUS_NOT_CHARGING &&
@@ -470,8 +486,9 @@ void sec_bat_recov_full_capacity(struct sec_battery_info *battery)
 	battery->is_abnormal_temp = false;
 	sb_full_soc_restore_vfloat(battery);
 
-	/* the cable was connected while the limit was on */
-	if (battery->charging_mode == SEC_BATTERY_CHARGING_NONE) {
+	/* no 2nd charging or recharging below 100%, no mode if the cable came at the limit */
+	if (battery->capacity < 100 ||
+		battery->charging_mode == SEC_BATTERY_CHARGING_NONE) {
 		battery->is_recharging = false;
 		battery->charging_mode = SEC_BATTERY_CHARGING_1ST;
 	}
@@ -483,6 +500,9 @@ void sec_bat_recov_full_capacity(struct sec_battery_info *battery)
 #endif
 		sec_bat_set_charging_status(battery, POWER_SUPPLY_STATUS_CHARGING);
 	sec_bat_set_charge(battery, SEC_BAT_CHG_MODE_CHARGING);
+
+	/* no short routine now: check the temperature and set the current at once */
+	battery->polling_count = 1;
 }
 EXPORT_SYMBOL(sec_bat_recov_full_capacity);
 

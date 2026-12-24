@@ -5101,11 +5101,14 @@ static void sec_bat_calc_time_to_full(struct sec_battery_info * battery)
 		battery->timetofull = value.intval;
 
 		if (is_full_capacity(battery->fs)) {
+			value.intval = get_full_capacity(battery->fs);
+			psy_do_property(battery->pdata->fuelgauge_name, set,
+					POWER_SUPPLY_EXT_PROP_TTF_FULL_CAPACITY, value);
 			value.intval = charge;
 			psy_do_property(battery->pdata->fuelgauge_name, get,
 					POWER_SUPPLY_EXT_PROP_TTF_FULL_CAPACITY, value);
-			battery->timetofull = battery->timetofull - value.intval;
-			dev_info(battery->dev, "%s: time to 85 - T: %5d sec, passed time: %5ld, current: %d\n",
+			battery->timetofull = max(battery->timetofull - value.intval, 0);
+			dev_info(battery->dev, "%s: time to the limit - T: %5d sec, passed time: %5ld, current: %d\n",
 					__func__, battery->timetofull, battery->charging_passed_time, charge);
 		}
 	} else {

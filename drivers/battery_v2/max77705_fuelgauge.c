@@ -1712,14 +1712,14 @@ static void max77705_set_full_value(struct max77705_fuelgauge_data *fuelgauge,
 }
 #endif
 
-#define FULL_CAPACITY 850
+#define FULL_CAPACITY 850	/* default, in 0.1% */
 static int calc_ttf_to_full_capacity(struct max77705_fuelgauge_data *fuelgauge,
 		    union power_supply_propval *val)
 {
 	int i;
 	int cc_time = 0, cv_time = 0;
 
-	int soc = FULL_CAPACITY;
+	int soc = fuelgauge->ttf_full_capacity ? : FULL_CAPACITY;
 	int charge_current = val->intval;
 	struct cv_slope *cv_data = fuelgauge->cv_data;
 	int design_cap = fuelgauge->ttf_capacity;
@@ -2447,6 +2447,9 @@ static int max77705_fg_set_property(struct power_supply *psy,
 	case POWER_SUPPLY_PROP_MAX ... POWER_SUPPLY_EXT_PROP_MAX:
 		switch (ext_psp) {
 		case POWER_SUPPLY_EXT_PROP_INFO:
+			break;
+		case POWER_SUPPLY_EXT_PROP_TTF_FULL_CAPACITY:
+			fuelgauge->ttf_full_capacity = val->intval * 10;
 			break;
 		default:
 			return -EINVAL;
