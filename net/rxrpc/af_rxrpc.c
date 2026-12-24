@@ -618,6 +618,32 @@ int rxrpc_sock_set_min_security_level(struct sock *sk, unsigned int val)
 }
 EXPORT_SYMBOL(rxrpc_sock_set_min_security_level);
 
+static int __rxrpc_sock_set_upgradeable_service(struct rxrpc_sock *rx,
+						u16 from, u16 to)
+{
+	if (rx->service_upgrade.from != 0)
+		return -EINVAL;
+	if (rx->sk.sk_state != RXRPC_SERVER_BOUND2)
+		return -EISCONN;
+	if ((from != rx->srx.srx_service || to != rx->second_service) &&
+	    (from != rx->second_service || to != rx->srx.srx_service))
+		return -EINVAL;
+	rx->service_upgrade.from = from;
+	rx->service_upgrade.to = to;
+	return 0;
+}
+
+int rxrpc_sock_set_upgradeable_service(struct sock *sk, u16 from, u16 to)
+{
+	int ret;
+
+	lock_sock(sk);
+	ret = __rxrpc_sock_set_upgradeable_service(rxrpc_sk(sk), from, to);
+	release_sock(sk);
+	return ret;
+}
+EXPORT_SYMBOL(rxrpc_sock_set_upgradeable_service);
+
 /*
  * set RxRPC socket options
  */
@@ -679,24 +705,17 @@ static int rxrpc_setsockopt(struct socket *sock, int level, int optname,
 
 		case RXRPC_UPGRADEABLE_SERVICE:
 			ret = -EINVAL;
-			if (optlen != sizeof(service_upgrade) ||
-			    rx->service_upgrade.from != 0)
-				goto error;
-			ret = -EISCONN;
-			if (rx->sk.sk_state != RXRPC_SERVER_BOUND2)
+			if (optlen != sizeof(service_upgrade))
 				goto error;
 			ret = -EFAULT;
 			if (copy_from_user(service_upgrade, optval,
 					   sizeof(service_upgrade)) != 0)
 				goto error;
-			ret = -EINVAL;
-			if ((service_upgrade[0] != rx->srx.srx_service ||
-			     service_upgrade[1] != rx->second_service) &&
-			    (service_upgrade[0] != rx->second_service ||
-			     service_upgrade[1] != rx->srx.srx_service))
+			ret = __rxrpc_sock_set_upgradeable_service(rx,
+							service_upgrade[0],
+							service_upgrade[1]);
+			if (ret < 0)
 				goto error;
-			rx->service_upgrade.from = service_upgrade[0];
-			rx->service_upgrade.to = service_upgrade[1];
 			goto success;
 
 		default:

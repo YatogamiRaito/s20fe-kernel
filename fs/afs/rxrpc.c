@@ -42,7 +42,6 @@ int afs_open_socket(struct afs_net *net)
 {
 	struct sockaddr_rxrpc srx;
 	struct socket *socket;
-	u16 service_upgrade[2];
 	int ret;
 
 	_enter("");
@@ -80,10 +79,8 @@ int afs_open_socket(struct afs_net *net)
 	if (ret < 0)
 		goto error_2;
 
-	service_upgrade[0] = CM_SERVICE;
-	service_upgrade[1] = YFS_CM_SERVICE;
-	ret = kernel_setsockopt(socket, SOL_RXRPC, RXRPC_UPGRADEABLE_SERVICE,
-				(void *)service_upgrade, sizeof(service_upgrade));
+	ret = rxrpc_sock_set_upgradeable_service(socket->sk, CM_SERVICE,
+						 YFS_CM_SERVICE);
 	if (ret < 0)
 		goto error_2;
 
