@@ -158,16 +158,6 @@ int xdp_update_frame_from_buff(struct xdp_buff *xdp,
 	return 0;
 }
 
-static inline
-void xdp_convert_frame_to_buff(struct xdp_frame *frame, struct xdp_buff *xdp)
-{
-	xdp->data_hard_start = frame->data - frame->headroom - sizeof(*frame);
-	xdp->data = frame->data;
-	xdp->data_end = frame->data + frame->len;
-	xdp->data_meta = frame->data - frame->metasize;
-	xdp->frame_sz = frame->frame_sz;
-}
-
 /* Convert xdp_buff to xdp_frame */
 static inline
 struct xdp_frame *xdp_convert_buff_to_frame(struct xdp_buff *xdp)
