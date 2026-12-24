@@ -156,7 +156,7 @@ void arm64_workaround_1542418_asid_rollover(void)
 	isb();
 }
 
-static void set_kpti_asid_bits(void)
+static void set_kpti_asid_bits(unsigned long *map)
 {
 	unsigned int len = BITS_TO_LONGS(NUM_USER_ASIDS) * sizeof(unsigned long);
 	/*
