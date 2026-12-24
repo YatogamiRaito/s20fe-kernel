@@ -2446,7 +2446,7 @@ static int memcg_hotplug_cpu_dead(unsigned int cpu)
 				continue;
 
 			for_each_node(nid) {
-				struct lruvec_stat *lstatc;
+				struct batched_lruvec_stat *lstatc;
 				struct mem_cgroup_per_node *pn;
 				long x;
 
