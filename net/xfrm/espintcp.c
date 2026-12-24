@@ -535,7 +535,13 @@ static void espintcp_close(struct sock *sk, long timeout)
 
 	synchronize_rcu();
 
-	disable_work_sync(&ctx->work);
+	/* No disable_work_sync() here: take the write space callback off under
+	 * the socket lock first, so that nothing can queue the work again.
+	 */
+	lock_sock(sk);
+	sk->sk_write_space = ctx->saved_write_space;
+	release_sock(sk);
+	cancel_work_sync(&ctx->work);
 	strp_done(&ctx->strp);
 
 	skb_queue_purge(&ctx->out_queue);
