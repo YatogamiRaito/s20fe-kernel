@@ -245,8 +245,6 @@ unsigned long mmu_interval_read_begin(struct mmu_interval_notifier *mni)
 	 * will always clear the below sleep in some reasonable time as
 	 * mmn_mm->invalidate_seq is even in the idle state.
 	 */
-	lock_map_acquire(&__mmu_notifier_invalidate_range_start_map);
-	lock_map_release(&__mmu_notifier_invalidate_range_start_map);
 	if (is_invalidating)
 		wait_event(mmn_mm->wq,
 			   READ_ONCE(mmn_mm->invalidate_seq) != seq);
@@ -469,7 +467,7 @@ static int mn_hlist_invalidate_range_start(struct mmu_notifier_mm *mmn_mm,
 			if (_ret) {
 				pr_info("%pS callback failed with %d in %sblockable context.\n",
 					mn->ops->invalidate_range_start, _ret,
-					!range->blockable ? "non-" : "");
+					!mmu_notifier_range_blockable(range) ? "non-" : "");
 				ret = _ret;
 			}
 		}
@@ -567,7 +565,6 @@ int __mmu_notifier_register(struct mmu_notifier *mn, struct mm_struct *mm)
 
 	mmap_assert_write_locked(mm);
 	BUG_ON(atomic_read(&mm->mm_users) <= 0);
-
 
 	if (!mm->mmu_notifier_mm) {
 		/*
@@ -942,7 +939,7 @@ int mmu_interval_notifier_insert(struct mmu_interval_notifier *mni,
 	struct mmu_notifier_mm *mmn_mm;
 	int ret;
 
-	might_lock(&mm->mmap_sem);
+	might_lock(&mm->mmap_lock);
 
 	mmn_mm = smp_load_acquire(&mm->mmu_notifier_mm);
 	if (!mmn_mm || !mmn_mm->has_itree) {
@@ -964,7 +961,7 @@ int mmu_interval_notifier_insert_locked(
 	struct mmu_notifier_mm *mmn_mm;
 	int ret;
 
-	lockdep_assert_held_write(&mm->mmap_sem);
+	mmap_assert_write_locked(mm);
 
 	mmn_mm = mm->mmu_notifier_mm;
 	if (!mmn_mm || !mmn_mm->has_itree) {
@@ -1019,8 +1016,6 @@ void mmu_interval_notifier_remove(struct mmu_interval_notifier *mni)
 	 * The possible sleep on progress in the invalidation requires the
 	 * caller not hold any locks held by invalidation callbacks.
 	 */
-	lock_map_acquire(&__mmu_notifier_invalidate_range_start_map);
-	lock_map_release(&__mmu_notifier_invalidate_range_start_map);
 	if (seq)
 		wait_event(mmn_mm->wq,
 			   READ_ONCE(mmn_mm->invalidate_seq) != seq);
