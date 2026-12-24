@@ -465,6 +465,7 @@ static struct sock *udp4_lib_lookup2(struct net *net,
 			if (result)
 				return result;
 
+			result = sk;
 			badness = score;
 		}
 	}
