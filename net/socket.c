@@ -1872,9 +1872,11 @@ int __sys_connect_file(struct file *file, struct sockaddr __user *uservaddr,
 	struct sockaddr_storage address;
 	int err;
 
-	sock = sock_from_file(file, &err);
-	if (!sock)
+	sock = sock_from_file(file);
+	if (!sock) {
+		err = -ENOTSOCK;
 		goto out;
+	}
 	err = move_addr_to_kernel(uservaddr, addrlen, &address);
 	if (err < 0)
 		goto out;
