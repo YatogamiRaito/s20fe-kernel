@@ -659,9 +659,8 @@ struct page *dax_layout_busy_page(struct address_space *mapping)
 	 */
 	unmap_mapping_range(mapping, 0, 0, 0);
 
-	while (index < end && pagevec_lookup_entries(&pvec, mapping, index,
-				min(end - index, (pgoff_t)PAGEVEC_SIZE),
-				indices)) {
+	while (index < end && find_get_entries(mapping, index, end,
+				&pvec, indices)) {
 		pgoff_t nr_pages = 1;
 
 		for (i = 0; i < pagevec_count(&pvec); i++) {
