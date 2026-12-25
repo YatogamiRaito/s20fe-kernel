@@ -3122,6 +3122,16 @@ static inline bool vma_not_suitable_for_thp_split(struct vm_area_struct *vma)
 		    is_vm_hugetlb_page(vma);
 }
 
+static bool is_transparent_hugepage(struct page *page)
+{
+	if (!PageCompound(page))
+		return false;
+
+	page = compound_head(page);
+	return is_huge_zero_page(page) ||
+	       page[1].compound_dtor == TRANSHUGE_PAGE_DTOR;
+}
+
 static int split_huge_pages_pid(int pid, unsigned long vaddr_start,
 				unsigned long vaddr_end)
 {
