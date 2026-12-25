@@ -780,10 +780,9 @@ static int netsec_process_rx(struct netsec_priv *priv, int budget)
 		    rx_info.rx_cksum_result == NETSEC_RX_CKSUM_OK)
 			skb->ip_summed = CHECKSUM_UNNECESSARY;
 
-		if (napi_gro_receive(&priv->napi, skb) != GRO_DROP) {
-			ndev->stats.rx_packets++;
-			ndev->stats.rx_bytes += len;
-		}
+		napi_gro_receive(&priv->napi, skb);
+		ndev->stats.rx_packets++;
+		ndev->stats.rx_bytes += len;
 	}
 
 	return done;
