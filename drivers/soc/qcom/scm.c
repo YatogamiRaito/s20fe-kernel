@@ -20,6 +20,9 @@
 #define CREATE_TRACE_POINTS
 #include <trace/events/scm.h>
 
+/* Let the assembler check that an operand got the register it was pinned to. */
+#define __asmeq(x, y)  ".ifnc " x "," y " ; .err ; .endif\n\t"
+
 #define SCM_ENOMEM		-9
 #define SCM_EINVAL_ADDR		-3
 #define SCM_EINVAL_ARG		-2
