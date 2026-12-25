@@ -225,7 +225,7 @@ void kasan_unpoison_stack_above_sp_to(const void *watermark)
 
 	if (WARN_ON(sp > watermark))
 		return;
-	kasan_unpoison_shadow(sp, size);
+	kasan_unpoison_range(sp, size);
 }
 
 void kasan_alloc_pages(struct page *page, unsigned int order)
