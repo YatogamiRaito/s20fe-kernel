@@ -30,7 +30,7 @@
 #include <linux/stackdepot.h>
 #include <linux/string.h>
 #include <linux/types.h>
-#include <linux/memblock.h>
+#include <linux/bootmem.h>
 
 #define DEPOT_STACK_BITS (sizeof(depot_stack_handle_t) * 8)
 
@@ -166,7 +166,7 @@ int __init stack_depot_init(void)
 		size_t size = (STACK_HASH_SIZE * sizeof(struct stack_record *));
 		int i;
 
-		stack_table = memblock_alloc(size, size);
+		stack_table = memblock_virt_alloc(size, size);
 		for (i = 0; i < STACK_HASH_SIZE;  i++)
 			stack_table[i] = NULL;
 	}
