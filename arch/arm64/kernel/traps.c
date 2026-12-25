@@ -252,6 +252,9 @@ void show_stack(struct task_struct *tsk, unsigned long *sp)
 
 static int __die(const char *str, int err, struct pt_regs *regs)
 {
+#ifdef CONFIG_SEC_DEBUG
+	struct task_struct *tsk = current;
+#endif
 	static int die_counter;
 	int ret;
 
