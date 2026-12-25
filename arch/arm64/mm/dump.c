@@ -313,7 +313,7 @@ static void walk_pmd(struct pg_state *st, pud_t *pudp, unsigned long start)
 
 static void walk_pud(struct pg_state *st, pgd_t *pgdp, unsigned long start)
 {
-	pud_t *pudp = pud_offset(pgdp, 0UL);
+	pud_t *pudp = pud_offset(p4d_offset(pgdp, 0UL), 0UL);
 	unsigned long addr;
 	unsigned i;
 

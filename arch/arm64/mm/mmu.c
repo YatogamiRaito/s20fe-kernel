@@ -1135,7 +1135,7 @@ void remove_pagetable(unsigned long start, unsigned long end, bool direct)
 		if (pgd_none(*pgd))
 			continue;
 
-		pud = pud_offset(pgd, addr);
+		pud = pud_offset(p4d_offset(pgd, addr), addr);
 		remove_pud_table(pud, addr, next, direct);
 		/*
 		 * When the PUD is folded on the PGD (three levels of paging),
