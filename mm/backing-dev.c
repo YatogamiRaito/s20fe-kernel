@@ -929,6 +929,9 @@ struct backing_dev_info *sec_bdi_alloc_node(gfp_t gfp_mask, int node_id)
 		return NULL;
 	}
 	sec_bdi->bdi.capabilities = BDI_CAP_WRITEBACK_ACCT;
+	sec_bdi->bdi.ra_pages = VM_READAHEAD_PAGES;
+	sec_bdi->bdi.io_pages = VM_READAHEAD_PAGES;
+	timer_setup(&sec_bdi->bdi.laptop_mode_wb_timer, laptop_mode_timer_fn, 0);
 	spin_lock_init(&sec_bdi->bdp_debug.lock);
 
 	return (struct backing_dev_info *)sec_bdi;
