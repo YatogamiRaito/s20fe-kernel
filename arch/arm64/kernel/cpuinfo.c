@@ -90,8 +90,6 @@ static const char *const hwcap_str[] = {
 	[KERNEL_HWCAP_FLAGM]		= "flagm",
 	[KERNEL_HWCAP_SSBS]		= "ssbs",
 	[KERNEL_HWCAP_SB]		= "sb",
-	[KERNEL_HWCAP_PACA]		= "paca",
-	[KERNEL_HWCAP_PACG]		= "pacg",
 	[KERNEL_HWCAP_DCPODP]		= "dcpodp",
 };
 
