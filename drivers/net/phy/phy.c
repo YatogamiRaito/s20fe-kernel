@@ -254,8 +254,6 @@ static void phy_sanitize_settings(struct phy_device *phydev)
 	}
 }
 
-static void phy_trigger_machine(struct phy_device *phydev);
-
 int phy_ethtool_ksettings_set(struct phy_device *phydev,
 			      const struct ethtool_link_ksettings *cmd)
 {
