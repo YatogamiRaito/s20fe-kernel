@@ -4335,9 +4335,6 @@ void tcp_reset(struct sock *sk, struct sk_buff *skb)
 {
 	trace_tcp_receive_reset(sk);
 
-	if (sk_is_mptcp(sk))
-		mptcp_incoming_options(sk, skb);
-
 	/* We want the right error as BSD sees it (and indeed as we do). */
 	switch (sk->sk_state) {
 	case TCP_SYN_SENT:
