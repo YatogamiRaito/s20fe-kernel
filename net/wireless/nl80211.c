@@ -919,9 +919,10 @@ static int nl80211_parse_key_new(struct genl_info *info, struct nlattr *key,
 
 	if (tb[NL80211_KEY_TYPE]) {
 		k->type = nla_get_u32(tb[NL80211_KEY_TYPE]);
-		if (k->type < 0 || k->type >= NUM_NL80211_KEYTYPES)
-			return genl_err_attr(info, -EINVAL,
-					     tb[NL80211_KEY_TYPE]);
+		if (k->type < 0 || k->type >= NUM_NL80211_KEYTYPES) {
+			NL_SET_BAD_ATTR(info->extack, tb[NL80211_KEY_TYPE]);
+			return -EINVAL;
+		}
 	}
 
 	if (tb[NL80211_KEY_DEFAULT_TYPES]) {
