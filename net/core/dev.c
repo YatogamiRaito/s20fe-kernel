@@ -6490,6 +6490,7 @@ static int process_backlog(struct napi_struct *napi, int quota)
 
 state_changed:
 	napi_gro_flush(napi, false);
+	gro_normal_list(napi);
 	sd->current_napi = NULL;
 
 	return work;
@@ -11376,6 +11377,8 @@ static int __init net_dev_init(void)
 #endif
 
 		init_gro_hash(&sd->backlog);
+		INIT_LIST_HEAD(&sd->backlog.rx_list);
+		sd->backlog.rx_count = 0;
 		sd->backlog.poll = process_backlog;
 		sd->backlog.weight = weight_p;
 	}
