@@ -3343,6 +3343,8 @@ static int bpf_skb_proto_4_to_6(struct sk_buff *skb)
 			shinfo->gso_type &= ~SKB_GSO_TCPV4;
 			shinfo->gso_type |=  SKB_GSO_TCPV6;
 		}
+		if (shinfo->gso_type & SKB_GSO_FRAGLIST)
+			shinfo->gso_type |= SKB_GSO_DODGY;
 	}
 
 	skb->protocol = htons(ETH_P_IPV6);
@@ -3373,6 +3375,8 @@ static int bpf_skb_proto_6_to_4(struct sk_buff *skb)
 			shinfo->gso_type &= ~SKB_GSO_TCPV6;
 			shinfo->gso_type |=  SKB_GSO_TCPV4;
 		}
+		if (shinfo->gso_type & SKB_GSO_FRAGLIST)
+			shinfo->gso_type |= SKB_GSO_DODGY;
 	}
 
 	skb->protocol = htons(ETH_P_IP);
@@ -5201,7 +5205,7 @@ static int bpf_sock_ops_get_syn(struct bpf_sock_ops_kern *bpf_sock,
 			 * not be available.  It has to resort to
 			 * saved_syn (if it is saved).
 			 */
-			saved_syn = inet_reqsk(sk)->saved_syn;
+			saved_syn = rcu_dereference(inet_reqsk(sk)->saved_syn);
 		else
 			saved_syn = tcp_sk(sk)->saved_syn;
 

@@ -444,6 +444,7 @@ static void dp_rx_thread_gro_flush(struct dp_rx_thread *rx_thread)
 
 	local_bh_disable();
 	napi_gro_flush(&rx_thread->napi, false);
+	dp_rx_napi_rx_list_flush(&rx_thread->napi);
 	local_bh_enable();
 
 	rx_thread->stats.gro_flushes++;

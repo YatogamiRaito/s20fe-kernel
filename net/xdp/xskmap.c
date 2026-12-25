@@ -176,10 +176,9 @@ static int xsk_map_update_elem(struct bpf_map *map, void *key, void *value,
 	}
 
 	xs = (struct xdp_sock *)sock->sk;
-
-	if (!xsk_is_setup_for_bpf_map(xs)) {
+	if (!READ_ONCE(xs->rx)) {
 		sockfd_put(sock);
-		return -EOPNOTSUPP;
+		return -ENOBUFS;
 	}
 
 	map_entry = &m->xsk_map[i];

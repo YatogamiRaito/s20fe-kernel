@@ -197,7 +197,7 @@ static void free_direct_key(struct fscrypt_direct_key *dk)
 {
 	if (dk) {
 		fscrypt_destroy_prepared_key(&dk->dk_key);
-		kzfree(dk);
+		kfree_sensitive(dk);
 	}
 }
 
@@ -398,7 +398,7 @@ static int setup_v1_file_key_derived(struct fscrypt_info *ci,
 		err = setup_v1_file_key_direct(ci, key_new.bytes);
 
 		if (derived_key)
-			kzfree(derived_key);
+			kfree_sensitive(derived_key);
 
 		return err;
 	}
@@ -422,7 +422,7 @@ sdp_dek:
 	err = fscrypt_set_per_file_enc_key(ci, derived_key);
 out:
 	if (derived_key)
-		kzfree(derived_key);
+		kfree_sensitive(derived_key);
 
 	return err;
 }
@@ -489,7 +489,7 @@ static int __find_and_derive_v1_file_key(
 	key->size = ci->ci_mode->keysize;
 
 out:
-	kzfree(derived_key);
+	kfree_sensitive(derived_key);
 	return err;
 }
 
@@ -664,7 +664,7 @@ int fscrypt_get_encryption_key(
 	res = __find_and_derive_v1_file_key(key, crypt_info, kek->raw);
 
 out:
-	kzfree(kek);
+	kfree_sensitive(kek);
 	return res;
 }
 EXPORT_SYMBOL(fscrypt_get_encryption_key);
@@ -691,7 +691,7 @@ int fscrypt_get_encryption_key_classified(
 	key->size = crypt_info->ci_mode->keysize;
 
 out:
-	kzfree(derived_key);
+	kfree_sensitive(derived_key);
 	return err;
 }
 EXPORT_SYMBOL(fscrypt_get_encryption_key_classified);

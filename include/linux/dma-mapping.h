@@ -625,6 +625,17 @@ dma_mmap_attrs(struct device *dev, struct vm_area_struct *vma, void *cpu_addr,
 
 #define dma_mmap_coherent(d, v, c, h, s) dma_mmap_attrs(d, v, c, h, s, 0)
 
+/*
+ * Returns true if dma_sync_single_for_{device,cpu} calls are required to
+ * transfer memory ownership, false if those calls can be skipped.
+ */
+static inline bool dma_need_sync(struct device *dev, dma_addr_t dma_addr)
+{
+	const struct dma_map_ops *ops = get_dma_ops(dev);
+
+	return ops && (ops->sync_single_for_cpu || ops->sync_single_for_device);
+}
+
 int
 dma_common_get_sgtable(struct device *dev, struct sg_table *sgt,
 		       void *cpu_addr, dma_addr_t dma_addr, size_t size);

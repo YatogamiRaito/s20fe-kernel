@@ -1525,7 +1525,7 @@ static void mtk_dma_free(struct mtk_eth *eth)
 	kfree(eth->scratch_head);
 }
 
-static void mtk_tx_timeout(struct net_device *dev)
+static void mtk_tx_timeout(struct net_device *dev, unsigned int txqueue)
 {
 	struct mtk_mac *mac = netdev_priv(dev);
 	struct mtk_eth *eth = mac->hw;
@@ -1884,8 +1884,10 @@ static int mtk_change_mtu(struct net_device *dev, int new_mtu)
 	int frag_size, old_mtu;
 	u32 fwd_cfg;
 
-	if (!eth->soc->jumbo_frame)
-		return eth_change_mtu(dev, new_mtu);
+	if (!eth->soc->jumbo_frame) {
+		dev->mtu = new_mtu;
+		return 0;
+	}
 
 	frag_size = mtk_max_frag_size(new_mtu);
 	if (new_mtu < 68 || frag_size > PAGE_SIZE)

@@ -1336,7 +1336,7 @@ static void __hdd_tx_timeout(struct net_device *dev)
  *
  * Return: none
  */
-void hdd_tx_timeout(struct net_device *net_dev)
+void hdd_tx_timeout(struct net_device *net_dev, unsigned int txqueue)
 {
 	struct osif_vdev_sync *vdev_sync;
 
@@ -1560,6 +1560,7 @@ static QDF_STATUS hdd_gro_rx_bh_disable(struct hdd_adapter *adapter,
 		if (gro_disallowed)
 			adapter->gro_flushed[rx_ctx_id] = 1;
 	}
+	dp_rx_napi_rx_list_flush(napi_to_use);
 	local_bh_enable();
 
 	if (gro_res == GRO_DROP)
@@ -1602,6 +1603,7 @@ static QDF_STATUS hdd_gro_rx_bh_disable(struct hdd_adapter *adapter,
 			napi_gro_flush(napi_to_use, false);
 		}
 	}
+	dp_rx_napi_rx_list_flush(napi_to_use);
 	local_bh_enable();
 
 	if (gro_res == GRO_DROP)
@@ -1709,6 +1711,7 @@ static void hdd_rxthread_napi_gro_flush(void *data)
 	 * corresponds each hif_napi.
 	 */
 	napi_gro_flush(&qca_napii->rx_thread_napi, false);
+	dp_rx_napi_rx_list_flush(&qca_napii->rx_thread_napi);
 	local_bh_enable();
 }
 
@@ -1724,6 +1727,7 @@ static void hdd_hif_napi_gro_flush(void *data)
 
 	local_bh_disable();
 	napi_gro_flush(&qca_napii->napi, false);
+	dp_rx_napi_rx_list_flush(&qca_napii->napi);
 	local_bh_enable();
 }
 

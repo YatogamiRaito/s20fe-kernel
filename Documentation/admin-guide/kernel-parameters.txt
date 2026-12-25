@@ -1251,6 +1251,11 @@
 			Format: <interval>,<probability>,<space>,<times>
 			See also Documentation/fault-injection/.
 
+	fb_tunnels=	[NET]
+			Format: { initns | none }
+			See Documentation/sysctl/net.txt for
+			fb_tunnels_only_for_init_ns
+
 	floppy=		[HW]
 			See Documentation/blockdev/floppy.txt.
 

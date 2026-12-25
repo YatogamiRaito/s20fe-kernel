@@ -1915,7 +1915,7 @@ static int pidfd_release(struct inode *inode, struct file *file)
  */
 static void pidfd_show_fdinfo(struct seq_file *m, struct file *f)
 {
-	struct pid_namespace *ns = proc_pid_ns(file_inode(m->file));
+	struct pid_namespace *ns = proc_pid_ns(file_inode(m->file)->i_sb);
 	struct pid *pid = f->private_data;
 	pid_t nr = pid_nr_ns(pid, ns);
 
@@ -3318,7 +3318,7 @@ int unshare_files(struct files_struct **displaced)
 }
 
 int sysctl_max_threads(struct ctl_table *table, int write,
-		       void __user *buffer, size_t *lenp, loff_t *ppos)
+		       void *buffer, size_t *lenp, loff_t *ppos)
 {
 	struct ctl_table t;
 	int ret;

@@ -487,7 +487,6 @@ static void socket_open_server(struct diag_socket_info *info)
 	struct msghdr msg = {0};
 	struct kvec iv = { &pkt, sizeof(pkt) };
 	int ret;
-	unsigned int size = DIAG_SO_RCVBUF_SIZE;
 
 	if (!info || info->port_type != PORT_TYPE_SERVER)
 		return;
@@ -506,8 +505,8 @@ static void socket_open_server(struct diag_socket_info *info)
 		return;
 	}
 
-	kernel_setsockopt(info->hdl, SOL_SOCKET, SO_RCVBUF,
-			  (char *)&size, sizeof(size));
+	sock_set_rcvbuf(info->hdl->sk, min_t(u32, DIAG_SO_RCVBUF_SIZE,
+					     READ_ONCE(sysctl_rmem_max)));
 
 	write_lock_bh(&info->hdl->sk->sk_callback_lock);
 	info->hdl->sk->sk_user_data = (void *)(info);

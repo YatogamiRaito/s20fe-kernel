@@ -177,7 +177,7 @@ void i40evf_schedule_reset(struct i40evf_adapter *adapter)
  * i40evf_tx_timeout - Respond to a Tx Hang
  * @netdev: network interface device structure
  **/
-static void i40evf_tx_timeout(struct net_device *netdev)
+static void i40evf_tx_timeout(struct net_device *netdev, unsigned int txqueue)
 {
 	struct i40evf_adapter *adapter = netdev_priv(netdev);
 

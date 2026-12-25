@@ -183,12 +183,14 @@ void * __must_check krealloc(const void *, size_t, gfp_t);
 void * __must_check krealloc_node_align(const void *objp, size_t new_size,
 					 unsigned long align, gfp_t flags, int nid);
 void kfree(const void *);
-void kzfree(const void *);
+void kfree_sensitive(const void *);
 
 DEFINE_FREE(kfree, void *, if (!IS_ERR_OR_NULL(_T)) kfree(_T))
 
 size_t __ksize(const void *);
 size_t ksize(const void *);
+
+#define kzfree(x)	kfree_sensitive(x)	/* For backward compatibility */
 
 #ifdef CONFIG_HAVE_HARDENED_USERCOPY_ALLOCATOR
 void __check_heap_object(const void *ptr, unsigned long n, struct page *page,

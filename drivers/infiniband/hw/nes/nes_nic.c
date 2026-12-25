@@ -786,7 +786,7 @@ static struct net_device_stats *nes_netdev_get_stats(struct net_device *netdev)
 /**
  * nes_netdev_tx_timeout
  */
-static void nes_netdev_tx_timeout(struct net_device *netdev)
+static void nes_netdev_tx_timeout(struct net_device *netdev, unsigned int txqueue)
 {
 	struct nes_vnic *nesvnic = netdev_priv(netdev);
 

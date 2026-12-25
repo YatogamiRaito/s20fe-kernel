@@ -89,8 +89,6 @@ proc_dodebug(struct ctl_table *table, int write, void *buffer, size_t *lenp,
 	left = *lenp;
 
 	if (write) {
-		if (!access_ok(buffer, left))
-			return -EFAULT;
 		p = buffer;
 		while (left && isspace(*p)) {
 			left--;
