@@ -971,7 +971,7 @@ const struct arm64_cpu_capabilities arm64_errata[] = {
 		.desc = "ARM erratum 843419",
 		.capability = ARM64_WORKAROUND_843419,
 		.type = ARM64_CPUCAP_LOCAL_CPU_ERRATUM,
-		.matches = cpucap_multi_entry_cap_matches,
+		.matches = multi_entry_cap_matches,
 		.match_list = erratum_843419_list,
 	},
 #endif
