@@ -449,7 +449,8 @@ static void axon_dma_free(struct device *dev, size_t size, void *cpu_addr,
 	size = PAGE_ALIGN(size);
 
 	if (PageHighMem(page)) {
-		unmap_kernel_range((unsigned long)cpu_addr, size);
+		vunmap_range((unsigned long)cpu_addr,
+			     (unsigned long)cpu_addr + size);
 		vunmap(cpu_addr);
 	}
 

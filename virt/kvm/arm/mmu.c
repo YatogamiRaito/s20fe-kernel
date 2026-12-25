@@ -202,7 +202,7 @@ static inline void kvm_pud_populate(pud_t *pudp, pmd_t *pmdp)
 
 static inline void kvm_pgd_populate(pgd_t *pgdp, pud_t *pudp)
 {
-	WRITE_ONCE(*pgdp, kvm_mk_pgd(pudp));
+	WRITE_ONCE(*p4d_offset(pgdp, 0UL), kvm_mk_p4d(pudp));
 	dsb(ishst);
 }
 
@@ -449,8 +449,10 @@ static void stage2_flush_vm(struct kvm *kvm)
 
 static void clear_hyp_pgd_entry(pgd_t *pgd)
 {
-	pud_t *pud_table __maybe_unused = pud_offset(pgd, 0UL);
-	pgd_clear(pgd);
+	p4d_t *p4d = p4d_offset(pgd, 0UL);
+	pud_t *pud_table __maybe_unused = pud_offset(p4d, 0UL);
+
+	p4d_clear(p4d);
 	pud_free(NULL, pud_table);
 	put_page(virt_to_page(pgd));
 }
@@ -511,7 +513,7 @@ static void unmap_hyp_puds(pgd_t *pgd, phys_addr_t addr, phys_addr_t end)
 	phys_addr_t next;
 	pud_t *pud, *start_pud;
 
-	start_pud = pud = pud_offset(pgd, addr);
+	start_pud = pud = pud_offset(p4d_offset(pgd, addr), addr);
 	do {
 		next = pud_addr_end(addr, end);
 		/* Hyp doesn't use huge puds */
@@ -542,7 +544,7 @@ static void __unmap_hyp_range(pgd_t *pgdp, unsigned long ptrs_per_pgd,
 	pgd = pgdp + kvm_pgd_index(addr, ptrs_per_pgd);
 	do {
 		next = pgd_addr_end(addr, end);
-		if (!pgd_none(*pgd))
+		if (!p4d_none(*p4d_offset(pgd, addr)))
 			unmap_hyp_puds(pgd, addr, next);
 	} while (pgd++, addr = next, addr != end);
 }
@@ -664,7 +666,7 @@ static int create_hyp_pud_mappings(pgd_t *pgd, unsigned long start,
 
 	addr = start;
 	do {
-		pud = pud_offset(pgd, addr);
+		pud = pud_offset(p4d_offset(pgd, addr), addr);
 
 		if (pud_none_or_clear_bad(pud)) {
 			pmd = pmd_alloc_one(NULL, addr);
@@ -701,7 +703,7 @@ static int __create_hyp_mappings(pgd_t *pgdp, unsigned long ptrs_per_pgd,
 	do {
 		pgd = pgdp + kvm_pgd_index(addr, ptrs_per_pgd);
 
-		if (pgd_none(*pgd)) {
+		if (p4d_none(*p4d_offset(pgd, addr))) {
 			pud = pud_alloc_one(NULL, addr);
 			if (!pud) {
 				kvm_err("Cannot allocate Hyp pud\n");

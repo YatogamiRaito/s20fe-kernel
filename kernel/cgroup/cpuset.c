@@ -2140,7 +2140,7 @@ static void cpuset_fork(struct task_struct *task)
 	if (task_css_is_root(task, cpuset_cgrp_id))
 		return;
 
-	set_cpus_allowed_ptr(task, &current->cpus_allowed);
+	set_cpus_allowed_ptr(task, current->cpus_ptr);
 	task->mems_allowed = current->mems_allowed;
 }
 
@@ -2492,7 +2492,7 @@ void cpuset_cpus_allowed(struct task_struct *tsk, struct cpumask *pmask)
  * @tsk: pointer to task_struct with which the scheduler is struggling
  *
  * Description: In the case that the scheduler cannot find an allowed cpu in
- * tsk->cpus_allowed, we fall back to task_cs(tsk)->cpus_allowed. In legacy
+ * tsk->cpus_mask, we fall back to task_cs(tsk)->cpus_allowed. In legacy
  * mode however, this value is the same as task_cs(tsk)->effective_cpus,
  * which will not contain a sane cpumask during cases such as cpu hotplugging.
  * This is the absolute last resort for the scheduler and it is only used if
@@ -2507,11 +2507,11 @@ void cpuset_cpus_allowed_fallback(struct task_struct *tsk)
 	rcu_read_unlock();
 
 	/*
-	 * We own tsk->cpus_allowed, nobody can change it under us.
+	 * We own tsk->cpus_mask, nobody can change it under us.
 	 *
 	 * But we used cs && cs->cpus_allowed lockless and thus can
 	 * race with cgroup_attach_task() or update_cpumask() and get
-	 * the wrong tsk->cpus_allowed. However, both cases imply the
+	 * the wrong tsk->cpus_mask. However, both cases imply the
 	 * subsequent cpuset_change_cpumask()->set_cpus_allowed_ptr()
 	 * which takes task_rq_lock().
 	 *

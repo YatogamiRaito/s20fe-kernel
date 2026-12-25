@@ -57,8 +57,9 @@ TRACE_EVENT(page_pool_state_release,
 		__entry->release	= release;
 	),
 
-	TP_printk("page_pool=%p page=%p release=%u",
-		  __entry->pool, __entry->page, __entry->release)
+	TP_printk("page_pool=%p page=%p pfn=0x%lx release=%u",
+		  __entry->pool, __entry->page,
+		  page_to_pfn(__entry->page), __entry->release)
 );
 
 TRACE_EVENT(page_pool_state_hold,
@@ -80,8 +81,9 @@ TRACE_EVENT(page_pool_state_hold,
 		__entry->hold	= hold;
 	),
 
-	TP_printk("page_pool=%p page=%p hold=%u",
-		  __entry->pool, __entry->page, __entry->hold)
+	TP_printk("page_pool=%p page=%p pfn=0x%lx hold=%u",
+		  __entry->pool, __entry->page,
+		  page_to_pfn(__entry->page), __entry->hold)
 );
 
 TRACE_EVENT(page_pool_update_nid,

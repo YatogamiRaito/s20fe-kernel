@@ -220,7 +220,6 @@ void __init mem_init(void)
 #endif
 
 	free_all_bootmem();
-	mem_init_print_info(NULL);
 }
 
 /*

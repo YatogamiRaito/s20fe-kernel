@@ -326,7 +326,8 @@ void dma_common_free_remap(void *cpu_addr, size_t size, unsigned long vm_flags,
 		return;
 	}
 
-	unmap_kernel_range((unsigned long)cpu_addr, PAGE_ALIGN(size));
+	vunmap_range((unsigned long)cpu_addr,
+		     (unsigned long)cpu_addr + PAGE_ALIGN(size));
 	vunmap(cpu_addr);
 }
 #endif

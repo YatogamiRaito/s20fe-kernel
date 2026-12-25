@@ -17,6 +17,7 @@
 #include <linux/bootmem.h>
 #include <linux/mailbox_client.h>
 #include <linux/mailbox/qmp.h>
+#include <linux/set_memory.h>
 #include <asm/tlbflush.h>
 #include <asm/cacheflush.h>
 #include <soc/qcom/rpm-smd.h>
@@ -81,7 +82,7 @@ static void clear_pgtable_mapping(phys_addr_t start, phys_addr_t end)
 	while (virt < addr_end) {
 
 		/* Check if we have PUD section mapping */
-		pud = pud_offset(pgd, virt);
+		pud = pud_offset(p4d_offset(pgd, virt), virt);
 		if (pud_sect(*pud)) {
 			pud_clear(pud);
 			virt += PUD_SIZE;

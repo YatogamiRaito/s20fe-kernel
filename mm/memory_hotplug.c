@@ -267,6 +267,22 @@ static int __meminit __add_section(int nid, unsigned long phys_start_pfn,
 }
 
 /*
+ * Return page for the valid pfn only if the page is online. All pfn
+ * walkers which rely on the fully initialized page->flags and others
+ * should use this rather than pfn_valid && pfn_to_page
+ */
+struct page *pfn_to_online_page(unsigned long pfn)
+{
+	unsigned long nr = pfn_to_section_nr(pfn);
+
+	if (nr < NR_MEM_SECTIONS && online_section_nr(nr) &&
+	    pfn_valid_within(pfn))
+		return pfn_to_page(pfn);
+	return NULL;
+}
+EXPORT_SYMBOL_GPL(pfn_to_online_page);
+
+/*
  * Reasonably generic function for adding memory.  It is
  * expected that archs that support memory hotplug will
  * call this function after deciding the zone to which to
@@ -483,19 +499,16 @@ void __ref remove_pfn_range_from_zone(struct zone *zone,
 	set_zone_contiguous(zone);
 }
 
-static void __remove_section(struct mem_section *ms, unsigned long map_offset,
+static void __remove_section(unsigned long pfn, unsigned long map_offset,
 			     struct vmem_altmap *altmap)
 {
-	unsigned long start_pfn;
-	int scn_nr;
+	struct mem_section *ms = __pfn_to_section(pfn);
 
 	if (WARN_ON_ONCE(!valid_section(ms)))
 		return;
 
-	scn_nr = __section_nr(ms);
-	start_pfn = section_nr_to_pfn((unsigned long)scn_nr);
-
-	sparse_remove_one_section(ms, map_offset, altmap);
+	sparse_remove_one_section(ms, pfn_to_section_nr(pfn), map_offset,
+				  altmap);
 }
 
 /**
@@ -530,7 +543,7 @@ void __remove_pages(unsigned long phys_start_pfn, unsigned long nr_pages,
 		unsigned long pfn = phys_start_pfn + i*PAGES_PER_SECTION;
 
 		cond_resched();
-		__remove_section(__pfn_to_section(pfn), map_offset, altmap);
+		__remove_section(pfn, map_offset, altmap);
 		map_offset = 0;
 	}
 }
@@ -637,7 +650,7 @@ static void  __free_pages_memory(unsigned long start,
 			> bootloader_memory_limit)
 			order--;
 
-		kernel_map_pages(page, 1 << order, 1);
+		debug_pagealloc_map_pages(page, 1 << order);
 		__free_pages_hotplug(page, order);
 		onlined_pages += (1UL << order);
 	}
@@ -881,7 +894,7 @@ int __ref online_pages(unsigned long pfn, unsigned long nr_pages, int online_typ
 	 * We can't use pfn_to_nid() because nid might be stored in struct page
 	 * which is not yet initialized. Instead, we find nid from memory block.
 	 */
-	mem = find_memory_block(__pfn_to_section(pfn));
+	mem = find_memory_block(pfn_to_section_nr(pfn));
 	nid = mem->nid;
 	put_device(&mem->dev);
 
@@ -925,9 +938,9 @@ int __ref online_pages(unsigned long pfn, unsigned long nr_pages, int online_typ
 		node_states_set_node(nid, &arg);
 		if (need_zonelists_rebuild)
 			build_all_zonelists(NULL);
-		zone_pcp_update(zone);
 	}
 
+	/* reinitialise watermarks and update pcp limits */
 	init_per_zone_wmark_min();
 
 	if (onlined_pages) {
@@ -1456,9 +1469,7 @@ do_migrate_range(unsigned long start_pfn, unsigned long end_pfn)
 			if (WARN_ON(PageLRU(page)))
 				isolate_lru_page(page);
 			if (page_mapped(page))
-				try_to_unmap(page,
-					TTU_IGNORE_MLOCK | TTU_IGNORE_ACCESS,
-					NULL);
+				try_to_unmap(page, TTU_IGNORE_MLOCK, NULL);
 			continue;
 		}
 
@@ -1503,7 +1514,7 @@ do_migrate_range(unsigned long start_pfn, unsigned long end_pfn)
 
 		/* Allocate a new page from the nearest neighbor node */
 		ret = migrate_pages(&source, new_node_page, NULL, 0,
-					MIGRATE_SYNC, MR_MEMORY_HOTPLUG);
+					MIGRATE_SYNC, MR_MEMORY_HOTPLUG, NULL);
 		if (ret)
 			putback_movable_pages(&source);
 	}
@@ -1692,15 +1703,25 @@ static int __ref __offline_pages(unsigned long start_pfn,
 	node = zone_to_nid(zone);
 	nr_pages = end_pfn - start_pfn;
 
+	/*
+	 * Disable pcplists so that page isolation cannot race with freeing
+	 * in a way that pages from isolated pageblock are left on pcplists.
+	 */
+	zone_pcp_disable(zone);
+	lru_cache_disable();
+
 	/* set above range as isolated */
 	ret = start_isolate_page_range(start_pfn, end_pfn,
 				       MIGRATE_MOVABLE,
 				       MEMORY_OFFLINE | REPORT_FAILURE);
 	if (ret < 0) {
+		zone_pcp_enable(zone);
 		mem_hotplug_done();
 		return ret;
 	}
 	nr_isolate_pageblock = ret;
+
+	drain_all_pages(zone);
 
 	arg.start_pfn = start_pfn;
 	arg.nr_pages = nr_pages;
@@ -1720,7 +1741,6 @@ repeat:
 
 	cond_resched();
 	lru_add_drain_all();
-	drain_all_pages(zone);
 
 	pfn = scan_movable_pages(start_pfn, end_pfn);
 	if (pfn) { /* We have movable pages */
@@ -1753,6 +1773,9 @@ repeat:
 	zone->nr_isolate_pageblock -= nr_isolate_pageblock;
 	spin_unlock_irqrestore(&zone->lock, flags);
 
+	lru_cache_enable();
+	zone_pcp_enable(zone);
+
 	/* removal success */
 	adjust_managed_page_count(pfn_to_page(start_pfn), -offlined_pages);
 	zone->present_pages -= offlined_pages;
@@ -1761,13 +1784,13 @@ repeat:
 	zone->zone_pgdat->node_present_pages -= offlined_pages;
 	pgdat_resize_unlock(zone->zone_pgdat, &flags);
 
+	/* reinitialise watermarks and update pcp limits */
 	init_per_zone_wmark_min();
 
 	if (!populated_zone(zone)) {
 		zone_pcp_reset(zone);
 		build_all_zonelists(NULL);
-	} else
-		zone_pcp_update(zone);
+	}
 
 	node_states_clear_node(node, &arg);
 	if (arg.status_change_nid >= 0) {
@@ -1789,6 +1812,7 @@ failed_removal:
 	memory_notify(MEM_CANCEL_OFFLINE, &arg);
 	/* pushback to free area */
 	undo_isolate_page_range(start_pfn, end_pfn, MIGRATE_MOVABLE);
+	zone_pcp_enable(zone);
 	mem_hotplug_done();
 	return ret;
 }
@@ -1815,7 +1839,6 @@ int walk_memory_range(unsigned long start_pfn, unsigned long end_pfn,
 		void *arg, int (*func)(struct memory_block *, void *))
 {
 	struct memory_block *mem = NULL;
-	struct mem_section *section;
 	unsigned long pfn, section_nr;
 	int ret;
 
@@ -1824,14 +1847,13 @@ int walk_memory_range(unsigned long start_pfn, unsigned long end_pfn,
 		if (!present_section_nr(section_nr))
 			continue;
 
-		section = __nr_to_section(section_nr);
 		/* same memblock? */
 		if (mem)
 			if ((section_nr >= mem->start_section_nr) &&
 			    (section_nr <= mem->end_section_nr))
 				continue;
 
-		mem = find_memory_block_hinted(section, mem);
+		mem = find_memory_block_hinted(section_nr, mem);
 		if (!mem)
 			continue;
 

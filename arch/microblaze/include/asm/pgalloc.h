@@ -99,7 +99,6 @@ static inline void free_pgd_slow(pgd_t *pgd)
 #define pgd_free(mm, pgd)        free_pgd_fast(pgd)
 #define pgd_alloc(mm)		get_pgd_fast()
 
-#define pmd_pgtable(pmd)	pmd_page(pmd)
 
 /*
  * We don't have any real pmd's, and this code never triggers because
@@ -125,7 +124,7 @@ static inline struct page *pte_alloc_one(struct mm_struct *mm,
 	if (!ptepage)
 		return NULL;
 	clear_highpage(ptepage);
-	if (!pgtable_page_ctor(ptepage)) {
+	if (!pgtable_pte_page_ctor(ptepage)) {
 		__free_page(ptepage);
 		return NULL;
 	}
@@ -165,7 +164,7 @@ static inline void pte_free_slow(struct page *ptepage)
 
 static inline void pte_free(struct mm_struct *mm, struct page *ptepage)
 {
-	pgtable_page_dtor(ptepage);
+	pgtable_pte_page_dtor(ptepage);
 	__free_page(ptepage);
 }
 

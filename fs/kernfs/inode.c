@@ -18,6 +18,7 @@
 #include "kernfs-internal.h"
 
 static const struct address_space_operations kernfs_aops = {
+	.set_page_dirty	= __set_page_dirty_no_writeback,
 	.readpage	= simple_readpage,
 	.write_begin	= simple_write_begin,
 	.write_end	= simple_write_end,

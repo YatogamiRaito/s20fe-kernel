@@ -68,7 +68,7 @@
  * node or NUMA variant of the allocation APIs.
  */
 
-#ifndef CONFIG_NEED_MULTIPLE_NODES
+#ifndef CONFIG_NUMA
 struct pglist_data __refdata contig_page_data = {
 	.bdata = &bootmem_node_data[0]
 };
@@ -304,7 +304,7 @@ void __init reset_all_zones_managed_pages(void)
 	reset_managed_pages_done = 1;
 }
 
-unsigned long __init free_all_bootmem(void)
+void __init free_all_bootmem(void)
 {
 	unsigned long total_pages = 0;
 	bootmem_data_t *bdata;
@@ -315,8 +315,6 @@ unsigned long __init free_all_bootmem(void)
 		total_pages += free_all_bootmem_core(bdata);
 
 	totalram_pages_add(total_pages);
-
-	return total_pages;
 }
 
 static void __init __free(bootmem_data_t *bdata,

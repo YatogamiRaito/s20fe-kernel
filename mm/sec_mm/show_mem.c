@@ -41,7 +41,7 @@ void mm_debug_show_free_areas(void)
 		K(global_node_page_state_pages(NR_SLAB_UNRECLAIMABLE_B)),
 		K(global_node_page_state(NR_FILE_MAPPED)),
 		K(global_node_page_state(NR_SHMEM)),
-		K(global_zone_page_state(NR_PAGETABLE)),
+		K(global_node_page_state(NR_PAGETABLE)),
 		K(global_zone_page_state(NR_BOUNCE)),
 		K(global_zone_page_state(NR_FREE_PAGES)),
 		K(global_zone_page_state(NR_FREE_CMA_PAGES)),

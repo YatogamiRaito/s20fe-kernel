@@ -77,11 +77,11 @@
 #define S2_PUD_SIZE			(_AC(1, UL) << S2_PUD_SHIFT)
 #define S2_PUD_MASK			(~(S2_PUD_SIZE - 1))
 
-#define stage2_pgd_none(pgd)				pgd_none(pgd)
-#define stage2_pgd_clear(pgd)				pgd_clear(pgd)
-#define stage2_pgd_present(pgd)				pgd_present(pgd)
-#define stage2_pgd_populate(pgd, pud)			pgd_populate(NULL, pgd, pud)
-#define stage2_pud_offset(pgd, address)			pud_offset(pgd, address)
+#define stage2_pgd_none(pgd)				p4d_none((p4d_t){ (pgd) })
+#define stage2_pgd_clear(pgd)				p4d_clear(p4d_offset(pgd, 0UL))
+#define stage2_pgd_present(pgd)				p4d_present((p4d_t){ (pgd) })
+#define stage2_pgd_populate(pgd, pud)			p4d_populate(NULL, p4d_offset(pgd, 0UL), pud)
+#define stage2_pud_offset(pgd, address)			pud_offset(p4d_offset(pgd, address), address)
 #define stage2_pud_free(pud)				pud_free(NULL, pud)
 
 #define stage2_pud_table_empty(pudp)			kvm_page_empty(pudp)
