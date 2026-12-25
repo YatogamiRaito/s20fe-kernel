@@ -466,8 +466,6 @@ EXPORT_SYMBOL(truncate_inode_pages_final);
 
 static unsigned long __invalidate_mapping_pages(struct address_space *mapping,
 		pgoff_t start, pgoff_t end, unsigned long *nr_pagevec)
- *
- * Return: the number of the pages that were invalidated
 {
 	pgoff_t indices[PAGEVEC_SIZE];
 	struct pagevec pvec;

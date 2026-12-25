@@ -2539,8 +2539,6 @@ struct vm_struct *__get_vm_area_caller(unsigned long size, unsigned long flags,
 				       const void *caller)
 {
 	return __get_vm_area_node(size, 1, PAGE_SHIFT, flags, start, end,
- *
- * Return: the area descriptor on success or %NULL on failure.
 				  NUMA_NO_NODE, GFP_KERNEL, caller);
 }
 
@@ -2840,8 +2838,6 @@ EXPORT_SYMBOL(vunmap);
  *
  * Maps @count pages from @pages into contiguous kernel virtual space.
  * If @flags contains %VM_MAP_PUT_PAGES the ownership of the pages array itself
- *
- * Return: the address of the area or %NULL on failure
  * (which must be kmalloc or vmalloc memory) and one reference per pages in it
  * are transferred from the caller to vmap(), and will be freed / dropped when
  * vfree() is called on the return value.
@@ -3245,8 +3241,6 @@ EXPORT_SYMBOL(vmalloc);
  *
  * Return: pointer to the allocated memory or %NULL on error
  */
- *
- * Return: pointer to the allocated memory or %NULL on error
 void *vmalloc_no_huge(unsigned long size)
 {
 	return __vmalloc_node_range(size, 1, VMALLOC_START, VMALLOC_END,
@@ -3320,8 +3314,6 @@ EXPORT_SYMBOL(vmalloc_node);
  * The memory allocated is set to zero.
  *
  * Return: pointer to the allocated memory or %NULL on error
- *
- * Return: pointer to the allocated memory or %NULL on error
  */
 void *vzalloc_node(unsigned long size, int node)
 {
@@ -3344,8 +3336,6 @@ EXPORT_SYMBOL(vzalloc_node);
  *
  * If the caller wants the new memory to be on specific node *only*,
  * __GFP_THISNODE flag should be set, otherwise the function will try to avoid
- *
- * Return: pointer to the allocated memory or %NULL on error
  * reallocation and possibly disregard the specified @nid.
  *
  * If __GFP_ZERO logic is requested, callers must ensure that, starting with the

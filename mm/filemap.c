@@ -2285,8 +2285,6 @@ EXPORT_SYMBOL(find_get_pages_contig);
  *
  * Like find_get_pages(), except we only return head pages which are tagged
  * with @tag.  @index is updated to the index immediately after the last
- *
- * Return: the number of pages which were found.
  * page we return, ready for the next iteration.
  *
  * Return: the number of pages which were found.
@@ -2430,10 +2428,6 @@ static void shrink_readahead_size_eio(struct file_ra_state *ra)
  * middle of a THP, the entire THP will be returned.  The last page in
  * the batch may have Readahead set or be not Uptodate so that the
  * caller can take the appropriate action.
- *
- * Return:
- * * total number of bytes copied, including those the were already @written
- * * negative error code if nothing was copied
  */
 static void filemap_get_read_batch(struct address_space *mapping,
 		pgoff_t index, pgoff_t max, struct pagevec *pvec)
@@ -2907,8 +2901,6 @@ EXPORT_SYMBOL(generic_file_read_iter);
 static inline loff_t page_seek_hole_data(struct xa_state *xas,
 		struct address_space *mapping, struct page *page,
 		loff_t start, loff_t end, bool seek_data)
- *
- * Return: %0 on success, negative error code otherwise.
 {
 	const struct address_space_operations *ops = mapping->a_ops;
 	size_t offset, bsz = i_blocksize(mapping->host);
