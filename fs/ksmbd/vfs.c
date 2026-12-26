@@ -3284,7 +3284,7 @@ void ksmbd_vfs_posix_lock_wait(struct file_lock *flock)
 #elif LINUX_VERSION_CODE >= KERNEL_VERSION(5, 4, 0)
 	wait_event(flock->fl_wait, !flock->fl_blocker);
 #else
-	wait_event_interruptible(flock->fl_wait, !flock->fl_next);
+	wait_event(flock->fl_wait, !flock->fl_blocker);
 #endif
 }
 
@@ -3298,7 +3298,7 @@ int ksmbd_vfs_posix_lock_wait_timeout(struct file_lock *flock, long timeout)
 						!flock->fl_blocker,
 #else
 	return wait_event_interruptible_timeout(flock->fl_wait,
-						!flock->fl_next,
+						!flock->fl_blocker,
 #endif
 						timeout);
 }
