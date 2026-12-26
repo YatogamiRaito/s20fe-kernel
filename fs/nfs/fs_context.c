@@ -1031,8 +1031,6 @@ static int nfs_parse_devname(const char *dev_name,
 	if (len > maxnamlen)
 		goto out_hostname;
 
-	kfree(ctx->nfs_server.hostname);
-
 	/* N.B. caller will free nfs_server.hostname in all cases */
 	*hostname = kstrndup(dev_name, len, GFP_KERNEL);
 	if (*hostname == NULL)
