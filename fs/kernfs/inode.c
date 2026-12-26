@@ -281,7 +281,7 @@ int kernfs_iop_permission(struct inode *inode, int mask)
 	down_read(&kernfs_rwsem);
 	spin_lock(&inode->i_lock);
 	kernfs_refresh_inode(kn, inode);
-	ret = generic_permission(&init_user_ns, inode, mask);
+	ret = generic_permission(inode, mask);
 	spin_unlock(&inode->i_lock);
 	up_read(&kernfs_rwsem);
 
