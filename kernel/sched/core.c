@@ -7220,7 +7220,8 @@ int sched_unisolate_cpu_unlocked(int cpu)
 		stop_cpus(cpumask_of(cpu), do_unisolation_work_cpu_stop, 0);
 
 		/* Kick CPU to immediately do load balancing */
-		if (!atomic_fetch_or(NOHZ_KICK_MASK, nohz_flags(cpu)))
+		if (!(atomic_fetch_or(NOHZ_KICK_MASK, nohz_flags(cpu)) &
+		      NOHZ_KICK_MASK))
 			smp_call_function_single_async(cpu, &cpu_rq(cpu)->nohz_csd);
 	}
 
