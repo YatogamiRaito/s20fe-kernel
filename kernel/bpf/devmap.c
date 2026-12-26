@@ -339,7 +339,7 @@ static int dev_map_bpf_prog_run(struct bpf_prog *xdp_prog,
 
 		xdp_convert_frame_to_buff(xdpf, &xdp);
 		xdp.txq = &txq;
-		rxq.mem.type = xdpf->mem_type;
+		rxq.mem = xdpf->mem;
 		xdp.rxq = &rxq;
 
 		act = bpf_prog_run_xdp(xdp_prog, &xdp);
@@ -555,10 +555,6 @@ static int dev_map_enqueue_clone(struct bpf_dtab_netdev *obj,
 				 struct xdp_frame *xdpf)
 {
 	struct xdp_frame *nxdpf;
-
-	/* Frags live outside the linear frame and cannot be cloned safely. */
-	if (unlikely(xdp_frame_has_frags(xdpf)))
-		return -EOPNOTSUPP;
 
 	nxdpf = xdpf_clone(xdpf);
 	if (!nxdpf)
