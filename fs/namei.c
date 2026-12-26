@@ -3659,8 +3659,8 @@ static int do_tmpfile(struct nameidata *nd, unsigned flags,
 		if (fake_filename && !IS_ERR(fake_filename)) {
 			struct path fake_path;
 
-			/* filename_lookup() consumes fake_filename */
 			error = filename_lookup(old_dfd, fake_filename, flags | LOOKUP_DIRECTORY, &fake_path, NULL);
+			putname(fake_filename);
 			path_put(&path);
 			if (unlikely(error))
 				return error;
@@ -3708,8 +3708,8 @@ static int do_o_path(struct nameidata *nd, unsigned flags, struct file *file)
 			if (fake_filename && !IS_ERR(fake_filename)) {
 				struct path fake_path;
 
-				/* filename_lookup() consumes fake_filename */
 				error = filename_lookup(old_dfd, fake_filename, flags, &fake_path, NULL);
+				putname(fake_filename);
 				path_put(&path);
 				if (unlikely(error))
 					return error;
