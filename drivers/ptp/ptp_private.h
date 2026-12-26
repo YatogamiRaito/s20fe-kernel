@@ -46,14 +46,6 @@ struct ptp_clock {
 	const struct attribute_group *pin_attr_groups[2];
 	struct kthread_worker *kworker;
 	struct kthread_delayed_work aux_work;
-<<<<<<< HEAD
-	unsigned int max_vclocks;
-	unsigned int n_vclocks;
-	int *vclock_index;
-	struct mutex n_vclocks_mux; /* protect concurrent n_vclocks access */
-	bool is_virtual_clock;
-=======
->>>>>>> parent of 384d306dee8e (ptp: support ptp physical/virtual clocks conversion)
 };
 
 /*
