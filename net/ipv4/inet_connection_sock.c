@@ -934,7 +934,8 @@ drop:
 		__reqsk_free(nreq);
 	}
 
-	inet_csk_reqsk_queue_drop_and_put(oreq->rsk_listener, oreq);
+	__inet_csk_reqsk_queue_drop(oreq->rsk_listener, oreq, true);
+	reqsk_put(oreq);
 }
 
 static void reqsk_queue_hash_req(struct request_sock *req,
