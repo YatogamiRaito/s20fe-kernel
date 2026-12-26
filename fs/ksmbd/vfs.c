@@ -3305,7 +3305,7 @@ int ksmbd_vfs_posix_lock_wait_timeout(struct file_lock *flock, long timeout)
 
 void ksmbd_vfs_posix_lock_unblock(struct file_lock *flock)
 {
-	posix_unblock_lock(flock);
+	locks_delete_block(flock);
 }
 
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 3, 0)
