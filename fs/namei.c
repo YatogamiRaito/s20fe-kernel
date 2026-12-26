@@ -3789,7 +3789,7 @@ static struct file *path_openat(struct nameidata *nd,
 			}
 
 			restore_nameidata();
-			set_nameidata(nd, old_dfd, fake_filename);
+			set_nameidata(nd, old_dfd, fake_filename, NULL);
 			new_s = path_init(nd, flags);
 			while (!(error = link_path_walk(new_s, nd)) &&
 			       (new_s = open_last_lookups(nd, file, op, NULL)) != NULL)
