@@ -212,8 +212,8 @@ static void ext4_check_bdev_write_error(struct super_block *sb)
 		err = errseq_check_and_advance(&mapping->wb_err, &sbi->s_bdev_wb_err);
 		spin_unlock(&sbi->s_bdev_wb_lock);
 		if (err)
-			ext4_error_err(sb, -err,
-				       "Error while async write back metadata");
+			ext4_error(sb, "Error %d while async write back metadata",
+				   err);
 	}
 }
 
