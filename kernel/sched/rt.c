@@ -2322,6 +2322,13 @@ static void pull_rt_task(struct rq *this_rq)
 		return;
 
 	/*
+	 * A dying CPU must not pull: sched_cpu_dying() has already moved
+	 * everything off, so the task would be stranded on an offline CPU.
+	 */
+	if (unlikely(!this_rq->online))
+		return;
+
+	/*
 	 * Match the barrier from rt_set_overloaded; this guarantees that if we
 	 * see overloaded we must also see the rto_mask bit.
 	 */

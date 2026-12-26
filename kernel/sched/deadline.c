@@ -2222,6 +2222,10 @@ static void pull_dl_task(struct rq *this_rq)
 	if (likely(!dl_overloaded(this_rq)))
 		return;
 
+	/* See pull_rt_task() */
+	if (unlikely(!this_rq->online))
+		return;
+
 	/*
 	 * Match the barrier from dl_set_overloaded; this guarantees that if we
 	 * see overloaded we must also see the dlo_mask bit.
