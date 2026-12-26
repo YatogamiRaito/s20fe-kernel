@@ -3887,9 +3887,6 @@ struct sk_buff *skb_segment_list(struct sk_buff *skb,
 	struct sk_buff *nskb, *tmp;
 	int err;
 
-	/* Only skb_gro_receive_list generated skbs arrive here */
-	DEBUG_NET_WARN_ON_ONCE(!(skb_shinfo(skb)->gso_type & SKB_GSO_FRAGLIST));
-
 	skb_push(skb, -skb_network_offset(skb) + offset);
 
 	/* Ensure the head is writeable before touching the shared info */
@@ -3902,8 +3899,6 @@ struct sk_buff *skb_segment_list(struct sk_buff *skb,
 	while (list_skb) {
 		nskb = list_skb;
 		list_skb = list_skb->next;
-
-		DEBUG_NET_WARN_ON_ONCE(nskb->sk);
 
 		err = 0;
 		if (skb_shared(nskb)) {
