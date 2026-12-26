@@ -211,7 +211,7 @@ Letting the PHY Abstraction Layer do Everything
  Lastly, once the controller is ready to handle network traffic, you call
  phy_start(phydev).  This tells the PAL that you are ready, and configures the
  PHY to connect to the network.  If you want to handle your own interrupts,
- just set phydev->irq to PHY_IGNORE_INTERRUPT before you call phy_start.
+ just set phydev->irq to PHY_MAC_INTERRUPT before you call phy_start.
  Similarly, if you don't want to use interrupts, set phydev->irq to PHY_POLL.
 
  When you want to disconnect from the network (even if just briefly), you call

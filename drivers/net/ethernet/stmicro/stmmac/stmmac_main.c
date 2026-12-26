@@ -884,7 +884,7 @@ static void stmmac_adjust_link(struct net_device *dev)
 		/* Stop PHY layer to call the hook to adjust the link in case
 		 * of a switch is attached to the stmmac driver.
 		 */
-		phydev->irq = PHY_IGNORE_INTERRUPT;
+		phydev->irq = PHY_MAC_INTERRUPT;
 	else
 		/* At this stage, init the EEE if supported.
 		 * Never called in case of fixed_link.
@@ -993,7 +993,7 @@ static int stmmac_init_phy(struct net_device *dev)
 		return -ENODEV;
 	}
 
-	/* stmmac_adjust_link will change this to PHY_IGNORE_INTERRUPT to avoid
+	/* stmmac_adjust_link will change this to PHY_MAC_INTERRUPT to avoid
 	 * subsequent PHY polling, make sure we force a link transition if
 	 * we have a UP/DOWN/UP transition
 	 */
