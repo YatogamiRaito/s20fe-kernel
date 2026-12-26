@@ -3232,7 +3232,7 @@ struct net_device *rtnl_create_link(struct net *net, const char *ifname,
 		u32 mtu = nla_get_u32(tb[IFLA_MTU]);
 		int err;
 
-		err = dev_validate_mtu(dev, mtu, NULL);
+		err = dev_validate_mtu(dev, mtu, extack);
 		if (err) {
 			free_netdev(dev);
 			return ERR_PTR(err);
@@ -4065,7 +4065,7 @@ static int rtnl_fdb_add(struct sk_buff *skb, struct nlmsghdr *nlh,
 	}
 
 	if (dev->type != ARPHRD_ETHER) {
-		NL_SET_ERR_MSG(extack, "FDB delete only supported for Ethernet devices");
+		NL_SET_ERR_MSG(extack, "FDB add only supported for Ethernet devices");
 		return -EINVAL;
 	}
 
@@ -4176,7 +4176,7 @@ static int rtnl_fdb_del(struct sk_buff *skb, struct nlmsghdr *nlh,
 	}
 
 	if (dev->type != ARPHRD_ETHER) {
-		NL_SET_ERR_MSG(extack, "FDB add only supported for Ethernet devices");
+		NL_SET_ERR_MSG(extack, "FDB delete only supported for Ethernet devices");
 		return -EINVAL;
 	}
 
