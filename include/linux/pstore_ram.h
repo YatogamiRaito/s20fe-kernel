@@ -40,6 +40,7 @@ struct persistent_ram_zone {
 	size_t size;
 	void *vaddr;
 	char *label;
+	enum pstore_type_id type;
 	struct persistent_ram_buffer *buffer;
 	size_t buffer_size;
 	u32 flags;
