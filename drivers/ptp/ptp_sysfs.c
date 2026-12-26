@@ -3,7 +3,6 @@
  * PTP 1588 clock support - sysfs interface.
  *
  * Copyright (C) 2010 OMICRON electronics GmbH
- * Copyright 2021 NXP
  */
 #include <linux/capability.h>
 #include <linux/slab.h>
@@ -150,6 +149,7 @@ out:
 }
 static DEVICE_ATTR(pps_enable, 0220, NULL, pps_enable_store);
 
+<<<<<<< HEAD
 static int unregister_vclock(struct device *dev, void *data)
 {
 	struct ptp_clock *ptp = dev_get_drvdata(dev);
@@ -303,6 +303,8 @@ out:
 }
 static DEVICE_ATTR_RW(max_vclocks);
 
+=======
+>>>>>>> parent of 384d306dee8e (ptp: support ptp physical/virtual clocks conversion)
 static struct attribute *ptp_attrs[] = {
 	&dev_attr_clock_name.attr,
 
@@ -317,8 +319,6 @@ static struct attribute *ptp_attrs[] = {
 	&dev_attr_fifo.attr,
 	&dev_attr_period.attr,
 	&dev_attr_pps_enable.attr,
-	&dev_attr_n_vclocks.attr,
-	&dev_attr_max_vclocks.attr,
 	NULL
 };
 
@@ -339,10 +339,6 @@ static umode_t ptp_is_attribute_visible(struct kobject *kobj,
 			mode = 0;
 	} else if (attr == &dev_attr_pps_enable.attr) {
 		if (!info->pps)
-			mode = 0;
-	} else if (attr == &dev_attr_n_vclocks.attr ||
-		   attr == &dev_attr_max_vclocks.attr) {
-		if (ptp->is_virtual_clock)
 			mode = 0;
 	}
 
