@@ -1229,7 +1229,7 @@ static int cgroup1_root_to_use(struct fs_context *fc)
 	 * require capabilities to set release agent.
 	 */
 	if (ctx->release_agent &&
-	    ((ns->user_ns != &init_user_ns) || !capable(CAP_SYS_ADMIN)))
+	    ((ctx->ns->user_ns != &init_user_ns) || !capable(CAP_SYS_ADMIN)))
 		return -EINVAL;
 
 	root = kzalloc(sizeof(*root), GFP_KERNEL);
