@@ -270,12 +270,12 @@ static inline uint64_t __qdf_get_log_timestamp(void)
 #elif (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 4, 0))
 static inline uint64_t __qdf_get_log_timestamp(void)
 {
-	return arch_counter_get_cntvct();
+	return __arch_counter_get_cntvct();
 }
 #else
 static inline uint64_t __qdf_get_log_timestamp(void)
 {
-	return arch_counter_get_cntpct();
+	return __arch_counter_get_cntpct();
 }
 #endif /* LINUX_VERSION_CODE */
 #else

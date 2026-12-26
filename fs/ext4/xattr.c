@@ -1531,10 +1531,12 @@ ext4_xattr_inode_cache_find(struct inode *inode, const void *value,
 	while (ce) {
 		ea_inode = ext4_iget(inode->i_sb, ce->e_value,
 				     EXT4_IGET_NORMAL);
-		if (!IS_ERR(ea_inode) &&
-		    !is_bad_inode(ea_inode) &&
-		    (EXT4_I(ea_inode)->i_flags & EXT4_EA_INODE_FL) &&
-		    i_size_read(ea_inode) == value_len &&
+		if (IS_ERR(ea_inode) ||
+		    is_bad_inode(ea_inode) ||
+		    !(EXT4_I(ea_inode)->i_flags & EXT4_EA_INODE_FL))
+			goto next_entry;
+		ext4_xattr_inode_set_class(ea_inode);
+		if (i_size_read(ea_inode) == value_len &&
 		    !ext4_xattr_inode_read(ea_inode, ea_data, value_len) &&
 		    !ext4_xattr_inode_verify_hashes(ea_inode, NULL, ea_data,
 						    value_len) &&
@@ -1544,7 +1546,7 @@ ext4_xattr_inode_cache_find(struct inode *inode, const void *value,
 			kvfree(ea_data);
 			return ea_inode;
 		}
-
+next_entry:
 		if (!IS_ERR(ea_inode))
 			iput(ea_inode);
 		ce = mb_cache_entry_find_next(ea_inode_cache, ce);

@@ -957,13 +957,7 @@ struct perf_sample_data {
 	}				cpu_entry;
 	struct perf_callchain_entry	*callchain;
 
-	/*
-	 * regs_user may point to task_pt_regs or to regs_user_copy, depending
-	 * on arch details.
-	 */
 	struct perf_regs		regs_user;
-	struct pt_regs			regs_user_copy;
-
 	struct perf_regs		regs_intr;
 	u64				stack_user_size;
 
@@ -1485,6 +1479,12 @@ static struct perf_pmu_events_attr _var = {				    \
 	.id		= 0,						    \
 	.event_str	= _str,						    \
 };
+
+#define PMU_EVENT_ATTR_ID(_name, _show, _id)				\
+	(&((struct perf_pmu_events_attr[]) {				\
+		{ .attr = __ATTR(_name, 0444, _show, NULL),		\
+		  .id = _id, }						\
+	})[0].attr.attr)
 
 #define PMU_FORMAT_ATTR(_name, _format)					\
 static ssize_t								\

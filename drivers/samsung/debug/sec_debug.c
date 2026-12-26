@@ -37,7 +37,6 @@
 #include <linux/qcom_scm.h>
 #else
 #include <linux/bootmem.h>
-#include <asm/compiler.h>
 #endif
 #include <linux/soc/qcom/smem.h>
 #include <soc/qcom/restart.h>

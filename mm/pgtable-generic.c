@@ -198,7 +198,7 @@ pmd_t pmdp_invalidate(struct vm_area_struct *vma, unsigned long address,
 	pmd_t old;
 
 	VM_WARN_ON_ONCE(!pmd_present(*pmdp));
-	old = pmdp_establish(vma, address, pmdp, pmd_mknotpresent(*pmdp));
+	old = pmdp_establish(vma, address, pmdp, pmd_mkinvalid(*pmdp));
 	flush_pmd_tlb_range(vma, address, address + HPAGE_PMD_SIZE);
 	return old;
 }

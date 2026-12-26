@@ -338,6 +338,8 @@ static int configfs_create_dir(struct config_item *item, struct dentry *dentry,
 	} else {
 		struct configfs_dirent *sd = dentry->d_fsdata;
 		if (sd) {
+			/* drop the reference held by dentry->d_fsdata */
+			configfs_put(sd);
 			spin_lock(&configfs_dirent_lock);
 			list_del_init(&sd->s_sibling);
 			spin_unlock(&configfs_dirent_lock);
@@ -400,6 +402,8 @@ int configfs_create_link(struct configfs_symlink *sl,
 		if (err) {
 			struct configfs_dirent *sd = dentry->d_fsdata;
 			if (sd) {
+				/* drop the reference held by dentry->d_fsdata */
+				configfs_put(sd);
 				spin_lock(&configfs_dirent_lock);
 				list_del_init(&sd->s_sibling);
 				spin_unlock(&configfs_dirent_lock);

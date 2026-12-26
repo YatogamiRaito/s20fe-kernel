@@ -158,7 +158,7 @@ static void cpu_v7_spectre_v2_init(void)
 		if (state != SPECTRE_MITIGATED)
 			break;
 
-		if (psci_ops.smccc_version == SMCCC_VERSION_1_0)
+		if (psci_ops.smccc_version == ARM_SMCCC_VERSION_1_0)
 			break;
 
 		switch (psci_ops.conduit) {

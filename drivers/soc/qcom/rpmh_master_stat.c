@@ -125,7 +125,7 @@ void debug_masterstats_show(char *annotation)
 			accumulated_duration = record->accumulated_duration;
 			if (record->last_entered > record->last_exited)
 				accumulated_duration +=
-					(arch_counter_get_cntvct() -
+					(__arch_counter_get_cntvct() -
 						record->last_entered);
 
 			if (accumulated_duration == record->accumulated_duration)
@@ -173,7 +173,7 @@ static ssize_t msm_rpmh_master_stats_print_data(char *prvbuf, ssize_t length,
 	 */
 	if (record->last_entered > record->last_exited)
 		accumulated_duration +=
-				(arch_counter_get_cntvct()
+				(__arch_counter_get_cntvct()
 				- record->last_entered);
 
 	return scnprintf(prvbuf, length, "%s\n\tVersion:0x%x\n"

@@ -1317,12 +1317,14 @@ sd_init(struct sched_domain_topology_level *tl,
 	sched_domains_curr_level = tl->numa_level;
 #endif
 
-	sd_weight = cpumask_weight(tl->mask(cpu));
+	cpumask_and(sched_domain_span(sd), cpu_map, tl->mask(cpu));
+	sd_weight = cpumask_weight(sched_domain_span(sd));
+	sd_id = cpumask_first(sched_domain_span(sd));
 
 	if (tl->sd_flags)
 		sd_flags = (*tl->sd_flags)();
 	if (WARN_ONCE(sd_flags & ~TOPOLOGY_SD_FLAGS,
-			"wrong sd_flags in topology description\n"))
+		      "wrong sd_flags in topology description\n"))
 		sd_flags &= TOPOLOGY_SD_FLAGS;
 
 	/* Apply detected topology flags */
@@ -1366,8 +1368,6 @@ sd_init(struct sched_domain_topology_level *tl,
 #endif
 	};
 
-	cpumask_and(sched_domain_span(sd), cpu_map, tl->mask(cpu));
-	sd_id = cpumask_first(sched_domain_span(sd));
 
 	/*
 	 * Convert topological properties into behaviour.

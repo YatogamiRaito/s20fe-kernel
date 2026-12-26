@@ -13,13 +13,15 @@
 #include <linux/delay.h>
 
 #include <asm/cacheflush.h>
-#include <asm/compiler.h>
 
 #include <soc/qcom/scm.h>
 #include <soc/qcom/qtee_shmbridge.h>
 
 #define CREATE_TRACE_POINTS
 #include <trace/events/scm.h>
+
+/* Let the assembler check that an operand got the register it was pinned to. */
+#define __asmeq(x, y)  ".ifnc " x "," y " ; .err ; .endif\n\t"
 
 #define SCM_ENOMEM		-9
 #define SCM_EINVAL_ADDR		-3
