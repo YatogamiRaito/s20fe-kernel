@@ -222,7 +222,7 @@ static void sub_reserved_credits(journal_t *journal, int blocks)
 static int jbd2_max_user_trans_buffers(journal_t *journal)
 {
 	return journal->j_max_transaction_buffers -
-				journal->j_transaction_overhead_buffers;
+				jbd2_descriptor_blocks_per_trans(journal);
 }
 
 /*
