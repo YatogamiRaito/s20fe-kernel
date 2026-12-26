@@ -125,7 +125,6 @@ static inline void put_task_struct(struct task_struct *t)
 
 DEFINE_FREE(put_task, struct task_struct *, if (_T) put_task_struct(_T))
 
-struct task_struct *task_rcu_dereference(struct task_struct **ptask);
 void put_task_struct_rcu_user(struct task_struct *task);
 
 #ifdef CONFIG_ARCH_WANTS_DYNAMIC_TASK_STRUCT
