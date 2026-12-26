@@ -239,14 +239,6 @@ static int hsr_xmit(struct sk_buff *skb, struct hsr_port *port,
 }
 
 
-bool hsr_drop_frame(struct hsr_frame_info *frame, struct hsr_port *port)
-{
-	if (port->dev->features & NETIF_F_HW_HSR_FWD)
-		return prp_drop_frame(frame, port);
-
-	return false;
-}
-
 /* Forward the frame through all devices except:
  * - Back through the receiving device
  * - If it's a HSR frame: through a device where it has passed before
@@ -262,7 +254,6 @@ static void hsr_forward_do(struct hsr_frame_info *frame)
 {
 	struct hsr_port *port;
 	struct sk_buff *skb;
-	bool sent = false;
 
 	hsr_for_each_port(frame->port_rcv->hsr, port) {
 		/* Don't send frame back the way it came */
@@ -299,12 +290,10 @@ static void hsr_forward_do(struct hsr_frame_info *frame)
 		}
 
 		skb->dev = port->dev;
-		if (port->type == HSR_PT_MASTER) {
+		if (port->type == HSR_PT_MASTER)
 			hsr_deliver_master(skb, port->dev, frame->node_src);
-		} else {
-			if (!hsr_xmit(skb, port, frame))
-				sent = true;
-		}
+		else
+			hsr_xmit(skb, port, frame);
 	}
 }
 
