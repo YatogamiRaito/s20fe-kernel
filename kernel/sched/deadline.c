@@ -1020,9 +1020,16 @@ static enum hrtimer_restart dl_task_timer(struct hrtimer *timer)
 	/*
 	 * The task might have changed its scheduling policy to something
 	 * different than SCHED_DEADLINE (through switched_from_dl()).
+	 *
+	 * This timer is the only one that would replenish the task, so do not
+	 * leave it throttled: if it becomes SCHED_DEADLINE again before
+	 * inactive_task_timer() clears its parameters, enqueue_task_dl() would
+	 * skip it and nothing would ever put it back on the dl_rq.
 	 */
-	if (!dl_task(p))
+	if (!dl_task(p)) {
+		dl_se->dl_throttled = 0;
 		goto unlock;
+	}
 
 	/*
 	 * The task might have been boosted by someone else and might be in the
