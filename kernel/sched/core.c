@@ -532,8 +532,15 @@ void resched_curr(struct rq *rq)
 		return;
 	}
 
-	if (set_nr_and_not_polling(curr))
-		smp_send_reschedule(cpu);
+	if (set_nr_and_not_polling(curr)) {
+		/*
+		 * A throttled deadline task stays on its runqueue when the CPU
+		 * goes down, until dl_task_timer() moves it. A priority change
+		 * in the meantime gets here, but there is nobody to kick.
+		 */
+		if (likely(cpu_online(cpu)))
+			smp_send_reschedule(cpu);
+	}
 	else
 		trace_sched_wake_idle_without_ipi(cpu);
 }
