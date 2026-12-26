@@ -281,6 +281,17 @@ static int dev_siocdevprivate(struct net_device *dev, struct ifreq *ifr,
 			return -ENODEV;
 	}
 
+	/* fall back to ndo_do_ioctl for drivers not converted to
+	 * ndo_siocdevprivate, mostly out-of-tree ones
+	 */
+	if (ops->ndo_do_ioctl) {
+		if (!netif_device_present(dev))
+			return -ENODEV;
+
+		ifr->ifr_data = data;
+		return ops->ndo_do_ioctl(dev, ifr, cmd);
+	}
+
 	return -EOPNOTSUPP;
 }
 
