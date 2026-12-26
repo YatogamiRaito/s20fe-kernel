@@ -1425,6 +1425,7 @@ extern int send_sigurg(struct fown_struct *fown);
 #define SB_I_CGROUPWB	0x00000001	/* cgroup-aware writeback enabled */
 #define SB_I_NOEXEC	0x00000002	/* Ignore executables on this fs */
 #define SB_I_NODEV	0x00000004	/* Ignore devices on this fs */
+#define SB_I_MULTIROOT	0x00000008	/* Multiple roots to the dentry tree */
 #define SB_I_STABLE_WRITES 0x00000200	/* don't modify blks until WB is done */
 
 /* sb->s_iflags to limit user namespace mounts */
