@@ -651,7 +651,6 @@ int phy_ethtool_ksettings_set(struct phy_device *phydev,
 		return -EINVAL;
 
 	mutex_lock(&phydev->lock);
-	mutex_lock(&phydev->lock);
 	phydev->autoneg = autoneg;
 
 	if (autoneg == AUTONEG_DISABLE) {
@@ -673,8 +672,6 @@ int phy_ethtool_ksettings_set(struct phy_device *phydev,
 	} else {
 		_phy_start_aneg(phydev);
 	}
-
-	mutex_unlock(&phydev->lock);
 
 	mutex_unlock(&phydev->lock);
 	return 0;
