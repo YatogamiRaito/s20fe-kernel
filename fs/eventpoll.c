@@ -1839,6 +1839,9 @@ fetch_events:
 
 		write_unlock_irq(&ep->lock);
 
+		if (!eavail)
+			timed_out = !freezable_schedule_hrtimeout_range(to, slack,
+									HRTIMER_MODE_ABS);
 
 		/*
 		 * We were woken up, thus go and try to harvest some events.
