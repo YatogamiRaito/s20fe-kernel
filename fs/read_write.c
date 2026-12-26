@@ -1993,7 +1993,7 @@ int vfs_dedupe_file_range(struct file *file, struct file_dedupe_range *same)
 	if (!S_ISREG(src->i_mode))
 		return -EINVAL;
 
-	if (!file->f_op->remap_file_range)
+	if (!file->f_op->dedupe_file_range)
 		return -EOPNOTSUPP;
 
 	ret = clone_verify_area(file, off, len, false);
