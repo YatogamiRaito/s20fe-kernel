@@ -175,15 +175,15 @@ static bool save_trace(void *d, unsigned long addr)
 	struct stack_trace *trace = data->trace;
 
 	if (data->no_sched_functions && in_sched_functions(addr))
-		return false;
+		return true;
 	if (data->skip) {
 		data->skip--;
-		return false;
+		return true;
 	}
 
 	trace->entries[trace->nr_entries++] = addr;
 
-	return trace->nr_entries >= trace->max_entries;
+	return trace->nr_entries < trace->max_entries;
 }
 
 void save_stack_trace_regs(struct pt_regs *regs, struct stack_trace *trace)
