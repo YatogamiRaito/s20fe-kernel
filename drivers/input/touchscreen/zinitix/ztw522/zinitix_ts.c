@@ -4353,7 +4353,7 @@ static void fw_update(void *device_data)
 
 	case UMS:
 		old_fs = get_fs();
-		set_fs(get_ds());
+		set_fs(KERNEL_DS);
 
 		snprintf(fw_path, MAX_FW_PATH, "/sdcard/Firmware/TSP/%s", TSP_FW_FILENAME);
 		fp = filp_open(fw_path, O_RDONLY, 0);

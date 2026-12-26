@@ -4190,7 +4190,7 @@ static void fw_update(void *device_data)
 			goto fw_update_out;
 
 		old_fs = get_fs();
-		set_fs(get_ds());
+		set_fs(KERNEL_DS);
 
 		fp = filp_open(fw_path, O_RDONLY, 0);
 		if (IS_ERR(fp)) {

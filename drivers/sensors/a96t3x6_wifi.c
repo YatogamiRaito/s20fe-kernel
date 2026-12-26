@@ -2279,7 +2279,7 @@ static int a96t3x6_load_fw(struct a96t3x6_data *data, u8 cmd)
 
 	case SDCARD:
 		old_fs = get_fs();
-		set_fs(get_ds());
+		set_fs(KERNEL_DS);
 		fp = filp_open(TK_FW_PATH_SDCARD, O_RDONLY, 0400);
 		if (IS_ERR(fp)) {
 			GRIP_ERR("%s open error (%d)\n", TK_FW_PATH_SDCARD, (int)PTR_ERR(fp));

@@ -355,7 +355,7 @@ void vl53l5_k_copy_genshape(struct vl53l5_k_module_t *p_module)
 	}
 
 	old_fs = get_fs();
-	set_fs(get_ds());
+	set_fs(KERNEL_DS);
 	filp = filp_open(VL53L5_GENERIC_SHAPE_FILENAME, O_TRUNC|O_WRONLY|O_CREAT, 0664);
 	if (IS_ERR(filp)) {
 		status = PTR_ERR(filp);

@@ -5125,7 +5125,7 @@ int ss_read_otherline_panel_data(struct samsung_display_driver_data *vdd)
 	mm_segment_t fs;
 
 	fs = get_fs();
-	set_fs(get_ds());
+	set_fs(KERNEL_DS);
 
 	filp = filp_open(OTHER_PANEL_FILE, O_RDONLY, 0);
 	if (IS_ERR(filp)) {

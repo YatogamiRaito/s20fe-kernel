@@ -794,7 +794,7 @@ static int cirrus_cal_read_file(char *filename, int *value)
 	char str[12] = {0};
 	int ret;
 
-	set_fs(get_ds());
+	set_fs(KERNEL_DS);
 
 	cal_filp = filp_open(filename, O_RDONLY, 0660);
 	if (IS_ERR(cal_filp)) {

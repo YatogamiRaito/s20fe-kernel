@@ -718,7 +718,7 @@ int write_filesystem(struct file *file, unsigned long long offset,
 	int ret;
 
 	oldfs = get_fs();
-	set_fs(get_ds());
+	set_fs(KERNEL_DS);
 
 	ret = vfs_write(file, data, size, &offset);
 
