@@ -167,7 +167,7 @@ TRACE_EVENT(sched_enq_deq_task,
 		__entry->cpu		= task_cpu(p);
 		__entry->enqueue	= enqueue;
 		__entry->nr_running	= task_rq(p)->nr_running;
-		__entry->cpu_load	= task_rq(p)->cpu_load[0];
+		__entry->cpu_load	= task_rq(p)->cfs.avg.runnable_load_avg;
 		__entry->rt_nr_running	= task_rq(p)->rt.rt_nr_running;
 		__entry->cpus_allowed	= cpus_allowed;
 		__entry->demand		= task_load(p);
@@ -1169,7 +1169,8 @@ TRACE_EVENT(sched_util_est_task,
 		__entry->pid			= tsk->pid;
 		__entry->cpu			= task_cpu(tsk);
 		__entry->util_avg		= avg->util_avg;
-		__entry->est_enqueued		= avg->util_est.enqueued;
+		__entry->est_enqueued		= avg->util_est.enqueued &
+							~UTIL_AVG_UNCHANGED;
 		__entry->est_ewma		= avg->util_est.ewma;
 	),
 
