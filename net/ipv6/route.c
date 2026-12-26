@@ -3836,10 +3836,6 @@ static struct fib6_info *ip6_route_info_create(struct fib6_config *cfg,
 			err = -ENOENT;
 			goto out_free;
 		}
-		if (!nexthop_get(nh)) {
-			NL_SET_ERR_MSG(extack, "Nexthop has been deleted");
-			goto out;
-		}
 		rt->nh = nh;
 		fib6_nh = nexthop_fib6_nh(rt->nh);
 	} else {
