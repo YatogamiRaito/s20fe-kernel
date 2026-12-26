@@ -1222,8 +1222,8 @@ static long __do_splice(struct file *in, loff_t __user *off_in,
 	loff_t offset, *__off_in = NULL, *__off_out = NULL;
 	long ret;
 
-	ipipe = get_pipe_info(in, true);
-	opipe = get_pipe_info(out, true);
+	ipipe = get_pipe_info(in);
+	opipe = get_pipe_info(out);
 
 	if (ipipe && off_in)
 		return -ESPIPE;
