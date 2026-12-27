@@ -53,6 +53,7 @@ struct export_operations;
 struct fiemap_extent_info;
 struct hd_geometry;
 struct iovec;
+struct kvec;
 struct kiocb;
 struct kobject;
 struct pipe_inode_info;
@@ -2031,6 +2032,8 @@ extern ssize_t vfs_read(struct file *, char __user *, size_t, loff_t *);
 extern ssize_t vfs_write(struct file *, const char __user *, size_t, loff_t *);
 extern ssize_t vfs_readv(struct file *, const struct iovec __user *,
 		unsigned long, loff_t *, rwf_t);
+extern ssize_t vfs_readv_kvec(struct file *, const struct kvec *,
+		unsigned long, loff_t *);
 extern ssize_t vfs_copy_file_range(struct file *, loff_t , struct file *,
 				   loff_t, size_t, unsigned int);
 extern int vfs_clone_file_prep_inodes(struct inode *inode_in, loff_t pos_in,

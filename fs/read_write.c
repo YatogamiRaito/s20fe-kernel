@@ -916,21 +916,39 @@ ssize_t vfs_iter_write(struct file *file, struct iov_iter *iter, loff_t *ppos,
 }
 EXPORT_SYMBOL(vfs_iter_write);
 
-ssize_t vfs_readv(struct file *file, const struct iovec __user *vec,
-		  unsigned long vlen, loff_t *pos, rwf_t flags)
+static ssize_t __vfs_readv(struct file *file, const struct iovec __user *vec,
+		  unsigned long vlen, loff_t *pos, rwf_t flags, bool compat)
 {
 	struct iovec iovstack[UIO_FASTIOV];
 	struct iovec *iov = iovstack;
 	struct iov_iter iter;
 	ssize_t ret;
 
-	ret = import_iovec(READ, vec, vlen, ARRAY_SIZE(iovstack), &iov, &iter);
+	ret = __import_iovec(READ, vec, vlen, ARRAY_SIZE(iovstack), &iov, &iter,
+			     compat);
 	if (ret >= 0) {
 		ret = do_iter_read(file, &iter, pos, flags);
 		kfree(iov);
 	}
 
 	return ret;
+}
+
+ssize_t vfs_readv(struct file *file, const struct iovec __user *vec,
+		  unsigned long vlen, loff_t *pos, rwf_t flags)
+{
+	return __vfs_readv(file, vec, vlen, pos, flags, in_compat_syscall());
+}
+
+/*
+ * For splice, under set_fs(KERNEL_DS): a kvec always has the native layout,
+ * even when a compat task is asking.
+ */
+ssize_t vfs_readv_kvec(struct file *file, const struct kvec *vec,
+		       unsigned long vlen, loff_t *pos)
+{
+	return __vfs_readv(file, (const struct iovec __user *)vec, vlen, pos,
+			   0, false);
 }
 
 static ssize_t vfs_writev(struct file *file, const struct iovec __user *vec,
