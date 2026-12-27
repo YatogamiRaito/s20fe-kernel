@@ -205,7 +205,7 @@ static void load_tuning_file(struct device *dev, char *filename)
 	       filename);
 
 	fs = get_fs();
-	set_fs(get_ds());
+	set_fs(KERNEL_DS);
 
 	filp = filp_open(filename, O_RDONLY, 0);
 	if (IS_ERR(filp)) {

@@ -27,6 +27,7 @@
 #include <linux/seq_file.h>
 #include <linux/fcntl.h>
 #include <linux/fs.h>
+#include <linux/fiemap.h>
 #include <linux/memblock.h>
 #include <linux/of.h>
 #include <linux/of_reserved_mem.h>

@@ -131,3 +131,7 @@ config PROC_TRIGGER_SQLITE_BUG
 	bool "Trigger bug for SQLite debugging"
 	depends on PROC_FS
 	default y if !SAMSUNG_PRODUCT_SHIP
+
+config PROC_PID_ARCH_STATUS
+	def_bool n
+	depends on PROC_FS

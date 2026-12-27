@@ -121,8 +121,8 @@ EXPORT(sysn32_call_table)
 	PTR	compat_sys_ioctl		/* 6015 */
 	PTR	sys_pread64
 	PTR	sys_pwrite64
-	PTR	compat_sys_readv
-	PTR	compat_sys_writev
+	PTR	sys_readv
+	PTR	sys_writev
 	PTR	sys_access			/* 6020 */
 	PTR	sysm_pipe
 	PTR	compat_sys_select
@@ -263,7 +263,7 @@ EXPORT(sysn32_call_table)
 	PTR	sys_sync
 	PTR	sys_acct
 	PTR	compat_sys_settimeofday
-	PTR	compat_sys_mount		/* 6160 */
+	PTR	sys_mount		/* 6160 */
 	PTR	sys_umount
 	PTR	sys_swapon
 	PTR	sys_swapoff
@@ -373,7 +373,7 @@ EXPORT(sysn32_call_table)
 	PTR	sys_splice
 	PTR	sys_sync_file_range
 	PTR	sys_tee
-	PTR	compat_sys_vmsplice		/* 6270 */
+	PTR	sys_vmsplice		/* 6270 */
 	PTR	compat_sys_move_pages
 	PTR	compat_sys_set_robust_list
 	PTR	compat_sys_get_robust_list

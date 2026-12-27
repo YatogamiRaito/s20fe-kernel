@@ -345,7 +345,7 @@ EXPORT(sys_call_table)
 	PTR	sys_quotactl
 	PTR	sys_getpgid
 	PTR	sys_fchdir
-	PTR	sys_bdflush
+	PTR	sys_ni_syscall
 	PTR	sys_sysfs			/* 4135 */
 	PTR	sys_personality
 	PTR	sys_ni_syscall			/* for afs_syscall */

@@ -1972,6 +1972,8 @@ struct dentry *ksmbd_vfs_kern_path_create(struct ksmbd_work *work,
 	abs_name = convert_to_unix_name(work->tcon->share_conf, name);
 	if (!abs_name)
 		return ERR_PTR(-ENOMEM);
+	if (IS_ERR(abs_name))
+		return ERR_CAST(abs_name);
 
 	dent = kern_path_create(AT_FDCWD, abs_name, path, flags);
 	kfree(abs_name);
@@ -2896,7 +2898,7 @@ void ksmbd_vfs_kern_path_unlock(struct path *parent_path, struct path *path)
  *
  * Return:	0 on success, otherwise error
  */
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 6, 0)
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 6, 0) || defined(LOOKUP_BENEATH)
 int ksmbd_vfs_kern_path(struct ksmbd_work *work, char *name,
 			unsigned int flags, struct path *path, bool caseless)
 {
@@ -3282,9 +3284,9 @@ void ksmbd_vfs_posix_lock_wait(struct file_lock *flock)
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 9, 0)
 	wait_event(flock->c.flc_wait, !flock->c.flc_blocker);
 #elif LINUX_VERSION_CODE >= KERNEL_VERSION(5, 4, 0)
-	wait_event(flock->fl_wait, !flock->fl_blocker);
+	wait_event(flock->fl_wait, list_empty(&flock->fl_blocked_member));
 #else
-	wait_event_interruptible(flock->fl_wait, !flock->fl_next);
+	wait_event(flock->fl_wait, list_empty(&flock->fl_blocked_member));
 #endif
 }
 
@@ -3295,17 +3297,17 @@ int ksmbd_vfs_posix_lock_wait_timeout(struct file_lock *flock, long timeout)
 						!flock->c.flc_blocker,
 #elif LINUX_VERSION_CODE >= KERNEL_VERSION(5, 4, 0)
 	return wait_event_interruptible_timeout(flock->fl_wait,
-						!flock->fl_blocker,
+						list_empty(&flock->fl_blocked_member),
 #else
 	return wait_event_interruptible_timeout(flock->fl_wait,
-						!flock->fl_next,
+						list_empty(&flock->fl_blocked_member),
 #endif
 						timeout);
 }
 
 void ksmbd_vfs_posix_lock_unblock(struct file_lock *flock)
 {
-	posix_unblock_lock(flock);
+	locks_delete_block(flock);
 }
 
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 3, 0)

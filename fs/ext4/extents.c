@@ -5222,6 +5222,11 @@ int ext4_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
 	if (ext4_has_inline_data(inode)) {
 		int has_inline = 1;
 
+		error = fiemap_prep(inode, fieinfo, start, &len,
+				    EXT4_FIEMAP_FLAGS);
+		if (error)
+			return error;
+
 		error = ext4_inline_data_fiemap(inode, fieinfo, &has_inline,
 						start, len);
 
@@ -5240,8 +5245,9 @@ int ext4_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
 		return generic_block_fiemap(inode, fieinfo, start, len,
 			ext4_get_block);
 
-	if (fiemap_check_flags(fieinfo, EXT4_FIEMAP_FLAGS))
-		return -EBADR;
+	error = fiemap_prep(inode, fieinfo, start, &len, EXT4_FIEMAP_FLAGS);
+	if (error)
+		return error;
 
 	if (fieinfo->fi_flags & FIEMAP_FLAG_XATTR) {
 		error = ext4_xattr_fiemap(inode, fieinfo);

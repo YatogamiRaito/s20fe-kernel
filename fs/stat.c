@@ -294,12 +294,6 @@ retry:
 
 orig_flow:
 #endif // #ifdef CONFIG_KSU_SUSFS
-	/*
-	 * filename_lookup() drops a reference to the name in this tree;
-	 * take one for it so that vfs_statx() does not consume the caller's.
-	 */
-	if (!IS_ERR(filename))
-		filename->refcnt++;
 	error = filename_lookup(dfd, filename, lookup_flags, &path, NULL);
 	if (error)
 		goto out;

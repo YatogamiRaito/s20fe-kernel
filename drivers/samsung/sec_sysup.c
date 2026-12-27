@@ -14,6 +14,7 @@
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/fs.h>
+#include <linux/fiemap.h>
 #include <linux/file.h>
 #include <linux/slab.h>
 #include <linux/uaccess.h>
