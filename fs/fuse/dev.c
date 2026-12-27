@@ -1957,12 +1957,18 @@ static ssize_t fuse_dev_do_write(struct fuse_dev *fud,
 		err = copy_out_args(cs, req->args, nbytes);
 	fuse_copy_finish(cs);
 
-	if (!err && req->in.h.opcode == FUSE_CANONICAL_PATH) {
+	if (!err && req->in.h.opcode == FUSE_CANONICAL_PATH && !oh.error) {
 		char *path = (char *)req->args->out_args[0].value;
+		unsigned int size = req->args->out_args[0].size;
 
-		path[req->args->out_args[0].size - 1] = 0;
-		req->out.h.error =
-			kern_path(path, 0, req->args->canonical_path);
+		/* A header-only reply leaves size 0: nothing to terminate. */
+		if (size) {
+			path[size - 1] = 0;
+			req->out.h.error =
+				kern_path(path, 0, req->args->canonical_path);
+		} else {
+			req->out.h.error = -ENOENT;
+		}
 	}
 
 	if (!err && (req->in.h.opcode == FUSE_LOOKUP ||
