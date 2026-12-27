@@ -318,6 +318,33 @@ static inline bool is_in_v2_mode(void)
  * users. If someone tries to mount the "cpuset" filesystem, we
  * silently switch it to mount "cgroup" instead
  */
+enum cpuset_param {
+	Opt_cpuset_v2_mode,
+};
+
+static const struct fs_parameter_spec cpuset_fs_parameters[] = {
+	fsparam_flag  ("cpuset_v2_mode", Opt_cpuset_v2_mode),
+	{}
+};
+
+static int cpuset_parse_param(struct fs_context *fc, struct fs_parameter *param)
+{
+	struct fs_parse_result result;
+	int opt;
+
+	opt = fs_parse(fc, cpuset_fs_parameters, param, &result);
+	if (opt < 0)
+		return opt;
+
+	switch (opt) {
+	case Opt_cpuset_v2_mode:
+		/* handed over to the "cgroup" context in cpuset_get_tree() */
+		fc->fs_private = (void *)cpuset_fs_parameters[0].name;
+		return 0;
+	}
+	return -EINVAL;
+}
+
 static int cpuset_get_tree(struct fs_context *fc)
 {
 	struct file_system_type *cgroup_fs;
@@ -339,6 +366,9 @@ static int cpuset_get_tree(struct fs_context *fc)
 		if (!ret)
 			ret = vfs_parse_fs_string(new_fc, "release_agent",
 					agent_path, sizeof(agent_path) - 1);
+		if (!ret && fc->fs_private)
+			ret = vfs_parse_fs_string(new_fc, fc->fs_private,
+						  NULL, 0);
 		if (!ret)
 			ret = vfs_get_tree(new_fc);
 		if (!ret) {	/* steal the result */
@@ -353,6 +383,7 @@ static int cpuset_get_tree(struct fs_context *fc)
 
 static const struct fs_context_operations cpuset_fs_context_ops = {
 	.get_tree	= cpuset_get_tree,
+	.parse_param	= cpuset_parse_param,
 };
 
 static int cpuset_init_fs_context(struct fs_context *fc)
@@ -364,6 +395,7 @@ static int cpuset_init_fs_context(struct fs_context *fc)
 static struct file_system_type cpuset_fs_type = {
 	.name			= "cpuset",
 	.init_fs_context	= cpuset_init_fs_context,
+	.parameters		= cpuset_fs_parameters,
 };
 
 /*
