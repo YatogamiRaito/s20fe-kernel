@@ -4137,6 +4137,22 @@ static ssize_t f2fs_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
 		goto out;
 	}
 
+	/*
+	 * The caller flushed the range before i_gc_rwsem was taken. GC may have
+	 * moved pages since then and drops the lock without waiting for the
+	 * write, so flush again now that GC is locked out.
+	 */
+	if (iocb->ki_flags & IOCB_NOWAIT) {
+		if (filemap_range_needs_writeback(mapping, offset,
+						  offset + count - 1))
+			err = -EAGAIN;
+	} else {
+		err = filemap_write_and_wait_range(mapping, offset,
+						   offset + count - 1);
+	}
+	if (err)
+		goto out_unlock;
+
 #ifdef CONFIG_FS_HPB
 	if(is_inode_flag_set(inode, FI_HPB_INODE)) {
 		dio_flags |= DIO_HPB_IO;
@@ -4148,6 +4164,7 @@ static ssize_t f2fs_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
 			get_data_block_dio, NULL, f2fs_dio_submit_bio,
 			dio_flags);
 
+out_unlock:
 	if (do_opu)
 		f2fs_up_read(&fi->i_gc_rwsem[READ]);
 
