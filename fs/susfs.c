@@ -40,6 +40,7 @@ static inline int susfs_kernel_read(struct file *fp, void *buf, size_t size, lof
 }
 
 extern bool susfs_is_current_ksu_domain(void);
+extern bool ksu_is_manager_uid(u32 uid);
 extern void setup_selinux(const char *domain, struct cred *cred);
 extern struct cred *ksu_cred;
 extern int susfs_get_non_sus_mnt_id_from_mnt(struct mount *orig_mnt);
@@ -2282,6 +2283,10 @@ bool susfs_is_priority_uid_filtered(uid_t uid) {
 	if (app_id < SUSFS_UID_FILTER_MIN_UID ||
 		app_id > SUSFS_UID_FILTER_MAX_UID)
 		return false;
+
+	/* the root manager is always filtered, it needs no setup from userspace */
+	if (ksu_is_manager_uid(uid))
+		return true;
 
 	/* no need rcu_read_lock() and rcu_read_unlock() here as caller already holds it */
 	bitmap = rcu_dereference(priority_uid_filter_bitmap);

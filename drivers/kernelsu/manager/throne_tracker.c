@@ -26,14 +26,17 @@
 #define SYSTEM_PACKAGES_LIST_TMP_PATH "/data/system/packages.list.tmp"
 
 /*
- * The ROM ships the manager as a system app at this exact path. Its package
+ * The ROM ships the manager as a system app at one of these exact paths: the
+ * first one has a neutral name because every app can see it, the second one
+ * is where older ROMs have it. Its package
  * keeps the same uid in packages.list when an update is installed into
- * /data/app, so the /data/app search runs first and this path is only a
- * fallback. The package name cannot be derived from this path the way it is
+ * /data/app, so the /data/app search runs first and these paths are only a
+ * fallback. The package name cannot be derived from them the way it is
  * for /data/app/<x>/<pkg>-<y>/base.apk, hence KSU_BUNDLED_MANAGER_PACKAGE
  * (the default package of the BakaSU manager build).
  */
-#define KSU_BUNDLED_MANAGER_PATH "/system/app/BakaSU/BakaSU.apk"
+#define KSU_BUNDLED_MANAGER_PATH "/system/app/DeviceToolbox/DeviceToolbox.apk"
+#define KSU_BUNDLED_MANAGER_OLD_PATH "/system/app/BakaSU/BakaSU.apk"
 #define KSU_BUNDLED_MANAGER_PACKAGE "com.resukisu.resukisu"
 
 struct uid_data {
@@ -285,9 +288,8 @@ void search_manager(const char *path, int depth, struct list_head *uid_data)
 }
 
 // Fallback when the /data/app search did not crown a manager.
-static void search_bundled_manager(struct list_head *uid_data)
+static void search_bundled_manager(char *apk, struct list_head *uid_data)
 {
-    char apk[] = KSU_BUNDLED_MANAGER_PATH;
     u8 signature_index = 0;
     struct path p;
     int ret;
@@ -421,8 +423,16 @@ void do_track_throne(void *data)
 
     pr_info("Searching for manager(s)...\n");
     search_manager("/data/app", 2, &uid_list);
-    if (!ksu_has_manager())
-        search_bundled_manager(&uid_list);
+    if (!ksu_has_manager()) {
+        char apk[] = KSU_BUNDLED_MANAGER_PATH;
+
+        search_bundled_manager(apk, &uid_list);
+    }
+    if (!ksu_has_manager()) {
+        char apk[] = KSU_BUNDLED_MANAGER_OLD_PATH;
+
+        search_bundled_manager(apk, &uid_list);
+    }
     pr_info("Manager search finished\n");
 
 prune:
