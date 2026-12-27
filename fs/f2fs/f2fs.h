@@ -4702,6 +4702,17 @@ static inline bool f2fs_meta_inode_gc_required(struct inode *inode)
 }
 
 /*
+ * GC may have moved blocks via META_MAPPING while the file was atomic. Those
+ * writes can still be in flight after the commit or abort cleared the flag.
+ */
+static inline bool f2fs_meta_gc_inflight(struct inode *inode)
+{
+	return f2fs_meta_inode_gc_required(inode) ||
+		mapping_tagged(META_MAPPING(F2FS_I_SB(inode)),
+				PAGECACHE_TAG_WRITEBACK);
+}
+
+/*
  * compress.c
  */
 #ifdef CONFIG_F2FS_FS_COMPRESSION
