@@ -4,7 +4,12 @@ Kernel source of the One UI 9 / Android 17 build for the S20 FE: <https://github
 
 Base: Linux **4.19.325-cip137** ([UN1CA](https://github.com/salvogiangri/UN1CA) S20 FE kernel, Samsung SM8250 sources) with many
 subsystems brought forward from newer upstream Linux and the Android Common Kernel:
-- memory management largely at upstream v5.10, with Multi-Gen LRU, maple tree and per-VMA locking;
+- memory management brought forward towards upstream v5.15, with Multi-Gen LRU, maple tree and per-VMA locking;
+- networking brought forward towards upstream v5.15: the core, IPv4 and IPv6, TCP, netfilter and XDP;
+- the VFS, proc, kernfs, epoll, ext4, jbd2, fuse and overlayfs brought forward towards upstream v5.15, and F2FS with newer fixes and
+  its atomic write rework;
+- upstream scheduler changes in load balancing, wakeup path, PELT, util_est and schedutil, and BPF with newer verifier, map
+  and XDP code;
 - RCU, locking (lockdep, seqlock, percpu-rwsem), interrupts, timekeeping/timers/vDSO and signal handling at upstream v5.15,
   with the compiler/atomic/KCSAN headers they depend on;
 - a large part of the block layer (blk-mq, bio, I/O schedulers, cgroup I/O control), the SCSI core,
@@ -25,7 +30,7 @@ subsystems brought forward from newer upstream Linux and the Android Common Kern
   BPF/BTF, UFS blk-mq with the SSG scheduler, and more.
 
 [`BACKPORTS.tsv`](BACKPORTS.tsv) lists every change on top of the UN1CA kernel base (`596368289cc3`, 4.19.325-cip136) in order:
-6764 upstream commits with their upstream commit id, and 591 local changes (`-`), such as adaptations, vendor-driver conversions
+16113 upstream commits with their upstream commit id, and 845 local changes (`-`), such as adaptations, vendor-driver conversions
 and configuration.
 
 ## Build
