@@ -23,6 +23,11 @@
 #if defined(CONFIG_SAMSUNG_OIS_MCU_STM32) || defined(CONFIG_SAMSUNG_OIS_RUMBA_S4)
 #include "cam_ois_thread.h"
 #include <linux/slab.h>
+#include <linux/jiffies.h>
+
+#define CAM_OIS_POWER_DOWN_GRACE_MS 3000
+
+extern struct cam_ois_ctrl_t *g_o_ctrl;
 
 extern int ois_reset_register(struct ois_sensor_interface *ois);
 
@@ -956,6 +961,9 @@ void cam_ois_shutdown(struct cam_ois_ctrl_t *o_ctrl)
 #if defined(CONFIG_SAMSUNG_OIS_MCU_STM32) || defined(CONFIG_SAMSUNG_OIS_RUMBA_S4)
 	CAM_INFO(CAM_OIS, "cam_ois_shutdown");
 
+	WRITE_ONCE(o_ctrl->release_pending, false);
+	cancel_delayed_work(&o_ctrl->power_down_work);
+
 	cam_ois_thread_destroy(o_ctrl);
 	for (i = MAX_BRIDGE_COUNT - 1; i >= 0; i--) {
 		if (o_ctrl->bridge_intf[i].device_hdl == -1)
@@ -1013,6 +1021,79 @@ void cam_ois_shutdown(struct cam_ois_ctrl_t *o_ctrl)
 	o_ctrl->cam_ois_state = CAM_OIS_INIT;
 }
 
+#if defined(CONFIG_SAMSUNG_OIS_MCU_STM32) || defined(CONFIG_SAMSUNG_OIS_RUMBA_S4)
+bool cam_ois_is_active(void)
+{
+	struct cam_ois_ctrl_t *o_ctrl = READ_ONCE(g_o_ctrl);
+
+	if (!o_ctrl)
+		return false;
+	return READ_ONCE(o_ctrl->bridge_cnt) > 0 ||
+	       READ_ONCE(o_ctrl->release_pending);
+}
+
+/* Caller must hold o_ctrl->ois_mutex. */
+static int cam_ois_teardown_resources(struct cam_ois_ctrl_t *o_ctrl)
+{
+	int rc = 0;
+	struct cam_ois_soc_private *soc_private =
+		(struct cam_ois_soc_private *)o_ctrl->soc_info.soc_private;
+	struct cam_sensor_power_ctrl_t *power_info = &soc_private->power_info;
+
+	cam_ois_thread_destroy(o_ctrl);
+#if defined(CONFIG_SAMSUNG_OIS_RUMBA_S4)
+	rc = cam_ois_i2c_write(o_ctrl, 0x0000, 0x00,
+		CAMERA_SENSOR_I2C_TYPE_WORD, CAMERA_SENSOR_I2C_TYPE_BYTE); //servo off
+	CAM_DBG(CAM_OIS, "SERVO OFF: Command");
+	if (rc < 0)
+		CAM_ERR(CAM_OIS, "SERVO OFF: I2C write fail");
+#endif
+	o_ctrl->ois_mode = 0;
+
+	if (o_ctrl->cam_ois_state == CAM_OIS_CONFIG) {
+		rc = cam_ois_power_down(o_ctrl);
+		if (rc < 0) {
+			CAM_ERR(CAM_OIS, "OIS Power Down Failed");
+			return rc;
+		}
+	}
+
+	o_ctrl->cam_ois_state = CAM_OIS_INIT;
+
+	kfree(power_info->power_setting);
+	kfree(power_info->power_down_setting);
+	power_info->power_setting = NULL;
+	power_info->power_down_setting = NULL;
+	power_info->power_down_setting_size = 0;
+	power_info->power_setting_size = 0;
+
+	if (o_ctrl->i2c_mode_data.is_settings_valid == 1)
+		delete_request(&o_ctrl->i2c_mode_data);
+
+	if (o_ctrl->i2c_calib_data.is_settings_valid == 1)
+		delete_request(&o_ctrl->i2c_calib_data);
+
+	if (o_ctrl->i2c_init_data.is_settings_valid == 1)
+		delete_request(&o_ctrl->i2c_init_data);
+
+	return rc;
+}
+
+void cam_ois_power_down_work_fn(struct work_struct *work)
+{
+	struct cam_ois_ctrl_t *o_ctrl = container_of(
+		to_delayed_work(work), struct cam_ois_ctrl_t, power_down_work);
+
+	mutex_lock(&(o_ctrl->ois_mutex));
+	if (o_ctrl->release_pending && o_ctrl->bridge_cnt == 0) {
+		WRITE_ONCE(o_ctrl->release_pending, false);
+		CAM_INFO(CAM_OIS, "Grace window expired, powering down OIS");
+		cam_ois_teardown_resources(o_ctrl);
+	}
+	mutex_unlock(&(o_ctrl->ois_mutex));
+}
+#endif
+
 /**
  * cam_ois_driver_cmd - Handle ois cmds
  * @e_ctrl:     ctrl structure
@@ -1025,8 +1106,10 @@ int cam_ois_driver_cmd(struct cam_ois_ctrl_t *o_ctrl, void *arg)
 	int                              rc = 0;
 	struct cam_ois_query_cap_t       ois_cap = {0};
 	struct cam_control              *cmd = (struct cam_control *)arg;
+#if !defined(CONFIG_SAMSUNG_OIS_MCU_STM32) && !defined(CONFIG_SAMSUNG_OIS_RUMBA_S4)
 	struct cam_ois_soc_private      *soc_private = NULL;
 	struct cam_sensor_power_ctrl_t  *power_info = NULL;
+#endif
 
 	if (!o_ctrl || !cmd) {
 		CAM_ERR(CAM_OIS, "Invalid arguments");
@@ -1039,9 +1122,11 @@ int cam_ois_driver_cmd(struct cam_ois_ctrl_t *o_ctrl, void *arg)
 		return -EINVAL;
 	}
 
+#if !defined(CONFIG_SAMSUNG_OIS_MCU_STM32) && !defined(CONFIG_SAMSUNG_OIS_RUMBA_S4)
 	soc_private =
 		(struct cam_ois_soc_private *)o_ctrl->soc_info.soc_private;
 	power_info = &soc_private->power_info;
+#endif
 
 	mutex_lock(&(o_ctrl->ois_mutex));
 	switch (cmd->op_code) {
@@ -1057,10 +1142,12 @@ int cam_ois_driver_cmd(struct cam_ois_ctrl_t *o_ctrl, void *arg)
 		}
 
 #if defined(CONFIG_SAMSUNG_OIS_MCU_STM32) || defined(CONFIG_SAMSUNG_OIS_RUMBA_S4)
-		rc = cam_ois_check_fw(o_ctrl);
-		if (rc < 0) {
-			CAM_ERR(CAM_OIS, "Failed check fw");
-			rc = 0; // return success even if check fw is failed
+		if (!o_ctrl->is_power_up && !o_ctrl->is_config) {
+			rc = cam_ois_check_fw(o_ctrl);
+			if (rc < 0) {
+				CAM_ERR(CAM_OIS, "Failed check fw");
+				rc = 0; // return success even if check fw is failed
+			}
 		}
 #endif
 		CAM_DBG(CAM_OIS, "ois_cap: ID: %d", ois_cap.slot_info);
@@ -1073,6 +1160,16 @@ int cam_ois_driver_cmd(struct cam_ois_ctrl_t *o_ctrl, void *arg)
 		}
 
 #if defined(CONFIG_SAMSUNG_OIS_MCU_STM32) || defined(CONFIG_SAMSUNG_OIS_RUMBA_S4)
+		if (o_ctrl->release_pending) {
+			WRITE_ONCE(o_ctrl->release_pending, false);
+			cancel_delayed_work(&o_ctrl->power_down_work);
+			if (o_ctrl->ois_mode == 0x16 || !o_ctrl->is_power_up || !o_ctrl->is_config) {
+				cam_ois_teardown_resources(o_ctrl);
+			} else {
+				CAM_INFO(CAM_OIS, "Reusing powered OIS within grace window");
+				goto release_mutex;
+			}
+		}
 		if (o_ctrl->bridge_cnt > 1)
 			goto release_mutex;
 #endif
@@ -1115,22 +1212,21 @@ int cam_ois_driver_cmd(struct cam_ois_ctrl_t *o_ctrl, void *arg)
 		if (o_ctrl->bridge_cnt > 0)
 			goto release_mutex;
 
-		cam_ois_thread_destroy(o_ctrl);
-#if defined(CONFIG_SAMSUNG_OIS_RUMBA_S4)
-		rc = cam_ois_i2c_write(o_ctrl, 0x0000, 0x00,CAMERA_SENSOR_I2C_TYPE_WORD, CAMERA_SENSOR_I2C_TYPE_BYTE); //servo off
-		CAM_DBG(CAM_OIS, "SERVO OFF: Command");
-		if (rc < 0)
-			CAM_ERR(CAM_OIS, "SERVO OFF: I2C write fail");
-#endif
-		o_ctrl->ois_mode = 0;
-
-		if (o_ctrl->cam_ois_state == CAM_OIS_CONFIG) {
-			rc = cam_ois_power_down(o_ctrl);
-			if (rc < 0) {
-				CAM_ERR(CAM_OIS, "OIS Power Down Failed");
-				goto release_mutex;
-			}
+		if (o_ctrl->is_power_up && o_ctrl->is_config &&
+			o_ctrl->cam_ois_state == CAM_OIS_CONFIG &&
+			o_ctrl->ois_mode != 0x16) {
+			WRITE_ONCE(o_ctrl->release_pending, true);
+			mod_delayed_work(system_wq, &o_ctrl->power_down_work,
+				msecs_to_jiffies(CAM_OIS_POWER_DOWN_GRACE_MS));
+			CAM_INFO(CAM_OIS, "Deferring OIS power down (%d ms)",
+				CAM_OIS_POWER_DOWN_GRACE_MS);
+			goto release_mutex;
 		}
+
+		WRITE_ONCE(o_ctrl->release_pending, false);
+		cancel_delayed_work(&o_ctrl->power_down_work);
+		rc = cam_ois_teardown_resources(o_ctrl);
+		break;
 #else
 		if (o_ctrl->cam_ois_state == CAM_OIS_START) {
 			rc = -EINVAL;
@@ -1160,7 +1256,6 @@ int cam_ois_driver_cmd(struct cam_ois_ctrl_t *o_ctrl, void *arg)
 		o_ctrl->bridge_intf.device_hdl = -1;
 		o_ctrl->bridge_intf.link_hdl = -1;
 		o_ctrl->bridge_intf.session_hdl = -1;
-#endif
 
 		o_ctrl->cam_ois_state = CAM_OIS_INIT;
 
@@ -1179,6 +1274,7 @@ int cam_ois_driver_cmd(struct cam_ois_ctrl_t *o_ctrl, void *arg)
 
 		if (o_ctrl->i2c_init_data.is_settings_valid == 1)
 			delete_request(&o_ctrl->i2c_init_data);
+#endif
 
 		break;
 	case CAM_STOP_DEV:
