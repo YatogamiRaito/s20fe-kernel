@@ -60,7 +60,9 @@ extern struct rb_node *rb_last(const struct rb_root *);
 
 extern void rb_insert_color_cached(struct rb_node *,
 				   struct rb_root_cached *, bool);
-extern void rb_erase_cached(struct rb_node *node, struct rb_root_cached *);
+/* Returns the new leftmost node if @node was the leftmost one, or NULL */
+extern struct rb_node *rb_erase_cached(struct rb_node *node,
+				       struct rb_root_cached *root);
 /* Same as rb_first(), but O(1) */
 #define rb_first_cached(root) (root)->rb_leftmost
 
@@ -143,8 +145,10 @@ static inline void rb_link_node_rcu(struct rb_node *node, struct rb_node *parent
  * @node: node to insert
  * @tree: leftmost cached tree to insert @node into
  * @less: operator defining the (partial) node order
+ *
+ * Returns @node when it is the new leftmost, or NULL.
  */
-static __always_inline void
+static __always_inline struct rb_node *
 rb_add_cached(struct rb_node *node, struct rb_root_cached *tree,
 	      bool (*less)(struct rb_node *, const struct rb_node *))
 {
@@ -164,6 +168,8 @@ rb_add_cached(struct rb_node *node, struct rb_root_cached *tree,
 
 	rb_link_node(node, parent, link);
 	rb_insert_color_cached(node, tree, leftmost);
+
+	return leftmost ? node : NULL;
 }
 
 /**

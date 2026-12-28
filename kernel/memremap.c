@@ -49,7 +49,7 @@ vm_fault_t device_private_entry_fault(struct vm_area_struct *vma,
 		       unsigned int flags,
 		       pmd_t *pmdp)
 {
-	struct page *page = device_private_entry_to_page(entry);
+	struct page *page = pfn_swap_entry_to_page(entry);
 
 	/*
 	 * The page_fault() callback must migrate page back to system memory
@@ -311,6 +311,12 @@ void *devm_memremap_pages(struct device *dev, struct dev_pagemap *pgmap)
 	return ERR_PTR(error);
 }
 EXPORT_SYMBOL_GPL(devm_memremap_pages);
+
+void devm_memunmap_pages(struct device *dev, struct dev_pagemap *pgmap)
+{
+	devm_release_action(dev, devm_memremap_pages_release, pgmap);
+}
+EXPORT_SYMBOL_GPL(devm_memunmap_pages);
 
 unsigned long vmem_altmap_offset(struct vmem_altmap *altmap)
 {

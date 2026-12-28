@@ -1001,7 +1001,7 @@ static void mhi_netdev_remove(struct mhi_device *mhi_dev)
 		debugfs_remove_recursive(mhi_netdev->dentry);
 }
 
-static int mhi_netdev_match(struct device *dev, void *data)
+static int mhi_netdev_match(struct device *dev, const void *data)
 {
 	/* if phandle dt == device dt, we found a match */
 	return (dev->of_node == data);

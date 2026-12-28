@@ -620,14 +620,14 @@ void crypto_destroy_tfm(void *mem, struct crypto_tfm *tfm)
 
 		pr_err("FIPS FUNC : Zeroization %s %d\n", __func__, t);
 		hexdump(mem, t);
-		kzfree(mem);
+		kfree_sensitive(mem);
 		pr_err("FIPS FUNC : Zeroization %s %d\n", __func__, t);
 		hexdump(mem, t);
 	} else {
-	kzfree(mem);
+	kfree_sensitive(mem);
 	}
 #else
-	kzfree(mem);
+	kfree_sensitive(mem);
 #endif /* CONFIG_CRYPTO_FIPS_FUNC_TEST */
 }
 EXPORT_SYMBOL_GPL(crypto_destroy_tfm);

@@ -57,7 +57,6 @@
 #include <linux/rmap.h>
 #include <linux/mempolicy.h>
 #include <linux/key.h>
-#include <linux/buffer_head.h>
 #include <linux/page_ext.h>
 #include <linux/debug_locks.h>
 #include <linux/debugobjects.h>
@@ -95,6 +94,7 @@
 #include <linux/jump_label.h>
 #include <linux/mem_encrypt.h>
 #include <linux/kcsan.h>
+#include <linux/stackdepot.h>
 
 #include <asm/io.h>
 #include <asm/setup.h>
@@ -364,6 +364,10 @@ static int __init set_init_arg(char *param, char *val,
 static int __init unknown_bootoption(char *param, char *val,
 				     const char *unused, void *arg)
 {
+	/* Handle params aliased to sysctls */
+	if (sysctl_is_alias(param))
+		return 0;
+
 	repair_env_string(param, val, unused, NULL);
 
 	/* Handle obsolete-style parameters */
@@ -467,7 +471,7 @@ static void __init setup_command_line(char *command_line)
 
 static __initdata DECLARE_COMPLETION(kthreadd_done);
 
-static noinline void __ref rest_init(void)
+noinline void __ref rest_init(void)
 {
 	struct task_struct *tsk;
 	int pid;
@@ -617,9 +621,11 @@ static void __init mm_init(void)
 	 */
 	page_ext_init_flatmem();
 	kfence_alloc_pool();
-	init_debug_pagealloc();
+	init_mem_debugging_and_hardening();
 	report_meminit();
+	stack_depot_init();
 	mem_init();
+	mem_init_print_info();
 	set_memsize_kernel_type(MEMSIZE_KERNEL_STOP);
 	/* page_owner must be initialized after buddy is ready */
 	page_ext_init_flatmem_late();
@@ -627,14 +633,18 @@ static void __init mm_init(void)
 	kmemleak_init();
 	pgtable_init();
 	vmalloc_init();
-	ioremap_huge_init();
 	/* Should be run before the first non-init thread is created */
 	init_espfix_bsp();
 	/* Should be run after espfix64 is set up. */
 	pti_init();
 }
 
-asmlinkage __visible void __init start_kernel(void)
+void __init __weak arch_call_rest_init(void)
+{
+	rest_init();
+}
+
+asmlinkage __visible void __init __no_sanitize_address start_kernel(void)
 {
 	char *command_line;
 	char *after_dashes;
@@ -818,7 +828,6 @@ asmlinkage __visible void __init start_kernel(void)
 	fork_init();
 	proc_caches_init();
 	uts_ns_init();
-	buffer_init();
 	key_init();
 	security_init();
 	dbg_late_init();
@@ -844,7 +853,7 @@ asmlinkage __visible void __init start_kernel(void)
 	}
 
 	/* Do the rest non-__init'ed, we're now alive */
-	rest_init();
+	arch_call_rest_init();
 
 	prevent_tail_call_optimization();
 }
@@ -1227,6 +1236,8 @@ static int __ref kernel_init(void *unused)
 
 	rcu_end_inkernel_boot();
 
+	do_sysctl_args();
+
 	if (ramdisk_execute_command) {
 		ret = run_init_process(ramdisk_execute_command);
 		if (!ret) {
@@ -1282,7 +1293,7 @@ static noinline void __init kernel_init_freeable(void)
 	 */
 	set_mems_allowed(node_states[N_MEMORY]);
 
-	cad_pid = get_pid(task_pid(current));
+	rcu_assign_pointer(cad_pid, get_pid(task_pid(current)));
 
 	smp_prepare_cpus(setup_max_cpus);
 

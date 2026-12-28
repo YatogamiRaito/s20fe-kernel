@@ -122,7 +122,7 @@ config BLK_TURBO_WRITE
 	bool "Support turbo write"
 	depends on BLK_IO_VOLUME
 	default n
-	---help---
+	help
 	  This feature support for turbo write.
 	  Select this option if this feature is needed on working.
 

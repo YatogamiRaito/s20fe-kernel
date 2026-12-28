@@ -56,7 +56,7 @@ static struct crypto_shash *essiv_hash_tfm;
  * key is longer, then only the first 'derived_keysize' bytes are used.
  */
 static int derive_key_aes(const u8 *master_key,
-			  const u8 nonce[FS_KEY_DERIVATION_NONCE_SIZE],
+			  const u8 nonce[FSCRYPT_FILE_NONCE_SIZE],
 			  u8 *derived_key, unsigned int derived_keysize)
 {
 	int res = 0;
@@ -79,7 +79,7 @@ static int derive_key_aes(const u8 *master_key,
 	skcipher_request_set_callback(req,
 			CRYPTO_TFM_REQ_MAY_BACKLOG | CRYPTO_TFM_REQ_MAY_SLEEP,
 			crypto_req_done, &wait);
-	res = crypto_skcipher_setkey(tfm, nonce, FS_KEY_DERIVATION_NONCE_SIZE);
+	res = crypto_skcipher_setkey(tfm, nonce, FSCRYPT_FILE_NONCE_SIZE);
 	if (res < 0)
 		goto out;
 
@@ -197,7 +197,7 @@ static void free_direct_key(struct fscrypt_direct_key *dk)
 {
 	if (dk) {
 		fscrypt_destroy_prepared_key(&dk->dk_key);
-		kzfree(dk);
+		kfree_sensitive(dk);
 	}
 }
 
@@ -398,7 +398,7 @@ static int setup_v1_file_key_derived(struct fscrypt_info *ci,
 		err = setup_v1_file_key_direct(ci, key_new.bytes);
 
 		if (derived_key)
-			kzfree(derived_key);
+			kfree_sensitive(derived_key);
 
 		return err;
 	}
@@ -422,7 +422,7 @@ sdp_dek:
 	err = fscrypt_set_per_file_enc_key(ci, derived_key);
 out:
 	if (derived_key)
-		kzfree(derived_key);
+		kfree_sensitive(derived_key);
 
 	return err;
 }
@@ -489,7 +489,7 @@ static int __find_and_derive_v1_file_key(
 	key->size = ci->ci_mode->keysize;
 
 out:
-	kzfree(derived_key);
+	kfree_sensitive(derived_key);
 	return err;
 }
 
@@ -664,7 +664,7 @@ int fscrypt_get_encryption_key(
 	res = __find_and_derive_v1_file_key(key, crypt_info, kek->raw);
 
 out:
-	kzfree(kek);
+	kfree_sensitive(kek);
 	return res;
 }
 EXPORT_SYMBOL(fscrypt_get_encryption_key);
@@ -691,7 +691,7 @@ int fscrypt_get_encryption_key_classified(
 	key->size = crypt_info->ci_mode->keysize;
 
 out:
-	kzfree(derived_key);
+	kfree_sensitive(derived_key);
 	return err;
 }
 EXPORT_SYMBOL(fscrypt_get_encryption_key_classified);

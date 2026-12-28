@@ -1293,7 +1293,7 @@ static int ks_net_ioctl(struct net_device *netdev, struct ifreq *req, int cmd)
 static const struct net_device_ops ks_netdev_ops = {
 	.ndo_open		= ks_net_open,
 	.ndo_stop		= ks_net_stop,
-	.ndo_do_ioctl		= ks_net_ioctl,
+	.ndo_eth_ioctl		= ks_net_ioctl,
 	.ndo_start_xmit		= ks_start_xmit,
 	.ndo_set_mac_address	= ks_set_mac_address,
 	.ndo_set_rx_mode	= ks_set_rx_mode,

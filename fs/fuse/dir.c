@@ -386,13 +386,19 @@ static void fuse_dentry_canonical_path(const struct path *path,
 #ifdef CONFIG_FUSE_BPF
 	struct fuse_err_ret fer;
 
+	*canonical_path = (struct path) {};
 	fer = fuse_bpf_backing(inode, struct fuse_dummy_io,
 						   fuse_canonical_path_initialize,
 						   fuse_canonical_path_backing,
 						   fuse_canonical_path_finalize, path,
 						   canonical_path);
-	if (fer.ret)
-		return;
+	if (fer.ret) {
+		if (!IS_ERR(fer.result) && canonical_path->dentry)
+			return;
+		/* Callers use the result unchecked, so never leave it empty. */
+		path_put(canonical_path);
+		goto default_path;
+	}
 #endif
 
 	path_name = (char *)get_zeroed_page(GFP_KERNEL);
@@ -709,7 +715,7 @@ static struct dentry *fuse_lookup(struct inode *dir, struct dentry *entry,
  * 'mknod' + 'open' requests.
  */
 static int fuse_create_open(struct inode *dir, struct dentry *entry,
-			    struct file *file, unsigned flags,
+			    struct file *file, unsigned int flags,
 			    umode_t mode)
 {
 	int err;
@@ -761,6 +767,12 @@ static int fuse_create_open(struct inode *dir, struct dentry *entry,
 	inarg.flags = flags;
 	inarg.mode = mode;
 	inarg.umask = current_umask();
+
+	if (fm->fc->handle_killpriv_v2 && (flags & O_TRUNC) &&
+	    !(flags & O_EXCL) && !capable(CAP_FSETID)) {
+		inarg.open_flags |= FUSE_OPEN_KILL_SUIDGID;
+	}
+
 	args.opcode = FUSE_CREATE;
 	args.nodeid = get_node_id(dir);
 	args.in_numargs = 2;
@@ -2000,10 +2012,20 @@ int fuse_do_setattr(struct dentry *dentry, struct iattr *attr,
 		inarg.valid |= FATTR_FH;
 		inarg.fh = ff->fh;
 	}
+
+	/* Kill suid/sgid for non-directory chown unconditionally */
+	if (fc->handle_killpriv_v2 && !S_ISDIR(inode->i_mode) &&
+	    attr->ia_valid & (ATTR_UID | ATTR_GID))
+		inarg.valid |= FATTR_KILL_SUIDGID;
+
 	if (attr->ia_valid & ATTR_SIZE) {
 		/* For mandatory locking in truncate */
 		inarg.valid |= FATTR_LOCKOWNER;
 		inarg.lock_owner = fuse_lock_owner_id(fc, current->files);
+
+		/* Kill suid/sgid for truncate only if no CAP_FSETID */
+		if (fc->handle_killpriv_v2 && !capable(CAP_FSETID))
+			inarg.valid |= FATTR_KILL_SUIDGID;
 	}
 	fuse_setattr_fill(fc, &args, inode, &inarg, &outarg);
 	err = fuse_simple_request(fm, &args);
@@ -2094,7 +2116,7 @@ static int fuse_setattr(struct dentry *entry, struct iattr *attr)
 		 *
 		 * This should be done on write(), truncate() and chown().
 		 */
-		if (!fc->handle_killpriv) {
+		if (!fc->handle_killpriv && !fc->handle_killpriv_v2) {
 #ifdef CONFIG_FUSE_BPF
 			struct fuse_err_ret fer;
 

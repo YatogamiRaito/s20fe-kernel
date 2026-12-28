@@ -209,7 +209,7 @@ void rmnet_perf_core_reset_recycled_skb(struct sk_buff *skb)
 
 	/* Free up frags that might have been appended by gro previously */
 	for (i = 0; i < shinfo->nr_frags; i++)
-		__skb_frag_unref(&shinfo->frags[i]);
+		__skb_frag_unref(&shinfo->frags[i], false);
 
 	if (shinfo->frag_list)
 		kfree_skb_list(shinfo->frag_list);

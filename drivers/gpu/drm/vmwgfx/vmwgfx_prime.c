@@ -62,25 +62,13 @@ static void vmw_prime_unmap_dma_buf(struct dma_buf_attachment *attach,
 {
 }
 
-static void *vmw_prime_dmabuf_vmap(struct dma_buf *dma_buf)
+static int vmw_prime_dmabuf_vmap(struct dma_buf *dma_buf, struct dma_buf_map *map)
 {
-	return NULL;
+	return -ENOSYS;
 }
 
-static void vmw_prime_dmabuf_vunmap(struct dma_buf *dma_buf, void *vaddr)
+static void vmw_prime_dmabuf_vunmap(struct dma_buf *dma_buf, struct dma_buf_map *map)
 {
-}
-
-static void *vmw_prime_dmabuf_kmap(struct dma_buf *dma_buf,
-		unsigned long page_num)
-{
-	return NULL;
-}
-
-static void vmw_prime_dmabuf_kunmap(struct dma_buf *dma_buf,
-		unsigned long page_num, void *addr)
-{
-
 }
 
 static int vmw_prime_dmabuf_mmap(struct dma_buf *dma_buf,
@@ -96,8 +84,6 @@ const struct dma_buf_ops vmw_prime_dmabuf_ops =  {
 	.map_dma_buf = vmw_prime_map_dma_buf,
 	.unmap_dma_buf = vmw_prime_unmap_dma_buf,
 	.release = NULL,
-	.map = vmw_prime_dmabuf_kmap,
-	.unmap = vmw_prime_dmabuf_kunmap,
 	.mmap = vmw_prime_dmabuf_mmap,
 	.vmap = vmw_prime_dmabuf_vmap,
 	.vunmap = vmw_prime_dmabuf_vunmap,

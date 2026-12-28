@@ -258,12 +258,7 @@ static int dp83822_config_intr(struct phy_device *phydev)
 
 static int dp83822_config_init(struct phy_device *phydev)
 {
-	int err;
 	int value;
-
-	err = genphy_config_init(phydev);
-	if (err < 0)
-		return err;
 
 	value = DP83822_WOL_MAGIC_EN | DP83822_WOL_SECURE_ON | DP83822_WOL_EN;
 
@@ -280,6 +275,9 @@ static int dp83822_phy_reset(struct phy_device *phydev)
 		return err;
 
 	dp83822_config_init(phydev);
+
+	if (dp83822->fx_enabled)
+		phydev->port = PORT_FIBRE;
 
 	return 0;
 }
@@ -315,8 +313,7 @@ static struct phy_driver dp83822_driver[] = {
 		.phy_id = DP83822_PHY_ID,
 		.phy_id_mask = 0xfffffff0,
 		.name = "TI DP83822",
-		.features = PHY_BASIC_FEATURES,
-		.flags = PHY_HAS_INTERRUPT,
+		/* PHY_BASIC_FEATURES */
 		.config_init = dp83822_config_init,
 		.soft_reset = dp83822_phy_reset,
 		.get_wol = dp83822_get_wol,

@@ -230,6 +230,7 @@ struct max77705_fuelgauge_data {
 	int current_now;
 	int current_avg;
 	unsigned int ttf_capacity;
+	int ttf_full_capacity;	/* charging limit, in 0.1% */
 	struct cv_slope *cv_data;
 	int cv_data_length;
 

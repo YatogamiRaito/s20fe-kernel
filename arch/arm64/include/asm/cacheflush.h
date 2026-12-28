@@ -45,11 +45,6 @@
  *
  *		Unconditionally clean and invalidate the entire cache.
  *
- *	flush_cache_mm(mm)
- *
- *		Clean and invalidate all user space cache entries
- *		before a change of page tables.
- *
  *	flush_icache_range(start, end)
  *
  *		Ensure coherency between the I-cache and the D-cache in the
@@ -78,7 +73,7 @@
  */
 extern void flush_cache_all(void);
 extern void __flush_icache_range(unsigned long start, unsigned long end);
-extern int  invalidate_icache_range(unsigned long start, unsigned long end);
+extern void invalidate_icache_range(unsigned long start, unsigned long end);
 extern void __flush_dcache_area(void *addr, size_t len);
 extern void __inval_dcache_area(void *addr, size_t len);
 extern void __clean_dcache_area_poc(void *addr, size_t len);
@@ -198,7 +193,5 @@ static inline void flush_cache_vmap(unsigned long start, unsigned long end)
 static inline void flush_cache_vunmap(unsigned long start, unsigned long end)
 {
 }
-
-int set_memory_valid(unsigned long addr, int numpages, int enable);
 
 #endif

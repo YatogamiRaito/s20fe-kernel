@@ -237,7 +237,7 @@ EXPORT(sys32_call_table)
 	PTR	sys_ni_syscall			/* was sys_stat */
 	PTR	sys_lseek
 	PTR	sys_getpid			/* 4020 */
-	PTR	compat_sys_mount
+	PTR	sys_mount
 	PTR	sys_oldumount
 	PTR	sys_setuid
 	PTR	sys_getuid
@@ -350,7 +350,7 @@ EXPORT(sys32_call_table)
 	PTR	sys_quotactl
 	PTR	sys_getpgid
 	PTR	sys_fchdir
-	PTR	sys_bdflush
+	PTR	sys_ni_syscall
 	PTR	sys_sysfs			/* 4135 */
 	PTR	sys_32_personality
 	PTR	sys_ni_syscall			/* for afs_syscall */
@@ -361,8 +361,8 @@ EXPORT(sys32_call_table)
 	PTR	compat_sys_select
 	PTR	sys_flock
 	PTR	sys_msync
-	PTR	compat_sys_readv		/* 4145 */
-	PTR	compat_sys_writev
+	PTR	sys_readv		/* 4145 */
+	PTR	sys_writev
 	PTR	sys_cacheflush
 	PTR	sys_cachectl
 	PTR	__sys_sysmips
@@ -523,7 +523,7 @@ EXPORT(sys32_call_table)
 	PTR	sys_splice
 	PTR	sys32_sync_file_range		/* 4305 */
 	PTR	sys_tee
-	PTR	compat_sys_vmsplice
+	PTR	sys_vmsplice
 	PTR	compat_sys_move_pages
 	PTR	compat_sys_set_robust_list
 	PTR	compat_sys_get_robust_list	/* 4310 */

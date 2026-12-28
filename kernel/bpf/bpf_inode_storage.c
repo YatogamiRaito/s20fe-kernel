@@ -72,7 +72,7 @@ void bpf_inode_storage_free(struct inode *inode)
 		return;
 	}
 
-	/* Netiher the bpf_prog nor the bpf-map's syscall
+	/* Neither the bpf_prog nor the bpf-map's syscall
 	 * could be modifying the local_storage->list now.
 	 * Thus, no elem can be added-to or deleted-from the
 	 * local_storage->list by the bpf_prog or by the bpf-map's syscall.
@@ -146,6 +146,9 @@ static int inode_storage_delete(struct inode *inode, struct bpf_map *map)
 	sdata = inode_storage_lookup(inode, map, false);
 	if (!sdata)
 		return -ENOENT;
+
+	if (in_nmi())
+		return -EOPNOTSUPP;
 
 	bpf_selem_unlink(SELEM(sdata));
 
@@ -237,7 +240,7 @@ static void inode_storage_map_free(struct bpf_map *map)
 
 	smap = (struct bpf_local_storage_map *)map;
 	bpf_local_storage_cache_idx_free(&inode_cache, smap->cache_idx);
-	bpf_local_storage_map_free(smap);
+	bpf_local_storage_map_free(smap, NULL);
 }
 
 static int inode_storage_map_btf_id;

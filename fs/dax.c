@@ -576,7 +576,7 @@ restart:
 		if (pmd_downgrade) {
 			dax_disassociate_entry(entry, mapping, false);
 			radix_tree_delete(&mapping->i_pages, index);
-			mapping->nrexceptional--;
+			mapping->nrpages -= PG_PMD_NR;
 			dax_wake_mapping_entry_waiter(mapping, index, entry,
 					true);
 		}
@@ -599,7 +599,7 @@ restart:
 			return ERR_PTR(err);
 		}
 		/* Good, we have inserted empty locked entry into the tree. */
-		mapping->nrexceptional++;
+		mapping->nrpages += 1UL << dax_radix_order(entry);
 		xa_unlock_irq(&mapping->i_pages);
 		return entry;
 	}
@@ -659,9 +659,8 @@ struct page *dax_layout_busy_page(struct address_space *mapping)
 	 */
 	unmap_mapping_range(mapping, 0, 0, 0);
 
-	while (index < end && pagevec_lookup_entries(&pvec, mapping, index,
-				min(end - index, (pgoff_t)PAGEVEC_SIZE),
-				indices)) {
+	while (index < end && find_get_entries(mapping, index, end,
+				&pvec, indices)) {
 		pgoff_t nr_pages = 1;
 
 		for (i = 0; i < pagevec_count(&pvec); i++) {
@@ -726,7 +725,7 @@ static int __dax_invalidate_mapping_entry(struct address_space *mapping,
 		goto out;
 	dax_disassociate_entry(entry, mapping, trunc);
 	radix_tree_delete(pages, index);
-	mapping->nrexceptional--;
+	mapping->nrpages -= 1UL << dax_radix_order(entry);
 	ret = 1;
 out:
 	put_unlocked_mapping_entry(mapping, index, entry);
@@ -882,12 +881,12 @@ static void dax_mapping_entry_mkclean(struct address_space *mapping,
 		address = pgoff_address(index, vma);
 
 		/*
-		 * Note because we provide start/end to follow_pte_pmd it will
-		 * call mmu_notifier_invalidate_range_start() on our behalf
-		 * before taking any lock.
+		 * follow_invalidate_pte() will use the range to call
+		 * mmu_notifier_invalidate_range_start() on our behalf before
+		 * taking any lock.
 		 */
-		if (follow_pte_pmd(vma->vm_mm, address, &range,
-				   &ptep, &pmdp, &ptl))
+		if (follow_invalidate_pte(vma->vm_mm, address, &range, &ptep,
+					  &pmdp, &ptl))
 			continue;
 
 		/*

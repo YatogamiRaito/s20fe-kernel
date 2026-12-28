@@ -195,6 +195,7 @@ free_alloc_data:
 
 static int msm_audio_ion_unmap_kernel(void *vaddr, void *handle)
 {
+	struct dma_buf_map map = DMA_BUF_MAP_INIT_VADDR(vaddr);
 	int rc = 0;
 	struct device *cb_dev = msm_audio_ion_data.cb_dev;
 
@@ -206,7 +207,7 @@ static int msm_audio_ion_unmap_kernel(void *vaddr, void *handle)
 		goto err;
 	}
 
-	dma_buf_vunmap((struct dma_buf*)handle, vaddr);
+	dma_buf_vunmap((struct dma_buf*)handle, &map);
 
 	rc = dma_buf_end_cpu_access((struct dma_buf*)handle, DMA_BIDIRECTIONAL);
 	if (rc) {
@@ -500,6 +501,7 @@ err:
 
 static void *msm_audio_ion_map_kernel(void *handle)
 {
+	struct dma_buf_map map;
 	int rc = 0;
 	void *addr = NULL;
 	struct msm_audio_alloc_data *alloc_data = NULL;
@@ -511,7 +513,7 @@ static void *msm_audio_ion_map_kernel(void *handle)
 		goto exit;
 	}
 
-	addr = dma_buf_vmap((struct dma_buf*)handle);
+	addr = dma_buf_vmap((struct dma_buf*)handle, &map) ? NULL : map.vaddr;
 	if (!addr) {
 		pr_err("%s: kernel mapping of dma_buf failed\n",
 		       __func__);

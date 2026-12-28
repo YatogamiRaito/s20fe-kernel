@@ -27,6 +27,7 @@
 #include <linux/seq_file.h>
 #include <linux/fcntl.h>
 #include <linux/fs.h>
+#include <linux/fiemap.h>
 #include <linux/memblock.h>
 #include <linux/of.h>
 #include <linux/of_reserved_mem.h>
@@ -1485,15 +1486,9 @@ void sec_debug_backtrace(void)
 	int skip_callstack = 0;
 
 	if (!once++) {
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(5,4,0)
-		start_backtrace(&frame, (unsigned long)__builtin_frame_address(0), (unsigned long)sec_debug_backtrace);
-#else
-		frame.fp = (unsigned long)__builtin_frame_address(0);
-		frame.pc = (unsigned long)sec_debug_backtrace;
-#if LINUX_VERSION_CODE < KERNEL_VERSION(4,14,0)
-		frame.sp = current_stack_pointer;
-#endif
-#endif
+		start_backtrace(&frame,
+				(unsigned long)__builtin_frame_address(0),
+				(unsigned long)sec_debug_backtrace);
 		while (1) {
 			int ret;
 

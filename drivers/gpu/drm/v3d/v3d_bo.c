@@ -156,7 +156,7 @@ struct v3d_bo *v3d_bo_create(struct drm_device *dev, struct drm_file *file_priv,
 	obj = &bo->base;
 
 	bo->resv = &bo->_resv;
-	reservation_object_init(bo->resv);
+	dma_resv_init(bo->resv);
 
 	ret = v3d_bo_get_pages(bo);
 	if (ret)
@@ -194,7 +194,7 @@ void v3d_free_object(struct drm_gem_object *obj)
 	v3d->bo_stats.pages_allocated -= obj->size >> PAGE_SHIFT;
 	mutex_unlock(&v3d->bo_lock);
 
-	reservation_object_fini(&bo->_resv);
+	dma_resv_fini(&bo->_resv);
 
 	v3d_bo_put_pages(bo);
 
@@ -212,7 +212,7 @@ void v3d_free_object(struct drm_gem_object *obj)
 	kfree(bo);
 }
 
-struct reservation_object *v3d_prime_res_obj(struct drm_gem_object *obj)
+struct dma_resv *v3d_prime_res_obj(struct drm_gem_object *obj)
 {
 	struct v3d_bo *bo = to_v3d_bo(obj);
 

@@ -691,10 +691,10 @@ static struct memory_block *find_memory_block_by_id(int block_id,
 	return to_memory_block(dev);
 }
 
-struct memory_block *find_memory_block_hinted(struct mem_section *section,
+struct memory_block *find_memory_block_hinted(unsigned long section_nr,
 					      struct memory_block *hint)
 {
-	int block_id = base_memory_block_id(__section_nr(section));
+	int block_id = base_memory_block_id(section_nr);
 
 	return find_memory_block_by_id(block_id, hint);
 }
@@ -707,9 +707,9 @@ struct memory_block *find_memory_block_hinted(struct mem_section *section,
  *
  * This could be made generic for all device subsystems.
  */
-struct memory_block *find_memory_block(struct mem_section *section)
+struct memory_block *find_memory_block(unsigned long section_nr)
 {
-	return find_memory_block_hinted(section, NULL);
+	return find_memory_block_hinted(section_nr, NULL);
 }
 
 static struct attribute *memory_memblk_attrs[] = {

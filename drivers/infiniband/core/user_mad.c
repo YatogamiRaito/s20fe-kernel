@@ -1010,7 +1010,7 @@ static int ib_umad_open(struct inode *inode, struct file *filp)
 
 	list_add_tail(&file->port_list, &port->file_list);
 
-	ret = nonseekable_open(inode, filp);
+	ret = stream_open(inode, filp);
 	if (ret) {
 		list_del(&file->port_list);
 		kfree(file);

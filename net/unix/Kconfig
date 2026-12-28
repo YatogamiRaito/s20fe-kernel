@@ -24,6 +24,14 @@ config UNIX_SCM
 	depends on UNIX
 	default y
 
+config	AF_UNIX_OOB
+	bool "UNIX: out-of-bound messages"
+	depends on UNIX
+	default n
+	help
+	  Support for MSG_OOB in UNIX domain sockets. The implementation in
+	  this tree is the first one and lacks later fixes. If unsure, say N.
+
 config UNIX_DIAG
 	tristate "UNIX: socket monitoring interface"
 	depends on UNIX

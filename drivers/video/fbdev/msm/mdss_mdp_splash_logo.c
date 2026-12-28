@@ -25,6 +25,7 @@
 static int mdss_mdp_splash_alloc_memory(struct msm_fb_data_type *mfd,
 							uint32_t size)
 {
+	struct dma_buf_map map;
 	int rc;
 	struct msm_fb_splash_info *sinfo;
 	unsigned long buf_size = size;
@@ -70,10 +71,11 @@ static int mdss_mdp_splash_alloc_memory(struct msm_fb_data_type *mfd,
 	sinfo->size = buf_size;
 
 	dma_buf_begin_cpu_access(sinfo->dma_buf, DMA_BIDIRECTIONAL);
-	sinfo->splash_buffer = dma_buf_kmap(sinfo->dma_buf, 0);
-	if (IS_ERR(sinfo->splash_buffer)) {
+	sinfo->splash_buffer = dma_buf_vmap(sinfo->dma_buf, &map) ?
+		NULL : map.vaddr;
+	if (!sinfo->splash_buffer) {
 		pr_err("ion kernel memory mapping failed\n");
-		rc = IS_ERR(sinfo->splash_buffer);
+		rc = -ENOMEM;
 		goto kmap_err;
 	}
 
@@ -96,6 +98,7 @@ end:
 
 static void mdss_mdp_splash_free_memory(struct msm_fb_data_type *mfd)
 {
+	struct dma_buf_map map;
 	struct msm_fb_splash_info *sinfo;
 	struct mdss_data_type *mdata;
 
@@ -110,7 +113,8 @@ static void mdss_mdp_splash_free_memory(struct msm_fb_data_type *mfd)
 
 	dma_buf_end_cpu_access(sinfo->dma_buf,
 			       DMA_BIDIRECTIONAL);
-	dma_buf_kunmap(sinfo->dma_buf, 0, sinfo->splash_buffer);
+	dma_buf_map_set_vaddr(&map, sinfo->splash_buffer);
+	dma_buf_vunmap(sinfo->dma_buf, &map);
 
 	mdss_smmu_unmap_dma_buf(sinfo->table, MDSS_IOMMU_DOMAIN_UNSECURE, 0,
 				sinfo->dma_buf);

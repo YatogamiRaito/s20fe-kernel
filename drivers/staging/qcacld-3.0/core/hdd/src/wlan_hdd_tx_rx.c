@@ -1336,7 +1336,7 @@ static void __hdd_tx_timeout(struct net_device *dev)
  *
  * Return: none
  */
-void hdd_tx_timeout(struct net_device *net_dev)
+void hdd_tx_timeout(struct net_device *net_dev, unsigned int txqueue)
 {
 	struct osif_vdev_sync *vdev_sync;
 
@@ -1533,7 +1533,6 @@ static QDF_STATUS hdd_gro_rx_bh_disable(struct hdd_adapter *adapter,
 					struct napi_struct *napi_to_use,
 					struct sk_buff *skb)
 {
-	QDF_STATUS status = QDF_STATUS_SUCCESS;
 	struct hdd_context *hdd_ctx = adapter->hdd_ctx;
 	gro_result_t gro_res;
 	uint32_t rx_aggregation;
@@ -1550,7 +1549,7 @@ static QDF_STATUS hdd_gro_rx_bh_disable(struct hdd_adapter *adapter,
 
 	if (hdd_get_current_throughput_level(hdd_ctx) == PLD_BUS_WIDTH_IDLE ||
 	    !rx_aggregation || gro_disallowed) {
-		if (gro_res != GRO_DROP && gro_res != GRO_NORMAL) {
+		if (gro_res != GRO_NORMAL) {
 			adapter->hdd_stats.tx_rx_stats.
 					rx_gro_low_tput_flush++;
 			napi_gro_flush(napi_to_use, false);
@@ -1560,12 +1559,10 @@ static QDF_STATUS hdd_gro_rx_bh_disable(struct hdd_adapter *adapter,
 		if (gro_disallowed)
 			adapter->gro_flushed[rx_ctx_id] = 1;
 	}
+	dp_rx_napi_rx_list_flush(napi_to_use);
 	local_bh_enable();
 
-	if (gro_res == GRO_DROP)
-		status = QDF_STATUS_E_GRO_DROP;
-
-	return status;
+	return QDF_STATUS_SUCCESS;
 }
 
 #else /* WLAN_FEATURE_DYNAMIC_RX_AGGREGATION */
@@ -1587,7 +1584,6 @@ static QDF_STATUS hdd_gro_rx_bh_disable(struct hdd_adapter *adapter,
 					struct napi_struct *napi_to_use,
 					struct sk_buff *skb)
 {
-	QDF_STATUS status = QDF_STATUS_SUCCESS;
 	struct hdd_context *hdd_ctx = adapter->hdd_ctx;
 	gro_result_t gro_res;
 
@@ -1597,17 +1593,15 @@ static QDF_STATUS hdd_gro_rx_bh_disable(struct hdd_adapter *adapter,
 	gro_res = napi_gro_receive(napi_to_use, skb);
 
 	if (hdd_get_current_throughput_level(hdd_ctx) == PLD_BUS_WIDTH_IDLE) {
-		if (gro_res != GRO_DROP && gro_res != GRO_NORMAL) {
+		if (gro_res != GRO_NORMAL) {
 			adapter->hdd_stats.tx_rx_stats.rx_gro_low_tput_flush++;
 			napi_gro_flush(napi_to_use, false);
 		}
 	}
+	dp_rx_napi_rx_list_flush(napi_to_use);
 	local_bh_enable();
 
-	if (gro_res == GRO_DROP)
-		status = QDF_STATUS_E_GRO_DROP;
-
-	return status;
+	return QDF_STATUS_SUCCESS;
 }
 #endif /* WLAN_FEATURE_DYNAMIC_RX_AGGREGATION */
 
@@ -1709,6 +1703,7 @@ static void hdd_rxthread_napi_gro_flush(void *data)
 	 * corresponds each hif_napi.
 	 */
 	napi_gro_flush(&qca_napii->rx_thread_napi, false);
+	dp_rx_napi_rx_list_flush(&qca_napii->rx_thread_napi);
 	local_bh_enable();
 }
 
@@ -1724,6 +1719,7 @@ static void hdd_hif_napi_gro_flush(void *data)
 
 	local_bh_disable();
 	napi_gro_flush(&qca_napii->napi, false);
+	dp_rx_napi_rx_list_flush(&qca_napii->napi);
 	local_bh_enable();
 }
 

@@ -471,13 +471,17 @@ void rb_insert_color_cached(struct rb_node *node,
 }
 EXPORT_SYMBOL(rb_insert_color_cached);
 
-void rb_erase_cached(struct rb_node *node, struct rb_root_cached *root)
+struct rb_node *rb_erase_cached(struct rb_node *node,
+				struct rb_root_cached *root)
 {
+	bool was_leftmost = root->rb_leftmost == node;
 	struct rb_node *rebalance;
 	rebalance = __rb_erase_augmented(node, &root->rb_root,
 					 &root->rb_leftmost, &dummy_callbacks);
 	if (rebalance)
 		____rb_erase_color(rebalance, &root->rb_root, dummy_rotate);
+
+	return was_leftmost ? root->rb_leftmost : NULL;
 }
 EXPORT_SYMBOL(rb_erase_cached);
 

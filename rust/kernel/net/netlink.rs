@@ -157,8 +157,6 @@ impl Drop for GenlMsg {
 }
 
 /// Flags for a generic netlink family.
-// 4.19: genl_family has plain `bool netnsok, parallel_ops` members, no bitfield.
-#[cfg(any())]
 struct FamilyFlags {
     /// Whether the family supports network namespaces.
     netnsok: bool,
@@ -166,7 +164,6 @@ struct FamilyFlags {
     parallel_ops: bool,
 }
 
-#[cfg(any())]
 impl FamilyFlags {
     /// Converts the flags to the bitfield representation used by `genl_family`.
     const fn into_bitfield(self) -> bindings::__BindgenBitfieldUnit<[u8; 1]> {
@@ -217,13 +214,14 @@ impl Family {
         }
         let mut genl_family = bindings::genl_family {
             version,
-            // 4.19: plain bool members.
-            netnsok: true,
-            parallel_ops: true,
+            _bitfield_1: FamilyFlags {
+                netnsok: true,
+                parallel_ops: true,
+            }
+            .into_bitfield(),
             module: module.as_ptr(),
             mcgrps: mcgrps.as_ptr().cast(),
-            // 4.19: `unsigned int n_mcgrps`.
-            n_mcgrps: n_mcgrps as u32,
+            n_mcgrps,
             // SAFETY: All zeroes is safe for the `genl_family` type.
             ..unsafe { core::mem::MaybeUninit::zeroed().assume_init() }
         };
@@ -321,7 +319,6 @@ impl Drop for Registration {
     }
 }
 
-#[cfg(any())] // 4.19: tests the FamilyFlags bitfield encoding, see above.
 #[macros::kunit_tests(rust_netlink)]
 mod tests {
     use super::*;

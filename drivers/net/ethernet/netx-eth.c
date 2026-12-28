@@ -249,7 +249,7 @@ static int netx_eth_close(struct net_device *ndev)
 	return 0;
 }
 
-static void netx_eth_timeout(struct net_device *ndev)
+static void netx_eth_timeout(struct net_device *ndev, unsigned int txqueue)
 {
 	struct netx_eth_priv *priv = netdev_priv(ndev);
 	int i;

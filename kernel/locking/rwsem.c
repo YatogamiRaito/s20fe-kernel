@@ -371,6 +371,9 @@ static inline bool rwsem_list_add_per_prio(struct rwsem_waiter *waiter_in,
 	 *	list.
 	 *	If preempt count is exceed RWSEM_MAX_PREEMPT_ALLOWED,
 	 *	use simple fifo until wait list is empty.
+	 * 3:	Never queue in front of a waiter that has set the handoff
+	 *	bit. The lock is reserved for it, and the slowpath relies
+	 *	on it staying the first waiter.
 	 */
 	if (list_empty(head)) {
 		list_add_tail(&waiter_in->list, head);
@@ -383,7 +386,8 @@ static inline bool rwsem_list_add_per_prio(struct rwsem_waiter *waiter_in,
 
 		list_for_each(pos, head) {
 			waiter = list_entry(pos, struct rwsem_waiter, list);
-			if (waiter->task->prio > waiter_in->task->prio) {
+			if (!waiter->handoff_set &&
+			    waiter->task->prio > waiter_in->task->prio) {
 				list_add(&waiter_in->list, pos->prev);
 				sem->m_count++;
 				return &waiter_in->list == head->next;

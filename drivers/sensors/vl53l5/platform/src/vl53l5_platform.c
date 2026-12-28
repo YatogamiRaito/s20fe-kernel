@@ -467,7 +467,7 @@ int32_t vl53l5_read_file(struct vl53l5_dev_handle_t *pdev, char *data,
 	struct file *filp;
 
 	old_fs = get_fs();
-	set_fs(get_ds());
+	set_fs(KERNEL_DS);
 
 	filp = filp_open(path, O_RDONLY, 0664);
 	if (IS_ERR(filp)) {
@@ -494,7 +494,7 @@ int32_t vl53l5_write_file(struct vl53l5_dev_handle_t *pdev, char *data,
 	struct file *filp;
 
 	old_fs = get_fs();
-	set_fs(get_ds());
+	set_fs(KERNEL_DS);
 
 	filp = filp_open(path, O_TRUNC|O_WRONLY|O_CREAT, 0664);
 	if (IS_ERR(filp)) {

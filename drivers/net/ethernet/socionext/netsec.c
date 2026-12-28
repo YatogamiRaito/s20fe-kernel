@@ -780,10 +780,9 @@ static int netsec_process_rx(struct netsec_priv *priv, int budget)
 		    rx_info.rx_cksum_result == NETSEC_RX_CKSUM_OK)
 			skb->ip_summed = CHECKSUM_UNNECESSARY;
 
-		if (napi_gro_receive(&priv->napi, skb) != GRO_DROP) {
-			ndev->stats.rx_packets++;
-			ndev->stats.rx_bytes += len;
-		}
+		napi_gro_receive(&priv->napi, skb);
+		ndev->stats.rx_packets++;
+		ndev->stats.rx_bytes += len;
 	}
 
 	return done;
@@ -1438,7 +1437,7 @@ static const struct net_device_ops netsec_netdev_ops = {
 	.ndo_set_features	= netsec_netdev_set_features,
 	.ndo_set_mac_address    = eth_mac_addr,
 	.ndo_validate_addr	= eth_validate_addr,
-	.ndo_do_ioctl		= netsec_netdev_ioctl,
+	.ndo_eth_ioctl		= netsec_netdev_ioctl,
 };
 
 static int netsec_of_probe(struct platform_device *pdev,

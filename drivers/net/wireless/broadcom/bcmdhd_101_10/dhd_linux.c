@@ -3499,7 +3499,11 @@ exit:
 }
 
 #ifdef DHD_MQ
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 14, 0))
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 19, 0))
+static uint16
+BCMFASTPATH(dhd_select_queue)(struct net_device *net, struct sk_buff *skb,
+       struct net_device *sb_dev)
+#elif (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 14, 0))
 static uint16
 BCMFASTPATH(dhd_select_queue)(struct net_device *net, struct sk_buff *skb,
        void *accel_priv, select_queue_fallback_t fallback)
@@ -3522,7 +3526,11 @@ BCMFASTPATH(dhd_select_queue)(struct net_device *net, struct sk_buff *skb)
 		* supplied fallback function to select the queue, which is usually
 		* '__netdev_pick_tx()' in net/core/dev.c
 		*/
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 19, 0))
+		return netdev_pick_tx(net, skb, NULL);
+#else
 		return fallback(net, skb);
+#endif
 	}
 #endif /* LINUX_VERSION */
 
@@ -20683,11 +20691,11 @@ int custom_rps_map_set(struct netdev_rx_queue *queue, char *buf, size_t len)
 	spin_unlock(&rps_map_lock);
 
 	if (map) {
-		static_key_slow_inc(&rps_needed);
+		static_branch_inc(&rps_needed);
 	}
 	if (old_map) {
 		kfree_rcu(old_map, rcu);
-		static_key_slow_dec(&rps_needed);
+		static_branch_dec(&rps_needed);
 	}
 	free_cpumask_var(mask);
 

@@ -417,9 +417,9 @@ static struct platform_driver wifi_platform_dev_driver_legacy = {
 	}
 };
 
-static int wifi_platdev_match(struct device *dev, void *data)
+static int wifi_platdev_match(struct device *dev, const void *data)
 {
-	char *name = (char*)data;
+	const char *name = data;
 	const struct platform_device *pdev;
 	GCC_DIAGNOSTIC_PUSH_SUPPRESS_CAST();
 	pdev = to_platform_device(dev);

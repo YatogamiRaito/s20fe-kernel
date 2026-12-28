@@ -147,8 +147,14 @@ out:
 	return err;
 }
 
-static int nsim_devlink_reload(struct devlink *devlink,
-			       struct netlink_ext_ack *extack)
+static int nsim_devlink_reload_down(struct devlink *devlink, bool netns_change,
+				    struct netlink_ext_ack *extack)
+{
+	return 0;
+}
+
+static int nsim_devlink_reload_up(struct devlink *devlink,
+				  struct netlink_ext_ack *extack)
 {
 	enum nsim_resource_id res_ids[] = {
 		NSIM_RESOURCE_IPV4_FIB, NSIM_RESOURCE_IPV4_FIB_RULES,
@@ -189,7 +195,8 @@ static void nsim_devlink_net_reset(struct net *net)
 }
 
 static const struct devlink_ops nsim_devlink_ops = {
-	.reload = nsim_devlink_reload,
+	.reload_down = nsim_devlink_reload_down,
+	.reload_up = nsim_devlink_reload_up,
 };
 
 /* once devlink / namespace issues are sorted out
@@ -207,6 +214,7 @@ void nsim_devlink_teardown(struct netdevsim *ns)
 		struct net *net = nsim_to_net(ns);
 		bool *reg_devlink = net_generic(net, nsim_devlink_id);
 
+		devlink_reload_disable(ns->devlink);
 		devlink_resources_unregister(ns->devlink, NULL);
 		devlink_unregister(ns->devlink);
 		devlink_free(ns->devlink);
@@ -246,6 +254,7 @@ int nsim_devlink_setup(struct netdevsim *ns)
 
 	*reg_devlink = false;
 
+	devlink_reload_enable(devlink);
 	return 0;
 
 err_dl_unregister:

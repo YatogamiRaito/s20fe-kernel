@@ -58,11 +58,11 @@ qxl_debugfs_buffers_info(struct seq_file *m, void *data)
 	struct qxl_bo *bo;
 
 	list_for_each_entry(bo, &qdev->gem.objects, list) {
-		struct reservation_object_list *fobj;
+		struct dma_resv_list *fobj;
 		int rel;
 
 		rcu_read_lock();
-		fobj = rcu_dereference(bo->tbo.resv->fence);
+		fobj = dma_resv_shared_list(bo->tbo.resv);
 		rel = fobj ? fobj->shared_count : 0;
 		rcu_read_unlock();
 

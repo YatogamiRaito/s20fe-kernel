@@ -607,7 +607,7 @@ config ALPHA_WTINT
 config NODES_SHIFT
 	int
 	default "7"
-	depends on NEED_MULTIPLE_NODES
+	depends on NUMA
 
 # LARGE_VMALLOC is racy, if you *really* need it then fix it first
 config ALPHA_LARGE_VMALLOC

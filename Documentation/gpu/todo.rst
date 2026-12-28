@@ -221,7 +221,7 @@ Would be great to refactor this all into a set of small common helpers.
 
 Contact: Daniel Vetter
 
-Put a reservation_object into drm_gem_object
+Put a dma_resv into drm_gem_object
 --------------------------------------------
 
 This would remove the need for the ->gem_prime_res_obj callback. It would also

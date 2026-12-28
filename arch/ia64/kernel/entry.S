@@ -1544,7 +1544,7 @@ sys_call_table:
 	data8 sys_ni_syscall			// 1135		/* was: sys_get_kernel_syms */
 	data8 sys_ni_syscall					/* was: sys_query_module */
 	data8 sys_quotactl
-	data8 sys_bdflush
+	data8 sys_ni_syscall
 	data8 sys_sysfs
 	data8 sys_personality			// 1140
 	data8 sys_ni_syscall		// sys_afs_syscall

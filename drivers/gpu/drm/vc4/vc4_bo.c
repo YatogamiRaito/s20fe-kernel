@@ -201,7 +201,7 @@ static void vc4_bo_destroy(struct vc4_bo *bo)
 		bo->validated_shader = NULL;
 	}
 
-	reservation_object_fini(&bo->_resv);
+	dma_resv_fini(&bo->_resv);
 
 	drm_gem_cma_free_object(obj);
 }
@@ -428,7 +428,7 @@ struct drm_gem_object *vc4_create_object(struct drm_device *dev, size_t size)
 	vc4->bo_labels[VC4_BO_TYPE_KERNEL].size_allocated += size;
 	mutex_unlock(&vc4->bo_lock);
 	bo->resv = &bo->_resv;
-	reservation_object_init(bo->resv);
+	dma_resv_init(bo->resv);
 
 	return &bo->base.base;
 }
@@ -684,7 +684,7 @@ static void vc4_bo_cache_time_timer(struct timer_list *t)
 	schedule_work(&vc4->bo_cache.time_work);
 }
 
-struct reservation_object *vc4_prime_res_obj(struct drm_gem_object *obj)
+struct dma_resv *vc4_prime_res_obj(struct drm_gem_object *obj)
 {
 	struct vc4_bo *bo = to_vc4_bo(obj);
 

@@ -23,7 +23,7 @@ config PROC_CONNECTOR_SELECT_EVENTS
 	bool "Let client select which process events to receive"
 	depends on PROC_EVENTS=y
 	default y
-	---help---
+	help
 	  By enabling this config, kernel stops sending unnecessary process
 	  events to userspace clients.
 

@@ -367,7 +367,7 @@ static int dscc4_close(struct net_device *);
 static int dscc4_ioctl(struct net_device *dev, struct ifreq *rq, int cmd);
 static int dscc4_init_ring(struct net_device *);
 static void dscc4_release_ring(struct dscc4_dev_priv *);
-static void dscc4_tx_timeout(struct net_device *);
+static void dscc4_tx_timeout(struct net_device *, unsigned int txqueue);
 static irqreturn_t dscc4_irq(int irq, void *dev_id);
 static int dscc4_hdlc_attach(struct net_device *, unsigned short, unsigned short);
 static int dscc4_set_iface(struct dscc4_dev_priv *, struct net_device *);
@@ -980,7 +980,7 @@ err_out:
 	return ret;
 };
 
-static void dscc4_tx_timeout(struct net_device *dev)
+static void dscc4_tx_timeout(struct net_device *dev, unsigned int txqueue)
 {
 	/* FIXME: something is missing there */
 }

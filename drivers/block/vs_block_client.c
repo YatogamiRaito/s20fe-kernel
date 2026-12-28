@@ -305,7 +305,7 @@ static int block_client_send_write_req(struct block_client *client,
 	{
 		unsigned long flags;
 		void *buf = bvec_kmap_irq(bvec, &flags);
-		flush_kernel_dcache_page(bvec->bv_page);
+		flush_dcache_page(bvec->bv_page);
 		err = vs_pbuf_append(&pbuf, buf, bvec->bv_len);
 		bvec_kunmap_irq(buf, &flags);
 		if (err < 0) {
@@ -742,7 +742,7 @@ static int vs_block_client_ack_read(struct vs_client_block_state *state,
 		}
 		buf = bvec_kmap_irq(bvec, &flags);
 		memcpy(buf, vs_pbuf_data(&pbuf) + bytes_read, bvec->bv_len);
-		flush_kernel_dcache_page(bvec->bv_page);
+		flush_dcache_page(bvec->bv_page);
 		bvec_kunmap_irq(buf, &flags);
 		bytes_read += bvec->bv_len;
 	}

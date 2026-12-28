@@ -58,7 +58,6 @@ void __init mem_init(void)
 	high_memory = (void *)(__va(PFN_PHYS(max_low_pfn)));
 	free_all_bootmem();
 
-	mem_init_print_info(NULL);
 }
 
 void free_initmem(void)

@@ -17,6 +17,7 @@
 #include <linux/fs.h>
 #include <linux/highmem.h>
 #include <linux/pgtable.h>
+#include <linux/pagemap.h>
 #include <asm/mmu_context.h>
 #include <asm/cache_insns.h>
 #include <asm/cacheflush.h>

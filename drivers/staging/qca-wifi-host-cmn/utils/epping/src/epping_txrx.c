@@ -108,7 +108,7 @@ end:
 	return;
 }
 
-static void epping_tx_queue_timeout(struct net_device *dev)
+static void epping_tx_queue_timeout(struct net_device *dev, unsigned int txqueue)
 {
 	epping_adapter_t *adapter;
 

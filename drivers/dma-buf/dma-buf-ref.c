@@ -81,9 +81,6 @@ void dma_buf_ref_mod(struct dma_buf *dmabuf, int nr)
 	dma_buf_ref_insert_handle(dmabuf, handle, nr);
 }
 
-/**
- * Called with dmabuf->lock held
- */
 int dma_buf_ref_show(struct seq_file *s, struct dma_buf *dmabuf)
 {
 	char *buf;
@@ -95,6 +92,7 @@ int dma_buf_ref_show(struct seq_file *s, struct dma_buf *dmabuf)
 	if (!buf)
 		return -ENOMEM;
 
+	mutex_lock(&dmabuf->lock);
 	list_for_each_entry(ref, &dmabuf->refs, list) {
 		count += ref->count;
 
@@ -104,6 +102,7 @@ int dma_buf_ref_show(struct seq_file *s, struct dma_buf *dmabuf)
 		seq_puts(s, buf);
 		seq_putc(s, '\n');
 	}
+	mutex_unlock(&dmabuf->lock);
 
 	seq_printf(s, "Total references: %d\n\n\n", count);
 	free_page((unsigned long)buf);

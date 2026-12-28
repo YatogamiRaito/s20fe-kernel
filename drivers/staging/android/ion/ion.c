@@ -1,13 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * drivers/staging/android/ion/ion.c
+ * ION Memory Allocator
  *
  * Copyright (C) 2011 Google, Inc.
  * Copyright (c) 2011-2020, The Linux Foundation. All rights reserved.
  *
  */
 
-#include <linux/anon_inodes.h>
 #include <linux/debugfs.h>
 #include <linux/device.h>
 #include <linux/dma-buf.h>
@@ -16,10 +15,8 @@
 #include <linux/file.h>
 #include <linux/freezer.h>
 #include <linux/fs.h>
-#include <linux/idr.h>
 #include <linux/kthread.h>
 #include <linux/list.h>
-#include <linux/memblock.h>
 #include <linux/miscdevice.h>
 #include <linux/mm.h>
 #include <linux/mm_types.h>
@@ -40,6 +37,7 @@
 
 #include "ion.h"
 #include "ion_secure_util.h"
+#include "ion_system_secure_heap.h"
 
 static struct ion_device *internal_dev;
 static atomic_long_t total_heap_bytes;
@@ -148,6 +146,13 @@ static struct ion_buffer *ion_buffer_create(struct ion_heap *heap,
 	}
 
 	table = buffer->sg_table;
+	spin_lock(&heap->stat_lock);
+	heap->num_of_buffers++;
+	heap->num_of_alloc_bytes += len;
+	if (heap->num_of_alloc_bytes > heap->alloc_bytes_wm)
+		heap->alloc_bytes_wm = heap->num_of_alloc_bytes;
+	spin_unlock(&heap->stat_lock);
+
 	INIT_LIST_HEAD(&buffer->attachments);
 	INIT_LIST_HEAD(&buffer->vmas);
 	mutex_init(&buffer->lock);
@@ -163,7 +168,7 @@ static struct ion_buffer *ion_buffer_create(struct ion_heap *heap,
 		 * practice on our systems the only dma_address space is
 		 * physical addresses.
 		 */
-		for_each_sg(table->sgl, sg, table->nents, i) {
+		for_each_sgtable_sg(table, sg, i) {
 			sg_dma_address(sg) = sg_phys(sg);
 			sg_dma_len(sg) = sg->length;
 		}
@@ -189,11 +194,19 @@ err2:
 
 void ion_buffer_destroy(struct ion_buffer *buffer)
 {
+	struct ion_heap *heap = buffer->heap;
+
 	if (buffer->kmap_cnt > 0) {
-		pr_warn_ratelimited("ION client likely missing a call to dma_buf_kunmap or dma_buf_vunmap\n");
-		buffer->heap->ops->unmap_kernel(buffer->heap, buffer);
+		pr_warn_ratelimited("ION client likely missing a call to dma_buf_vunmap\n");
+		heap->ops->unmap_kernel(heap, buffer);
 	}
-	buffer->heap->ops->free(buffer);
+	/* The secure system heap points buffer->heap to the system heap here. */
+	heap->ops->free(buffer);
+	spin_lock(&heap->stat_lock);
+	heap->num_of_buffers--;
+	heap->num_of_alloc_bytes -= buffer->size;
+	spin_unlock(&heap->stat_lock);
+
 	kfree(buffer);
 }
 
@@ -241,7 +254,7 @@ static void *ion_buffer_kmap_get(struct ion_buffer *buffer)
 static void ion_buffer_kmap_put(struct ion_buffer *buffer)
 {
 	if (buffer->kmap_cnt == 0) {
-		pr_warn_ratelimited("ION client likely missing a call to dma_buf_kmap or dma_buf_vmap, pid:%d\n",
+		pr_warn_ratelimited("ION client likely missing a call to dma_buf_vmap, pid:%d\n",
 				    current->pid);
 		return;
 	}
@@ -263,14 +276,14 @@ static struct sg_table *dup_sg_table(struct sg_table *table)
 	if (!new_table)
 		return ERR_PTR(-ENOMEM);
 
-	ret = sg_alloc_table(new_table, table->nents, GFP_KERNEL);
+	ret = sg_alloc_table(new_table, table->orig_nents, GFP_KERNEL);
 	if (ret) {
 		kfree(new_table);
 		return ERR_PTR(-ENOMEM);
 	}
 
 	new_sg = new_table->sgl;
-	for_each_sg(table->sgl, sg, table->nents, i) {
+	for_each_sgtable_sg(table, sg, i) {
 		memcpy(new_sg, sg, sizeof(*sg));
 		sg_dma_address(new_sg) = 0;
 		sg_dma_len(new_sg) = 0;
@@ -324,8 +337,8 @@ static int ion_dma_buf_attach(struct dma_buf *dmabuf,
 	return 0;
 }
 
-static void ion_dma_buf_detatch(struct dma_buf *dmabuf,
-				struct dma_buf_attachment *attachment)
+static void ion_dma_buf_detach(struct dma_buf *dmabuf,
+			       struct dma_buf_attachment *attachment)
 {
 	struct ion_dma_buf_attachment *a = attachment->priv;
 	struct ion_buffer *buffer = dmabuf->priv;
@@ -371,11 +384,11 @@ static struct sg_table *ion_map_dma_buf(struct dma_buf_attachment *attachment,
 
 	if (map_attrs & DMA_ATTR_DELAYED_UNMAP) {
 		count = msm_dma_map_sg_attrs(attachment->dev, table->sgl,
-					     table->nents, direction,
+					     table->orig_nents, direction,
 					     attachment->dmabuf, map_attrs);
 	} else {
 		count = dma_map_sg_attrs(attachment->dev, table->sgl,
-					 table->nents, direction,
+					 table->orig_nents, direction,
 					 map_attrs);
 	}
 
@@ -420,11 +433,11 @@ static void ion_unmap_dma_buf(struct dma_buf_attachment *attachment,
 
 	if (map_attrs & DMA_ATTR_DELAYED_UNMAP)
 		msm_dma_unmap_sg_attrs(attachment->dev, table->sgl,
-				       table->nents, direction,
+				       table->orig_nents, direction,
 				       attachment->dmabuf,
 				       map_attrs);
 	else
-		dma_unmap_sg_attrs(attachment->dev, table->sgl, table->nents,
+		dma_unmap_sg_attrs(attachment->dev, table->sgl, table->orig_nents,
 				   direction, map_attrs);
 	a->dma_mapped = false;
 	mutex_unlock(&buffer->lock);
@@ -519,7 +532,7 @@ static void ion_dma_buf_release(struct dma_buf *dmabuf)
 	kfree(dmabuf->exp_name);
 }
 
-static void *ion_dma_buf_vmap(struct dma_buf *dmabuf)
+static int ion_dma_buf_vmap(struct dma_buf *dmabuf, struct dma_buf_map *map)
 {
 	struct ion_buffer *buffer = dmabuf->priv;
 	void *vaddr = ERR_PTR(-EINVAL);
@@ -533,42 +546,15 @@ static void *ion_dma_buf_vmap(struct dma_buf *dmabuf)
 				    buffer->heap->name);
 	}
 
-	return vaddr;
-}
-
-static void ion_dma_buf_vunmap(struct dma_buf *dmabuf, void *vaddr)
-{
-	struct ion_buffer *buffer = dmabuf->priv;
-
-	if (buffer->heap->ops->map_kernel) {
-		mutex_lock(&buffer->lock);
-		ion_buffer_kmap_put(buffer);
-		mutex_unlock(&buffer->lock);
-	}
-}
-
-static void *ion_dma_buf_kmap(struct dma_buf *dmabuf, unsigned long offset)
-{
-	struct ion_buffer *buffer = dmabuf->priv;
-	void *vaddr;
-
-	if (!buffer->heap->ops->map_kernel) {
-		pr_err("%s: map kernel is not implemented by this heap.\n",
-		       __func__);
-		return ERR_PTR(-ENOTTY);
-	}
-	mutex_lock(&buffer->lock);
-	vaddr = ion_buffer_kmap_get(buffer);
-	mutex_unlock(&buffer->lock);
-
 	if (IS_ERR(vaddr))
-		return vaddr;
+		return PTR_ERR(vaddr);
 
-	return vaddr + offset * PAGE_SIZE;
+	dma_buf_map_set_vaddr(map, vaddr);
+
+	return 0;
 }
 
-static void ion_dma_buf_kunmap(struct dma_buf *dmabuf, unsigned long offset,
-			       void *ptr)
+static void ion_dma_buf_vunmap(struct dma_buf *dmabuf, struct dma_buf_map *map)
 {
 	struct ion_buffer *buffer = dmabuf->priv;
 
@@ -577,7 +563,6 @@ static void ion_dma_buf_kunmap(struct dma_buf *dmabuf, unsigned long offset,
 		ion_buffer_kmap_put(buffer);
 		mutex_unlock(&buffer->lock);
 	}
-
 }
 
 static int ion_sgl_sync_range(struct device *dev, struct scatterlist *sgl,
@@ -689,11 +674,11 @@ static int __ion_dma_buf_begin_cpu_access(struct dma_buf *dmabuf,
 
 		if (sync_only_mapped)
 			ret = ion_sgl_sync_mapped(dev, table->sgl,
-						  table->nents, &buffer->vmas,
+						  table->orig_nents, &buffer->vmas,
 						  direction, true);
 		else
 			dma_sync_sg_for_cpu(dev, table->sgl,
-					    table->nents, direction);
+					    table->orig_nents, direction);
 
 		if (!ret)
 			trace_ion_begin_cpu_access_cmo_apply(dev,
@@ -725,12 +710,12 @@ static int __ion_dma_buf_begin_cpu_access(struct dma_buf *dmabuf,
 
 		if (sync_only_mapped)
 			tmp = ion_sgl_sync_mapped(a->dev, a->table->sgl,
-						  a->table->nents,
+						  a->table->orig_nents,
 						  &buffer->vmas,
 						  direction, true);
 		else
 			dma_sync_sg_for_cpu(a->dev, a->table->sgl,
-					    a->table->nents, direction);
+					    a->table->orig_nents, direction);
 
 		if (!tmp) {
 			trace_ion_begin_cpu_access_cmo_apply(a->dev,
@@ -784,11 +769,11 @@ static int __ion_dma_buf_end_cpu_access(struct dma_buf *dmabuf,
 
 		if (sync_only_mapped)
 			ret = ion_sgl_sync_mapped(dev, table->sgl,
-						  table->nents, &buffer->vmas,
+						  table->orig_nents, &buffer->vmas,
 						  direction, false);
 		else
 			dma_sync_sg_for_device(dev, table->sgl,
-					       table->nents, direction);
+					       table->orig_nents, direction);
 
 		if (!ret)
 			trace_ion_end_cpu_access_cmo_apply(dev,
@@ -818,12 +803,12 @@ static int __ion_dma_buf_end_cpu_access(struct dma_buf *dmabuf,
 
 		if (sync_only_mapped)
 			tmp = ion_sgl_sync_mapped(a->dev, a->table->sgl,
-						  a->table->nents,
+						  a->table->orig_nents,
 						  &buffer->vmas, direction,
 						  false);
 		else
 			dma_sync_sg_for_device(a->dev, a->table->sgl,
-					       a->table->nents, direction);
+					       a->table->orig_nents, direction);
 
 		if (!tmp) {
 			trace_ion_end_cpu_access_cmo_apply(a->dev,
@@ -899,7 +884,7 @@ static int ion_dma_buf_begin_cpu_access_partial(struct dma_buf *dmabuf,
 		struct device *dev = buffer->heap->priv;
 		struct sg_table *table = buffer->sg_table;
 
-		ret = ion_sgl_sync_range(dev, table->sgl, table->nents,
+		ret = ion_sgl_sync_range(dev, table->sgl, table->orig_nents,
 					 offset, len, dir, true);
 
 		if (!ret)
@@ -928,7 +913,7 @@ static int ion_dma_buf_begin_cpu_access_partial(struct dma_buf *dmabuf,
 			continue;
 		}
 
-		tmp = ion_sgl_sync_range(a->dev, a->table->sgl, a->table->nents,
+		tmp = ion_sgl_sync_range(a->dev, a->table->sgl, a->table->orig_nents,
 					 offset, len, dir, true);
 
 		if (!tmp) {
@@ -980,7 +965,7 @@ static int ion_dma_buf_end_cpu_access_partial(struct dma_buf *dmabuf,
 		struct device *dev = buffer->heap->priv;
 		struct sg_table *table = buffer->sg_table;
 
-		ret = ion_sgl_sync_range(dev, table->sgl, table->nents,
+		ret = ion_sgl_sync_range(dev, table->sgl, table->orig_nents,
 					 offset, len, direction, false);
 
 		if (!ret)
@@ -1009,7 +994,7 @@ static int ion_dma_buf_end_cpu_access_partial(struct dma_buf *dmabuf,
 			continue;
 		}
 
-		tmp = ion_sgl_sync_range(a->dev, a->table->sgl, a->table->nents,
+		tmp = ion_sgl_sync_range(a->dev, a->table->sgl, a->table->orig_nents,
 					 offset, len, direction, false);
 
 		if (!tmp) {
@@ -1047,15 +1032,13 @@ static const struct dma_buf_ops dma_buf_ops = {
 	.mmap = ion_mmap,
 	.release = ion_dma_buf_release,
 	.attach = ion_dma_buf_attach,
-	.detach = ion_dma_buf_detatch,
+	.detach = ion_dma_buf_detach,
 	.begin_cpu_access = ion_dma_buf_begin_cpu_access,
 	.end_cpu_access = ion_dma_buf_end_cpu_access,
 	.begin_cpu_access_umapped = ion_dma_buf_begin_cpu_access_umapped,
 	.end_cpu_access_umapped = ion_dma_buf_end_cpu_access_umapped,
 	.begin_cpu_access_partial = ion_dma_buf_begin_cpu_access_partial,
 	.end_cpu_access_partial = ion_dma_buf_end_cpu_access_partial,
-	.map = ion_dma_buf_kmap,
-	.unmap = ion_dma_buf_kunmap,
 	.vmap = ion_dma_buf_vmap,
 	.vunmap = ion_dma_buf_vunmap,
 	.get_flags = ion_dma_buf_get_flags,
@@ -1184,7 +1167,7 @@ struct dma_buf *ion_alloc(size_t len, unsigned int heap_id_mask,
 }
 EXPORT_SYMBOL(ion_alloc);
 
-int ion_alloc_fd(size_t len, unsigned int heap_id_mask, unsigned int flags)
+static int ion_alloc_fd(size_t len, unsigned int heap_id_mask, unsigned int flags)
 {
 	int fd;
 	struct dma_buf *dmabuf;
@@ -1291,7 +1274,7 @@ bool ion_account_print_usage(void)
 	return true;
 }
 
-int ion_query_heaps(struct ion_heap_query *query)
+static int ion_query_heaps(struct ion_heap_query *query)
 {
 	struct ion_device *dev = internal_dev;
 	struct ion_heap_data __user *buffer = u64_to_user_ptr(query->heaps);
@@ -1333,6 +1316,109 @@ int ion_query_heaps(struct ion_heap_query *query)
 	ret = 0;
 out:
 	up_read(&dev->lock);
+	return ret;
+}
+
+union ion_ioctl_arg {
+	struct ion_allocation_data allocation;
+	struct ion_heap_query query;
+	struct ion_prefetch_data prefetch_data;
+};
+
+static int validate_ioctl_arg(unsigned int cmd, union ion_ioctl_arg *arg)
+{
+	switch (cmd) {
+	case ION_IOC_HEAP_QUERY:
+		if (arg->query.reserved0 ||
+		    arg->query.reserved1 ||
+		    arg->query.reserved2)
+			return -EINVAL;
+		break;
+	default:
+		break;
+	}
+
+	return 0;
+}
+
+static long ion_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
+{
+	int ret = 0;
+	union ion_ioctl_arg data;
+
+	if (_IOC_SIZE(cmd) > sizeof(data))
+		return -EINVAL;
+
+	/*
+	 * The copy_from_user is unconditional here for both read and write
+	 * to do the validate. If there is no write for the ioctl, the
+	 * buffer is cleared
+	 */
+	if (copy_from_user(&data, (void __user *)arg, _IOC_SIZE(cmd)))
+		return -EFAULT;
+
+	ret = validate_ioctl_arg(cmd, &data);
+	if (ret) {
+		pr_warn_once("%s: ioctl validate failed\n", __func__);
+		return ret;
+	}
+
+	if (!(_IOC_DIR(cmd) & _IOC_WRITE))
+		memset(&data, 0, sizeof(data));
+
+	switch (cmd) {
+	case ION_IOC_ALLOC:
+	{
+		int fd;
+
+		fd = ion_alloc_fd(data.allocation.len,
+				  data.allocation.heap_id_mask,
+				  data.allocation.flags);
+		if (fd < 0)
+			return fd;
+
+		data.allocation.fd = fd;
+
+		break;
+	}
+	case ION_IOC_HEAP_QUERY:
+		ret = ion_query_heaps(&data.query);
+		break;
+	case ION_IOC_PREFETCH:
+	{
+		int ret;
+
+		ret = ion_walk_heaps(data.prefetch_data.heap_id,
+				     (enum ion_heap_type)
+				     ION_HEAP_TYPE_SYSTEM_SECURE,
+				     (void *)&data.prefetch_data,
+				     ion_system_secure_heap_prefetch);
+		if (ret)
+			return ret;
+		break;
+	}
+	case ION_IOC_DRAIN:
+	{
+		int ret;
+
+		ret = ion_walk_heaps(data.prefetch_data.heap_id,
+				     (enum ion_heap_type)
+				     ION_HEAP_TYPE_SYSTEM_SECURE,
+				     (void *)&data.prefetch_data,
+				     ion_system_secure_heap_drain);
+
+		if (ret)
+			return ret;
+		break;
+	}
+	default:
+		return -ENOTTY;
+	}
+
+	if (_IOC_DIR(cmd) & _IOC_READ) {
+		if (copy_to_user((void __user *)arg, &data, _IOC_SIZE(cmd)))
+			return -EFAULT;
+	}
 	return ret;
 }
 
@@ -1503,12 +1589,14 @@ void ion_device_add_heap(struct ion_device *dev, struct ion_heap *heap)
 {
 	char debug_name[64], buf[256];
 	int ret;
+	struct dentry *heap_root;
 
 	if (!heap->ops->allocate || !heap->ops->free)
 		pr_err("%s: can not add heap with invalid ops struct.\n",
 		       __func__);
 
 	spin_lock_init(&heap->free_lock);
+	spin_lock_init(&heap->stat_lock);
 	heap->free_list_size = 0;
 
 	if (heap->flags & ION_HEAP_FLAG_DEFER_FREE)
@@ -1521,6 +1609,23 @@ void ion_device_add_heap(struct ion_device *dev, struct ion_heap *heap)
 	}
 
 	heap->dev = dev;
+	heap->num_of_buffers = 0;
+	heap->num_of_alloc_bytes = 0;
+	heap->alloc_bytes_wm = 0;
+
+	heap_root = debugfs_create_dir(heap->name, dev->debug_root);
+	debugfs_create_u64("num_of_buffers",
+			   0444, heap_root,
+			   &heap->num_of_buffers);
+	debugfs_create_u64("num_of_alloc_bytes",
+			   0444,
+			   heap_root,
+			   &heap->num_of_alloc_bytes);
+	debugfs_create_u64("alloc_bytes_wm",
+			   0444,
+			   heap_root,
+			   &heap->alloc_bytes_wm);
+
 	down_write(&dev->lock);
 	/*
 	 * use negative heap->id to reverse the priority -- when traversing

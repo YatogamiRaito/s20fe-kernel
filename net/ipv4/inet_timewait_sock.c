@@ -274,14 +274,14 @@ restart:
 				continue;
 
 			if (sk->sk_family != family ||
-			    refcount_read(&sock_net(sk)->count))
+			    refcount_read(&sock_net(sk)->ns.count))
 				continue;
 
 			if (unlikely(!refcount_inc_not_zero(&sk->sk_refcnt)))
 				continue;
 
 			if (unlikely(sk->sk_family != family ||
-				     refcount_read(&sock_net(sk)->count))) {
+				     refcount_read(&sock_net(sk)->ns.count))) {
 				sock_gen_put(sk);
 				goto restart;
 			}

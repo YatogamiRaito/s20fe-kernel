@@ -49,7 +49,7 @@
 #define EMAC_SPLITTER_CTRL_SPEED_1000		0x0
 
 struct socfpga_dwmac {
-	int	interface;
+	phy_interface_t	interface;
 	u32	reg_offset;
 	u32	reg_shift;
 	struct	device *dev;
@@ -112,7 +112,9 @@ static int socfpga_dwmac_parse_data(struct socfpga_dwmac *dwmac, struct device *
 	struct resource res_tse_pcs;
 	struct resource res_sgmii_adapter;
 
-	dwmac->interface = of_get_phy_mode(np);
+	ret = of_get_phy_mode(np, &dwmac->interface);
+	if (ret && ret != -ENODEV)
+		return ret;
 
 	sys_mgr_base_addr = syscon_regmap_lookup_by_phandle(np, "altr,sysmgr-syscon");
 	if (IS_ERR(sys_mgr_base_addr)) {

@@ -1089,7 +1089,7 @@ void kgsl_svm_addr_mapping_log(struct kgsl_device *device, pid_t pid)
 	}
 
 	old_fs = get_fs();
-	set_fs(get_ds());
+	set_fs(KERNEL_DS);
 
 	sprintf(dir_path, "%s/%d/%s", KGSL_PRCO_PATH, private->pid, KGSL_PROC_PID_MEM_PATH);
 

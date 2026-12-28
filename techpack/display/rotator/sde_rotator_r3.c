@@ -1211,6 +1211,8 @@ static struct sde_hw_rotator_context *sde_hw_rotator_get_ctx(
 static void sde_hw_rotator_map_vaddr(struct sde_dbg_buf *dbgbuf,
 		struct sde_layer_buffer *buf, struct sde_mdp_data *data)
 {
+	struct dma_buf_map map;
+
 	dbgbuf->dmabuf = data->p[0].srcp_dma_buf;
 	dbgbuf->buflen = data->p[0].srcp_dma_buf->size;
 
@@ -1220,7 +1222,11 @@ static void sde_hw_rotator_map_vaddr(struct sde_dbg_buf *dbgbuf,
 
 	if (dbgbuf->dmabuf && (dbgbuf->buflen > 0)) {
 		dma_buf_begin_cpu_access(dbgbuf->dmabuf, DMA_FROM_DEVICE);
-		dbgbuf->vaddr = dma_buf_kmap(dbgbuf->dmabuf, 0);
+		dbgbuf->vaddr = dma_buf_vmap(dbgbuf->dmabuf, &map) ?
+			NULL : map.vaddr;
+		if (!dbgbuf->vaddr)
+			dma_buf_end_cpu_access(dbgbuf->dmabuf,
+					DMA_FROM_DEVICE);
 		SDEROT_DBG("vaddr mapping: 0x%pK/%ld w:%d/h:%d\n",
 				dbgbuf->vaddr, dbgbuf->buflen,
 				dbgbuf->width, dbgbuf->height);
@@ -1233,8 +1239,11 @@ static void sde_hw_rotator_map_vaddr(struct sde_dbg_buf *dbgbuf,
  */
 static void sde_hw_rotator_unmap_vaddr(struct sde_dbg_buf *dbgbuf)
 {
+	struct dma_buf_map map;
+
 	if (dbgbuf->vaddr) {
-		dma_buf_kunmap(dbgbuf->dmabuf, 0, dbgbuf->vaddr);
+		dma_buf_map_set_vaddr(&map, dbgbuf->vaddr);
+		dma_buf_vunmap(dbgbuf->dmabuf, &map);
 		dma_buf_end_cpu_access(dbgbuf->dmabuf, DMA_FROM_DEVICE);
 	}
 
@@ -3192,10 +3201,9 @@ static int sde_hw_rotator_cancel(struct sde_rot_hw_resource *hw,
 
 	SDEROT_EVTLOG(entry->item.session_id, ctx->timestamp);
 
-	if (rot->dbgmem) {
-		sde_hw_rotator_unmap_vaddr(&ctx->src_dbgbuf);
-		sde_hw_rotator_unmap_vaddr(&ctx->dst_dbgbuf);
-	}
+	/* rot->dbgmem may have changed since the buffers were mapped */
+	sde_hw_rotator_unmap_vaddr(&ctx->src_dbgbuf);
+	sde_hw_rotator_unmap_vaddr(&ctx->dst_dbgbuf);
 
 	/* Current rotator context job is finished, time to free up */
 	sde_hw_rotator_free_rotctx(rot, ctx);
@@ -3308,10 +3316,9 @@ static int sde_hw_rotator_wait4done(struct sde_rot_hw_resource *hw,
 
 	ret = rot->ops.wait_rotator_done(ctx, ctx->q_id, 0);
 
-	if (rot->dbgmem) {
-		sde_hw_rotator_unmap_vaddr(&ctx->src_dbgbuf);
-		sde_hw_rotator_unmap_vaddr(&ctx->dst_dbgbuf);
-	}
+	/* rot->dbgmem may have changed since the buffers were mapped */
+	sde_hw_rotator_unmap_vaddr(&ctx->src_dbgbuf);
+	sde_hw_rotator_unmap_vaddr(&ctx->dst_dbgbuf);
 
 	/* Current rotator context job is finished, time to free up*/
 	sde_hw_rotator_free_rotctx(rot, ctx);

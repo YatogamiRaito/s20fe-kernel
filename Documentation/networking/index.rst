@@ -8,12 +8,15 @@ Contents:
 
    netdev-FAQ
    af_xdp
+   bareudp
    batman-adv
    can
    can_ucan_protocol
    dpaa2/index
    e100
    e1000
+   devlink-info-versions
+   devlink-trap
    kapi
    z8530book
    msg_zerocopy
@@ -21,6 +24,7 @@ Contents:
    net_failover
    alias
    bridge
+   statistics
 
 .. only::  subproject
 

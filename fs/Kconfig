@@ -102,16 +102,6 @@ config FILE_LOCKING
           for filesystems like NFS and for the flock() system
           call. Disabling this option saves about 11k.
 
-config MANDATORY_FILE_LOCKING
-	bool "Enable Mandatory file locking"
-	depends on FILE_LOCKING
-	default y
-	help
-	  This option enables files appropriately marked files on appropriely
-	  mounted filesystems to support mandatory locking.
-
-	  To the best of my knowledge this is dead code that no one cares about.
-
 source "fs/crypto/Kconfig"
 
 source "fs/verity/Kconfig"
@@ -335,7 +325,7 @@ source "fs/unicode/Kconfig"
 config SEC_DEBUG_FPUT_WATCHDOG
 	bool "fput watchdog"
 	depends on SEC_DEBUG
-	---help---
+	help
 	  Sets up a watchdog timer to capture file and task that are
 	  locked up attempting to fput.
 	  A detected lockup causes system panic with message.

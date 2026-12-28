@@ -1,7 +1,7 @@
 menuconfig MICROCHIP_KSZ
 	tristate "Microchip KSZ series switch support"
 	depends on NET_DSA
-	select NET_DSA_TAG_KSZ
+	select NET_DSA_TAG_KSZ9477
 	help
 	  This driver adds support for Microchip KSZ switch chips.
 

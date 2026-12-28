@@ -336,7 +336,7 @@ static void dsi_ctrl_dma_cmd_wait_for_done(struct work_struct *work)
 
 	start_wait = sched_clock();
 	start_jiffies = jiffies;
-	start_qtime = arch_counter_get_cntvct();
+	start_qtime = __arch_counter_get_cntvct();
 	ret = wait_for_completion_timeout(
 			&dsi_ctrl->irq_info.cmd_dma_done,
 			msecs_to_jiffies(DSI_CTRL_TX_TO_MS));
@@ -346,7 +346,7 @@ static void dsi_ctrl_dma_cmd_wait_for_done(struct work_struct *work)
 		SDE_EVT32(SDE_EVTLOG_FUNC_CASE2);
 		if (end_wait - start_wait < 180000000 ) {
 			pr_err("QCT: start: %llu jiffies: %llu qtime: %llu\n", start_wait, start_jiffies, start_qtime);
-			pr_err("QCT: end: %llu jiffies: %llu qtime: %llu\n", end_wait, end_jiffies, arch_counter_get_cntvct());
+			pr_err("QCT: end: %llu jiffies: %llu qtime: %llu\n", end_wait, end_jiffies, __arch_counter_get_cntvct());
 			pr_err("QCT: not expected timeout.\n");
 			BUG();
 		}
