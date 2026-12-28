@@ -30,6 +30,8 @@ int cam_ois_driver_cmd(struct cam_ois_ctrl_t *e_ctrl, void *arg);
  */
 void cam_ois_shutdown(struct cam_ois_ctrl_t *o_ctrl);
 #if defined(CONFIG_SAMSUNG_OIS_MCU_STM32) || defined(CONFIG_SAMSUNG_OIS_RUMBA_S4)
+void cam_ois_power_down_work_fn(struct work_struct *work);
+bool cam_ois_is_active(void);
 int cam_ois_power_up(struct cam_ois_ctrl_t *o_ctrl);
 int cam_ois_power_down(struct cam_ois_ctrl_t *o_ctrl);
 int cam_ois_apply_settings(struct cam_ois_ctrl_t *o_ctrl,
