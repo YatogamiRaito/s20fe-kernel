@@ -1103,7 +1103,7 @@ static int get_blocking_random_bytes(u8 *entropy, unsigned int len)
 	memset((void *)buf, 0, length_req);
 
 	do {
-		length_ret = (int)filp->f_op->read(filp, &(buf[length_read]), length_req-length_read,
+		length_ret = (int)kernel_read(filp, &(buf[length_read]), length_req-length_read,
 											&filp->f_pos);
 		if (length_ret > 0)
 			length_read += length_ret;

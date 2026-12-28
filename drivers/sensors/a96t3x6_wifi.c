@@ -679,7 +679,7 @@ static int a96t3x6_get_hallic_state(char *file_path)
 		return hall_state;
 	}
 
-	ret = filep->f_op->read(filep, hall_buf,
+	ret = kernel_read(filep, hall_buf,
 		sizeof(hall_buf) - 1, &filep->f_pos);
 	if (ret != sizeof(hall_buf) - 1)
 		goto exit;

@@ -83,7 +83,7 @@ static int sdp_crypto_init_rng(void)
 	fs_type = get_fs();
 	set_fs(KERNEL_DS);
 	while (trial > 0) {
-		int get_bytes = (int)filp->f_op->read(filp, &(rng_seed[read]),
+		int get_bytes = (int)kernel_read(filp, &(rng_seed[read]),
 				SDP_CRYPTO_RNG_SEED_SIZE-read, &filp->f_pos);
 		if (likely(get_bytes > 0))
 			read += get_bytes;

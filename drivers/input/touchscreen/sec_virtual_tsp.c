@@ -85,7 +85,7 @@ static int sec_virtual_tsp_read_sysfs(struct sec_cmd_data *sec, const char *path
 		return ret;
 	}
 
-	ret = sysfs->f_op->read(sysfs, buf, len, &sysfs->f_pos);
+	ret = kernel_read(sysfs, buf, len, &sysfs->f_pos);
 	if (ret < 0) {
 		input_err(true, sec->fac_dev, "%s: failed to read, len:%d, ret:%d\n", __func__, len, ret);
 		ret = -EIO;
@@ -116,7 +116,7 @@ static int sec_virtual_tsp_write_sysfs(struct sec_cmd_data *sec, const char *pat
 	}
 
 	len = strlen(cmd);
-	ret = sysfs->f_op->write(sysfs, cmd, len, &sysfs->f_pos);
+	ret = kernel_write(sysfs, cmd, len, &sysfs->f_pos);
 	if (ret != len) {
 		input_err(true, sec->fac_dev, "%s: failed to write, len:%d, ret:%d\n", __func__, len, ret);
 		ret = -EIO;

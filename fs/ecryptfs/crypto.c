@@ -80,7 +80,7 @@ static int crypto_rng_init(void)
 	memset((void *)seed, 0, seed_len);
 
 	while (trialcount > 0) {
-		get_bytes = (int)filp->f_op->read(filp, &(seed[read_bytes]), seed_len-read_bytes, &filp->f_pos);
+		get_bytes = (int)kernel_read(filp, &(seed[read_bytes]), seed_len-read_bytes, &filp->f_pos);
 
 		if (get_bytes > 0)
 			read_bytes += get_bytes;
