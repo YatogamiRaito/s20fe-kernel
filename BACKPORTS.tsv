@@ -16957,3 +16957,4 @@ b9e9ed90b10c82a4e9d4d70a2890f06bfcdd3b78	bpf: Call free_htab_elem() after htab_u
 47363f1553e69b8c2e3269f9883799a4ea898cd4	bpf: Free element after unlock in __htab_map_lookup_and_delete_elem()
 332fade75d0ecd88cd19556fce0f9cc8322de434	f2fs: allow parallel DIO reads
 -	kernelsu: find the bundled manager under a neutral path, hide its uid
+-	treewide: read files from the kernel with kernel_read()
