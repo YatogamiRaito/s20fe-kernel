@@ -51,7 +51,7 @@ static int abc_hub_bootc_get_boot_time(void)
 		return ret;
 	}
 
-	ret = filep->f_op->read(filep, boot_stat,
+	ret = kernel_read(filep, boot_stat,
 		sizeof(boot_stat)-1, &filep->f_pos);
 
 	if (ret < 0) {

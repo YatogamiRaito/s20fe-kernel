@@ -148,7 +148,7 @@ static int sx9330_check_hallic_state(char *file_path, char hall_ic_status[], int
 		return iRet;
 	}
 
-	iRet = filep->f_op->read(filep, hall_sysfs,
+	iRet = kernel_read(filep, hall_sysfs,
 		size, &filep->f_pos);
 
 	if (iRet <= 0) {
