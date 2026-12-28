@@ -234,6 +234,7 @@ static int cam_ois_i2c_driver_probe(struct i2c_client *client,
 	o_ctrl->is_servo_on = false;
 	o_ctrl->release_pending = false;
 	INIT_DELAYED_WORK(&o_ctrl->power_down_work, cam_ois_power_down_work_fn);
+	o_ctrl->power_down_ws = wakeup_source_register(NULL, "cam_ois_grace");
 
 	mutex_init(&(o_ctrl->ois_mode_mutex));
 	o_ctrl->is_thread_started = false;
@@ -298,6 +299,10 @@ static int cam_ois_i2c_driver_remove(struct i2c_client *client)
 	mutex_lock(&(o_ctrl->ois_mutex));
 	cam_ois_shutdown(o_ctrl);
 	mutex_unlock(&(o_ctrl->ois_mutex));
+#if defined(CONFIG_SAMSUNG_OIS_MCU_STM32) || defined(CONFIG_SAMSUNG_OIS_RUMBA_S4)
+	wakeup_source_unregister(o_ctrl->power_down_ws);
+	o_ctrl->power_down_ws = NULL;
+#endif
 	cam_unregister_subdev(&(o_ctrl->v4l2_dev_str));
 
 	soc_private =
@@ -386,6 +391,7 @@ static int32_t cam_ois_platform_driver_probe(
 	o_ctrl->is_servo_on = false;
 	o_ctrl->release_pending = false;
 	INIT_DELAYED_WORK(&o_ctrl->power_down_work, cam_ois_power_down_work_fn);
+	o_ctrl->power_down_ws = wakeup_source_register(NULL, "cam_ois_grace");
 
 	mutex_init(&(o_ctrl->ois_mode_mutex));
 	o_ctrl->is_thread_started = false;
@@ -451,6 +457,10 @@ static int cam_ois_platform_driver_remove(struct platform_device *pdev)
 	mutex_lock(&(o_ctrl->ois_mutex));
 	cam_ois_shutdown(o_ctrl);
 	mutex_unlock(&(o_ctrl->ois_mutex));
+#if defined(CONFIG_SAMSUNG_OIS_MCU_STM32) || defined(CONFIG_SAMSUNG_OIS_RUMBA_S4)
+	wakeup_source_unregister(o_ctrl->power_down_ws);
+	o_ctrl->power_down_ws = NULL;
+#endif
 	cam_unregister_subdev(&(o_ctrl->v4l2_dev_str));
 
 	soc_private =

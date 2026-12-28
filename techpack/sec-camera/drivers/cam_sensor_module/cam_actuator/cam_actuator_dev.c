@@ -218,6 +218,7 @@ static int32_t cam_actuator_driver_i2c_probe(struct i2c_client *client,
 	a_ctrl->release_pending = false;
 	a_ctrl->is_reused = false;
 	INIT_DELAYED_WORK(&a_ctrl->power_down_work, cam_actuator_power_down_work_fn);
+	a_ctrl->power_down_ws = wakeup_source_register(NULL, "cam_actuator_grace");
 	a_ctrl->cam_act_state = CAM_ACTUATOR_INIT;
 
 #if defined(CONFIG_SAMSUNG_OIS_MCU_STM32) || defined(CONFIG_SAMSUNG_OIS_RUMBA_S4)
@@ -259,6 +260,8 @@ static int32_t cam_actuator_platform_remove(struct platform_device *pdev)
 	mutex_lock(&(a_ctrl->actuator_mutex));
 	cam_actuator_shutdown(a_ctrl);
 	mutex_unlock(&(a_ctrl->actuator_mutex));
+	wakeup_source_unregister(a_ctrl->power_down_ws);
+	a_ctrl->power_down_ws = NULL;
 	cam_unregister_subdev(&(a_ctrl->v4l2_dev_str));
 
 	soc_private =
@@ -299,6 +302,8 @@ static int32_t cam_actuator_driver_i2c_remove(struct i2c_client *client)
 	mutex_lock(&(a_ctrl->actuator_mutex));
 	cam_actuator_shutdown(a_ctrl);
 	mutex_unlock(&(a_ctrl->actuator_mutex));
+	wakeup_source_unregister(a_ctrl->power_down_ws);
+	a_ctrl->power_down_ws = NULL;
 	cam_unregister_subdev(&(a_ctrl->v4l2_dev_str));
 	soc_private =
 		(struct cam_actuator_soc_private *)a_ctrl->soc_info.soc_private;
@@ -402,6 +407,7 @@ static int32_t cam_actuator_driver_platform_probe(
 	a_ctrl->release_pending = false;
 	a_ctrl->is_reused = false;
 	INIT_DELAYED_WORK(&a_ctrl->power_down_work, cam_actuator_power_down_work_fn);
+	a_ctrl->power_down_ws = wakeup_source_register(NULL, "cam_actuator_grace");
 
 	platform_set_drvdata(pdev, a_ctrl);
 	a_ctrl->cam_act_state = CAM_ACTUATOR_INIT;

@@ -26,6 +26,8 @@
 #include <linux/jiffies.h>
 
 #define CAM_OIS_POWER_DOWN_GRACE_MS 3000
+/* Longer than the grace window, so that the work runs before suspend */
+#define CAM_OIS_GRACE_WAKE_MS (CAM_OIS_POWER_DOWN_GRACE_MS + 500)
 
 extern struct cam_ois_ctrl_t *g_o_ctrl;
 
@@ -963,6 +965,7 @@ void cam_ois_shutdown(struct cam_ois_ctrl_t *o_ctrl)
 
 	WRITE_ONCE(o_ctrl->release_pending, false);
 	cancel_delayed_work(&o_ctrl->power_down_work);
+	__pm_relax(o_ctrl->power_down_ws);
 
 	cam_ois_thread_destroy(o_ctrl);
 	for (i = MAX_BRIDGE_COUNT - 1; i >= 0; i--) {
@@ -1089,6 +1092,7 @@ void cam_ois_power_down_work_fn(struct work_struct *work)
 		WRITE_ONCE(o_ctrl->release_pending, false);
 		CAM_INFO(CAM_OIS, "Grace window expired, powering down OIS");
 		cam_ois_teardown_resources(o_ctrl);
+		__pm_relax(o_ctrl->power_down_ws);
 	}
 	mutex_unlock(&(o_ctrl->ois_mutex));
 }
@@ -1163,6 +1167,7 @@ int cam_ois_driver_cmd(struct cam_ois_ctrl_t *o_ctrl, void *arg)
 		if (o_ctrl->release_pending) {
 			WRITE_ONCE(o_ctrl->release_pending, false);
 			cancel_delayed_work(&o_ctrl->power_down_work);
+			__pm_relax(o_ctrl->power_down_ws);
 			if (o_ctrl->ois_mode == 0x16 || !o_ctrl->is_power_up || !o_ctrl->is_config) {
 				cam_ois_teardown_resources(o_ctrl);
 			} else {
@@ -1216,6 +1221,12 @@ int cam_ois_driver_cmd(struct cam_ois_ctrl_t *o_ctrl, void *arg)
 			o_ctrl->cam_ois_state == CAM_OIS_CONFIG &&
 			o_ctrl->ois_mode != 0x16) {
 			WRITE_ONCE(o_ctrl->release_pending, true);
+			/*
+			 * The timer of the work stands still in suspend:
+			 * without this the rails would stay on until resume.
+			 */
+			__pm_wakeup_event(o_ctrl->power_down_ws,
+				CAM_OIS_GRACE_WAKE_MS);
 			mod_delayed_work(system_wq, &o_ctrl->power_down_work,
 				msecs_to_jiffies(CAM_OIS_POWER_DOWN_GRACE_MS));
 			CAM_INFO(CAM_OIS, "Deferring OIS power down (%d ms)",
