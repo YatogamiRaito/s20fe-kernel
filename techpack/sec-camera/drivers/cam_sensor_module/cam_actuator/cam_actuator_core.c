@@ -829,11 +829,6 @@ int32_t cam_actuator_i2c_pkt_parse(struct cam_actuator_ctrl_t *a_ctrl,
 
 	switch (csl_packet->header.op_code & 0xFFFFFF) {
 	case CAM_ACTUATOR_PACKET_OPCODE_INIT:
-		if (a_ctrl->is_reused) {
-			CAM_INFO(CAM_ACTUATOR, "Skipping INIT for reused actuator(%d)",
-				a_ctrl->soc_info.index);
-			goto end;
-		}
 		offset = (uint32_t *)&csl_packet->payload;
 		offset += (csl_packet->cmd_buf_offset / sizeof(uint32_t));
 		cmd_desc = (struct cam_cmd_buf_desc *)(offset);
@@ -881,6 +876,14 @@ int32_t cam_actuator_i2c_pkt_parse(struct cam_actuator_ctrl_t *a_ctrl,
 				break;
 			case CAMERA_SENSOR_CMD_TYPE_PWR_UP:
 			case CAMERA_SENSOR_CMD_TYPE_PWR_DOWN:
+				if (a_ctrl->is_reused &&
+					power_info->power_setting &&
+					power_info->power_down_setting) {
+					CAM_DBG(CAM_ACTUATOR,
+						"Skipping power settings update for reused actuator(%d)",
+						a_ctrl->soc_info.index);
+					break;
+				}
 				CAM_DBG(CAM_ACTUATOR,
 					"Received power settings buffer");
 				rc = cam_sensor_update_power_settings(
@@ -931,7 +934,24 @@ int32_t cam_actuator_i2c_pkt_parse(struct cam_actuator_ctrl_t *a_ctrl,
 	|| defined(CONFIG_SEC_BLOOMXQ_PROJECT) || defined(CONFIG_SEC_C2Q_PROJECT) || defined(CONFIG_SEC_F2Q_PROJECT)\
 	|| defined(CONFIG_SEC_VICTORY_PROJECT) || defined(CONFIG_SEC_R8Q_PROJECT)\
 	|| defined(CONFIG_SEC_GTS7L_PROJECT) || defined(CONFIG_SEC_GTS7XL_PROJECT)
-		if (a_ctrl->soc_info.index == 0) {
+		if (a_ctrl->is_reused) {
+			status = 0xff;
+			rc = camera_io_dev_read(&a_ctrl->io_master_info,
+				0x02, &status,
+				CAMERA_SENSOR_I2C_TYPE_BYTE, CAMERA_SENSOR_I2C_TYPE_BYTE);
+			if (rc == 0 && status == 0x0) {
+				CAM_INFO(CAM_ACTUATOR,
+					"Skipping INIT for active reused actuator(%d)",
+					a_ctrl->soc_info.index);
+				if (a_ctrl->i2c_data.init_settings.is_settings_valid == 1)
+					delete_request(&a_ctrl->i2c_data.init_settings);
+				goto end;
+			}
+			CAM_WARN(CAM_ACTUATOR,
+				"Reused actuator(%d) not active (rc=%d, status=0x%x), running INIT",
+				a_ctrl->soc_info.index, rc, status);
+			a_ctrl->is_reused = false;
+		} else if (a_ctrl->soc_info.index == 0) {
 			rc = camera_io_dev_read(&a_ctrl->io_master_info,
 				0x02, &status,
 				CAMERA_SENSOR_I2C_TYPE_BYTE, CAMERA_SENSOR_I2C_TYPE_BYTE);
