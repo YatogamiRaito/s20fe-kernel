@@ -27,6 +27,7 @@
 #include <linux/slab.h>
 #include <linux/spinlock.h>
 #include <linux/workqueue.h>
+#include <linux/pm_wakeup.h>
 #if defined(CONFIG_SAMSUNG_OIS_TAMODE_CONTROL)
 #include <linux/power_supply.h>
 #endif
@@ -187,6 +188,7 @@ struct cam_ois_ctrl_t {
 	bool is_servo_on;
 	bool is_config;
 	struct delayed_work power_down_work;
+	struct wakeup_source *power_down_ws;
 	bool release_pending;
 	char cal_ver[OIS_VER_SIZE + 1];
 	char module_ver[OIS_VER_SIZE + 1];

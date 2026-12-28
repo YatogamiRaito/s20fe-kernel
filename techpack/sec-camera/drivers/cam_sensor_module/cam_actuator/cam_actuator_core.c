@@ -10,6 +10,8 @@
 
 #define CAM_ACTUATOR_POWER_DOWN_GRACE_MS 3000
 #define CAM_ACTUATOR_MAX_GRACE_MS 60000
+/* Longer than the grace window, so that the work runs before suspend */
+#define CAM_ACTUATOR_GRACE_WAKE_MS (CAM_ACTUATOR_POWER_DOWN_GRACE_MS + 500)
 
 #if defined(CONFIG_SAMSUNG_OIS_MCU_STM32) || defined(CONFIG_SAMSUNG_OIS_RUMBA_S4)
 extern bool cam_ois_is_active(void);
@@ -1054,6 +1056,18 @@ end:
 	return rc;
 }
 
+/*
+ * The timer of the work stands still in suspend: without a wakeup source the
+ * rails would stay on until the next resume.
+ * Caller must hold a_ctrl->actuator_mutex.
+ */
+static void cam_actuator_defer_power_down(struct cam_actuator_ctrl_t *a_ctrl)
+{
+	__pm_wakeup_event(a_ctrl->power_down_ws, CAM_ACTUATOR_GRACE_WAKE_MS);
+	mod_delayed_work(system_wq, &a_ctrl->power_down_work,
+		msecs_to_jiffies(CAM_ACTUATOR_POWER_DOWN_GRACE_MS));
+}
+
 /* Caller must hold a_ctrl->actuator_mutex. */
 static int32_t cam_actuator_teardown_resources(struct cam_actuator_ctrl_t *a_ctrl)
 {
@@ -1093,8 +1107,7 @@ void cam_actuator_power_down_work_fn(struct work_struct *work)
 		if (cam_ois_is_active() &&
 		    time_before(jiffies, a_ctrl->release_jiffies +
 			    msecs_to_jiffies(CAM_ACTUATOR_MAX_GRACE_MS))) {
-			mod_delayed_work(system_wq, &a_ctrl->power_down_work,
-				msecs_to_jiffies(CAM_ACTUATOR_POWER_DOWN_GRACE_MS));
+			cam_actuator_defer_power_down(a_ctrl);
 			mutex_unlock(&(a_ctrl->actuator_mutex));
 			return;
 		}
@@ -1102,6 +1115,7 @@ void cam_actuator_power_down_work_fn(struct work_struct *work)
 		CAM_INFO(CAM_ACTUATOR, "Grace window expired, powering down actuator(%d)",
 			a_ctrl->soc_info.index);
 		cam_actuator_teardown_resources(a_ctrl);
+		__pm_relax(a_ctrl->power_down_ws);
 	}
 	mutex_unlock(&(a_ctrl->actuator_mutex));
 }
@@ -1117,6 +1131,7 @@ void cam_actuator_shutdown(struct cam_actuator_ctrl_t *a_ctrl)
 	a_ctrl->release_pending = false;
 	a_ctrl->is_reused = false;
 	cancel_delayed_work(&a_ctrl->power_down_work);
+	__pm_relax(a_ctrl->power_down_ws);
 
 	if (a_ctrl->cam_act_state == CAM_ACTUATOR_INIT)
 		return;
@@ -1210,6 +1225,7 @@ int32_t cam_actuator_driver_cmd(struct cam_actuator_ctrl_t *a_ctrl,
 		if (a_ctrl->release_pending) {
 			a_ctrl->release_pending = false;
 			cancel_delayed_work(&a_ctrl->power_down_work);
+			__pm_relax(a_ctrl->power_down_ws);
 			if (a_ctrl->cam_act_state == CAM_ACTUATOR_CONFIG) {
 				a_ctrl->is_reused = true;
 				CAM_INFO(CAM_ACTUATOR, "Reusing powered actuator(%d) within grace window",
@@ -1259,8 +1275,7 @@ int32_t cam_actuator_driver_cmd(struct cam_actuator_ctrl_t *a_ctrl,
 			(a_ctrl->soc_info.index == 0 || a_ctrl->soc_info.index == 2)) {
 			a_ctrl->release_jiffies = jiffies;
 			a_ctrl->release_pending = true;
-			mod_delayed_work(system_wq, &a_ctrl->power_down_work,
-				msecs_to_jiffies(CAM_ACTUATOR_POWER_DOWN_GRACE_MS));
+			cam_actuator_defer_power_down(a_ctrl);
 			CAM_INFO(CAM_ACTUATOR, "Deferring actuator(%d) power down (%d ms)",
 				a_ctrl->soc_info.index, CAM_ACTUATOR_POWER_DOWN_GRACE_MS);
 			break;

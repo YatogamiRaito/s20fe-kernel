@@ -15,6 +15,7 @@
 #include <linux/iommu.h>
 #include <linux/timer.h>
 #include <linux/workqueue.h>
+#include <linux/pm_wakeup.h>
 #include <linux/kernel.h>
 #include <linux/platform_device.h>
 #include <media/v4l2-event.h>
@@ -117,6 +118,7 @@ struct cam_actuator_ctrl_t {
 	struct cam_actuator_intf_params bridge_intf;
 	uint32_t last_flush_req;
 	struct delayed_work power_down_work;
+	struct wakeup_source *power_down_ws;
 	bool release_pending;
 	bool is_reused;
 	unsigned long release_jiffies;
