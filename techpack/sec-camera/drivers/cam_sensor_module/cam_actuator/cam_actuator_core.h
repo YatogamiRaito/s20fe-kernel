@@ -62,6 +62,7 @@ int32_t cam_actuator_driver_cmd(struct cam_actuator_ctrl_t *a_ctrl, void *arg);
  * This API handles the shutdown ioctl/close
  */
 void cam_actuator_shutdown(struct cam_actuator_ctrl_t *a_ctrl);
+void cam_actuator_power_down_work_fn(struct work_struct *work);
 
 int32_t cam_actuator_power_up(struct cam_actuator_ctrl_t *a_ctrl);
 int32_t cam_actuator_power_down(struct cam_actuator_ctrl_t *a_ctrl);

@@ -215,6 +215,9 @@ static int32_t cam_actuator_driver_i2c_probe(struct i2c_client *client,
 	a_ctrl->bridge_intf.ops.apply_req =
 		cam_actuator_apply_request;
 	a_ctrl->last_flush_req = 0;
+	a_ctrl->release_pending = false;
+	a_ctrl->is_reused = false;
+	INIT_DELAYED_WORK(&a_ctrl->power_down_work, cam_actuator_power_down_work_fn);
 	a_ctrl->cam_act_state = CAM_ACTUATOR_INIT;
 
 #if defined(CONFIG_SAMSUNG_OIS_MCU_STM32) || defined(CONFIG_SAMSUNG_OIS_RUMBA_S4)
@@ -249,6 +252,10 @@ static int32_t cam_actuator_platform_remove(struct platform_device *pdev)
 	}
 
 	CAM_INFO(CAM_ACTUATOR, "platform remove invoked");
+	mutex_lock(&(a_ctrl->actuator_mutex));
+	a_ctrl->release_pending = false;
+	mutex_unlock(&(a_ctrl->actuator_mutex));
+	cancel_delayed_work_sync(&a_ctrl->power_down_work);
 	mutex_lock(&(a_ctrl->actuator_mutex));
 	cam_actuator_shutdown(a_ctrl);
 	mutex_unlock(&(a_ctrl->actuator_mutex));
@@ -285,6 +292,10 @@ static int32_t cam_actuator_driver_i2c_remove(struct i2c_client *client)
 	}
 
 	CAM_INFO(CAM_ACTUATOR, "i2c remove invoked");
+	mutex_lock(&(a_ctrl->actuator_mutex));
+	a_ctrl->release_pending = false;
+	mutex_unlock(&(a_ctrl->actuator_mutex));
+	cancel_delayed_work_sync(&a_ctrl->power_down_work);
 	mutex_lock(&(a_ctrl->actuator_mutex));
 	cam_actuator_shutdown(a_ctrl);
 	mutex_unlock(&(a_ctrl->actuator_mutex));
@@ -388,6 +399,9 @@ static int32_t cam_actuator_driver_platform_probe(
 	a_ctrl->bridge_intf.ops.flush_req =
 		cam_actuator_flush_request;
 	a_ctrl->last_flush_req = 0;
+	a_ctrl->release_pending = false;
+	a_ctrl->is_reused = false;
+	INIT_DELAYED_WORK(&a_ctrl->power_down_work, cam_actuator_power_down_work_fn);
 
 	platform_set_drvdata(pdev, a_ctrl);
 	a_ctrl->cam_act_state = CAM_ACTUATOR_INIT;

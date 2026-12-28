@@ -6,6 +6,16 @@
 #include <linux/module.h>
 #include <cam_sensor_cmn_header.h>
 #include "cam_actuator_core.h"
+#include <linux/jiffies.h>
+
+#define CAM_ACTUATOR_POWER_DOWN_GRACE_MS 3000
+#define CAM_ACTUATOR_MAX_GRACE_MS 60000
+
+#if defined(CONFIG_SAMSUNG_OIS_MCU_STM32) || defined(CONFIG_SAMSUNG_OIS_RUMBA_S4)
+extern bool cam_ois_is_active(void);
+#else
+static inline bool cam_ois_is_active(void) { return false; }
+#endif
 #include "cam_sensor_util.h"
 #include "cam_trace.h"
 #include "cam_res_mgr_api.h"
@@ -817,6 +827,11 @@ int32_t cam_actuator_i2c_pkt_parse(struct cam_actuator_ctrl_t *a_ctrl,
 
 	switch (csl_packet->header.op_code & 0xFFFFFF) {
 	case CAM_ACTUATOR_PACKET_OPCODE_INIT:
+		if (a_ctrl->is_reused) {
+			CAM_INFO(CAM_ACTUATOR, "Skipping INIT for reused actuator(%d)",
+				a_ctrl->soc_info.index);
+			goto end;
+		}
 		offset = (uint32_t *)&csl_packet->payload;
 		offset += (csl_packet->cmd_buf_offset / sizeof(uint32_t));
 		cmd_desc = (struct cam_cmd_buf_desc *)(offset);
@@ -1039,6 +1054,58 @@ end:
 	return rc;
 }
 
+/* Caller must hold a_ctrl->actuator_mutex. */
+static int32_t cam_actuator_teardown_resources(struct cam_actuator_ctrl_t *a_ctrl)
+{
+	int32_t rc = 0;
+	struct cam_actuator_soc_private *soc_private =
+		(struct cam_actuator_soc_private *)a_ctrl->soc_info.soc_private;
+	struct cam_sensor_power_ctrl_t *power_info = &soc_private->power_info;
+
+	a_ctrl->is_reused = false;
+	if (a_ctrl->cam_act_state == CAM_ACTUATOR_CONFIG) {
+		rc = cam_actuator_power_down(a_ctrl);
+		if (rc < 0) {
+			CAM_ERR(CAM_ACTUATOR, "Actuator Power down failed");
+			return rc;
+		}
+	}
+
+	a_ctrl->cam_act_state = CAM_ACTUATOR_INIT;
+	a_ctrl->last_flush_req = 0;
+	kfree(power_info->power_setting);
+	kfree(power_info->power_down_setting);
+	power_info->power_setting = NULL;
+	power_info->power_down_setting = NULL;
+	power_info->power_down_setting_size = 0;
+	power_info->power_setting_size = 0;
+
+	return rc;
+}
+
+void cam_actuator_power_down_work_fn(struct work_struct *work)
+{
+	struct cam_actuator_ctrl_t *a_ctrl = container_of(
+		to_delayed_work(work), struct cam_actuator_ctrl_t, power_down_work);
+
+	mutex_lock(&(a_ctrl->actuator_mutex));
+	if (a_ctrl->release_pending && a_ctrl->bridge_intf.device_hdl == -1) {
+		if (cam_ois_is_active() &&
+		    time_before(jiffies, a_ctrl->release_jiffies +
+			    msecs_to_jiffies(CAM_ACTUATOR_MAX_GRACE_MS))) {
+			mod_delayed_work(system_wq, &a_ctrl->power_down_work,
+				msecs_to_jiffies(CAM_ACTUATOR_POWER_DOWN_GRACE_MS));
+			mutex_unlock(&(a_ctrl->actuator_mutex));
+			return;
+		}
+		a_ctrl->release_pending = false;
+		CAM_INFO(CAM_ACTUATOR, "Grace window expired, powering down actuator(%d)",
+			a_ctrl->soc_info.index);
+		cam_actuator_teardown_resources(a_ctrl);
+	}
+	mutex_unlock(&(a_ctrl->actuator_mutex));
+}
+
 void cam_actuator_shutdown(struct cam_actuator_ctrl_t *a_ctrl)
 {
 	int rc = 0;
@@ -1046,6 +1113,10 @@ void cam_actuator_shutdown(struct cam_actuator_ctrl_t *a_ctrl)
 		(struct cam_actuator_soc_private *)a_ctrl->soc_info.soc_private;
 	struct cam_sensor_power_ctrl_t *power_info =
 		&soc_private->power_info;
+
+	a_ctrl->release_pending = false;
+	a_ctrl->is_reused = false;
+	cancel_delayed_work(&a_ctrl->power_down_work);
 
 	if (a_ctrl->cam_act_state == CAM_ACTUATOR_INIT)
 		return;
@@ -1081,18 +1152,10 @@ int32_t cam_actuator_driver_cmd(struct cam_actuator_ctrl_t *a_ctrl,
 {
 	int rc = 0;
 	struct cam_control *cmd = (struct cam_control *)arg;
-	struct cam_actuator_soc_private *soc_private = NULL;
-	struct cam_sensor_power_ctrl_t  *power_info = NULL;
-
 	if (!a_ctrl || !cmd) {
 		CAM_ERR(CAM_ACTUATOR, "Invalid Args");
 		return -EINVAL;
 	}
-
-	soc_private =
-		(struct cam_actuator_soc_private *)a_ctrl->soc_info.soc_private;
-
-	power_info = &soc_private->power_info;
 
 	if (cmd->handle_type != CAM_HANDLE_USER_POINTER) {
 		CAM_ERR(CAM_ACTUATOR, "Invalid handle type: %d",
@@ -1143,6 +1206,18 @@ int32_t cam_actuator_driver_cmd(struct cam_actuator_ctrl_t *a_ctrl,
 			goto release_mutex;
 		}
 
+		a_ctrl->is_reused = false;
+		if (a_ctrl->release_pending) {
+			a_ctrl->release_pending = false;
+			cancel_delayed_work(&a_ctrl->power_down_work);
+			if (a_ctrl->cam_act_state == CAM_ACTUATOR_CONFIG) {
+				a_ctrl->is_reused = true;
+				CAM_INFO(CAM_ACTUATOR, "Reusing powered actuator(%d) within grace window",
+					a_ctrl->soc_info.index);
+				a_ctrl->last_flush_req = 0;
+				break;
+			}
+		}
 		a_ctrl->cam_act_state = CAM_ACTUATOR_ACQUIRE;
 	}
 		break;
@@ -1152,15 +1227,6 @@ int32_t cam_actuator_driver_cmd(struct cam_actuator_ctrl_t *a_ctrl,
 			CAM_WARN(CAM_ACTUATOR,
 				"Cant release actuator: in start state");
 			goto release_mutex;
-		}
-
-		if (a_ctrl->cam_act_state == CAM_ACTUATOR_CONFIG) {
-			rc = cam_actuator_power_down(a_ctrl);
-			if (rc < 0) {
-				CAM_ERR(CAM_ACTUATOR,
-					"Actuator Power down failed");
-				goto release_mutex;
-			}
 		}
 
 		if (a_ctrl->bridge_intf.device_hdl == -1) {
@@ -1186,14 +1252,23 @@ int32_t cam_actuator_driver_cmd(struct cam_actuator_ctrl_t *a_ctrl,
 		a_ctrl->bridge_intf.device_hdl = -1;
 		a_ctrl->bridge_intf.link_hdl = -1;
 		a_ctrl->bridge_intf.session_hdl = -1;
-		a_ctrl->cam_act_state = CAM_ACTUATOR_INIT;
 		a_ctrl->last_flush_req = 0;
-		kfree(power_info->power_setting);
-		kfree(power_info->power_down_setting);
-		power_info->power_setting = NULL;
-		power_info->power_down_setting = NULL;
-		power_info->power_down_setting_size = 0;
-		power_info->power_setting_size = 0;
+		a_ctrl->is_reused = false;
+
+		if (a_ctrl->cam_act_state == CAM_ACTUATOR_CONFIG &&
+			(a_ctrl->soc_info.index == 0 || a_ctrl->soc_info.index == 2)) {
+			a_ctrl->release_jiffies = jiffies;
+			a_ctrl->release_pending = true;
+			mod_delayed_work(system_wq, &a_ctrl->power_down_work,
+				msecs_to_jiffies(CAM_ACTUATOR_POWER_DOWN_GRACE_MS));
+			CAM_INFO(CAM_ACTUATOR, "Deferring actuator(%d) power down (%d ms)",
+				a_ctrl->soc_info.index, CAM_ACTUATOR_POWER_DOWN_GRACE_MS);
+			break;
+		}
+
+		a_ctrl->release_pending = false;
+		cancel_delayed_work(&a_ctrl->power_down_work);
+		rc = cam_actuator_teardown_resources(a_ctrl);
 	}
 		break;
 	case CAM_QUERY_CAP: {
@@ -1218,6 +1293,7 @@ int32_t cam_actuator_driver_cmd(struct cam_actuator_ctrl_t *a_ctrl,
 			goto release_mutex;
 		}
 		a_ctrl->cam_act_state = CAM_ACTUATOR_START;
+		a_ctrl->is_reused = false;
 		a_ctrl->last_flush_req = 0;
 	}
 		break;
