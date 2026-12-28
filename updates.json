@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "serial": 16,
+  "serial": 17,
   "kernels": [
     {
       "seq": 1,
@@ -149,7 +149,7 @@
       ]
     }
   ],
-  "updated": "2026-12-28T16:48:01Z",
+  "updated": "2026-12-28T18:08:06Z",
   "app": {
     "version_code": 16,
     "version_name": "2.1.6",
@@ -172,6 +172,6 @@
     ],
     "notes": "Raito ROM 1.0.0: installs over your ROM, your data stays. Later releases can come as small updates in this app. Tested on the SM-G780G; not tried on the 5G models yet.",
     "channel": "stable",
-    "withdrawn": false
+    "withdrawn": true
   }
 }
