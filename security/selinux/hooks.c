@@ -355,10 +355,6 @@ static void superblock_free_security(struct super_block *sb)
 
 struct selinux_mnt_opts {
 	const char *fscontext, *context, *rootcontext, *defcontext;
-	u32 fscontext_sid;
-	u32 context_sid;
-	u32 rootcontext_sid;
-	u32 defcontext_sid;
 };
 
 static void selinux_free_mnt_opts(void *mnt_opts)
@@ -595,7 +591,7 @@ static int parse_sid(struct super_block *sb, const char *s, u32 *sid)
 	if (rc)
 		pr_warn("SELinux: security_context_str_to_sid"
 		       "(%s) failed for (dev %s, type %s) errno=%d\n",
-		       s, sb ? sb->s_id : "?", sb ? sb->s_type->name : "?", rc);
+		       s, sb->s_id, sb->s_type->name, rc);
 	return rc;
 }
 
@@ -981,29 +977,21 @@ static int selinux_add_opt(int token, const char *s, void **mnt_opts)
 		if (opts->context || opts->defcontext)
 			goto Einval;
 		opts->context = s;
-		if (selinux_initialized(&selinux_state))
-			parse_sid(NULL, s, &opts->context_sid);
 		break;
 	case Opt_fscontext:
 		if (opts->fscontext)
 			goto Einval;
 		opts->fscontext = s;
-		if (selinux_initialized(&selinux_state))
-			parse_sid(NULL, s, &opts->fscontext_sid);
 		break;
 	case Opt_rootcontext:
 		if (opts->rootcontext)
 			goto Einval;
 		opts->rootcontext = s;
-		if (selinux_initialized(&selinux_state))
-			parse_sid(NULL, s, &opts->rootcontext_sid);
 		break;
 	case Opt_defcontext:
 		if (opts->context || opts->defcontext)
 			goto Einval;
 		opts->defcontext = s;
-		if (selinux_initialized(&selinux_state))
-			parse_sid(NULL, s, &opts->defcontext_sid);
 		break;
 	}
 	return 0;
@@ -2653,68 +2641,6 @@ static int selinux_sb_eat_lsm_opts(char *options, void **mnt_opts)
 		from += len + 1;
 	}
 	*to = '\0';
-	return 0;
-
-free_opt:
-	if (*mnt_opts) {
-		selinux_free_mnt_opts(*mnt_opts);
-		*mnt_opts = NULL;
-	}
-	return rc;
-}
-
-static int selinux_sb_mnt_opts_compat(struct super_block *sb, void *mnt_opts)
-{
-	struct selinux_mnt_opts *opts = mnt_opts;
-	struct superblock_security_struct *sbsec = selinux_superblock(sb);
-
-	/*
-	 * Superblock not initialized (i.e. no options) - reject if any
-	 * options specified, otherwise accept.
-	 */
-	if (!(sbsec->flags & SE_SBINITIALIZED))
-		return opts ? 1 : 0;
-
-	/*
-	 * Superblock initialized and no options specified - reject if
-	 * superblock has any options set, otherwise accept.
-	 */
-	if (!opts)
-		return (sbsec->flags & SE_MNTMASK) ? 1 : 0;
-
-	if (opts->fscontext) {
-		if (opts->fscontext_sid == SECSID_NULL)
-			return 1;
-		else if (bad_option(sbsec, FSCONTEXT_MNT, sbsec->sid,
-				       opts->fscontext_sid))
-			return 1;
-	}
-	if (opts->context) {
-		if (opts->context_sid == SECSID_NULL)
-			return 1;
-		else if (bad_option(sbsec, CONTEXT_MNT, sbsec->mntpoint_sid,
-				       opts->context_sid))
-			return 1;
-	}
-	if (opts->rootcontext) {
-		if (opts->rootcontext_sid == SECSID_NULL)
-			return 1;
-		else {
-			struct inode_security_struct *root_isec;
-
-			root_isec = backing_inode_security(sb->s_root);
-			if (bad_option(sbsec, ROOTCONTEXT_MNT, root_isec->sid,
-				       opts->rootcontext_sid))
-				return 1;
-		}
-	}
-	if (opts->defcontext) {
-		if (opts->defcontext_sid == SECSID_NULL)
-			return 1;
-		else if (bad_option(sbsec, DEFCONTEXT_MNT, sbsec->def_sid,
-				       opts->defcontext_sid))
-			return 1;
-	}
 	return 0;
 }
 
