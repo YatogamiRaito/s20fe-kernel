@@ -192,7 +192,6 @@ static inline void __update_iostat_latency(struct bio_iostat_ctx *iostat_ctx,
 	struct f2fs_sb_info *sbi = iostat_ctx->sbi;
 	struct iostat_lat_info *io_lat = sbi->iostat_io_lat;
 	int idx;
-	unsigned long flags;
 
 	if (!sbi->iostat_enable)
 		return;
