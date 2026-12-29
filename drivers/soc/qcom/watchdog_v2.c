@@ -26,6 +26,7 @@
 #include <soc/qcom/memory_dump.h>
 #include <soc/qcom/minidump.h>
 #include <soc/qcom/watchdog.h>
+#include <soc/qcom/restart.h>
 #include <linux/dma-mapping.h>
 #include <linux/sched/clock.h>
 #include <linux/cpumask.h>
@@ -809,6 +810,7 @@ static irqreturn_t wdog_bark_handler(int irq, void *dev_id)
 	emerg_pet_watchdog();
 	/* to see wdog_dd->watchdog_task status */
 	sched_show_task(wdog_dd->watchdog_task);
+	msm_restart_watchdog_bark();
 	/* send stop IPI to see what happens on other cores */
 	smp_send_stop();
 

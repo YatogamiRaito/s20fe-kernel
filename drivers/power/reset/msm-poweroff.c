@@ -91,7 +91,9 @@ static int in_panic;
  * same kernel again and again. While the current boot has not been confirmed
  * as healthy, a panic within the first kupdate.window seconds restarts into
  * recovery instead, exactly like "adb reboot recovery", so the previous kernel
- * can be flashed back. Later panics are not affected.
+ * can be flashed back. The same goes for a kernel that hangs until the watchdog
+ * barks: it resets without a panic, so the watchdog driver asks for recovery
+ * itself, see msm_restart_watchdog_bark(). Later resets are not affected.
  *
  * kupdate.window=0 disables it. The system writes 1 to
  * /sys/module/kupdate/parameters/confirmed once the boot is healthy, which
@@ -106,12 +108,17 @@ module_param_named(confirmed, kupdate_confirmed, bool, 0644);
 #undef MODULE_PARAM_PREFIX
 #define MODULE_PARAM_PREFIX KBUILD_MODNAME "."
 
-static bool kupdate_panic_to_recovery(void)
+static bool kupdate_boot_unconfirmed(void)
 {
 	unsigned long up = jiffies_to_msecs(jiffies - INITIAL_JIFFIES) / 1000;
 
-	return in_panic && kupdate_window && !READ_ONCE(kupdate_confirmed) &&
+	return kupdate_window && !READ_ONCE(kupdate_confirmed) &&
 	       up < kupdate_window;
+}
+
+static bool kupdate_panic_to_recovery(void)
+{
+	return in_panic && kupdate_boot_unconfirmed();
 }
 static int dload_type = SCM_DLOAD_FULLDUMP;
 static void *dload_mode_addr;
@@ -520,6 +527,32 @@ static void halt_spmi_pmic_arbiter(void)
 	}
 }
 
+static void kupdate_set_recovery_reason(void)
+{
+	/* same trail as "adb reboot recovery": Samsung reason REBOOT, PON RECOVERY, IMEM 0x77665502 */
+	sec_debug_update_restart_reason("recovery", 0, restart_mode);
+	if (sec_nvmem_pon_write)
+		sec_nvmem_pon_write(PON_RESTART_REASON_RECOVERY);
+	qpnp_pon_set_restart_reason(PON_RESTART_REASON_RECOVERY);
+	__raw_writel(0x77665502, restart_reason);
+}
+
+/*
+ * Called when the watchdog barks, in interrupt context and right before the
+ * bite. The PMIC write takes the lock of the SPMI bus: call this while the
+ * other CPUs still run, so that they can let go of it. Should the CPU that
+ * hangs hold that lock, the bite still resets the phone.
+ */
+void msm_restart_watchdog_bark(void)
+{
+	if (!restart_reason || !kupdate_boot_unconfirmed())
+		return;
+
+	pr_emerg("kupdate: watchdog bark %us after boot, before the boot was confirmed: restarting into recovery\n",
+		 jiffies_to_msecs(jiffies - INITIAL_JIFFIES) / 1000);
+	kupdate_set_recovery_reason();
+}
+
 static void msm_restart_prepare(const char *cmd)
 {
 	bool need_warm_reset = false;
@@ -625,12 +658,7 @@ static void msm_restart_prepare(const char *cmd)
 	if (kupdate_panic_to_recovery()) {
 		pr_emerg("kupdate: panic %us after boot, before the boot was confirmed: restarting into recovery\n",
 			 jiffies_to_msecs(jiffies - INITIAL_JIFFIES) / 1000);
-		/* same trail as "adb reboot recovery": Samsung reason REBOOT, PON RECOVERY, IMEM 0x77665502 */
-		sec_debug_update_restart_reason("recovery", 0, restart_mode);
-		if (sec_nvmem_pon_write)
-			sec_nvmem_pon_write(PON_RESTART_REASON_RECOVERY);
-		qpnp_pon_set_restart_reason(PON_RESTART_REASON_RECOVERY);
-		__raw_writel(0x77665502, restart_reason);
+		kupdate_set_recovery_reason();
 	}
 	flush_cache_all();
 

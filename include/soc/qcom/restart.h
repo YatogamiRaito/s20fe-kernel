@@ -12,5 +12,11 @@
 void msm_set_restart_mode(int mode);
 extern int pmic_reset_irq;
 
+#ifdef CONFIG_POWER_RESET_QCOM
+void msm_restart_watchdog_bark(void);
+#else
+static inline void msm_restart_watchdog_bark(void) { }
+#endif
+
 #endif
 
