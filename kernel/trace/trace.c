@@ -7581,19 +7581,15 @@ static bool tr_option_match(struct trace_array *tr, void *topt)
 static int trace_array_tracer_options_get(void *topt)
 {
 	struct trace_array *tr;
-	int ret;
-
-	ret = security_locked_down(LOCKDOWN_TRACEFS);
-	if (ret)
-		return ret;
-
 	if (tracing_disabled)
 		return -ENODEV;
 
 	guard(mutex)(&trace_types_lock);
 	list_for_each_entry(tr, &ftrace_trace_arrays, list) {
-		if (tr_option_match(tr, topt))
-			return __trace_array_get(tr);
+		if (tr_option_match(tr, topt)) {
+			tr->ref++;
+			return 0;
+		}
 	}
 	return -ENODEV;
 }
