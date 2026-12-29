@@ -1587,7 +1587,7 @@ next_step:
 			int err;
 
 			inode = f2fs_iget(sb, dni.ino);
-			if (IS_ERR(inode) || special_file(inode->i_mode))
+			if (IS_ERR(inode))
 				continue;
 
 			if (is_bad_inode(inode) ||
