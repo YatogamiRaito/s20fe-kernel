@@ -16958,3 +16958,13 @@ b9e9ed90b10c82a4e9d4d70a2890f06bfcdd3b78	bpf: Call free_htab_elem() after htab_u
 332fade75d0ecd88cd19556fce0f9cc8322de434	f2fs: allow parallel DIO reads
 -	kernelsu: find the bundled manager under a neutral path, hide its uid
 -	treewide: read files from the kernel with kernel_read()
+-	media: cam_ois: defer power-down with a 3s grace window
+-	media: cam_actuator: defer power-down while rear OIS is active
+-	media: cam_ois, cam_actuator: hold off suspend while a power-down waits
+-	media: cam_actuator: gate warm INIT skip on active status (0x02 == 0x0)
+70704c33db841d847b16d8ae7e29ae3b8a479e75	dm bufio: do buffer cleanup from a workqueue
+2f5fbc4305d07725bfebaedb09e57271315691ef	irqchip/qcom-pdc: Fix phantom irq when changing between rising/falling
+f278eb3d8178f9c31f8dfad7e91440e603dd7f1a	block: hold ->invalidate_lock in blkdev_fallocate
+7607c44c157d343223510c8ffdf7206fdd2a6213	block: Hold invalidate_lock in BLKDISCARD ioctl
+35e4c6c1a2fc2eb11b9306e95cda1fa06a511948	block: Hold invalidate_lock in BLKZEROOUT ioctl
+-	power: reset: restart into recovery when an unconfirmed boot hangs
