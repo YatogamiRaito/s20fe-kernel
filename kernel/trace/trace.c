@@ -4005,6 +4005,17 @@ bool tracing_is_disabled(void)
 	return (tracing_disabled) ? true: false;
 }
 
+static int tracing_check_open_get_tr(struct trace_array *tr)
+{
+	if (tracing_disabled)
+		return -ENODEV;
+
+	if (tr && trace_array_get(tr) < 0)
+		return -ENODEV;
+
+	return 0;
+}
+
 /*
  * Open and update trace_array ref count.
  * Must have the current trace_array passed to it.
