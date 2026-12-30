@@ -17135,3 +17135,4 @@ ed0aff60f83a9bdc2f6556376ac79c96b3ce7e80	tracing: Take trace_array reference whe
 811985365378df01386c3cfb7ff716e74ca376d5	ext4: mballoc: Use this_cpu_read instead of this_cpu_ptr
 -	fs: nomount: update to upstream v2.4.1
 -	fs: nomount: list a replaced directory once beside a hidden entry
+-	sdfat: always wire up ->set_page_dirty
