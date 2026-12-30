@@ -20,7 +20,7 @@ subsystems brought forward from newer upstream Linux and the Android Common Kern
   (v5.9) and `statx` with mount ids (up to v6.8);
 - NoMount ([maxsteeel/nomount](https://github.com/maxsteeel/nomount)): path redirection and virtual files for systemless
   modifications without mounting filesystems, ported to this kernel by Shiroyura (pull request #2);
-- a safety net for kernel updates: a panic early in an unconfirmed boot restarts into recovery instead of looping;
+- a safety net for kernel updates: a panic or a hang early in an unconfirmed boot restarts into recovery;
 - built for the SM8250 CPU (ARMv8.2) with CRC32/CRC32C in hardware (backported from v4.20);
 - GPU levels at 670 and 750 MHz on the faster speed bins (stock voltages, no undervolting);
 - the Samsung LSI NFC and eSE drivers of the 5G models, and the Melfas touchscreen driver of the SM-G781N, so one kernel
@@ -30,7 +30,7 @@ subsystems brought forward from newer upstream Linux and the Android Common Kern
   BPF/BTF, UFS blk-mq with the SSG scheduler, and more.
 
 [`BACKPORTS.tsv`](BACKPORTS.tsv) lists every change on top of the UN1CA kernel base (`596368289cc3`, 4.19.325-cip136) in order:
-16118 upstream commits with their upstream commit id, and 851 local changes (`-`), such as adaptations, vendor-driver conversions
+16270 upstream commits with their upstream commit id, and 866 local changes (`-`), such as adaptations, vendor-driver conversions
 and configuration.
 
 ## Build

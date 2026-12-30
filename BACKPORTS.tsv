@@ -16968,3 +16968,170 @@ f278eb3d8178f9c31f8dfad7e91440e603dd7f1a	block: hold ->invalidate_lock in blkdev
 7607c44c157d343223510c8ffdf7206fdd2a6213	block: Hold invalidate_lock in BLKDISCARD ioctl
 35e4c6c1a2fc2eb11b9306e95cda1fa06a511948	block: Hold invalidate_lock in BLKZEROOUT ioctl
 -	power: reset: restart into recovery when an unconfirmed boot hangs
+9a208ba5c9afa62c7b1e9c6f5e783066e84e2d3c	fs: remove __sync_filesystem
+19757cebf0c5016a1f36f7fe9810a9f0b33c0832	tcp: switch orphan_count to bare per-cpu counters
+9dfc685e0262d4c5e44e13302f89841fa75173ca	inet: remove races in inet{6}_getname()
+0b3ea0926afb8dde70cfab00316ae0a70b93a7cc	fs: explicitly unregister per-superblock BDIs
+bd3400ea173fb611cdf2030d03620185ff6c0b0e	mm: khugepaged: recalculate min_free_kbytes after stopping khugepaged
+5c791fe1e2a4f401f819065ea4fc0450849f1818	fuse: make sure reclaim doesn't write the inode
+4268496e48dc681cfa53b92357314b5d7221e625	ext4: ensure enough credits in ext4_ext_shift_path_extents
+1811bc401aa58c7bdb0df3205aa6613b49d32127	ext4: refresh the ext4_ext_path struct after dropping i_data_sem.
+9c6e071913792d80894cd0be98cc3c4b770e26d3	ext4: check for inconsistent extents between index and leaf block
+0f2f87d51aebcf71a709b52f661d681594c7dffa	ext4: prevent partial update of the extent blocks
+79364031c5b4365ca28ac0fa00acfab5bf465be1	bpf: Make sure bpf_disable_instrumentation() is safe vs preemption.
+8c80fb312d7abf8bcd66cca1d843a80318a2c522	ext4: fix a possible ABBA deadlock due to busy PA
+555a0ce4558d87d5b97c4321f34b19e051c7b0c1	kernfs: prevent early freeing of root node
+62b3107073646e0946bd97ff926832bafb846d17	mm_zone: add function to check if managed dma zone exists
+c4dc63f0032c77464fbd4e7a6afc22fa6913c4a7	mm/page_alloc.c: do not warn allocation failure on zone DMA if no managed pages
+9056d6489f5a41cfbb67f719d2c0ce61ead72d9f	f2fs: fix to do sanity check on inode type during garbage collection
+1e9d74660d4df625b0889e77018f9e94727ceacd	bpf: Fix mount source show for bpffs
+24f6008564183aa120d07c03d9289519c2fe02af	cgroup-v1: Require capabilities to set release_agent
+467a726b754f474936980da793b4ff2ec3e382a7	cgroup-v1: Correct privileges check in release_agent writes
+a1ff03cd6fb9c501fff63a4a2bface9adcfa81cd	tick: Detect and fix jiffies update stall
+dcd46d897adb70d63e025f175a00a89797d31a43	exec: Force single empty string when argv is empty
+ecff30575b5ad0eda149aadad247b7f75411fd47	LSM: general protection fault in legacy_parse_param
+b8b87fd954b4b1bdd2d739c8f50bf685351a1a94	selinux: Fix selinux_sb_mnt_opts_compat()
+-	Revert "selinux: Fix selinux_sb_mnt_opts_compat()"
+7aab5c84a0f6ec2290e2ba4a6b245178b1bf949a	ext4: fix fs corruption when tring to remove a non-empty directory with IO error
+19b482c29b6f3805f1d8e93015847b89e2f7f3b1	mm: shmem: fix missing cache flush in shmem_mfill_atomic_pte()
+18688de203b47e5d8d9d0953385bf30b5949324f	bpf: Fix UAF due to race between btf_try_get_module and load_module
+9c1be1935fb68b2413796cdc03d019b8cf35ab51	net: initialize init_net earlier
+763087dab97547230a6807c865a6a5ae53a59247	net: add skb_set_end_offset() helper
+2b88cba55883eaafbc9b7cbff0b2c7cdba71ed01	net: preserve skb_end_offset() in skb_unclone_keeptruesize()
+0cbcc92917c5de80f15c24d033566539ad696892	kernel/resource: fix kfree() of bootmem memory again
+c186f0887fe7061a35cebef024550ec33ef8fbd8	ext4: fix use-after-free in ext4_search_dir
+62c1256d544747b38e77ca9b5bfe3a26f9592576	timers/nohz: Switch to ONESHOT_STOPPED in the low-res handler when the tick is stopped
+f4534c9fc94d22383f187b9409abb3f9df2e3db3	ext4: fix warning in ext4_handle_inode_extension
+d2c135619cb89d1d5693df81ab408c5e8e97e898	inet: add READ_ONCE(sk->sk_bound_dev_if) in inet_csk_bind_conflict()
+1c563432588dbffa71e67ca6e37c826f9fa86e04	mm: fix is_pinnable_page against a cma page
+b27f266f74fbda4ee36c2b2b04d15992860cf23b	tracing: Fix return value of trace_pid_write()
+537e11cdc7a6b3ce94fa25ed41306193df9677b7	quota: Prevent memory allocation recursion while holding dq_lock
+-	resource: drop the duplicated next_resource() body left by the last pick
+61803e984307c767a96d85f3b61ca50e1705fc67	f2fs: fix iostat related lock protection
+-	f2fs: iostat: drop the second declaration of flags
+034e5afad921f1c08c001bf147fb1ba76ae33498	mm: re-allow pinning of zero pfns
+495fcec8648cdfb483b5b9ab310f3839f07cb3b8	tracing: Fix sleeping while atomic in kdb ftdump
+8281b7ec5c56b71cb2cc5a1728b41607be66959c	ip: Fix data-races around sysctl_ip_default_ttl.
+20a3b1c0f603e8c55c3396abd12dfcfb523e4d3c	tcp: Fix data-races around sysctl_tcp_syn(ack)?_retries.
+4177f545895b1da08447a80692f30617154efa6e	tcp: Fix data-races around sysctl_tcp_migrate_req.
+2d17d9c7382327d00aeaea35af44e9b26d53206e	tcp: Fix a data-race around sysctl_tcp_abort_on_overflow.
+cceeeb6a6d02e7b9a74ddd27a3225013b34174aa	wait: Fix __wait_event_hrtimeout for RT/DL tasks
+22c80aac882f712897b88b7ea8f5a74ea19019df	blktrace: Trace remapped requests correctly
+e22aa14866684f77b4f6b6cae98539e520ddb731	net: Find dst with sk's xfrm policy not ctl_sk
+51ae846cff568c8c29921b1b28eb2dfbcd4ac12d	ext4: fix warning in ext4_iomap_begin as race between bmap and write
+65f8ea4cd57dbd46ea13b41dc8bac03176b04233	ext4: check if directory block is within i_size
+3261400639463a853ba2b3be8bd009c2a8089775	tcp: TX zerocopy should not sense pfmemalloc status
+a9f2a2931d0e197ab28c6007966053fdababd53f	ext4: use locality group preallocation for small closed files
+29a5b8a137ac8eb410cc823653a29ac0e7b7e1b0	ext4: fix bug in extents parsing when eh_entries == 0 and eh_depth > 0
+80fa46d6b9e7b1527bfd2197d75431fd9c382161	ext4: limit the number of retries after discarding preallocations blocks
+2775da21628738ce073a3a6a806adcbaada0f091	bpf: Disable preemption when increasing per-cpu map_locked
+61a1d87a324ad5e3ed27c6699dfc93218fcf3201	ext4: fix check for block being out of directory size
+50f094a5580e6297bf10a807d16f0ee23fa576cf	ext4: don't increase iversion counter for ea_inodes
+cbfecb927f429a6fa613d74b998496bd71e4438a	fs: record I_DIRTY_TIME even if inode already has I_DIRTY_INODE
+0b73284c564d3ae4feef4bc920292f004acf4980	ext4: ext4_read_bh_lock() should submit IO if the buffer isn't uptodate
+34fc8768ec6089565d6d73bad26724083cecf7bd	jbd2: wake up journal waiters in FIFO order, not LIFO
+48dfb5d2560d36fb16c7d430c229d1604ea7d185	locking/rwsem: Disable preemption while trying for rwsem lock
+c0a581d7126c0bbc96163276f585fd7b4e4d8d0e	tracing: Disable interrupt or preemption before acquiring arch_spinlock_t
+a541a9559bb0a8ecc434de01d3e4826c32e8bb53	tracing: Do not free snapshot if tracer is on cmdline
+69421bf98482d089e50799f45e48b25ce4a8d154	udp: Update reuse->has_conns under reuseport_lock.
+ec791d8149ff60c40ad2074af3b92a39c916a03f	tcp: fix a signed-integer-overflow bug in tcp_add_backlog()
+228ebc41dfab5b5d34cd76835ddb0ca8ee12f513	net: do not sense pfmemalloc status in skb_append_pagefrags()
+17a0bc9bd697f75cfdf9b378d5eb2d7409c91340	ext4: fix BUG_ON() when directory entry has invalid rec_len
+4e3c51f4e805291b057d12f5dda5aeb50a538dc4	fs: do not update freeing inode i_io_list
+7ee47dcfff1835ff75a794d1075b6b5f5462cfed	fs: use acquire ordering in __fget_light()
+e18eb8783ec4949adebc7d7b0fdb65f65bfeefd9	tracing: Add tracing_reset_all_online_cpus_unlocked() function
+d87a7b4c77a997d5388566dd511ca8e6b8e8a0a8	jbd2: use the correct print format
+63b1e9bccb71fe7d7e3ddc9877dbdc85e5d2d023	ext4: add EXT4_IGET_BAD flag to prevent unexpected bad inode
+956510c0c7439e90b8103aaeaf4da92878c622f0	fs: ext4: initialize fsdata in pagecache_write()
+04e568a3b31cfbd545c04c8bfc35c20e5ccfce0f	ext4: handle redirtying in ext4_bio_write_page()
+195623f2d8e9361eaddec071ad298998ec0590ba	f2fs: fix the msg data type
+9f907439dc80e4a2fcfb949927b36c036468dbb3	bpf: hash map, avoid deadlock with suitable hash mask
+4f11ada10d0ad3fd53e2bd67806351de63a4f9c3	ovl: fail on invalid uid/gid mapping at copy up
+83e8864fee26f63a7435e941b7c36a20fd6fe93e	trace/blktrace: fix memory leak with using debugfs_lookup()
+-	Revert "tracing: Fix sleeping while atomic in kdb ftdump"
+84ce071e38a6e25ea3ea91188e5482ac1f17b3af	net: introduce __skb_fill_page_desc_noacc
+-	f2fs: tracing: make the msg field of f2fs_write_checkpoint const
+28319d6dc5e2ffefa452c2377dd0f71621b5bff0	rcu-tasks: Fix synchronize_rcu_tasks() VS zap_pid_ns_processes()
+b1c5ef26e4e80277641afcfedffe598c3023c095	f2fs: return true if all cmd were issued or no cmd need to be issued for f2fs_issue_discard_timeout()
+3039d8b8692408438a618fac2776b629852663c3	ext4: update s_journal_inum if it changes after journal replay
+e6b9bd7290d334451ce054e98e752abc055e0034	jbd2: fix data missing when reusing bh which is ready to be checkpointed
+e400be674a1a40e9dcb2e95f84d6c1fd2d88f31d	tracing: Make splice_read available again
+9d52727f8043cfda241ae96896628d92fa9c50bb	tracing: Have tracing_snapshot_instance_cond() write errors to the appropriate instance
+c55c0e91c813589dc55bea6bf9a9fbfaa10ae41d	netfilter: nf_tables: fix ifdef to also consider nf_tables=m
+144f1cd40bf91fb3ac1d41806470756ce774f389	f2fs: fix iostat lock protection
+4b3cb1d108bfc2aebb0d7c8a52261a53cf7f5786	ext4: improve error handling from ext4_dirhash()
+f4ce24f54d9cca4f09a395f3eecce20d6bec4663	ext4: fix deadlock when converting an inline directory in nojournal mode
+b34ffb0c6d23583830f9327864b9c1f486003305	bpf: fix a memory leak in the LRU and LRU_PERCPU hash maps
+62176420274db5b5127cd7a0083a9aeb461756ee	fs: avoid empty option when generating legacy mount string
+c541dce86c537714b6761a79a969c1623dfa222b	fs: Protect reconfiguration of sb read-write from racing writes
+f23ce757185319886ca80c4864ce5f81ac6cc9e9	fs: Establish locking order for unrelated directories
+28eceeda130f5058074dd007d9c59d2e8bc5af2e	fs: Lock moved directories
+2816ea2abf5f54438517f64efd78a9984685d6db	writeback: move wb_over_bg_thresh() call outside lock section
+36ce9d76b0a93bae799e27e4f5ac35478c676592	shmem: use ramfs_kill_sb() for kill_sb method of ramfs-based tmpfs
+b407460ee99033503993ac7437d593451fcdfe44	iopoll: Call cpu_relax() in busy loops
+66d8fc0539b0d49941f313c9509a8384e4245ac1	fs: no need to check source
+3a037f0f3c4bfe44518f2fbb478aa2f99a9cd8bb	tcp: annotate data-races around icsk->icsk_syn_retries
+c2d6fd9d6f35079f1669f0100f05b46708c74b7f	jbd2: recheck chechpointing non-dirty buffer
+be22255360f80d3af789daad00025171a65424a5	jbd2: remove t_checkpoint_io_list
+590a809ff743e7bd890ba5fb36bc38e20a36de53	jbd2: check 'jh->b_transaction' before removing it from checkpoint
+8a96c0288d0737ad77882024974c075345c72011	ring-buffer: Do not swap cpu_buffer during resize process
+640a604585aa30f93e39b17d4d6ba69fcb1e66c9	bpf, cpumap: Make sure kthread is running before map update returns
+b71645d6af10196c46cbe3732de2ea7d36b3ff6d	tracing: Fix cpu buffers unavailable due to 'record_disabled' missed
+0200679fc7953177941e41c2a4241d0b6c2c5de8	tmpfs: verify {g,u}id mount options correctly
+8216776ccff6fcd40e3fdaa109aa4150ebe760b3	ext4: reject casefold inode flag without casefold feature
+f5ca233e2e66dc1c249bf07eefa37e34a6c9346a	tracing: Increase trace array ref count on enable and filter files
+7e2cfbd2d3c86afcd5c26b5c4b1dd251f63c5838	tracing: Have option files inc the trace array ref count
+8f908db77782630c45ba29dac35c434b5ce0b730	bpf: Fix BTF_ID symbol generation collision
+be049c3a088d512187407b7fd036cecfab46d565	fs-writeback: do not requeue a clean inode having skipped pages
+7904e53ed5a20fc678c01d5d1b07ec486425bb6a	fs/proc: do_task_stat: use __for_each_thread()
+-	tracing: add tracing_check_open_get_tr()
+bb32500fb9b78215e4ef6ee8b4345c5f5d7eafb4	tracing: Have trace_event_file have ref counters
+d78ab792705c7be1b91243b2544d1a79406a2ad7	tracing: Stop current tracer when resizing buffer
+055ca83559912f2cfd91c9441427bac4caf3c74e	fs/pipe: Fix lockdep false-positive in watchqueue pipe_write()
+22e111ed6c83dcde3037fc81176012721bc34c0b	rename(): fix the locking of subdirectories
+198bc90e0e734e5f98c3d2833e8390cac3df61b2	tcp: make sure init the accept_queue's spinlocks once
+435e202d645c197dcfd39d7372eb2a56529b6640	ipv6: init the accept_queue's spinlocks in inet6_create
+44dc5c41b5b1267d4dd037d26afc0c4d3a568acb	tracing: Fix wasted memory in saved_cmdlines logic
+60f92acb60a989b14e4b744501a0df0f82ef30a3	fs/proc: do_task_stat: move thread_group_cputime_adjusted() outside of lock_task_sighand()
+7601df8031fd67310af891897ef6cc0df4209305	fs/proc: do_task_stat: use sig->stats_lock to gather the threads/children stats
+-	Revert "fs/pipe: Fix lockdep false-positive in watchqueue pipe_write()"
+0d196e7589cefe207d5d41f37a0a28a1fdeeb7c6	exec: don't WARN for racy path_noexec check
+68ee261fb15457ecb17e3683cb4e6a4792ca5b71	ext4: add a hint for block bitmap corrupt state in mb_groups
+d8b945fa475f13d787df00c26a6dc45a3e2e1d1d	ext4: forbid commit inconsistent quota data when errors=remount-ro
+58fbfecab965014b6e3cc956a76b4a96265a1add	xfrm: Preserve vlan tags for transport mode software GRO
+ec00ed472bdb7d0af840da68c8c11bff9f4d9caa	tcp: avoid premature drops in tcp_add_backlog()
+278a6253a673611dbc8ab72a3b34b151a8e75822	f2fs: fix to relocate check condition in f2fs_fallocate()
+e81859fe64ad42dccefe134d1696e0635f78d763	locking/rwsem: Add __always_inline annotation to __down_write_common() and inlined callers
+8dc9c3da79c84b13fdb135e2fb0a149a8175bffe	ext4: fix uninitialized variable in ext4_inlinedir_to_tree
+e1c5ae59c0f22f7fe5c07fb5513a29e4aad868c9	fs: don't allow non-init s_user_ns for filesystems without FS_USERNS_MOUNT
+70dd7b573afeba9b8f8a33f2ae1e4a9a2ec8c1ec	ext4: correct encrypted dentry name hash when not casefolded
+7a6443e1dad70281f99f0bd394d7fd342481a632	ext4: fix incorrect tid assumption in jbd2_journal_shrink_checkpoint_list()
+0ee288e69d033850bc87abe0f9cc3ada24763d7f	bpf,perf: Fix perf_event_detach_bpf_prog error handling
+978c4486cca5c7b9253d3ab98a88c8e769cb9bbd	bpf,perf: Fix invalid prog_array access in perf_event_detach_bpf_prog
+8d52da23b6c68a0f6bad83959ebb61a2cf623c4e	tcp: Defer ts_recent changes until req is owned
+f87d3af7419307ae26e705a2b2db36140db367a2	ext4: don't over-report free space or inodes in statvfs
+ccad447a3d331a239477c281533bacb585b54a98	ext4: make block validity check resistent to sb bh corruption
+75673fda0c557ae26078177dd14d4857afbf128d	bpf: fix possible endless loop in BPF map iteration
+53ce42accd2002cc490fc86000ac532530507a74	ext4: ext4: unify EXT4_EX_NOCACHE|NOFAIL flags in ext4_ext_remove_space()
+f22a0ef2231a7d8374bb021eb86404d0e9de5a02	ext4: prevent stale extent cache entries caused by concurrent get es_cache
+af98b0157adf6504fade79b3e6cb260c4ff68e37	jbd2: fix data-race and null-ptr-deref in jbd2_journal_dirty_metadata()
+02c7f7219ac0e2277b3379a3a0e9841ef464b6d4	ext4: fix hole length calculation overflow in non-extent inodes
+6a909ea83f226803ea0e718f6e88613df9234d58	tracing: Limit access to parser->buffer when trace_get_user failed
+3d62ab32df065e4a7797204a918f6489ddb8a237	tracing: Fix tracing_marker may trigger page fault during preempt_disable
+042a60680de43175eb4df0977ff04a4eba9da082	openat2: don't trigger automounts with RESOLVE_NO_XDEV
+66c14dccd810d42ec5c73bb8a9177489dfd62278	writeback: Avoid softlockup when switching many inodes
+9a6ebbdbd41235ea3bc0c4f39e2076599b8113cc	writeback: Avoid excessively long inode switching times
+1534f72dc2a11ded38b0e0268fbcc0ca24e9fd4a	fs: ext4: change GFP_KERNEL to GFP_NOFS to avoid deadlock
+4ef92743625818932b9c320152b58274c05e5053	bpf: Add bpf_prog_run_data_pointers()
+4091c8206cfd2e3bb529ef260887296b90d9b6a2	ext4: clear i_state_flags when alloc inode
+ed0aff60f83a9bdc2f6556376ac79c96b3ce7e80	tracing: Take trace_array reference when opening a tracer options file
+-	tracing: adapt tracer options reference to this tree
+-	Revert "ext4: forbid commit inconsistent quota data when errors=remount-ro"
+13b9a606dd0a6cf9bac12894c97b9546d22a7425	writeback: reset dirtied_when when switching wbs
+-	Revert "f2fs: fix to do sanity check on inode type during garbage collection"
+-	locking/rwsem: drop the second preempt_enable() of __up_write()
+-	fuse: flush the time update of fallocate once
+-	lockdep: drop the second lockdep_assert_not_held()
+811985365378df01386c3cfb7ff716e74ca376d5	ext4: mballoc: Use this_cpu_read instead of this_cpu_ptr
+-	fs: nomount: update to upstream v2.4.1
+-	fs: nomount: list a replaced directory once beside a hidden entry
