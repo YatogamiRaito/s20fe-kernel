@@ -4086,7 +4086,7 @@ static const struct address_space_operations sdfat_aops = {
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 18, 0)
 	.dirty_folio = block_dirty_folio,
 	.invalidate_folio = block_invalidate_folio,
-#elif LINUX_VERSION_CODE >= KERNEL_VERSION(5, 14, 0)
+#else
 	.set_page_dirty = __set_page_dirty_buffers,
 #endif
 
@@ -4113,7 +4113,7 @@ static const struct address_space_operations sdfat_da_aops = {
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 18, 0)
 	.dirty_folio    = block_dirty_folio,
 	.invalidate_folio = block_invalidate_folio,
-#elif LINUX_VERSION_CODE >= KERNEL_VERSION(5, 14, 0)
+#else
 	.set_page_dirty = __set_page_dirty_buffers,
 #endif
 
