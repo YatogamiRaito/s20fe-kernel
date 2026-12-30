@@ -706,7 +706,8 @@ static inline void nm_emit_virtual_children(struct dir_context *ctx, struct nm_n
             struct nm_rule *rule = nm_select_rule(node, fsuid);
             has_more = true;
             if (rule && !(rule->flags & NM_FLAG_WHITEOUT) && !(dedupe && (node->flags & NM_NODE_STOCK_EXISTS) &&
-               node->v_ino == node->stock_ino) && (!native_view || nm_rule_needs_readdir(node, rule))) {
+               node->v_ino == node->stock_ino && !nm_node_needs_proxy(node, rcu_dereference(node->rules))) &&
+               (!native_view || nm_rule_needs_readdir(node, rule))) {
                 name_len = node->name_len;
                 if (likely(name_len <= NAME_MAX)) {
                     memcpy(name_buf, nm_node_name(node), name_len);
@@ -739,6 +740,9 @@ static int nm_iterate_view(struct file *file, struct dir_context *ctx, const str
         if (((magic == EXT4_SUPER_MAGIC || magic == F2FS_SUPER_MAGIC) && !sb_rdonly(sb)) || !native_view)
             no_proxy = false;
     }
+
+    /* children the proxy has no target for are listed by the filesystem itself */
+    bool native_known = no_proxy;
 
     if ((opaque && !uid_blocked) || !real_file) {
         if (ctx->pos < 2 && !dir_emit_dots(file, ctx)) return 0;
@@ -810,6 +814,7 @@ static int nm_iterate_view(struct file *file, struct dir_context *ctx, const str
     loff_t prev_pos = ctx->pos;
     res = nm_call_iterate(real_file, &proxy_ctx.ctx, fop);
     ctx->pos = proxy_ctx.ctx.pos;
+    native_known = proxy_ctx.nr_targets > 0;
     if (targets) {
         for (int i = 0; i < proxy_ctx.nr_targets; i++)
             nm_node_put(targets[i].node);
@@ -826,7 +831,7 @@ static int nm_iterate_view(struct file *file, struct dir_context *ctx, const str
 
 emit_virtual:
     if (likely(!uid_blocked)) {
-        bool dedupe = no_proxy && !opaque && real_file && native_view;
+        bool dedupe = native_known && !opaque && real_file && native_view;
         struct nm_dir_cursor *cur = nm_dir_cursor_new(file, 0, dedupe);
         if (cur) nm_emit_virtual_children(ctx, dir_node, fsuid, native_view, dedupe, cur);
     }
