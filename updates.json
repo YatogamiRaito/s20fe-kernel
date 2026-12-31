@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "serial": 18,
+  "serial": 19,
   "kernels": [
     {
       "seq": 1,
@@ -149,7 +149,7 @@
       ]
     }
   ],
-  "updated": "2026-12-28T21:25:29Z",
+  "updated": "2026-12-31T04:36:24Z",
   "app": {
     "version_code": 16,
     "version_name": "2.1.6",
@@ -162,7 +162,7 @@
     "withdrawn": false
   },
   "rom": {
-    "version": "1.0.1-2026.12.28",
+    "version": "1.0.3-2026.12.30",
     "url": "https://yatogami.com/s20fe/",
     "models": [
       "G780G",
@@ -170,7 +170,7 @@
       "G7810",
       "G781N"
     ],
-    "notes": "Raito ROM 1.0.1. New: small updates from this app, newer kernel core up to Linux 5.15, system apps come compiled, Live Caption during calls, Pause USB Power Delivery in games, 80-95% battery protection, ready for Expert RAW. Fixed: HDR video brightness jumps, Gallery's private album, Weather animation, notification icons, the restart loop of 1.0.0 on phones with an A96T3X6 grip sensor, slow charging with the screen on. Installs over your ROM with the whole zip; your data stays.",
+    "notes": "Raito ROM 1.0.3. Fixed: restarts with a microSD card, slow charging with the screen on, HDR video brightness jumps, Gallery's private album, Audio eraser, white notification icons on light wallpapers. New: 3x lens in Pro, Pro Video and Portrait, 4K at up to 120 fps, App lock, small updates from this app, newer kernel core up to Linux 5.15. Installs over your ROM with the whole zip; your data stays.",
     "channel": "stable",
     "withdrawn": false
   }

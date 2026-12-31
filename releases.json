@@ -1,0 +1,292 @@
+{
+ "format": 1,
+ "kind": "raito-releases",
+ "serial": 1,
+ "issued": "2026-12-31T04:57:11Z",
+ "rom": [
+  {
+   "version": "1.0.1",
+   "id": "1.0.1",
+   "date": "2026-12-29",
+   "channel": "stable",
+   "models": [
+    "G780G",
+    "G781B",
+    "G7810",
+    "G781N"
+   ],
+   "needs": {},
+   "notes": {
+    "en": "Raito ROM 1.0.1"
+   },
+   "tried": [
+    "G780G"
+   ],
+   "kernel": "1.0.1",
+   "app": "2.5.0",
+   "full": {
+    "name": "S20FE-OneUI9-1.0.1.zip",
+    "size": 7349603785,
+    "sha256": "2afd95c910b4664a0bc0198d718b1c3f0ab574611d9eb1353415df75dbed2a75",
+    "pieces": [
+     "bbf0655393493788f5cec3664af053c495ddce66b97c045d5305b63cc6fe6486",
+     "adceb23c4343b96170ba9113578d7ba4d7b626601c8cc91501431a52976ccfca",
+     "f8a27cf51dcb6b201efa5ad59a4e02ddd51c842c0edae5b1ff32e1e1dcacdb93",
+     "bdee1d8ca317f90bdd50bccd0657749e5cc3ada01be7d4824c7076cf4be2a151"
+    ],
+    "places": [
+     [
+      "https://dl.yatogami.com/S20FE-OneUI9-1.0.1.zip"
+     ]
+    ]
+   },
+   "from": {}
+  },
+  {
+   "version": "1.0.3",
+   "id": "1.0.3",
+   "date": "2026-12-30",
+   "channel": "stable",
+   "models": [
+    "G780G",
+    "G781B",
+    "G7810",
+    "G781N"
+   ],
+   "needs": {
+    "recovery": "1.0.1"
+   },
+   "notes": {
+    "en": "Fixes restarts with a microSD card in the phone.\nFixes Audio eraser, the Gallery widget settings, white notification icons on light wallpapers, and Smart View on TVs that are not Samsung.\n3x lens in Pro, Pro Video and Portrait; 4K at up to 120 fps (main camera); 1080p at 120 and 240 fps.\nApp lock in Advanced features, and a search in Settings that finds a setting by what you mean.\nMotion smoothness: 60 and 120 Hz; the adaptive mode is gone.\nMore than 150 kernel fixes and NoMount 2.4.1.\nYour apps and data stay.",
+    "tr": "Telefonda microSD kart varken yaşanan yeniden başlamalar düzeltildi.\nSes Silgisi, Galeri widget'ının ayarları, açık duvar kâğıdında beyaz kalan bildirim simgeleri ve Samsung olmayan TV'lerde Smart View düzeltildi.\nPro, Pro Video ve Portre'de 3x lens; 120 fps'ye kadar 4K (ana kamera); 120 ve 240 fps 1080p.\nGelişmiş özelliklerde Uygulama kilidi; Ayarlar'da anlama göre arama.\nHareket akıcılığı: 60 ve 120 Hz; uyarlanabilir seçenek kalktı.\n150'den fazla çekirdek düzeltmesi ve NoMount 2.4.1.\nUygulamalarınız ve verileriniz korunur."
+   },
+   "tried": [
+    "G780G"
+   ],
+   "kernel": "1.0.3",
+   "app": "2.6.0",
+   "full": {
+    "name": "S20FE-OneUI9-1.0.3.zip",
+    "size": 7412889597,
+    "sha256": "507bdbc4ed2dbf158e7e32ee104b91d7bda207116948d0e05fa05943ce45c2a9",
+    "pieces": [
+     "9440b46eaaade717fc4a0f063d18d914d614d4842b7361f0294d9e648afef529",
+     "ea8cb48e05997763093f64dc7648dd4e46d3c941a00245b5d104ac3420842386",
+     "0d03f1c8d6e341dbc25d49201242d588d22e81125d8ea809ef3b535fbfeb8718",
+     "81b4794ace694de0d3f57d2d551f6b385a7761bddc4f333bb88da344a8ce5eda"
+    ],
+    "places": [
+     [
+      "https://github.com/YatogamiRaito/s20fe-updates/releases/download/files-1.0.3/S20FE-OneUI9-1.0.3.zip.001",
+      "https://github.com/YatogamiRaito/s20fe-updates/releases/download/files-1.0.3/S20FE-OneUI9-1.0.3.zip.002",
+      "https://github.com/YatogamiRaito/s20fe-updates/releases/download/files-1.0.3/S20FE-OneUI9-1.0.3.zip.003",
+      "https://github.com/YatogamiRaito/s20fe-updates/releases/download/files-1.0.3/S20FE-OneUI9-1.0.3.zip.004"
+     ]
+    ]
+   },
+   "from": {
+    "1.0.1": {
+     "name": "1.0.1-1.0.3.delta",
+     "size": 164554089,
+     "sha256": "6794d56a83fd711e719d43c6885be4be9afdc789cffbcba854401892812b0a5a",
+     "pieces": [
+      "6794d56a83fd711e719d43c6885be4be9afdc789cffbcba854401892812b0a5a"
+     ],
+     "places": [
+      [
+       "https://github.com/YatogamiRaito/s20fe-updates/releases/download/files-1.0.3/1.0.1-1.0.3.delta"
+      ],
+      [
+       "https://dl.yatogami.com/ota/1.0.1-1.0.3.delta"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "kernel": [
+  {
+   "version": "1.0.1",
+   "id": "4.19.325-cip137-st21-perf-g3b4c4de95ede",
+   "date": "2026-12-29",
+   "channel": "stable",
+   "models": [
+    "G780G",
+    "G781B",
+    "G7810",
+    "G781N"
+   ],
+   "needs": {},
+   "notes": {
+    "en": "Raito Kernel 1.0.1"
+   },
+   "tried": [
+    "G780G"
+   ],
+   "file": {
+    "name": "Raito-Kernel-1.0.1-app.zip",
+    "size": 47401385,
+    "sha256": "21b48fea797b81b97cb349508c90500fb534cfabaa12d1c4042fe5b1b417de1f",
+    "pieces": [
+     "21b48fea797b81b97cb349508c90500fb534cfabaa12d1c4042fe5b1b417de1f"
+    ],
+    "places": [
+     [
+      "https://github.com/YatogamiRaito/s20fe-updates/releases/download/files-1.0.3/Raito-Kernel-1.0.1-app.zip"
+     ],
+     [
+      "https://dl.yatogami.com/ota/Raito-Kernel-1.0.1-app.zip"
+     ]
+    ]
+   },
+   "roms": [
+    "1.0.1"
+   ]
+  },
+  {
+   "version": "1.0.3",
+   "id": "4.19.325-cip137-st21-perf-gbb6375542848",
+   "date": "2026-12-30",
+   "channel": "stable",
+   "models": [
+    "G780G",
+    "G781B",
+    "G7810",
+    "G781N"
+   ],
+   "needs": {},
+   "notes": {
+    "en": "Raito Kernel 1.0.3: fixes restarts with a microSD card, and more than 150 fixes from newer Linux."
+   },
+   "tried": [
+    "G780G"
+   ],
+   "file": {
+    "name": "Raito-Kernel-1.0.3-app.zip",
+    "size": 47420946,
+    "sha256": "a6a2533a770bfa3931dff92c8f99b082eaf21060e397ee1397bb69a4c35a1a2c",
+    "pieces": [
+     "a6a2533a770bfa3931dff92c8f99b082eaf21060e397ee1397bb69a4c35a1a2c"
+    ],
+    "places": [
+     [
+      "https://github.com/YatogamiRaito/s20fe-updates/releases/download/files-1.0.3/Raito-Kernel-1.0.3-app.zip"
+     ],
+     [
+      "https://dl.yatogami.com/ota/Raito-Kernel-1.0.3-app.zip"
+     ]
+    ]
+   },
+   "roms": [
+    "1.0.3"
+   ]
+  }
+ ],
+ "app": [
+  {
+   "version": "2.5.0",
+   "id": "23",
+   "date": "2026-12-28",
+   "channel": "stable",
+   "models": [
+    "G780G",
+    "G781B",
+    "G7810",
+    "G781N"
+   ],
+   "needs": {},
+   "notes": {
+    "en": "Raito Kernel app 2.5.0"
+   },
+   "tried": [
+    "G780G"
+   ],
+   "file": {
+    "name": "RaitoKernel-2.5.0.apk",
+    "size": 874836,
+    "sha256": "354aaf60234201f07192b5de0ffad8cd52c98c2f3bc5c338c4a5fe972502378a",
+    "pieces": [
+     "354aaf60234201f07192b5de0ffad8cd52c98c2f3bc5c338c4a5fe972502378a"
+    ],
+    "places": [
+     [
+      "https://github.com/YatogamiRaito/s20fe-updates/releases/download/files-1.0.3/RaitoKernel-2.5.0.apk"
+     ],
+     [
+      "https://dl.yatogami.com/ota/RaitoKernel-2.5.0.apk"
+     ]
+    ]
+   }
+  },
+  {
+   "version": "2.6.0",
+   "id": "24",
+   "date": "2026-12-30",
+   "channel": "stable",
+   "models": [
+    "G780G",
+    "G781B",
+    "G7810",
+    "G781N"
+   ],
+   "needs": {
+    "rom": "1.0.3"
+   },
+   "notes": {
+    "en": "Small ROM updates also with OrangeFox and TWRP; shows which recovery the phone has."
+   },
+   "tried": [
+    "G780G"
+   ],
+   "file": {
+    "name": "RaitoKernel-2.6.0.apk",
+    "size": 1825168,
+    "sha256": "c2669c1163d82e5104bb853b3f75e16a59a48297a697e30cd1d294650c54d899",
+    "pieces": [
+     "c2669c1163d82e5104bb853b3f75e16a59a48297a697e30cd1d294650c54d899"
+    ],
+    "places": [
+     [
+      "https://github.com/YatogamiRaito/s20fe-updates/releases/download/files-1.0.3/RaitoKernel-2.6.0.apk"
+     ],
+     [
+      "https://dl.yatogami.com/ota/RaitoKernel-2.6.0.apk"
+     ]
+    ]
+   }
+  }
+ ],
+ "recovery": [
+  {
+   "version": "1.0.1",
+   "id": "1.0.1",
+   "date": "2026-12-29",
+   "channel": "test",
+   "models": [
+    "G780G",
+    "G781B"
+   ],
+   "needs": {},
+   "notes": {
+    "en": "Skyward 1.0.1"
+   },
+   "tried": [],
+   "file": {
+    "name": "skyward-r8q-1.0.1-app.zip",
+    "size": 47760546,
+    "sha256": "99dcacef8f1e123c0f92674f9f719eab6e048889b5ad5a7db3dc9a4d43c8af2d",
+    "pieces": [
+     "99dcacef8f1e123c0f92674f9f719eab6e048889b5ad5a7db3dc9a4d43c8af2d"
+    ],
+    "places": [
+     [
+      "https://github.com/YatogamiRaito/s20fe-updates/releases/download/files-1.0.3/skyward-r8q-1.0.1-app.zip"
+     ],
+     [
+      "https://dl.yatogami.com/ota/skyward-r8q-1.0.1-app.zip"
+     ]
+    ]
+   }
+  }
+ ]
+}
