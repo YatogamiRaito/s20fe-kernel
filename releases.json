@@ -1,8 +1,8 @@
 {
  "format": 1,
  "kind": "raito-releases",
- "serial": 1,
- "issued": "2026-12-31T04:57:11Z",
+ "serial": 2,
+ "issued": "2026-12-31T06:23:50Z",
  "rom": [
   {
    "version": "1.0.1",
@@ -57,8 +57,8 @@
     "recovery": "1.0.1"
    },
    "notes": {
-    "en": "Fixes restarts with a microSD card in the phone.\nFixes Audio eraser, the Gallery widget settings, white notification icons on light wallpapers, and Smart View on TVs that are not Samsung.\n3x lens in Pro, Pro Video and Portrait; 4K at up to 120 fps (main camera); 1080p at 120 and 240 fps.\nApp lock in Advanced features, and a search in Settings that finds a setting by what you mean.\nMotion smoothness: 60 and 120 Hz; the adaptive mode is gone.\nMore than 150 kernel fixes and NoMount 2.4.1.\nYour apps and data stay.",
-    "tr": "Telefonda microSD kart varken yaşanan yeniden başlamalar düzeltildi.\nSes Silgisi, Galeri widget'ının ayarları, açık duvar kâğıdında beyaz kalan bildirim simgeleri ve Samsung olmayan TV'lerde Smart View düzeltildi.\nPro, Pro Video ve Portre'de 3x lens; 120 fps'ye kadar 4K (ana kamera); 120 ve 240 fps 1080p.\nGelişmiş özelliklerde Uygulama kilidi; Ayarlar'da anlama göre arama.\nHareket akıcılığı: 60 ve 120 Hz; uyarlanabilir seçenek kalktı.\n150'den fazla çekirdek düzeltmesi ve NoMount 2.4.1.\nUygulamalarınız ve verileriniz korunur."
+    "en": "Fixes restarts with a microSD card in the phone.\nFixes Audio eraser, the Gallery widget settings, white notification icons on light wallpapers, and Smart View on TVs that are not Samsung.\n3x lens in Pro, Pro Video and Portrait; 4K at up to 120 fps (main camera); 1080p at 120 and 240 fps.\nApp lock in Advanced features, and a search in Settings that finds a setting by what you mean.\nMotion smoothness: 60 and 120 Hz; the adaptive mode is gone.\nMore than 150 kernel fixes and NoMount 2.4.1.\nYour apps and data stay.\nOrangeFox R12.0_4 or newer, or TWRP 3.7.1_12-9: back up your data first, these try to decrypt it.",
+    "tr": "Telefonda microSD kart varken yaşanan yeniden başlamalar düzeltildi.\nSes Silgisi, Galeri widget'ının ayarları, açık duvar kâğıdında beyaz kalan bildirim simgeleri ve Samsung olmayan TV'lerde Smart View düzeltildi.\nPro, Pro Video ve Portre'de 3x lens; 120 fps'ye kadar 4K (ana kamera); 120 ve 240 fps 1080p.\nGelişmiş özelliklerde Uygulama kilidi; Ayarlar'da anlama göre arama.\nHareket akıcılığı: 60 ve 120 Hz; uyarlanabilir seçenek kalktı.\n150'den fazla çekirdek düzeltmesi ve NoMount 2.4.1.\nUygulamalarınız ve verileriniz korunur.\nOrangeFox R12.0_4 ve sonrası ya da TWRP 3.7.1_12-9 kullanıyorsanız önce verilerinizi yedekleyin; bunlar şifreli veriyi açmaya çalışır."
    },
    "tried": [
     "G780G"
@@ -229,9 +229,7 @@
     "G7810",
     "G781N"
    ],
-   "needs": {
-    "rom": "1.0.3"
-   },
+   "needs": {},
    "notes": {
     "en": "Small ROM updates also with OrangeFox and TWRP; shows which recovery the phone has."
    },
